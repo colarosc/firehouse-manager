@@ -1,0 +1,34 @@
+package com.volytica.util.dao;
+
+import java.util.List;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.query.Query;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
+import com.volytica.entities.LookupList;
+
+@Repository
+public class LookupListDAOImpl implements LookupListDAO {
+	
+	@Autowired
+	private SessionFactory sessionFactory;
+
+	@Override
+	public List<LookupList> getLookupList(String module, String list) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<LookupList> query = currentSession.createNativeQuery("EXEC usp_LookupList_GetListValues :module, :list", LookupList.class);
+		query.setParameter("module", module);
+		query.setParameter("list", list);
+		
+		List<LookupList> lookupLists = query.getResultList();
+		
+		return lookupLists;
+		
+	}
+
+}
