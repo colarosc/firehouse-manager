@@ -2,8 +2,8 @@ package com.volytica.fundraising.service;
 
 import java.util.List;
 
-import com.volytica.findraising.model.Donor;
-import com.volytica.findraising.model.DonorComment;
+import com.volytica.entities.Donor;
+import com.volytica.entities.DonorComment;
 
 public interface DonorService {
 	

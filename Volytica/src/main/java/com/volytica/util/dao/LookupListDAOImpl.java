@@ -8,7 +8,7 @@ import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import com.volytica.findraising.model.LookupList;
+import com.volytica.entities.LookupList;
 
 @Repository
 public class LookupListDAOImpl implements LookupListDAO {

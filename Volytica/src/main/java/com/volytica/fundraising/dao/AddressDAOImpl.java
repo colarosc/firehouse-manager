@@ -2,7 +2,7 @@ package com.volytica.fundraising.dao;
 
 import org.springframework.stereotype.Repository;
 
-import com.volytica.findraising.model.Address;
+import com.volytica.entities.Address;
 
 @Repository
 public class AddressDAOImpl implements AddressDAO {

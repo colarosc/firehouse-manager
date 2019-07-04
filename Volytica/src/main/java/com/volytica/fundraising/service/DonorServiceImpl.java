@@ -6,8 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.volytica.findraising.model.Donor;
-import com.volytica.findraising.model.DonorComment;
+import com.volytica.entities.Donor;
+import com.volytica.entities.DonorComment;
 import com.volytica.fundraising.dao.DonorDAO;
 
 @Service

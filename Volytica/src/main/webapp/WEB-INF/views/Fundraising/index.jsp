@@ -97,10 +97,6 @@ $(document).ready(function(){
 				},
 			order: [[0,"desc"]],
 			responsive: true,
-			createdRow: function (row, data, index) {
-	    	$(row).attr('campaignDetail',data.campaignId);
-			$(row).css('cursor','pointer');
-	   	},
 		columns: [
 	        { "data": "campaignYear", "orderable": false},
 	        { "data": "campaignDescription", "orderable": false},

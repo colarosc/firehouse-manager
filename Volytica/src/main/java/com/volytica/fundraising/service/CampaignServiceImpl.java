@@ -6,7 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.volytica.findraising.model.Campaign;
+import com.volytica.entities.Campaign;
 import com.volytica.fundraising.dao.CampaignDAO;
 
 @Service

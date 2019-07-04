@@ -8,7 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.volytica.ems.dao.ClaimsDAO;
-import com.volytica.findraising.model.ClaimsTable;
+import com.volytica.entities.ClaimsTable;
 
 @Controller
 public class DefaultController {

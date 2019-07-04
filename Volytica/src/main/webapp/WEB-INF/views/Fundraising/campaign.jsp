@@ -131,6 +131,8 @@
 			$("#deleteCampaign").hide();
 			$("#campaignFormModal").text("Campaign - New");
 			$("#campaignModal").modal("show");
+			$("#campaignStatus").prop("disabled", true);
+			$("#campaignStatus").val("Active");
 			validateCampaignForm();
 		});
 		
@@ -151,7 +153,7 @@
 			var validated;
 
 			if(campaignId == null) {
-				campaignId = 0;	
+				campaignId = 0;
 			}
 			
 			validated = validateCampaignForm();

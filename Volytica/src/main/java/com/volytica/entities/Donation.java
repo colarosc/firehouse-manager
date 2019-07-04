@@ -1,4 +1,4 @@
-package com.volytica.findraising.model;
+package com.volytica.entities;
 
 import java.io.Serializable;
 

@@ -2,7 +2,7 @@ package com.volytica.fundraising.dao;
 
 import org.springframework.stereotype.Service;
 
-import com.volytica.findraising.model.Address;
+import com.volytica.entities.Address;
 
 @Service
 public interface AddressDAO {

@@ -4,7 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.volytica.findraising.model.Address;
+import com.volytica.entities.Address;
 import com.volytica.fundraising.dao.AddressDAO;
 
 @Service

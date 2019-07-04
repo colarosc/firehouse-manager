@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.volytica.findraising.model.LookupList;
+import com.volytica.entities.LookupList;
 
 @Service
 public interface LookupListDAO {

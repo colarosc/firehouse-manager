@@ -2,7 +2,7 @@ package com.volytica.fundraising.service;
 
 import java.util.List;
 
-import com.volytica.findraising.model.Donation;
+import com.volytica.entities.Donation;
 
 public interface DonationService {
 	

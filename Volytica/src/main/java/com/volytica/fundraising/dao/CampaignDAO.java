@@ -2,7 +2,7 @@ package com.volytica.fundraising.dao;
 
 import java.util.List;
 
-import com.volytica.findraising.model.Campaign;
+import com.volytica.entities.Campaign;
 
 public interface CampaignDAO {
 
