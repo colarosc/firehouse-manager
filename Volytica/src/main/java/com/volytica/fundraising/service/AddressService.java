@@ -1,6 +1,6 @@
 package com.volytica.fundraising.service;
 
-import com.volytica.entities.Address;
+import com.volytica.findraising.model.Address;
 
 public interface AddressService {
 

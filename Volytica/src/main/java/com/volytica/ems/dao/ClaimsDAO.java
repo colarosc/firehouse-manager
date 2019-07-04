@@ -2,7 +2,7 @@ package com.volytica.ems.dao;
 
 import java.util.List;
 
-import com.volytica.entities.ClaimsTable;
+import com.volytica.findraising.model.ClaimsTable;
 
 public interface ClaimsDAO {
 

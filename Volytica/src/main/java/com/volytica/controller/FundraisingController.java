@@ -17,11 +17,11 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.ModelAndView;
 
-import com.volytica.entities.Campaign;
-import com.volytica.entities.Donation;
-import com.volytica.entities.Donor;
-import com.volytica.entities.DonorComment;
-import com.volytica.entities.LookupList;
+import com.volytica.findraising.model.Campaign;
+import com.volytica.findraising.model.Donation;
+import com.volytica.findraising.model.Donor;
+import com.volytica.findraising.model.DonorComment;
+import com.volytica.findraising.model.LookupList;
 import com.volytica.fundraising.service.CampaignService;
 import com.volytica.fundraising.service.DonationService;
 import com.volytica.fundraising.service.DonorService;

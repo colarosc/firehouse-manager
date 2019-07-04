@@ -1,4 +1,4 @@
-package com.volytica.entities;
+package com.volytica.findraising.model;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;

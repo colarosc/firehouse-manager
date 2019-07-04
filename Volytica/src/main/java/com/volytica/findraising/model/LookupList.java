@@ -1,4 +1,4 @@
-package com.volytica.entities;
+package com.volytica.findraising.model;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;

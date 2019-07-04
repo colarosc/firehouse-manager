@@ -10,8 +10,8 @@ import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import com.volytica.entities.Donor;
-import com.volytica.entities.DonorComment;
+import com.volytica.findraising.model.Donor;
+import com.volytica.findraising.model.DonorComment;
 
 @Repository
 public class DonorDAOImpl implements DonorDAO {

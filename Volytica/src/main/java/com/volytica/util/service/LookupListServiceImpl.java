@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 
-import com.volytica.entities.LookupList;
+import com.volytica.findraising.model.LookupList;
 import com.volytica.util.dao.LookupListDAO;
 
 @Service

@@ -2,8 +2,8 @@ package com.volytica.fundraising.dao;
 
 import java.util.List;
 
-import com.volytica.entities.Donor;
-import com.volytica.entities.DonorComment;
+import com.volytica.findraising.model.Donor;
+import com.volytica.findraising.model.DonorComment;
 
 public interface DonorDAO {
 	
