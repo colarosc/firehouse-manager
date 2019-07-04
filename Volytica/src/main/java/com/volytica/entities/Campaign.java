@@ -6,6 +6,8 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import java.text.NumberFormat;
+import java.util.Locale;
 
 @Entity
 @Table(name = "Campaign")
@@ -38,7 +40,7 @@ public class Campaign {
 	private String updated;
 	
 	@Column(name = "CampaignTotal")
-	private String campaignTotal;
+	private Double campaignTotal;
 	
 	public Campaign() {
 		
@@ -109,11 +111,10 @@ public class Campaign {
 	}
 
 	public String getCampaignTotal() {
-		return campaignTotal;
-	}
-
-	public void setCampaignTotal(String campaignTotal) {
-		this.campaignTotal = campaignTotal;
+		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+		String formattedCampaignTotal = nf.format(campaignTotal);
+		return formattedCampaignTotal;
 	}
 	
 }
+;
