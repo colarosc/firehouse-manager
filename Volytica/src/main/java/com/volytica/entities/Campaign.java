@@ -113,6 +113,7 @@ public class Campaign {
 	public String getCampaignTotal() {
 		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
 		String formattedCampaignTotal = nf.format(campaignTotal);
+		
 		return formattedCampaignTotal;
 	}
 	

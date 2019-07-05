@@ -153,7 +153,7 @@
 	       
 <script>
 	// Set menu link as active
-	$("#campaignsMenu").addClass("active");
+	$("#donationsMenu").addClass("active");
 
 	$(document).ready(function(){
 		
@@ -239,6 +239,7 @@
 	        });
 	    });
 		
+		/*
 		function validateCampaignForm(){
 			var validated = 1;
 			
@@ -269,6 +270,9 @@
 			
 			return validated;
 		}
+		*/
+		
+		
 	});
 </script>
 

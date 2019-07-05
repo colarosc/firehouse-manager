@@ -61,7 +61,7 @@
 							<div class="form-row">
 								<div class="form-group col-6">
 									 <label for="campaignYear">Campaign Year</label>
-									 <input type="text" id="campaignYear" class="form-control form-control-sm" maxlength="4" size="4" />
+									 <input type="text" id="campaignYear" name="campaignYear" class="form-control form-control-sm" maxlength="4" size="4" />
 								</div>
 								<div class="form-group col-6">
 									<label for="campaignStatus">Status</label>
@@ -222,6 +222,9 @@
 		$('#campaignList tbody').on( 'click', 'tr', function () {
 	        campaignId = $(this).attr('campaignDetail');
 	        
+	        // Enable status drop down
+	        $("#campaignStatus").prop("disabled", false);
+	        
 	        $.ajax({
 	            url:'GetCampaign?campaignId=' + campaignId,
 	            method: 'GET',
@@ -286,4 +289,3 @@
 		}
 	});
 </script>
-
