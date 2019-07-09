@@ -98,6 +98,7 @@ public class FundraisingController {
 		donorService.deleteDonor(donorId);
 	}
 	
+	// Donor comment mappings
 	@GetMapping("/GetDonorComments")
 	@ResponseBody
 	public List<DonorComment> getDonorComments(int donorId) {
@@ -170,4 +171,6 @@ public class FundraisingController {
 		
 		return donationService.getDonations(startDate, endDate, campaignId);
 	}
+	
+	
 }

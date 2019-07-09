@@ -131,8 +131,8 @@
 			$("#deleteCampaign").hide();
 			$("#campaignFormModal").text("Campaign - New");
 			$("#campaignModal").modal("show");
-			$("#campaignStatus").prop("disabled", true);
-			$("#campaignStatus").val("Active");
+			$("#campaignStatus").prop("disabled", true).val("Active");
+			$("#campaignId").val("0");
 			validateCampaignForm();
 		});
 		
@@ -161,9 +161,9 @@
 			if(validated == 1) {
 				$.post("SaveCampaign",{
 						"campaignId": campaignId,
-						"campaignYear": $("#campaignYear").val(),
-						"campaignDescription": $("#campaignDescription").val(),
-						"campaignStatus": $("#campaignStatus").val()
+						"campaignYear": $("#campaignYear").val().trim(),
+						"campaignDescription": $("#campaignDescription").val().trim(),
+						"campaignStatus": $("#campaignStatus").val().trim()
 					},
 					function(result){
 						$("#campaignList").DataTable().ajax.reload();
@@ -260,11 +260,11 @@
 		function validateCampaignForm(){
 			var validated = 1;
 			
-			var campaignYear = $("#campaignYear").val();
-			var campaignStatus = $("#campaignStatus").val();
-			var campaignDescription = $("#campaignDescription").val();
-			
-			if(campaignYear == "") {
+			var campaignYear = $("#campaignYear").val().trim();
+			var campaignStatus = $("#campaignStatus").val().trim();
+			var campaignDescription = $("#campaignDescription").val().trim();
+
+			if(campaignYear == "" || campaignYear.length != 4 || isNaN(campaignYear) === true) {
 				$("#campaignYear").addClass("is-invalid");
 				validated = 0;
 			} else {

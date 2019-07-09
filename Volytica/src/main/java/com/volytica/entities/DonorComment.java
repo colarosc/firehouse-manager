@@ -1,5 +1,8 @@
 package com.volytica.entities;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
@@ -26,13 +29,13 @@ public class DonorComment {
 	private String createdBy;
 	
 	@Column(name = "Created")
-	private String created;
+	private Date created;
 	
 	@Column(name = "UpdatedBy")
 	private String updatedBy;
 
 	@Column(name = "Updated")
-	private String updated;
+	private Date updated;
 	
 	public DonorComment() {
 		
@@ -79,10 +82,11 @@ public class DonorComment {
 	}
 
 	public String getCreated() {
-		return created;
+		SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+		return sdf.format(created);
 	}
 
-	public void setCreated(String created) {
+	public void setCreated(Date created) {
 		this.created = created;
 	}
 
@@ -95,10 +99,11 @@ public class DonorComment {
 	}
 
 	public String getUpdated() {
-		return updated;
+		SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+		return sdf.format(updated);
 	}
 
-	public void setUpdated(String updated) {
+	public void setUpdated(Date updated) {
 		this.updated = updated;
 	}
 

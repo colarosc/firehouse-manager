@@ -146,7 +146,7 @@
 							<ul class="nav nav-tabs" id=donorTab" role="tablist">
 								<li class="nav-item"><a class="nav-link active" id="donor-tab" data-toggle="tab" href="#donor" role="tab" aria-controls="donor" aria-selected="true">Donor</a></li>
 								<li class="nav-item" id="hideDonationTab"><a class="nav-link" id="donation-tab" data-toggle="tab" href="#donation" role="tab" aria-controls="donation" aria-selected="false">Donations</a></li>
-								<li class="nav-item"><a class="nav-link" id="note-tab" data-toggle="tab" href="#note" role="tab" aria-controls="note" aria-selected="false">Notes</a></li>
+								<li class="nav-item" id="hideNoteTab"><a class="nav-link" id="note-tab" data-toggle="tab" href="#note" role="tab" aria-controls="note" aria-selected="false">Notes</a></li>
 							</ul>
 							<div class="tab-content" id="donorContent">
 								<div class="tab-pane fade show active" id="donor" role="tabpanel" aria-labelledby="donor-tab">
@@ -364,20 +364,32 @@
 									<form modelAttribute="donorCommentForm" method="post">
 										<div class="form-row">
 											<div class="form-group col-12">
-												<label for="comment">Comment</label>
-												<textarea id="comment" class="form-control form-control-sm" rows="3"></textarea>
+												<label for="donorComment">Comment</label>
+												<textarea id="donorComment" name="donorComment" class="form-control form-control-sm" rows="3"></textarea>
 											</div>
 										</div>
-										<div class="row" id="commentRow">
-											
+										<div class="row">
+											<div class="col-12 text-right">
+												<button id="saveDonorComment" type="button" class="btn btn-primary btn-sm">Save</button>
+											</div>
 										</div>
+										<br />
+										<table class="table table-striped table-sm table-hover table-bordered" id="donorComments">
+											<thead>
+												<th>Date</th>
+												<th>Comment</th>
+												<th></th>
+											</thead>
+											<tbody>
+											
+											</tbody>
+										</table>
 										<input type="hidden" id="donorId" value="0" />
 									</form>
 								</div>
 							</div>
 						</div>
 					</div>
-						
 					</div>
 					<div class="modal-footer">
 						<button type="button" class="btn btn-secondary btn-sm"
@@ -480,7 +492,7 @@
 		
 		// Show donor modal for add
 		$("#addDonor").click(function(){
-			$("#deleteDonor,#hideDonationTab,#hideCreatedBy").hide();
+			$("#deleteDonor,#hideDonationTab,#hideCreatedBy,#hideNoteTab").hide();
 			$("#donorFormModal").text("Donor - New");
 			$("#donorModal").modal("show");
 			validateDonorForm();
@@ -491,8 +503,10 @@
 				$(this).find("form")[0].reset();
 				$("#donor-tab").addClass("active");
 				$("#donation-tab").removeClass("active");
+				$("#note-tab").removeClass("active");
 				$("#donor").addClass("active show");
 				$("#donation").removeClass("active show");
+				$("#note").removeClass("active show");
 				validateDonorForm();
 			}	
 		);
@@ -503,7 +517,7 @@
 			// Initialize variable for save
 			var donorId = $("#donorId").val();
 			var validated;		
-			var form = $("#donorDemographicsForm").serialize();
+			var form = $("#donorForm").serialize();
 			
 			// Set donor ID to 0 to create new donor
 			if(donorId == null) {
@@ -522,6 +536,31 @@
 					}	
 				);
 			}
+		});
+		
+		// Save comment
+		$("#saveDonorComment").click(function(){
+			
+			// Initialize variable for save
+			var donorId = $("#donorId").val();
+			var validated;		
+			var donorComment = $("#donorComment").val();
+			
+			// Submit form if valid
+			if(donorComment.trim() != "") {
+				$.post("DeleteDonor",{
+					"donorId": donorId,
+					"donorComment": donorComment
+				},
+				function(result){
+					$("#donorList").DataTable().ajax.reload();
+					$("#donorModal").modal("hide");
+				}	
+			);
+			} else {
+				$("#donorComment").addClass("is-invalid");
+			}
+
 		});
 
 		// Delete donor
@@ -579,11 +618,36 @@
 			}
 		});
 		
+		// Populate comments donor
+		$("#note-tab").click(function(){
+			var donorId = $("#donorId").val();
+			
+			if(donorId != 0) {
+				$("#donorComments").dataTable().fnDestroy()
+				
+				$("#donorComments").dataTable({
+			 		ajax: {
+			                url: "GetDonorComments?donorId=" + donorId,
+			                dataSrc: ""
+			 			},
+			 		order: [[0,"desc"]],
+			 		responsive: true,
+			 		searching: false,
+			 		lengthChange: false,
+					columns: [
+		                { "data": "created", "orderable": false},
+		                { "data": "comment", "orderable": false},
+		                { "data": "donorCommentId", "orderable": false}
+		              ]
+				});
+			}
+		});
+		
 		// Load modal for update
 		$('#donorList tbody').on( 'click', 'tr', function () {
 	        donorId = $(this).attr('donorDetail');
 	        
-	        $("#deleteDonor,#hideDonationTab,#hideCreatedBy").show();
+	        $("#deleteDonor,#hideDonationTab,#hideCreatedBy,#hideNoteTab").show();
 	        
 	        $.ajax({
 	            url:'GetDonor?donorId=' + donorId,
@@ -654,6 +718,8 @@
 			
 			if(businessName == "" && donorType == "3") {
 				$("#businessName").addClass("is-invalid");
+				$("#firstName").removeClass("is-invalid");
+				$("#lastName").removeClass("is-invalid");
 				validated = 0;
 			} else {
 				$("#businessName").removeClass("is-invalid");
@@ -711,4 +777,3 @@
 		
 	});
 </script>
-
