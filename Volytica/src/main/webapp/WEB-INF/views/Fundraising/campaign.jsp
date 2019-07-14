@@ -36,7 +36,7 @@
 						</tr>
 					</thead>
 					<tbody>
-					
+
 					</tbody>
 				</table>
 				</div>
@@ -116,8 +116,6 @@
 			</div>
 		</div>
 
-
-
 <%@ include file="../Template/footer.html" %>
 	       
 <script>
@@ -125,6 +123,12 @@
 	$("#campaignsMenu").addClass("active");
 
 	$(document).ready(function(){
+		
+		// Clear form modal on close
+		$("#campaignModal").on("hidden.bs.modal", function(){
+				$(this).find("form")[0].reset();
+			}	
+		);
 		
 		// Show cmapaign modal for add
 		$("#addCampaign").click(function(){
@@ -135,13 +139,7 @@
 			$("#campaignId").val("0");
 			validateCampaignForm();
 		});
-		
-		// Clear form modal on close
-		$("#campaignModal").on("hidden.bs.modal", function(){
-				$(this).find("form")[0].reset();
-			}	
-		);
-		
+
 		// Validate form on change
 		$("#campaignForm input").change(function(){
 			validateCampaignForm();
