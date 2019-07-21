@@ -2,6 +2,7 @@ package com.volytica.controller;
 
 import java.util.List;
 
+import org.hibernate.SQLQuery.RootReturn;
 //import org.slf4j.Logger;
 //import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +24,7 @@ import com.volytica.entities.Donation;
 import com.volytica.entities.Donor;
 import com.volytica.entities.DonorComment;
 import com.volytica.entities.LookupList;
+import com.volytica.fundraising.model.CurrentCampaign;
 import com.volytica.fundraising.service.CampaignService;
 import com.volytica.fundraising.service.DonationService;
 import com.volytica.fundraising.service.DonorService;
@@ -152,6 +154,13 @@ public class FundraisingController {
 	public void currentCampaign(ModelMap modelMap, @RequestParam("campaignId") String campaignId) {
 		
 		modelMap.put("currentCampaign", campaignId);
+	}
+	
+	@GetMapping("/GetCurrentCampaignDetail")
+	@ResponseBody
+	public CurrentCampaign getCurrentCampainDetail(@RequestParam("campaignId") int campaignId) {
+		
+		return campaignService.getCampaignDetail(campaignId);
 	}
 	
 	// Donation mappings

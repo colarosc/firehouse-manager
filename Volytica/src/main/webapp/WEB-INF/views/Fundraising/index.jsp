@@ -103,10 +103,11 @@
 							<div class="form-row">
 								<div class="form-group col-12">
 									<label for="currentCampaign">Select Campaign</label> <select
-										class="form-control form-control-sm" id="currentCampaign">
-										<option value=""></option>
-										<option value="2020">2020</option>
-										<option value="2019">2019</option>
+										class="form-control form-control-sm" id="selectCampaignModal">
+										<c:forEach items="${campaignHistory}" var="campaign">
+											<option value="${campaign.campaignId}">${campaign.campaignYear}
+												- ${campaign.campaignDescription}</option>
+										</c:forEach>
 									</select>
 								</div>
 							</div>
@@ -122,9 +123,14 @@
 	</div>
 </div>
 
-<%@ include file="../Template/footer.html"%> <script>
+<%@ include file="../Template/footer.html"%> 
+
+<script>
 	//Set menu link as active
 	$("#dashboardMenu").addClass("active");
+	
+	// Global variables
+	var currentCampaign = "${currentCampaign}";
 
 	$(document).ready(function() {
 		//Populate list of campaigns
@@ -148,10 +154,8 @@
 		});
 
 		// Verify current campaign is set
-		var currentCampaign = "${currentCampaign}";
-
 		if (currentCampaign != "") {
-			alert(currentCampaign);
+			$("#currentCampaignModal").modal("show");
 		} else {
 			$("#currentCampaignModal").modal("show");
 		}
@@ -159,12 +163,18 @@
 		// Set current campaign
 		function setCurrentCampaign(campaignId) {
 			$.post("Fundraising/SetCurrentCampaign?campaignId=" + campaignId);
+			currentCampaign = campaignId;
 		}
 		
-		// Change current campaing
-		currentCampaign = $("#selectCampaign").change(function(){
+		// Change current campaign
+		$("#selectCampaign").change(function(){
 			setCurrentCampaign($("#selectCampaign").val());
 		});
-
+		
+		$("#setCurrentCampaign").click(function(){
+			setCurrentCampaign($("#selectCampaignModal").val());
+			$("#currentCampaignModal").modal("hide");
+			$("#selectCampaign").val(currentCampaign);
+		});
 	});
 </script>

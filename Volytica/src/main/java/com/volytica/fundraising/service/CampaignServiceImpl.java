@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.volytica.entities.Campaign;
 import com.volytica.fundraising.dao.CampaignDAO;
+import com.volytica.fundraising.model.CurrentCampaign;
 
 @Service
 public class CampaignServiceImpl implements CampaignService {
@@ -28,7 +29,6 @@ public class CampaignServiceImpl implements CampaignService {
 	public Campaign getCampaign(int campaignId) {
 		
 		return campaignDAO.getCampaign(campaignId);
-		
 	}
 
 	@Override
@@ -57,6 +57,13 @@ public class CampaignServiceImpl implements CampaignService {
 	public void deleteCampaign(Campaign campaign) {
 		
 		campaignDAO.deleteCampaign(campaign);
+	}
+
+	@Override
+	@Transactional
+	public CurrentCampaign getCampaignDetail(int campaignId) {
+		
+		return campaignDAO.getCampaginDetail(campaignId);
 	}
 	
 }

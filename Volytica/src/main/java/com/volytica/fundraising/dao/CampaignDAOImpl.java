@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.volytica.entities.Campaign;
+import com.volytica.fundraising.model.CurrentCampaign;
 
 @Repository
 public class CampaignDAOImpl implements CampaignDAO {
@@ -81,6 +82,22 @@ public class CampaignDAOImpl implements CampaignDAO {
 		
 		Query<Campaign> query = currentSession.createNativeQuery("EXEC usp_Campaign_DeleteCampaign :campaignId", Campaign.class);
 		query.setParameter("campaignId", campaign.getCampaignId()).executeUpdate();
+	}
+
+	@Override
+	public CurrentCampaign getCampaginDetail(int campaignId) {
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<CurrentCampaign> query = currentSession.createNativeQuery("EXEC usp_Campaign_GetCurrentCampagin :campaignId", CurrentCampaign.class);
+		query.setParameter("campaignId", campaignId);
+		
+		try {
+			CurrentCampaign currentCampaign = query.getSingleResult();
+			return currentCampaign;
+		}
+		catch(NoResultException ex) {
+			return null;
+		}
 	}
 	
 }
