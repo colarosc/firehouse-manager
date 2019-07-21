@@ -12,5 +12,7 @@ public interface DonorService {
 	public void saveDonor(Donor donor);
 	public void deleteDonor(int donorId);
 	public List<DonorComment> getDonorComments(int donorId);
+	public void saveDonorComment(int donorId, String donorComment);
+	public void deleteDonorComment(int donorCommentId);
 	
 }

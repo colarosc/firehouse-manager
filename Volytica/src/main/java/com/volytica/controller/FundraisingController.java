@@ -109,6 +109,20 @@ public class FundraisingController {
 		return donorService.getDonorComments(donorId);
 	}
 	
+	@PostMapping("/SaveDonorComment")
+	@ResponseBody
+	public void saveDonorComment(int donorId, String donorComment) {
+		
+		donorService.saveDonorComment(donorId, donorComment);
+	}
+	
+	@PostMapping("/DeleteDonorComment")
+	@ResponseBody
+	public void deleteDonorComment(int donorCommentId) {
+		
+		donorService.deleteDonorComment(donorCommentId);
+	}
+	
 	// Campaign mappings
 	@GetMapping("/Campaigns")
 	public ModelAndView campaignList(ModelAndView theModel) {

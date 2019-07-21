@@ -52,4 +52,18 @@ public class DonorServiceImpl implements DonorService {
 		return donorDAO.getDonorComments(donorId);
 	}
 
+	@Override
+	@Transactional
+	public void saveDonorComment(int donorId, String donorComment) {
+		
+		donorDAO.saveDonorComment(donorId, donorComment);
+	}
+
+	@Override
+	@Transactional
+	public void deleteDonorComment(int donorCommentId) {
+		
+		donorDAO.deleteDonorComment(donorCommentId);
+	}
+
 }

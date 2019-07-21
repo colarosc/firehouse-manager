@@ -378,7 +378,7 @@
 											<thead>
 												<th>Date</th>
 												<th>Comment</th>
-												<th></th>
+												<th>Delete</th>
 											</thead>
 											<tbody>
 											
@@ -424,6 +424,30 @@
 			</div>
 		</div>
 
+		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="confirmDeleteCommentModal">
+			<div class="modal-dialog  modal-sm">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Confirm Delete</h5>
+						<button type="button" class="close" data-dismiss="modal"
+							aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						<div class="form-row">
+							<div class="col text-center">
+								 Are you sure you want to delete this donor comment?
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+						<button id="deleteDonorCommentConfirm" type="button" class="btn btn-danger btn-sm">Delete</button>
+					</div>
+				</div>
+			</div>
+		</div>
 
 
 <%@ include file="../Template/footer.html" %>
@@ -454,7 +478,7 @@
 			validateDonorForm();
 		});
 		
-		// Initialize data table
+		// Initialize donor list table
 		$("#donorList").DataTable({
 			"ajax": {
 				"url": 'GetDonors',
@@ -543,18 +567,19 @@
 			
 			// Initialize variable for save
 			var donorId = $("#donorId").val();
-			var validated;		
 			var donorComment = $("#donorComment").val();
+			//var validated;	
 			
 			// Submit form if valid
 			if(donorComment.trim() != "") {
-				$.post("DeleteDonor",{
+				$.post("SaveDonorComment",{
 					"donorId": donorId,
 					"donorComment": donorComment
 				},
 				function(result){
-					$("#donorList").DataTable().ajax.reload();
-					$("#donorModal").modal("hide");
+					$("#donorComment").removeClass("is-invalid");
+					$("#donorComments").DataTable().ajax.reload();
+					$("#donorComment").val("");
 				}	
 			);
 			} else {
@@ -584,6 +609,12 @@
 					$("#donorModal").modal("hide");
 				}	
 			);
+		});
+		
+		// Delete Comment
+		$(document).on("click", "#deleteDonorComment", function(){
+			alert();
+			$("#confirmDeleteCommentModal").show();
 		});
 		
 		// Reload donor list function for search/add/update
@@ -637,7 +668,13 @@
 					columns: [
 		                { "data": "created", "orderable": false},
 		                { "data": "comment", "orderable": false},
-		                { "data": "donorCommentId", "orderable": false}
+		                { "data": "donorCommentId",
+		                	"fnCreatedCell": 
+		                		function(nTd, sData, oData, iRow, iCol) {
+		                			$(nTd).html("<button type='button' class='btn btn-light btn-sm' id='deleteDonorComment'><span class='oi oi-trash text-danger'></span></a>");
+		                		},
+		                	"orderable": false
+		                }
 		              ]
 				});
 			}

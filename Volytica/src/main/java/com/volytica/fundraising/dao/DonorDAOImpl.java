@@ -125,4 +125,25 @@ public class DonorDAOImpl implements DonorDAO {
 		return donorComments;
 	}
 
+	@Override
+	public void saveDonorComment(int donorId, String donorComment) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<Donor> query = currentSession.createNativeQuery("EXEC usp_Donor_SaveComment :donorId, :donorComment",Donor.class);
+		query.setParameter("donorId", donorId);
+		query.setParameter("donorComment", donorComment);
+		query.executeUpdate();
+	}
+
+	@Override
+	public void deleteDonorComment(int donorCommentId) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<Donor> query = currentSession.createNativeQuery("EXEC usp_Donor_DeleteComment :donorCommentId",Donor.class);
+		query.setParameter("donorCommentId", donorCommentId);
+		query.executeUpdate();
+	}
+
 }
