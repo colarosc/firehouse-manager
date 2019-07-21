@@ -12,10 +12,6 @@
             <!-- <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
             <button type="button" class="btn btn-sm btn-outline-secondary">Export</button> -->
           </div>
-          <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle">
-            <span data-feather="calendar"></span>
-            Select Campaign...
-          </button>
         </div>
       </div>
       		<form id="donationSearchForm">

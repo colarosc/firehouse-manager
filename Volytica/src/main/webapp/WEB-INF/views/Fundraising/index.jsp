@@ -61,28 +61,6 @@
 			</div>
 		</div>
 	</div>
-	<div class="col-sm">
-		<div class="card">
-			<div class="card-header">Current Mailing</div>
-			<div class="card-body">
-				<table class="table table-striped table-sm">
-					<thead>
-						<tr>
-							<th>Col 1</th>
-							<th>Col 2</th>
-							<th>Col 3</th>
-							<th>Col 4</th>
-							<th>Col 5</th>
-							<th>Col 6</th>
-						</tr>
-					</thead>
-					<tbody>
-
-					</tbody>
-				</table>
-			</div>
-		</div>
-	</div>
 </div>
 
 <div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true"
@@ -155,7 +133,7 @@
 
 		// Verify current campaign is set
 		if (currentCampaign != "") {
-			$("#currentCampaignModal").modal("show");
+			$("#selectCampaign").val(currentCampaign);
 		} else {
 			$("#currentCampaignModal").modal("show");
 		}

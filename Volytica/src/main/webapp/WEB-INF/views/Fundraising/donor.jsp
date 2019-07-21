@@ -12,10 +12,6 @@
             <!-- <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
             <button type="button" class="btn btn-sm btn-outline-secondary">Export</button> -->
           </div>
-          <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle">
-            <span data-feather="calendar"></span>
-            Select Campaign...
-          </button>
         </div>
       </div>
       		<div class="row">
@@ -442,7 +438,7 @@
 						</div>
 					</div>
 					<div class="modal-footer">
-						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal" id="closeDeleteDonorComment">Close</button>
 						<button id="deleteDonorCommentConfirm" type="button" class="btn btn-danger btn-sm">Delete</button>
 					</div>
 				</div>
@@ -568,7 +564,6 @@
 			// Initialize variable for save
 			var donorId = $("#donorId").val();
 			var donorComment = $("#donorComment").val();
-			//var validated;	
 			
 			// Submit form if valid
 			if(donorComment.trim() != "") {
@@ -591,31 +586,45 @@
 		// Delete donor
 		$("#deleteDonor").click(function(){
 			$("#confirmDeleteModal").modal("show");
-		});
-		
-		$("#deleteDonorConfirm").click(function(){
-			$("#confirmDeleteModal").modal("hide");
-			var donorId = $("#donorId").val();
+			
+			$("#deleteDonorConfirm").click(function(){
+				$("#confirmDeleteModal").modal("hide");
+				var donorId = $("#donorId").val();
 
-			if(donorId == null) {
-				donorId = 0;	
-			}
+				if(donorId == null) {
+					donorId = 0;	
+				}
 
-			$.post("DeleteDonor",{
-					"donorId": donorId
-				},
-				function(result){
-					$("#donorList").DataTable().ajax.reload();
-					$("#donorModal").modal("hide");
-				}	
-			);
+				$.post("DeleteDonor",{
+						"donorId": donorId
+					},
+					function(result){
+						$("#donorList").DataTable().ajax.reload();
+						$("#donorModal").modal("hide");
+					}	
+				);
+			});
 		});
 		
 		// Delete Comment
 		$(document).on("click", "#deleteDonorComment", function(){
-			alert();
-			$("#confirmDeleteCommentModal").show();
+			var donorCommentId = $(this).val();
+
+			$("#confirmDeleteCommentModal").modal("show");
+			
+			$("#deleteDonorCommentConfirm").click(function(){
+				$.post("DeleteDonorComment",{
+						"donorCommentId": donorCommentId
+					},
+					function(result){
+						$("#confirmDeleteCommentModal").modal("hide");
+						$("#donorComments").DataTable().ajax.reload();
+					}
+				);
+				
+			});
 		});
+		
 		
 		// Reload donor list function for search/add/update
 		function loadDonorList(){
@@ -671,7 +680,7 @@
 		                { "data": "donorCommentId",
 		                	"fnCreatedCell": 
 		                		function(nTd, sData, oData, iRow, iCol) {
-		                			$(nTd).html("<button type='button' class='btn btn-light btn-sm' id='deleteDonorComment'><span class='oi oi-trash text-danger'></span></a>");
+		                			$(nTd).html("<button type='button' class='btn btn-light btn-sm' id='deleteDonorComment' value='" + oData.donorCommentId + "'><span class='oi oi-trash text-danger'></span></a>");
 		                		},
 		                	"orderable": false
 		                }
