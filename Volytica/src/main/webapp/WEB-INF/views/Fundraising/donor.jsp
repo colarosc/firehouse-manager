@@ -762,13 +762,17 @@
 			var state = $("#state").val();
 			var zipCode = $("#zipCode").val();
 			
-			if(businessName == "" && donorType == "3") {
-				$("#businessName").addClass("is-invalid");
+			if(donorType == "3") {
+				$("#businessName").removeClass("is-invalid");
 				$("#firstName").removeClass("is-invalid");
 				$("#lastName").removeClass("is-invalid");
-				validated = 0;
-			} else {
-				$("#businessName").removeClass("is-invalid");
+				
+				if(businessName.trim() == "" ) {
+					$("#businessName").addClass("is-invalid");
+					validated = 0;
+				} else {
+					$("#businessName").removeClass("is-invalid");
+				}
 			}
 			
 			if(donorType == ""){
@@ -776,13 +780,17 @@
 			}
 			
 			if(donorType == 1){
-				if(firstName == ""){
+				$("#businessName").removeClass("is-invalid");
+				$("#firstName").removeClass("is-invalid");
+				$("#lastName").removeClass("is-invalid");
+				
+				if(firstName.trim() == ""){
 					$("#firstName").addClass("is-invalid");
 					validated = 0;
 				} else {
 					$("#firstName").removeClass("is-invalid");
 				}
-				if(lastName == ""){
+				if(lastName.trim() == ""){
 					$("#lastName").addClass("is-invalid");
 					validated = 0;
 				} else {

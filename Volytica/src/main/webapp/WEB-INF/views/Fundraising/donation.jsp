@@ -25,6 +25,14 @@
 						 	<input type="text" id="startDate" class="form-control form-control-sm" name="startDate" />
 						 </div>
 					</div>
+					<div class="form-group col-md-2" style="padding-top: 28px">
+						<button type="button" id="searchDonations" name="searchDonations" class="btn btn-sm btn-primary">
+							Search
+						</button>
+						<button type="button" id="clearSearch" name="clearSearch" class="btn btn-sm btn-secondary">
+							Clear Search
+						</button>
+					</div>
 				</div>
 				<div class="form-row">
 					<div class="form-group col-2">
@@ -68,7 +76,7 @@
 					</table>
 				</div>
 			</div>
-
+			
     </main>
   </div>
 </div>
@@ -155,119 +163,10 @@
 		
 		$("#startDate,#endDate").datepicker();
 		
-		// Delete campaign
-		$("#deleteCampaign").click(function(){
-			$("#confirmDeleteModal").modal("show");
+		// Clear search form
+		$("#clearSearch").click(function(){
+			$("#donationSearchForm")[0].reset();
 		});
-		
-		$("#deleteCampaignConfirm").click(function(){
-			$("#confirmDeleteModal").modal("hide");
-			var campaignId = $("#campaignId").val();
-
-			if(campaignId == null) {
-				campaignId = 0;	
-			}
-
-			$.post("DeleteCampaign",{
-					"campaignId": campaignId
-				},
-				function(result){
-					$("#campaignList").DataTable().ajax.reload();
-					$("#campaignModal").modal("hide");
-					//$(this).find("form")[0].reset();
-				}	
-			);
-		});
-		
-		// Populate list of campaigns
-		$("#donationList").dataTable({
-	 		ajax: {
-	                url: "GetDonations",
-	                dataSrc: ""
-	 			},
-	 		order: [[0,"desc"]],
-	 		responsive: true,
-	 		createdRow: function (row, data, index) {
-	        	$(row).attr('campaignDetail',data.campaignId);
-				$(row).css('cursor','pointer');
-	       	},
-			columns: [
-                { "data": "campaignYear", "orderable": true},
-                { "data": "campaignDescription", "orderable": true},
-                { "data": "campaignStatus", "orderable": true},
-                { "data": "campaignTotal", "orderable": true}
-              ]
-		});
-	
-		// Load modal for update
-		$('#campaignList tbody').on( 'click', 'tr', function () {
-	        campaignId = $(this).attr('campaignDetail');
-	        
-	        $.ajax({
-	            url:'GetCampaign?campaignId=' + campaignId,
-	            method: 'GET',
-	            dataType: "json",
-	            async: true,
-	            success: function (response) {
-	            	// Enable delete button
-	            	$("#deleteCampaign").show();
-	            	
-	            	// Value form fields
-	          		$('input[id="campaignYear"]').val(response.campaignYear);
-	          		$('input[id="campaignDescription"]').val(response.campaignDescription);
-	          		$('select[id="campaignStatus"]').val(response.campaignStatus);
-	          		$('input[id="campaignId"]').val(response.campaignId);
-	          		$("#campaignFormModal").text("Campaign - Update")
-	          		
-	          		// Display modal
-	          		$("#campaignModal").modal("show");
-	          		
-	          		// Validate form
-	          		validateCampaignForm();
-	            },
-	            error:function(data,status,er) {
-	                if (data.status == 901) {
-	                    showSessionTimeout();
-	                } else {
-	                    alert("error: " + data + " status: " + status + " er: " + er);
-	                }
-	            }
-	        });
-	    });
-		
-		/*
-		function validateCampaignForm(){
-			var validated = 1;
-			
-			var campaignYear = $("#campaignYear").val();
-			var campaignStatus = $("#campaignStatus").val();
-			var campaignDescription = $("#campaignDescription").val();
-			
-			if(campaignYear == "") {
-				$("#campaignYear").addClass("is-invalid");
-				validated = 0;
-			} else {
-				$("#campaignYear").removeClass("is-invalid");
-			}
-			
-			if(campaignStatus == "") {
-				$("#campaignStatus").addClass("is-invalid");
-				validated = 0;
-			} else {
-				$("#campaignStatus").removeClass("is-invalid");
-			}
-			
-			if(campaignDescription == "") {
-				$("#campaignDescription").addClass("is-invalid");
-				validated = 0;
-			} else {
-				$("#campaignDescription").removeClass("is-invalid");
-			}
-			
-			return validated;
-		}
-		*/
-		
 		
 	});
 </script>

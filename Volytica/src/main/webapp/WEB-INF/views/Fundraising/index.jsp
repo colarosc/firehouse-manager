@@ -48,15 +48,11 @@
 			<div class="card-body">
 				<div class="row">
 					<div class="col">Total:</div>
-					<div class="col"></div>
+					<div class="col" id="currentCampaignTotal"></div>
 				</div>
 				<div class="row">
-					<div class="col">Donor:</div>
-					<div class="col"></div>
-				</div>
-				<div class="row">
-					<div class="col">Mailings:</div>
-					<div class="col"></div>
+					<div class="col">Donors:</div>
+					<div class="col" id="currentCampaignDonors"></div>
 				</div>
 			</div>
 		</div>
@@ -134,19 +130,15 @@
 		// Verify current campaign is set
 		if (currentCampaign != "") {
 			$("#selectCampaign").val(currentCampaign);
+			displayCurrentCampaign();
 		} else {
 			$("#currentCampaignModal").modal("show");
-		}
-		
-		// Set current campaign
-		function setCurrentCampaign(campaignId) {
-			$.post("Fundraising/SetCurrentCampaign?campaignId=" + campaignId);
-			currentCampaign = campaignId;
 		}
 		
 		// Change current campaign
 		$("#selectCampaign").change(function(){
 			setCurrentCampaign($("#selectCampaign").val());
+			displayCurrentCampaign();
 		});
 		
 		$("#setCurrentCampaign").click(function(){
@@ -154,5 +146,21 @@
 			$("#currentCampaignModal").modal("hide");
 			$("#selectCampaign").val(currentCampaign);
 		});
+		
+		// Set current campaign
+		function setCurrentCampaign(campaignId) {
+			$.post("Fundraising/SetCurrentCampaign?campaignId=" + campaignId);
+			currentCampaign = campaignId;
+		}
+		
+		// Get current campaign display values
+		function displayCurrentCampaign() {
+			$.get("Fundraising/GetCurrentCampaignDetail?campaignId=" + currentCampaign,
+				function(data, status, xhr){
+					$("#currentCampaignTotal").text(data.amount);
+					$("#currentCampaignDonors").text(data.donors);
+				}		
+			);
+		}
 	});
 </script>

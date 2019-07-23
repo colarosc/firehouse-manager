@@ -2,17 +2,12 @@ package com.volytica.controller;
 
 import java.util.List;
 
-import org.hibernate.SQLQuery.RootReturn;
-//import org.slf4j.Logger;
-//import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -21,10 +16,11 @@ import org.springframework.web.servlet.ModelAndView;
 
 import com.volytica.entities.Campaign;
 import com.volytica.entities.Donation;
+import com.volytica.entities.DonationList;
 import com.volytica.entities.Donor;
 import com.volytica.entities.DonorComment;
 import com.volytica.entities.LookupList;
-import com.volytica.fundraising.model.CurrentCampaign;
+import com.volytica.entities.CurrentCampaign;
 import com.volytica.fundraising.service.CampaignService;
 import com.volytica.fundraising.service.DonationService;
 import com.volytica.fundraising.service.DonorService;
@@ -198,7 +194,7 @@ public class FundraisingController {
 	
 	@GetMapping("GetDonations")
 	@ResponseBody
-	public List<Donation> getDonations(String startDate, String endDate, int campaignId) {
+	public List<DonationList> getDonations(String startDate, String endDate, int campaignId) {
 		
 		return donationService.getDonations(startDate, endDate, campaignId);
 	}

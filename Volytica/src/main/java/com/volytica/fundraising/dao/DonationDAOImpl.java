@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.volytica.entities.Donation;
+import com.volytica.entities.DonationList;
 
 @Repository
 public class DonationDAOImpl implements DonationDAO {
@@ -30,16 +31,16 @@ public class DonationDAOImpl implements DonationDAO {
 	}
 
 	@Override
-	public List<Donation> getDonations(String startDate, String endDate, int campaignId) {
+	public List<DonationList> getDonations(String startDate, String endDate, int campaignId) {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<Donation> query = currentSession.createNativeQuery("EXEC usp_Donation_GetDonations :startDate, :endDate, :campaignId", "Donations");
+		Query<DonationList> query = currentSession.createNativeQuery("EXEC usp_Donation_GetDonations :startDate, :endDate, :campaignId", "Donations");
 		query.setParameter("startDate", startDate);
 		query.setParameter("endDate", endDate);
 		query.setParameter("campaignId", campaignId);
 		
-		List<Donation> donationList = query.getResultList();
+		List<DonationList> donationList = query.getResultList();
 		
 		return donationList;
 	}

@@ -8,7 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.volytica.entities.Campaign;
 import com.volytica.fundraising.dao.CampaignDAO;
-import com.volytica.fundraising.model.CurrentCampaign;
+import com.volytica.entities.CurrentCampaign;
 
 @Service
 public class CampaignServiceImpl implements CampaignService {

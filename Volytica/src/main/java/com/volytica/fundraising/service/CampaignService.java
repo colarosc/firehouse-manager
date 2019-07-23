@@ -3,7 +3,7 @@ package com.volytica.fundraising.service;
 import java.util.List;
 
 import com.volytica.entities.Campaign;
-import com.volytica.fundraising.model.CurrentCampaign;
+import com.volytica.entities.CurrentCampaign;
 
 public interface CampaignService {
 
