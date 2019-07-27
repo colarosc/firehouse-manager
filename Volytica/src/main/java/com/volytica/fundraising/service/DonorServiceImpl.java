@@ -6,9 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.volytica.entities.Donor;
-import com.volytica.entities.DonorComment;
 import com.volytica.fundraising.dao.DonorDAO;
+import com.volytica.model.storedprocedure.Donor;
+import com.volytica.model.storedprocedure.DonorComment;
 
 @Service
 public class DonorServiceImpl implements DonorService {

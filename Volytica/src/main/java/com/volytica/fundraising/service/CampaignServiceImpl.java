@@ -6,9 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.volytica.entities.Campaign;
 import com.volytica.fundraising.dao.CampaignDAO;
-import com.volytica.entities.CurrentCampaign;
+import com.volytica.model.storedprocedure.Campaign;
+import com.volytica.model.storedprocedure.CurrentCampaign;
 
 @Service
 public class CampaignServiceImpl implements CampaignService {

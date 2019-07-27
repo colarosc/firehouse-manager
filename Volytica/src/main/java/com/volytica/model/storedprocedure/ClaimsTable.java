@@ -1,4 +1,4 @@
-package com.volytica.entities;
+package com.volytica.model.storedprocedure;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;

@@ -10,7 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.volytica.entities.ClaimsTable;
+import com.volytica.model.storedprocedure.ClaimsTable;
 
 @Repository
 public class ClaimsDAOImpl implements ClaimsDAO {

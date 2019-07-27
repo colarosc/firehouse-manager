@@ -1,4 +1,4 @@
-package com.volytica.entities;
+package com.volytica.model.storedprocedure;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;

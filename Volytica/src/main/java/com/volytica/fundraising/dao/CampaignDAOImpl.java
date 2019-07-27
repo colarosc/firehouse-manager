@@ -10,8 +10,8 @@ import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import com.volytica.entities.Campaign;
-import com.volytica.entities.CurrentCampaign;
+import com.volytica.model.storedprocedure.Campaign;
+import com.volytica.model.storedprocedure.CurrentCampaign;
 
 @Repository
 public class CampaignDAOImpl implements CampaignDAO {

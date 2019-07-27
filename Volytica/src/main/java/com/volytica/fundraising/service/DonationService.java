@@ -2,8 +2,8 @@ package com.volytica.fundraising.service;
 
 import java.util.List;
 
-import com.volytica.entities.Donation;
-import com.volytica.entities.DonationList;
+import com.volytica.model.storedprocedure.Donation;
+import com.volytica.model.storedprocedure.DonationList;
 
 public interface DonationService {
 	

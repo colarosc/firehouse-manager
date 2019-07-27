@@ -21,9 +21,6 @@ public class CurrentCampaign {
 	
 	@Column(name = "Donors")
 	private int donors;
-	
-	@Column(name = "Mailings")
-	private int mailings;
 
 	public int getCampaignId() {
 		return campaignId;
@@ -33,30 +30,23 @@ public class CurrentCampaign {
 		this.campaignId = campaignId;
 	}
 
-	public Double getAmount() {
-		return amount;
-	}
-
-	public void setAmount(Double amount) {
-		this.amount = amount;
-	}
-
-	public String getDonors() {
+	public String getAmount() {
 		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
 		String formattedCampaignTotal = nf.format(amount);
 		
 		return formattedCampaignTotal;
 	}
 
+	public void setAmount(Double amount) {
+		this.amount = amount;
+	}
+
+	public int getDonors() {
+		return donors;
+	}
+
 	public void setDonors(int donors) {
 		this.donors = donors;
 	}
 
-	public int getMailings() {
-		return mailings;
-	}
-
-	public void setMailings(int mailings) {
-		this.mailings = mailings;
-	}
 }

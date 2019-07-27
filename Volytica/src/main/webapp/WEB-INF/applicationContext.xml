@@ -47,7 +47,12 @@
 	<bean id="sessionFactory"
 		class="org.springframework.orm.hibernate5.LocalSessionFactoryBean">
 		<property name="dataSource" ref="sqlServer" />
-		<property name="packagesToScan" value="com.volytica.entities" />
+		<property name="packagesToScan">
+			<list>
+				<value>com.volytica.model.table</value>
+				<value>com.volytica.model.storedprocedure</value>
+			</list>
+		</property>
 		<property name="hibernateProperties">
 			<props>
 				<prop key="hibernate.dialect">org.hibernate.dialect.SQLServer2008Dialect</prop>

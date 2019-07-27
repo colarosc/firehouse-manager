@@ -2,8 +2,8 @@ package com.volytica.fundraising.dao;
 
 import java.util.List;
 
-import com.volytica.entities.Campaign;
-import com.volytica.entities.CurrentCampaign;
+import com.volytica.model.storedprocedure.Campaign;
+import com.volytica.model.storedprocedure.CurrentCampaign;
 
 public interface CampaignDAO {
 

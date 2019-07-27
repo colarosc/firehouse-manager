@@ -14,16 +14,16 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.ModelAndView;
 
-import com.volytica.entities.Campaign;
-import com.volytica.entities.Donation;
-import com.volytica.entities.DonationList;
-import com.volytica.entities.Donor;
-import com.volytica.entities.DonorComment;
-import com.volytica.entities.LookupList;
-import com.volytica.entities.CurrentCampaign;
 import com.volytica.fundraising.service.CampaignService;
 import com.volytica.fundraising.service.DonationService;
 import com.volytica.fundraising.service.DonorService;
+import com.volytica.model.storedprocedure.Campaign;
+import com.volytica.model.storedprocedure.CurrentCampaign;
+import com.volytica.model.storedprocedure.Donation;
+import com.volytica.model.storedprocedure.DonationList;
+import com.volytica.model.storedprocedure.Donor;
+import com.volytica.model.storedprocedure.DonorComment;
+import com.volytica.model.storedprocedure.LookupList;
 import com.volytica.util.service.LookupListService;
 
 @Controller

@@ -8,8 +8,8 @@ import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import com.volytica.entities.Donation;
-import com.volytica.entities.DonationList;
+import com.volytica.model.storedprocedure.Donation;
+import com.volytica.model.storedprocedure.DonationList;
 
 @Repository
 public class DonationDAOImpl implements DonationDAO {
