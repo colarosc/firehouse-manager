@@ -1,5 +1,8 @@
 package com.volytica.model.storedprocedure;
 
+import java.text.NumberFormat;
+import java.util.Locale;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
@@ -26,7 +29,7 @@ public class DonationList {
 	private String checkNumber;
 	
 	@Column(name = "Amont")
-	private String amount;
+	private Double amount;
 	
 	@Column(name = "CreatedBy")
 	private String createdBy;
@@ -81,10 +84,13 @@ public class DonationList {
 	}
 
 	public String getAmount() {
-		return amount;
+		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+		String donationAmount = nf.format(amount);
+		
+		return donationAmount;
 	}
 
-	public void setAmount(String amount) {
+	public void setAmount(Double amount) {
 		this.amount = amount;
 	}
 

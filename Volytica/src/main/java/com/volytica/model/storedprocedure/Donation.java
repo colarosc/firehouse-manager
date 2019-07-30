@@ -1,32 +1,15 @@
 package com.volytica.model.storedprocedure;
 
-import java.io.Serializable;
+import java.text.NumberFormat;
+import java.util.Locale;
 
 import javax.persistence.Column;
-import javax.persistence.ColumnResult;
-import javax.persistence.ConstructorResult;
 import javax.persistence.Entity;
-import javax.persistence.EntityResult;
-import javax.persistence.FieldResult;
 import javax.persistence.Id;
-import javax.persistence.SqlResultSetMapping;
 import javax.persistence.Table;
 
 @Entity
 @Table(name = "Donation")
-@SqlResultSetMapping(
-		name = "Donations",
-		classes = {
-				@ConstructorResult(
-						targetClass = Donation.class,
-						columns = {
-								@ColumnResult(name = "DonationID"),
-								@ColumnResult(name = "CampaignID")
-								
-						}
-				)
-		}
-	)
 public class Donation {
 	
 	@Id
@@ -46,7 +29,7 @@ public class Donation {
 	public String checkNumber;
 
 	@Column(name = "Amount")
-	public String amount;
+	public Double amount;
 
 	@Column(name = "CreatedBy")
 	public String createdBy;
@@ -111,10 +94,13 @@ public class Donation {
 	}
 
 	public String getAmount() {
-		return amount;
+		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+		String donationAmount = nf.format(amount);
+		
+		return donationAmount;
 	}
 
-	public void setAmount(String amount) {
+	public void setAmount(Double amount) {
 		this.amount = amount;
 	}
 

@@ -171,3 +171,5 @@
 	});
 </script>
 
+<script src="${pageContext.request.contextPath}/js/donor.js"></script>
+

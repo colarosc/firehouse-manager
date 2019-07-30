@@ -20,6 +20,7 @@ import com.volytica.fundraising.service.DonorService;
 import com.volytica.model.storedprocedure.Campaign;
 import com.volytica.model.storedprocedure.CurrentCampaign;
 import com.volytica.model.storedprocedure.Donation;
+import com.volytica.model.storedprocedure.DonationGetDonations;
 import com.volytica.model.storedprocedure.DonationList;
 import com.volytica.model.storedprocedure.Donor;
 import com.volytica.model.storedprocedure.DonorComment;
@@ -166,6 +167,15 @@ public class FundraisingController {
 		modelMap.put("currentCampaign", campaignId);
 	}
 	
+	@RequestMapping("/ClearSessionVariables")
+	@ResponseBody
+	public String clearCurrentCampaign(ModelMap modelMap) {
+		
+		modelMap.put("currentCampaign", "");
+		
+		return "Session variables cleared...";
+	}
+	
 	@GetMapping("/GetCurrentCampaignDetail")
 	@ResponseBody
 	public CurrentCampaign getCurrentCampainDetail(@RequestParam("campaignId") int campaignId) {
@@ -191,13 +201,13 @@ public class FundraisingController {
 		
 		return donationService.getDonationHistory(donorId);
 	}
-	
+	/*
 	@GetMapping("GetDonations")
 	@ResponseBody
-	public List<DonationList> getDonations(String startDate, String endDate, int campaignId) {
+	public List<DonationGetDonations> getDonations(String startDate, String endDate, int campaignId) {
 		
 		return donationService.getDonations(startDate, endDate, campaignId);
-	}
+	}*/
 	
 	
 }

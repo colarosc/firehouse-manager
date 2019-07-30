@@ -145,6 +145,7 @@
 			setCurrentCampaign($("#selectCampaignModal").val());
 			$("#currentCampaignModal").modal("hide");
 			$("#selectCampaign").val(currentCampaign);
+			displayCurrentCampaign();
 		});
 		
 		// Set current campaign
