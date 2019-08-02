@@ -7,8 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.volytica.fundraising.dao.DonationDAO;
-import com.volytica.model.storedprocedure.Donation;
-import com.volytica.model.storedprocedure.DonationList;
+import com.volytica.model.storedprocedure.DonationGetDonations;
 
 @Service
 public class DonationServiceImpl implements DonationService {
@@ -18,16 +17,9 @@ public class DonationServiceImpl implements DonationService {
 
 	@Override
 	@Transactional
-	public List<Donation> getDonationHistory(int donorId) {
+	public List<DonationGetDonations> getDonations(String startDate, String endDate, Integer campaignId, Integer donorId, Integer donationId) {
 		
-		return donationDAO.getDonationHistory(donorId);
-	}
-
-	@Override
-	@Transactional
-	public List<DonationList> getDonations(String startDate, String endDate, int campaignId) {
-		
-		return donationDAO.getDonations(startDate, endDate, campaignId);
+		return donationDAO.getDonations(startDate, endDate, campaignId, donorId, donationId);
 	}
 
 }

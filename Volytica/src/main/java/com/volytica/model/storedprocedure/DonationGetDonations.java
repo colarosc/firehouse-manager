@@ -16,6 +16,9 @@ public class DonationGetDonations {
 	@Column(name = "DonationID")
 	public int donationId;
 	
+	@Column(name = "CampaignYear")
+	public int campaignYear;
+
 	@Column(name = "DonorID")
 	public int donorId;
 	
@@ -51,6 +54,14 @@ public class DonationGetDonations {
 		this.donationId = donationId;
 	}
 
+	public int getCampaignYear() {
+		return campaignYear;
+	}
+
+	public void setCampaignYear(int campaignYear) {
+		this.campaignYear = campaignYear;
+	}
+	
 	public int getDonorId() {
 		return donorId;
 	}

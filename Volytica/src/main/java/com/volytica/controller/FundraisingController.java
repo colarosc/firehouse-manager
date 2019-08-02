@@ -17,11 +17,8 @@ import org.springframework.web.servlet.ModelAndView;
 import com.volytica.fundraising.service.CampaignService;
 import com.volytica.fundraising.service.DonationService;
 import com.volytica.fundraising.service.DonorService;
-import com.volytica.model.storedprocedure.Campaign;
-import com.volytica.model.storedprocedure.CurrentCampaign;
-import com.volytica.model.storedprocedure.Donation;
+import com.volytica.model.storedprocedure.CampaignGetCampaigns;
 import com.volytica.model.storedprocedure.DonationGetDonations;
-import com.volytica.model.storedprocedure.DonationList;
 import com.volytica.model.storedprocedure.Donor;
 import com.volytica.model.storedprocedure.DonorComment;
 import com.volytica.model.storedprocedure.LookupList;
@@ -48,9 +45,9 @@ public class FundraisingController {
 	@RequestMapping("")
 	public ModelAndView getDashboard(ModelAndView theModel) {
 		
-		List<Campaign> campaignHistory = campaignService.getCampaigns();
+		List<CampaignGetCampaigns> campaignHistory = campaignService.getCampaigns(null);
 		
-		theModel.setViewName("Fundraising/index");
+		theModel.setViewName("Fundraising/index"); 
 		theModel.addObject("campaignHistory", campaignHistory);
 		
 		return theModel;
@@ -124,7 +121,7 @@ public class FundraisingController {
 	@GetMapping("/Campaigns")
 	public ModelAndView campaignList(ModelAndView theModel) {
 		
-		List<Campaign> campaigns = campaignService.getCampaigns();
+		List<CampaignGetCampaigns> campaigns = campaignService.getCampaigns(null);
 		
 		theModel.setViewName("Fundraising/campaign");
 		theModel.addObject("campaigns", campaigns);
@@ -132,30 +129,23 @@ public class FundraisingController {
 		return theModel;
 	}
 	
-	@GetMapping("/GetCampaign")
-	@ResponseBody
-	public Campaign campaignDetail(int campaignId) {
-
-		return campaignService.getCampaign(campaignId);
-	}
-	
 	@GetMapping("/GetCampaigns")
 	@ResponseBody
-	public List<Campaign> campaignDetails() {
+	public List<CampaignGetCampaigns> campaignDetails(@RequestParam(value = "campaignId", required = false) Integer campaignId) {
 
-		return campaignService.getCampaigns();
+		return campaignService.getCampaigns(campaignId);
 	}
 	
 	@PostMapping("/SaveCampaign")
 	@ResponseBody
-	public void saveCampaign(@ModelAttribute("campaignForm") Campaign campaign) {
+	public void saveCampaign(@ModelAttribute("campaignForm") CampaignGetCampaigns campaign) {
 		
 		campaignService.saveCampaign(campaign);
 	}
 	
 	@PostMapping("/DeleteCampaign")
 	@ResponseBody
-	public void deleteCampaign(@ModelAttribute("campaignForm") Campaign campaign) {
+	public void deleteCampaign(@ModelAttribute("campaignForm") CampaignGetCampaigns campaign) {
 		
 		campaignService.deleteCampaign(campaign);
 	}
@@ -175,39 +165,30 @@ public class FundraisingController {
 		
 		return "Session variables cleared...";
 	}
-	
-	@GetMapping("/GetCurrentCampaignDetail")
-	@ResponseBody
-	public CurrentCampaign getCurrentCampainDetail(@RequestParam("campaignId") int campaignId) {
-		
-		return campaignService.getCampaignDetail(campaignId);
-	}
-	
+
 	// Donation mappings
 	@GetMapping("/Donation")
 	public ModelAndView Donation(ModelAndView theModel) {
 		
-		List<Campaign> campaignList = campaignService.getCampaigns();
+		List<CampaignGetCampaigns> campaignList = campaignService.getCampaigns(null);
 		
 		theModel.addObject("campaignList", campaignList);
 		theModel.setViewName("Fundraising/donation");
 		
 		return theModel;
 	}
-	
-	@GetMapping("GetDonationHistory")
+
+	@GetMapping("/GetDonations")
 	@ResponseBody
-	public List<Donation> getDonationHistory(int donorId) {
+	public List<DonationGetDonations> getDonations(
+			@RequestParam(value = "startDate", required = false) String startDate,
+			@RequestParam(value = "endDate", required = false) String endDate,
+			@RequestParam(value = "campaignId", required = false) Integer campaignId,
+			@RequestParam(value = "donorId", required = false) Integer donorId,
+			@RequestParam(value = "donationId", required = false) Integer donationId) {
 		
-		return donationService.getDonationHistory(donorId);
+		return donationService.getDonations(startDate, endDate, campaignId, donorId, donationId);
 	}
-	/*
-	@GetMapping("GetDonations")
-	@ResponseBody
-	public List<DonationGetDonations> getDonations(String startDate, String endDate, int campaignId) {
-		
-		return donationService.getDonations(startDate, endDate, campaignId);
-	}*/
 	
 	
 }

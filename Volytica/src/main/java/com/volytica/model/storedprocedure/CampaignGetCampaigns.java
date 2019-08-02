@@ -10,8 +10,8 @@ import java.text.NumberFormat;
 import java.util.Locale;
 
 @Entity
-@Table(name = "Campaign")
-public class Campaign {
+@Table(name = "CampaignGetCampaigns")
+public class CampaignGetCampaigns {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,6 +27,12 @@ public class Campaign {
 	@Column(name = "CampaignStatus")
 	private String campaignStatus;
 	
+	@Column(name = "CampaignTotal")
+	private Double campaignTotal;
+	
+	@Column(name = "TotalDonors")
+	private int totalDonors;
+	
 	@Column(name = "CreatedBy")
 	private String createdBy;
 	
@@ -39,10 +45,7 @@ public class Campaign {
 	@Column(name = "Updated")
 	private String updated;
 	
-	@Column(name = "CampaignTotal")
-	private Double campaignTotal;
-	
-	public Campaign() {
+	public CampaignGetCampaigns() {
 		
 	}
 
@@ -76,6 +79,18 @@ public class Campaign {
 
 	public void setCampaignStatus(String campaignStatus) {
 		this.campaignStatus = campaignStatus;
+	}
+
+	public int getTotalDonors() {
+		return totalDonors;
+	}
+
+	public void setTotalDonors(int totalDonors) {
+		this.totalDonors = totalDonors;
+	}
+
+	public void setCampaignTotal(Double campaignTotal) {
+		this.campaignTotal = campaignTotal;
 	}
 
 	public String getCreatedBy() {

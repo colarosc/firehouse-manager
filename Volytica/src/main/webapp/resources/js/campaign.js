@@ -6,7 +6,7 @@ $(document).ready(function(){
 		}	
 	);
 	
-	// Show cmapaign modal for add
+	// Show campaign modal for add
 	$("#addCampaign").click(function(){
 		$("#deleteCampaign").hide();
 		$("#campaignFormModal").text("Campaign - New");
@@ -98,21 +98,21 @@ $(document).ready(function(){
         
         // Enable status drop down
         $("#campaignStatus").prop("disabled", false);
-        
+
         $.ajax({
-            url:'GetCampaign?campaignId=' + campaignId,
+            url:'GetCampaigns?campaignId=' + campaignId,
             method: 'GET',
             dataType: "json",
             async: true,
             success: function (response) {
             	// Enable delete button
             	$("#deleteCampaign").show();
-            	
+
             	// Value form fields
-          		$('input[id="campaignYear"]').val(response.campaignYear);
-          		$('input[id="campaignDescription"]').val(response.campaignDescription);
-          		$('select[id="campaignStatus"]').val(response.campaignStatus);
-          		$('input[id="campaignId"]').val(response.campaignId);
+          		$('input[id="campaignYear"]').val(response[0].campaignYear);
+          		$('input[id="campaignDescription"]').val(response[0].campaignDescription);
+          		$('select[id="campaignStatus"]').val(response[0].campaignStatus);
+          		$('input[id="campaignId"]').val(response[0].campaignId);
           		$("#campaignFormModal").text("Campaign - Update")
           		
           		// Display modal

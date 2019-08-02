@@ -10,14 +10,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.volytica.model.storedprocedure.ClaimsTable;
-
 @Repository
 public class ClaimsDAOImpl implements ClaimsDAO {
 
 	@Autowired
 	private SessionFactory sessionFactory;
-	
+	/*
 	@Override
 	@Transactional
 	public List<ClaimsTable> getClaims() {
@@ -29,6 +27,11 @@ public class ClaimsDAOImpl implements ClaimsDAO {
 		List<ClaimsTable> claims = theQuery.getResultList();
 		
 		return claims;
+	}*/
+	
+	@Override
+	@Transactional
+	public void getClaims() {
+		
 	}
-
 }

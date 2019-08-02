@@ -156,10 +156,10 @@
 		
 		// Get current campaign display values
 		function displayCurrentCampaign() {
-			$.get("Fundraising/GetCurrentCampaignDetail?campaignId=" + currentCampaign,
+			$.get("Fundraising/GetCampaigns?campaignId=" + currentCampaign,
 				function(data, status, xhr){
-					$("#currentCampaignTotal").text(data.amount);
-					$("#currentCampaignDonors").text(data.donors);
+					$("#currentCampaignTotal").text(data[0].campaignTotal);
+					$("#currentCampaignDonors").text(data[0].totalDonors);
 				}		
 			);
 		}

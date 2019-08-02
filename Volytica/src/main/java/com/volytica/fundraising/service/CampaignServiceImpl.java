@@ -7,8 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.volytica.fundraising.dao.CampaignDAO;
-import com.volytica.model.storedprocedure.Campaign;
-import com.volytica.model.storedprocedure.CurrentCampaign;
+import com.volytica.model.storedprocedure.CampaignGetCampaigns;
 
 @Service
 public class CampaignServiceImpl implements CampaignService {
@@ -18,52 +17,24 @@ public class CampaignServiceImpl implements CampaignService {
 	
 	@Override
 	@Transactional
-	public List<Campaign> getCampaigns() {
+	public List<CampaignGetCampaigns> getCampaigns(Integer campaignId) {
 		
-		return campaignDAO.getCampaigns();
+		return campaignDAO.getCampaigns(campaignId);
 		
 	}
 
 	@Override
 	@Transactional
-	public Campaign getCampaign(int campaignId) {
-		
-		return campaignDAO.getCampaign(campaignId);
-	}
-
-	@Override
-	@Transactional
-	public List<Campaign> getCampaignHistory() {
-		
-		return campaignDAO.getCampaignHistory();
-	}
-
-	@Override
-	@Transactional
-	public Campaign getCurrentCampaign(int campaignId) {
-		
-		return null;
-	}
-
-	@Override
-	@Transactional
-	public void saveCampaign(Campaign campaign) {
+	public void saveCampaign(CampaignGetCampaigns campaign) {
 		
 		campaignDAO.saveCampaign(campaign);
 	}
 
 	@Override
 	@Transactional
-	public void deleteCampaign(Campaign campaign) {
+	public void deleteCampaign(CampaignGetCampaigns campaign) {
 		
 		campaignDAO.deleteCampaign(campaign);
 	}
 
-	@Override
-	@Transactional
-	public CurrentCampaign getCampaignDetail(int campaignId) {
-		
-		return campaignDAO.getCampaginDetail(campaignId);
-	}
-	
 }
