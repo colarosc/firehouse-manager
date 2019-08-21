@@ -12,6 +12,12 @@
 		<div class="btn-group mr-2">
 			<!-- <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
             <button type="button" class="btn btn-sm btn-outline-secondary">Export</button> -->
+            <select id="selectCampaign" class="form-control form-control-sm">
+			<c:forEach items="${campaignList}" var="campaign">
+				<option value="${campaign.campaignId}">${campaign.campaignYear}
+					- ${campaign.campaignDescription}</option>
+			</c:forEach>
+		</select>
 		</div>
 	</div>
 </div>
@@ -49,7 +55,8 @@
 					<label for="campaignStatus">Campaign</label> <select
 						class="form-control form-control-sm" id="campaignId"
 						name="campaignId">
-						<option value=""></option>
+						<option value="0"></option>
+						<option value="-1">(Option value removed on page load)</option>
 						<c:forEach items="${campaignList}" var="campaign">
 							<option value="${campaign.campaignId}">${campaign.campaignYear}
 								- ${campaign.campaignDescription}</option>
@@ -103,8 +110,8 @@
 			</div>
 			<div class="form-row">
 				<div class="form-group col-8">
-					<label for="displayName">Name</label>
-					<input type="text" id="displayName" name="displayName" class="form-control form-control-sm" disabled />
+					<label for="searchDisplayName">Name</label>
+					<input type="text" id="searchDisplayName" name="searchDisplayName" class="form-control form-control-sm" disabled />
 				</div>
 				<div class="form-group col-1" style="padding-top: 30px">
 					<button type="button" id="editDonor" name="editDonor" class="btn btn-sm btn-warning btn-block" disabled>Edit</button>
@@ -112,22 +119,22 @@
 			</div>
 			<div class="form-row">
 				<div class="form-group col-9">
-					<label for="address1">Address</label>
-					<input type="text" id="address1" name="address1" class="form-control form-control-sm" disabled />
+					<label for="searchAddress1">Address</label>
+					<input type="text" id="searchAddress1" name="searchAddress1" class="form-control form-control-sm" disabled />
 				</div>
 			</div>
 			<div class="form-row">
 				<div class="form-group col-4">
-					<label for="city">City</label>
-					<input type="text" id="city" name="city" class="form-control form-control-sm" disabled />
+					<label for="searchCity">City</label>
+					<input type="text" id="searchCity" name="searchCity" class="form-control form-control-sm" disabled />
 				</div>
 				<div class="form-group col-3">
-					<label for="state">State</label>
-					<input type="text" id="state" name="state" class="form-control form-control-sm" disabled />
+					<label for="searchState">State</label>
+					<input type="text" id="searchState" name="searchState" class="form-control form-control-sm" disabled />
 				</div>
 				<div class="form-group col-2">
-					<label for="zipCode">Zip Code</label>
-					<input type="text" id="zipCode" name="zipCode" class="form-control form-control-sm" disabled />
+					<label for="searchZipCode">Zip Code</label>
+					<input type="text" id="searchZipCode" name="searchZipCode" class="form-control form-control-sm" disabled />
 				</div>
 			</div>
 		</form>
@@ -167,6 +174,9 @@
 <script>
 	// Set menu link as active
 	$("#donationsMenu").addClass("active");
+	
+	// Global variables
+	var currentCampaign = "${currentCampaign}";
 
 	$(document).ready(function() {
 		
@@ -184,6 +194,16 @@
 			}
 		});
 		
+		// Submit donation search
+		$("#amount").keyup(function(){
+			if(event.keyCode === 13){
+				$("#saveDonation").click();
+			}
+		});
+		
+		// Set campaign drop down to current campaign
+		$("#selectCampaign").val(currentCampaign);
+		
 		$("#startDate,#endDate").datepicker({
 			format: 'yyyy-mm-dd',
 			autoclose: true
@@ -194,29 +214,54 @@
 			$("#donationSearchForm")[0].reset();
 		});
 		
+		// Diable form fields on page load
+		$("#paidBy, #amount, #saveDonation").prop("disabled", true);
+		
+		// Set campaignId = -1 for table initialization
+		$("#campaignId").val("-1");
+
+		// Initialize search table
+		$("#donationList").dataTable({
+	 		ajax: {
+	                url: "GetDonations",//?startDate=" + startDate + "&endDate=" + endDate + "&campaignId=" + campaignId,
+	                type: 'GET',
+					async: true,
+					data: function(d){
+						return $("#donationSearchForm").serialize();
+					},
+	                dataSrc: ""
+	 			},
+	 		order: [[0,"desc"]],
+	 		responsive: true,
+	 		searching: false,
+	 		lengthChange: false,
+			columns: [
+                { "data": "campaignYear", "orderable": false},
+                { "data": "paymentType", "orderable": false},
+                { "data": "amount", "orderable": false},
+                { "data": "createdBy", "orderable": false},
+                { "data": "created", "orderable": false}
+              ]
+		});
+		
+		// Remove campaignId -1 option after initialization
+		$("#campaignId option[value='-1']").remove();
+		
 		// Populate donation search
 		$("#searchDonations").click(function(){
-			var startDate = $("#startDate").val() + " 00:00:00";
-			var endDate = $("#endDate").val() + " 23:59:59";
+			var startDate = $("#startDate").val();
+			var endDate = $("#endDate").val();
 			var campaignId = $("#campaignId").val();
 			
-			$("#donationList").dataTable({
-		 		ajax: {
-		                url: "GetDonations?startDate=" + startDate + "&endDate=" + endDate + "&campaignId=" + campaignId,
-		                dataSrc: ""
-		 			},
-		 		order: [[0,"desc"]],
-		 		responsive: true,
-		 		searching: false,
-		 		lengthChange: false,
-				columns: [
-	                { "data": "campaignYear", "orderable": false},
-	                { "data": "paymentType", "orderable": false},
-	                { "data": "amount", "orderable": false},
-	                { "data": "createdBy", "orderable": false},
-	                { "data": "created", "orderable": false}
-	              ]
-			});
+			if(startDate.trim() != "") {
+				startDate = startDate + " 00:00:00";
+			}
+			
+			if(endDate.trim() != "") {
+				endDate = endDate + " 23:59:59";
+			}
+			
+			$('#donationList').DataTable().ajax.reload();
 		});
 		
 		// Find donor
@@ -225,8 +270,6 @@
 			
 			isValid = validateDonorSearch();
 			
-			$().select("#donorId");
-			
 			if(isValid == 1) {
 				$.ajax({
 					url:'GetDonor?donorId=' + $("#donorId").val(),
@@ -234,16 +277,23 @@
 		            dataType: "json",
 		            async: true,
 		            success: function (response) {
-		            	if(response.donorId != null) { $("#editDonor").prop("disabled", false); }
-		            	$("#displayName").val(response.displayName),
-		            	$("#address1").val(response.address1),
-		            	$("#city").val(response.city),
-		            	$("#state").val(response.state),
-		            	$("#zipCode").val(response.zipCode)
+		            	if(response.donorId != null) { 
+		            		$("#paidBy, #amount, #saveDonation").prop("disabled", false);
+		            		$("#editDonor").prop("disabled", false);
+		            		$("#amount").focus();
+		            	}
+		            	
+		            	$("#searchDisplayName").val(response.displayName),
+		            	$("#searchAddress1").val(response.address1),
+		            	$("#searchCity").val(response.city),
+		            	$("#searchState").val(response.state),
+		            	$("#searchZipCode").val(response.zipCode)
+		            	
 					},
 					error: function(xhr, ajaxOptions, thrownError){
-						alert(xhr.status);
-				        alert(thrownError);
+						$("#paidBy, #amount, #saveDonation").prop("disabled", true); 
+						$("#searchDisplayName, #searchAddress1, #searchCity, #searchState, #searchZipCode, #amount").val("");
+						$("#donorId").select();
 					}
 				});
 			}
@@ -253,14 +303,31 @@
 		// Save donation
 		$("#saveDonation").click(function(){
 			var isValid;
-			
+			var donorId = $("#donorId").val();
+			var campaignId = $("#selectCampaign").val();
+			var paymentType = $("#paidBy").val();
+			var amount = $("#amount").val();
+
 			isValid = validateDonation();
 			
 			if(isValid == 1) {
-				$("#amount").val("");
-				$("#donorId").val("");
-				$("#donorId").focus();
 				
+				$.post(
+					"SaveDonation",
+					{
+						"donorId": donorId,
+						"campaignId": campaignId,
+						"paymentType": paymentType,
+						"checkNumber": null,
+						"amount": amount,
+						"user": null
+					},
+					function(result){
+						$("#paidBy, #amount, #editDonor").prop("disabled", true);
+						$("#recordDonationForm")[0].reset();
+						$("#donorId").focus();
+					}
+				);
 			}
 		});
 		
@@ -424,6 +491,31 @@
 	
 		});
 		
+		// Delete donor
+		$("#deleteDonor").click(function(){
+			$("#confirmDeleteModal").modal("show");
+			
+			$("#deleteDonorConfirm").click(function(){
+				$("#confirmDeleteModal").modal("hide");
+				var donorId = $("#donorId").val();
+	
+				if(donorId == null) {
+					donorId = 0;	
+				}
+	
+				$.post("DeleteDonor",{
+						"donorId": donorId
+					},
+					function(result){
+						$("#paidBy, #amount, #editDonor").prop("disabled", true);
+						$("#recordDonationForm")[0].reset();
+						$("#donorId").focus();
+						$("#donorModal").modal("hide");
+					}	
+				);
+			});
+		});
+		
 		// Delete Comment
 		$(document).on("click", "#deleteDonorComment", function(){
 			var donorCommentId = $(this).val();
@@ -443,10 +535,46 @@
 			});
 		});
 		
-		// Validate donation form
+		// Change current campaign
+		$("#selectCampaign").change(function(){
+			var campaignId = $("#selectCampaign").val();
+			
+			setCurrentCampaign(campaignId);
+		});
+		
+		// Set current campaign
+		function setCurrentCampaign(campaignId) {
+			$.post("SetCurrentCampaign?campaignId=" + campaignId);
+			currentCampaign = campaignId;
+		}
+		
+		// Validate donor search
 		function validateDonorSearch(){
 			var validated = 1;
 			var donorId = $("#donorId").val();
+			
+			if(donorId.trim() == "") {
+				$("#donorId").addClass("is-invalid");
+				validated = 0;
+			} else {
+				$("#donorId").removeClass("is-invalid");
+			}
+
+			return validated;
+		};
+		
+		// Validate donation amount
+		function validateDonation(){
+			var validated = 1;
+			var amount = $("#amount").val();
+			var donorId = $("#donorId").val();
+			
+			if(amount.trim() == "") {
+				$("#amount").addClass("is-invalid");
+				validated = 0;
+			} else {
+				$("#amount").removeClass("is-invalid");
+			}
 			
 			if(donorId.trim() == "") {
 				$("#donorId").addClass("is-invalid");
@@ -555,3 +683,4 @@
 </script>
 
 
+;

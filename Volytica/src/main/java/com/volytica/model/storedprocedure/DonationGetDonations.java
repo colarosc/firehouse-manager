@@ -33,6 +33,12 @@ public class DonationGetDonations {
 
 	@Column(name = "Amount")
 	public Double amount;
+	
+	@Column(name = "StartDate")
+	public String startDate;
+	
+	@Column(name = "EndDate")
+	public String endDate;
 
 	@Column(name = "CreatedBy")
 	public String createdBy;
@@ -103,6 +109,22 @@ public class DonationGetDonations {
 
 	public void setAmount(Double amount) {
 		this.amount = amount;
+	}
+
+	public String getStartDate() {
+		return startDate;
+	}
+
+	public void setStartDate(String startDate) {
+		this.startDate = startDate;
+	}
+
+	public String getEndDate() {
+		return endDate;
+	}
+
+	public void setEndDate(String endDate) {
+		this.endDate = endDate;
 	}
 
 	public String getCreatedBy() {

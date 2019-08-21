@@ -74,7 +74,7 @@
 			<div class="card">
 				<div class="card-header">Login</div>
 				<div class="card-body">
-					<form:form action="${pageContaxt.request.contactPath}/authenticateTheUser">
+					<form:form action="${pageContaxt.request.contactPath}/authenticateTheUser" method="POST">
 						<div class="form-group row">
 							<div class="col-md">
 								<label for="username">User Name</label>

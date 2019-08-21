@@ -19,6 +19,7 @@ import com.volytica.fundraising.service.DonationService;
 import com.volytica.fundraising.service.DonorService;
 import com.volytica.model.storedprocedure.CampaignGetCampaigns;
 import com.volytica.model.storedprocedure.DonationGetDonations;
+import com.volytica.model.storedprocedure.DonationSaveDonation;
 import com.volytica.model.storedprocedure.Donor;
 import com.volytica.model.storedprocedure.DonorComment;
 import com.volytica.model.storedprocedure.LookupList;
@@ -168,11 +169,16 @@ public class FundraisingController {
 
 	// Donation mappings
 	@GetMapping("/Donation")
-	public ModelAndView Donation(ModelAndView theModel) {
+	public ModelAndView donation(ModelAndView theModel) {
 		
 		List<CampaignGetCampaigns> campaignList = campaignService.getCampaigns(null);
 		
+		List<LookupList> stateList = lookupListService.getLookupList("All", "States");
+		List<LookupList> namePrefix = lookupListService.getLookupList("Fundraising", "NamePrefix");
+		
 		theModel.addObject("campaignList", campaignList);
+		theModel.addObject("stateList", stateList);
+		theModel.addObject("namePrefix", namePrefix);
 		theModel.setViewName("Fundraising/donation");
 		
 		return theModel;
@@ -180,15 +186,24 @@ public class FundraisingController {
 
 	@GetMapping("/GetDonations")
 	@ResponseBody
-	public List<DonationGetDonations> getDonations(
-			@RequestParam(value = "startDate", required = false) String startDate,
-			@RequestParam(value = "endDate", required = false) String endDate,
-			@RequestParam(value = "campaignId", required = false) Integer campaignId,
-			@RequestParam(value = "donorId", required = false) Integer donorId,
-			@RequestParam(value = "donationId", required = false) Integer donationId) {
+	public List<DonationGetDonations> getDonations(DonationGetDonations donations) {
 		
-		return donationService.getDonations(startDate, endDate, campaignId, donorId, donationId);
+		return donationService.getDonations(donations);
+	}
+
+	@PostMapping("/SaveDonation")
+	@ResponseBody
+	public void saveDonation(DonationSaveDonation donation) {
+		
+		donationService.saveDonation(donation);
 	}
 	
-	
+	// Mailing mappings
+	@RequestMapping("/Mailing")
+	public ModelAndView mailing(ModelAndView theModel) {
+		
+		theModel.setViewName("Fundraising/mailing");
+		
+		return theModel;
+	}
 }

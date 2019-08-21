@@ -131,6 +131,10 @@
 <%@ include file="../Template/footer.html" %>
 
 <script>
+
+	//Set menu link as active
+	$("#donorsMenu").addClass("active");
+
 	$(document).ready(function(){
 		
 		// Submit search
