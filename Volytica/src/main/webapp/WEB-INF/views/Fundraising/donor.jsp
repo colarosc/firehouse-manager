@@ -105,7 +105,7 @@
 			<br />
 			<div class="row">
 				<div class="col-xl">
-					<table id="donorList" class="table table-striped table-sm table-hover table-bordered">
+					<table id="donorList" class="table table-striped table-sm table-hover">
 						<thead>
 							<tr>
 								<th>ID</th>

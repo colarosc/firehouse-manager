@@ -257,7 +257,7 @@
 								aria-labelledby="donation-tab">
 								<br />
 								<table
-									class="table table-striped table-sm table-hover table-bordered"
+									class="table table-striped table-sm table-hover"
 									id="donationHistory">
 									<thead>
 										<tr>
@@ -292,7 +292,7 @@
 									</div>
 									<br />
 									<table
-										class="table table-striped table-sm table-hover table-bordered"
+										class="table table-striped table-sm table-hover"
 										id="donorComments">
 										<thead>
 											<th>Date</th>

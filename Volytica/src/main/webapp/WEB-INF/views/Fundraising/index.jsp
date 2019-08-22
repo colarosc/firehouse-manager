@@ -142,7 +142,7 @@
 		});
 		
 		$("#setCurrentCampaign").click(function(){
-			setCurrentCampaign($("#selectCampaignModal").val());
+			setCurrentCampaign($("#setCurrentCampaign").val());
 			$("#currentCampaignModal").modal("hide");
 			$("#selectCampaign").val(currentCampaign);
 			displayCurrentCampaign();

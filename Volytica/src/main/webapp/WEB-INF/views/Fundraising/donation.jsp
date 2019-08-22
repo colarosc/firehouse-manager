@@ -143,7 +143,7 @@
 <br />
 <div class="row">
 	<div class="col-12">
-		<table class="table table-striped table-sm table-hover table-bordered"
+		<table class="table table-striped table-sm table-hover"
 			id="donationList">
 			<thead>
 				<tr>
@@ -164,6 +164,8 @@
 </main>
 </div>
 </div>
+
+<%@ include file="errorModal.jsp"%>
 
 <%@ include file="donorModal.jsp"%>
 
@@ -291,9 +293,10 @@
 		            	
 					},
 					error: function(xhr, ajaxOptions, thrownError){
-						$("#paidBy, #amount, #saveDonation").prop("disabled", true); 
+						$("#paidBy, #amount, #saveDonation, #editDonor").prop("disabled", true); 
 						$("#searchDisplayName, #searchAddress1, #searchCity, #searchState, #searchZipCode, #amount").val("");
-						$("#donorId").select();
+						$("#amount").removeClass("is-invalid");
+						showErrorModal("No Record Found", "No donor record found for ID <b>" + $("#donorId").val() + "</b>");
 					}
 				});
 			}
@@ -403,7 +406,7 @@
 	          		validateDonorForm();
 	            },
 	            error:function(data,status,er) {
-	                alert("Unable to load donor form.");
+	                showErrorModal("Unable to Load Donor", "ERROR: Unable to load requested donor.");
 	            }
 	        });
 	    });
@@ -665,6 +668,12 @@
 			}
 			
 			return validated;
+		}
+		
+		function showErrorModal(errorHeader, errorBody){
+			$("#errorHeader").html(errorHeader);
+			$("#errorBody").html(errorBody);
+			$("#errorModal").modal("show");
 		}
 
 	});
