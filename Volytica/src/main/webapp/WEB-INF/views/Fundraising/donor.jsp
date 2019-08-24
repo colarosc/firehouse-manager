@@ -220,7 +220,7 @@
 			// Initialize variable for save
 			var donorId = $("#donorId").val();
 			var validated;		
-			var form = $("#donorForm").serialize();
+			var form = $("#donorDemographicsForm").serialize();
 			
 			// Set donor ID to 0 to create new donor
 			if(donorId == null) {
@@ -229,9 +229,10 @@
 			
 			// Validate form
 			validated = validateDonorForm();
-			
+
 			// Submit form if valid
 			if(validated == 1) {
+
 				$.post("SaveDonor", form,
 					function(result){
 						// Refresh donor list on save

@@ -145,8 +145,8 @@
 		});
 		
 		// Set current campaign
-		function setCurrentCampaign(campId) {
-			$.post("Fundraising/SetCurrentCampaign", {campaignId: campId});
+		function setCurrentCampaign(campaignId) {
+			$.post("Fundraising/SetCurrentCampaign", {"campaignId": campaignId});
 			currentCampaign = campaignId;
 		}
 		
