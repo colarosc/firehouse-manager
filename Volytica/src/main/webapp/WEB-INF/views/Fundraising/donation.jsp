@@ -84,13 +84,13 @@
 					<label for="donorId">Donor ID</label>
 					<input type="text" id="donorId" name="donorId" class="form-control form-control-sm" />
 				</div>
-				<div class="form-group col-1" style="padding-top: 30px">
+				<div class="form-group col-2" style="padding-top: 30px">
 					<button type="button" id="donorSearch" name="donorSearch" class="btn btn-sm btn-primary btn-block">Find</button>
 				</div>
 				<div class="form-group col-1">
 				
 				</div>
-				<div class="form-group col-2">
+				<div class="form-group col-3">
 					<label for="campaignStatus">Paid By</label> <select
 							class="form-control form-control-sm" id="paidBy"
 							name="paidBy">
@@ -104,35 +104,35 @@
 					<label for="amount">Amount</label>
 					<input type="text" id="amount" name="amount" class="form-control form-control-sm" />
 				</div>
-				<div class="form-group col-1" style="padding-top: 30px">
+				<div class="form-group col-2" style="padding-top: 30px">
 					<button type="button" id="saveDonation" name="saveDonation" class="btn btn-sm btn-success btn-block" >Save</button>
 				</div>
 			</div>
 			<div class="form-row">
-				<div class="form-group col-8">
+				<div class="form-group col-10">
 					<label for="searchDisplayName">Name</label>
 					<input type="text" id="searchDisplayName" name="searchDisplayName" class="form-control form-control-sm" disabled />
 				</div>
-				<div class="form-group col-1" style="padding-top: 30px">
+				<div class="form-group col-2" style="padding-top: 30px">
 					<button type="button" id="editDonor" name="editDonor" class="btn btn-sm btn-warning btn-block" disabled>Edit</button>
 				</div>
 			</div>
 			<div class="form-row">
-				<div class="form-group col-9">
+				<div class="form-group col-12">
 					<label for="searchAddress1">Address</label>
 					<input type="text" id="searchAddress1" name="searchAddress1" class="form-control form-control-sm" disabled />
 				</div>
 			</div>
 			<div class="form-row">
-				<div class="form-group col-4">
+				<div class="form-group col-5">
 					<label for="searchCity">City</label>
 					<input type="text" id="searchCity" name="searchCity" class="form-control form-control-sm" disabled />
 				</div>
-				<div class="form-group col-3">
+				<div class="form-group col-4">
 					<label for="searchState">State</label>
 					<input type="text" id="searchState" name="searchState" class="form-control form-control-sm" disabled />
 				</div>
-				<div class="form-group col-2">
+				<div class="form-group col-3">
 					<label for="searchZipCode">Zip Code</label>
 					<input type="text" id="searchZipCode" name="searchZipCode" class="form-control form-control-sm" disabled />
 				</div>
@@ -274,8 +274,11 @@
 			
 			if(isValid == 1) {
 				$.ajax({
-					url:'GetDonor?donorId=' + $("#donorId").val(),
-		            method: 'GET',
+					url:'GetDonor',//?donorId=' + $("#donorId").val(),
+		            data: {
+		            	donorId: $("#donorId").val()
+		            },
+					method: 'GET',
 		            dataType: "json",
 		            async: true,
 		            success: function (response) {
@@ -359,7 +362,8 @@
 	        $("#deleteDonor,#hideDonationTab,#hideCreatedBy,#hideNoteTab").show();
 	        
 	        $.ajax({
-	            url:'GetDonor?donorId=' + donorId,
+	            url:'GetDonor',
+	            data: { "donorId": donorId },
 	            method: 'GET',
 	            dataType: "json",
 	            async: true,
@@ -420,7 +424,8 @@
 				
 				$("#donationHistory").dataTable({
 			 		ajax: {
-			                url: "GetDonations?donorId=" + donorId,
+			                url: "GetDonations",
+			                data: { "donorId": + donorId },
 			                dataSrc: ""
 			 			},
 			 		order: [[0,"desc"]],
@@ -447,7 +452,8 @@
 				
 				$("#donorComments").dataTable({
 			 		ajax: {
-			                url: "GetDonorComments?donorId=" + donorId,
+			                url: "GetDonorComments",
+				            data: { "donorId": + donorId },
 			                dataSrc: ""
 			 			},
 			 		order: [[0,"desc"]],
@@ -547,7 +553,7 @@
 		
 		// Set current campaign
 		function setCurrentCampaign(campaignId) {
-			$.post("SetCurrentCampaign?campaignId=" + campaignId);
+			$.post("SetCurrentCampaign", { "campaignId": campaignId });
 			currentCampaign = campaignId;
 		}
 		

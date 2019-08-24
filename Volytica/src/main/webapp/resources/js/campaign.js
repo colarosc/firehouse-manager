@@ -100,7 +100,8 @@ $(document).ready(function(){
         $("#campaignStatus").prop("disabled", false);
 
         $.ajax({
-            url:'GetCampaigns?campaignId=' + campaignId,
+            url:'GetCampaigns',
+            data: { "campaignId": campaignId },
             method: 'GET',
             dataType: "json",
             async: true,
