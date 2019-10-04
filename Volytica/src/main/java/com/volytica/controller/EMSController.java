@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
 
 import com.volytica.ems.service.PCRService;
+import com.volytica.model.storedprocedure.EMSGetBilledPCRs;
 import com.volytica.model.storedprocedure.EMSGetIncompletePCRs;
 import com.volytica.model.storedprocedure.EMSGetMissingPCRs;
 import com.volytica.model.storedprocedure.EMSGetPCRs;
@@ -62,5 +63,12 @@ public class EMSController {
 	public List<EMSGetIncompletePCRs> getIncompletePCRs() {
 		
 		return pcrService.getIncompletePCRs();
+	}
+	
+	@GetMapping("/GetBilledPCRs")
+	@ResponseBody
+	public List<EMSGetBilledPCRs> getBilledPCRs() {
+		
+		return pcrService.getBilledPCRs();
 	}
 }
