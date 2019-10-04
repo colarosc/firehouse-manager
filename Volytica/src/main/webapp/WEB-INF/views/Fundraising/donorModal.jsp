@@ -147,7 +147,7 @@
 													</div>
 													<div class="form-check form-check-inline">
 														<input class="form-check-input" type="checkbox"
-															id="unkownDonor" name="unknownDonor" value="1">
+															id="unknownDonor" name="unknownDonor" value="1">
 														<label class="form-check-label" for="unknownDonor">Unknown
 															Donor </label>
 													</div>

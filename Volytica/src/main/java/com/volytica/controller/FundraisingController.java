@@ -17,12 +17,14 @@ import org.springframework.web.servlet.ModelAndView;
 import com.volytica.fundraising.service.CampaignService;
 import com.volytica.fundraising.service.DonationService;
 import com.volytica.fundraising.service.DonorService;
+import com.volytica.fundraising.service.MailingService;
 import com.volytica.model.storedprocedure.CampaignGetCampaigns;
 import com.volytica.model.storedprocedure.DonationGetDonations;
 import com.volytica.model.storedprocedure.DonationSaveDonation;
 import com.volytica.model.storedprocedure.Donor;
 import com.volytica.model.storedprocedure.DonorComment;
 import com.volytica.model.storedprocedure.LookupList;
+import com.volytica.model.storedprocedure.MailingCreateMailingList;
 import com.volytica.util.service.LookupListService;
 
 @Controller
@@ -41,7 +43,10 @@ public class FundraisingController {
 	
 	@Autowired
 	private LookupListService lookupListService;
-	
+	/*
+	@Autowired
+	private MailingService mailingService;
+	*/
 	// Fundraising home
 	@RequestMapping("")
 	public ModelAndView getDashboard(ModelAndView theModel) {
@@ -197,13 +202,22 @@ public class FundraisingController {
 		
 		donationService.saveDonation(donation);
 	}
-	
+	/*
 	// Mailing mappings
 	@RequestMapping("/Mailing")
 	public ModelAndView mailing(ModelAndView theModel) {
 		
+		List<CampaignGetCampaigns> campaignList = campaignService.getCampaigns(null);
+		
 		theModel.setViewName("Fundraising/mailing");
+		theModel.addObject("campaignList", campaignList);
 		
 		return theModel;
 	}
+	
+	@PostMapping("/DownloadMailingList")
+	public void downloadMailingList(String mailingType, int campaignId) {
+		
+		List<MailingCreateMailingList> mailingList = mailingService.createMailingListCSV(mailingType, campaignId);
+	}*/
 }

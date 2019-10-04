@@ -2,7 +2,7 @@
 <%@ taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
 
 <%@ include file="../Template/header.html"%>
-<%@ include file="../Template/leftnav.html"%>
+<%@ include file="../Template/leftnav.jsp"%>
 
 <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
 <div
@@ -148,6 +148,7 @@
 			<thead>
 				<tr>
 					<th>Campaign Year</th>
+					<th>Donor ID</th>
 					<th>Payment Type</th>
 					<th>Amount</th>
 					<th>Entered By</th>
@@ -225,7 +226,7 @@
 		// Initialize search table
 		$("#donationList").dataTable({
 	 		ajax: {
-	                url: "GetDonations",//?startDate=" + startDate + "&endDate=" + endDate + "&campaignId=" + campaignId,
+	                url: "GetDonations",
 	                type: 'GET',
 					async: true,
 					data: function(d){
@@ -238,11 +239,12 @@
 	 		searching: false,
 	 		lengthChange: false,
 			columns: [
-                { "data": "campaignYear", "orderable": false},
-                { "data": "paymentType", "orderable": false},
-                { "data": "amount", "orderable": false},
-                { "data": "createdBy", "orderable": false},
-                { "data": "created", "orderable": false}
+                { "data": "campaignYear", "orderable": true},
+                { "data": "donorId", "orderable": true},
+                { "data": "paymentType", "orderable": true},
+                { "data": "amount", "orderable": true},
+                { "data": "createdBy", "orderable": true},
+                { "data": "created", "orderable": true}
               ]
 		});
 		
@@ -268,42 +270,7 @@
 		
 		// Find donor
 		$("#donorSearch").click(function(){
-			var isValid;
-			
-			isValid = validateDonorSearch();
-			
-			if(isValid == 1) {
-				$.ajax({
-					url:'GetDonor',//?donorId=' + $("#donorId").val(),
-		            data: {
-		            	donorId: $("#donorId").val()
-		            },
-					method: 'GET',
-		            dataType: "json",
-		            async: true,
-		            success: function (response) {
-		            	if(response.donorId != null) { 
-		            		$("#paidBy, #amount, #saveDonation").prop("disabled", false);
-		            		$("#editDonor").prop("disabled", false);
-		            		$("#amount").focus();
-		            	}
-		            	
-		            	$("#searchDisplayName").val(response.displayName),
-		            	$("#searchAddress1").val(response.address1),
-		            	$("#searchCity").val(response.city),
-		            	$("#searchState").val(response.state),
-		            	$("#searchZipCode").val(response.zipCode)
-		            	
-					},
-					error: function(xhr, ajaxOptions, thrownError){
-						$("#paidBy, #amount, #saveDonation, #editDonor").prop("disabled", true); 
-						$("#searchDisplayName, #searchAddress1, #searchCity, #searchState, #searchZipCode, #amount").val("");
-						$("#amount").removeClass("is-invalid");
-						showErrorModal("No Record Found", "No donor record found for ID <b>" + $("#donorId").val() + "</b>");
-					}
-				});
-			}
-			
+			findDonor();
 		});
 		
 		// Save donation
@@ -472,6 +439,34 @@
 		                }
 		              ]
 				});
+			}
+		});
+		
+		// Save donor
+		$("#saveDonor").click(function(){
+			
+			// Initialize variable for save
+			var donorId = $("#donorId").val();
+			var validated;		
+			var form = $("#donorDemographicsForm").serialize();
+			
+			// Set donor ID to 0 to create new donor
+			if(donorId == null) {
+				donorId = 0;	
+			}
+			
+			// Validate form
+			validated = validateDonorForm();
+
+			// Submit form if valid
+			if(validated == 1) {
+
+				$.post("SaveDonor", form,
+					function(result){
+						findDonor();
+						$("#donorModal").modal("hide");
+					}	
+				);
 			}
 		});
 		
@@ -680,6 +675,44 @@
 			$("#errorHeader").html(errorHeader);
 			$("#errorBody").html(errorBody);
 			$("#errorModal").modal("show");
+		}
+		
+		function findDonor() {
+			var isValid;
+			
+			isValid = validateDonorSearch();
+			
+			if(isValid == 1) {
+				$.ajax({
+					url:'GetDonor',
+		            data: {
+		            	donorId: $("#donorId").val()
+		            },
+					method: 'GET',
+		            dataType: "json",
+		            async: true,
+		            success: function (response) {
+		            	if(response.donorId != null) { 
+		            		$("#paidBy, #amount, #saveDonation").prop("disabled", false);
+		            		$("#editDonor").prop("disabled", false);
+		            		$("#amount").focus();
+		            	}
+		            	
+		            	$("#searchDisplayName").val(response.displayName),
+		            	$("#searchAddress1").val(response.address1),
+		            	$("#searchCity").val(response.city),
+		            	$("#searchState").val(response.state),
+		            	$("#searchZipCode").val(response.zipCode)
+		            	
+					},
+					error: function(xhr, ajaxOptions, thrownError){
+						$("#paidBy, #amount, #saveDonation, #editDonor").prop("disabled", true); 
+						$("#searchDisplayName, #searchAddress1, #searchCity, #searchState, #searchZipCode, #amount").val("");
+						$("#amount").removeClass("is-invalid");
+						showErrorModal("No Record Found", "No donor record found for ID <b>" + $("#donorId").val() + "</b>");
+					}
+				});
+			}
 		}
 
 	});
