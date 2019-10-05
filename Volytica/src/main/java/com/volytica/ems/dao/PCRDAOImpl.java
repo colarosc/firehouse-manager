@@ -8,9 +8,7 @@ import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import com.volytica.model.storedprocedure.EMSGetBilledPCRs;
-import com.volytica.model.storedprocedure.EMSGetIncompletePCRs;
-import com.volytica.model.storedprocedure.EMSGetMissingPCRs;
+import com.volytica.model.storedprocedure.EMSGetPCRStatusList;
 import com.volytica.model.storedprocedure.EMSGetPCRs;
 
 @Repository
@@ -21,53 +19,33 @@ public class PCRDAOImpl implements PCRDAO {
 	
 	
 	@Override
-	public List<EMSGetPCRs> getPCRs(String pcrId) {
+	public List<EMSGetPCRs> getPCRs(String pcrId, String emsIncidentNumber, String startDate, String endDate, String firstName, String lastName) {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<EMSGetPCRs> query = currentSession.createNativeQuery("EXEC usp_EMS_GetPCRs :PCRID", EMSGetPCRs.class);
+		Query<EMSGetPCRs> query = currentSession.createNativeQuery("EXEC usp_EMS_GetPCRs :PCRID, :IncidentNumber, :StartDate, :EndDate, :FirstName, :LastName", EMSGetPCRs.class);
 		query.setParameter("PCRID", pcrId);
+		query.setParameter("IncidentNumber", emsIncidentNumber);
+		query.setParameter("StartDate", startDate);
+		query.setParameter("EndDate", endDate);
+		query.setParameter("FirstName", firstName);
+		query.setParameter("LastName", lastName);
 		
 		List<EMSGetPCRs> pcrList = query.getResultList();
 		
 		return pcrList;
 	}
-
-
+	
 	@Override
-	public List<EMSGetMissingPCRs> getMissingPCRs() {
+	public List<EMSGetPCRStatusList> getPCRStatusList(String status) {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<EMSGetMissingPCRs> query = currentSession.createNativeQuery("EXEC usp_EMS_GetMissingPCRs", EMSGetMissingPCRs.class);
+		Query<EMSGetPCRStatusList> query = currentSession.createNativeQuery("EXEC usp_EMS_GetPCRStatusList :Status", EMSGetPCRStatusList.class);
+		query.setParameter("Status", status);
 		
-		List<EMSGetMissingPCRs> missingPCRList = query.getResultList();
+		List<EMSGetPCRStatusList> pcrStatusList = query.getResultList();
 		
-		return missingPCRList;
-	}
-
-	@Override
-	public List<EMSGetIncompletePCRs> getIncompletePCRs() {
-		
-		Session currentSession = sessionFactory.getCurrentSession();
-		
-		Query<EMSGetIncompletePCRs> query = currentSession.createNativeQuery("EXEC usp_EMS_GetIncompletePCRs", EMSGetIncompletePCRs.class);
-		
-		List<EMSGetIncompletePCRs> incompletePCRList = query.getResultList();
-		
-		return incompletePCRList;
-	}
-
-
-	@Override
-	public List<EMSGetBilledPCRs> getBilledPCRs() {
-		
-		Session currentSession = sessionFactory.getCurrentSession();
-		
-		Query<EMSGetBilledPCRs> query = currentSession.createNativeQuery("EXEC usp_EMS_GetBilledPCRs", EMSGetBilledPCRs.class);
-		
-		List<EMSGetBilledPCRs> billedPCRList = query.getResultList();
-		
-		return billedPCRList;
+		return pcrStatusList;
 	}
 }

@@ -96,7 +96,7 @@
 							<div class="row">
 								<div class="col-md-12">
 									<br />
-									<table class="table table-striped table-sm table-hover" id="missingBilling">
+									<table class="table table-striped table-sm table-hover" id="missingBilling" width="100%">
 										<thead>
 											<tr>
 												<th>Inc. Number</th>
@@ -117,7 +117,7 @@
 							<div class="row">
 								<div class="col-md-12">
 									<br />
-									<table class="table table-striped table-sm table-hover" id="incompleteBilling">
+									<table class="table table-striped table-sm table-hover" id="incompleteBilling" width="100%">
 										<thead>
 											<tr>
 												<th>Inc. Number</th>
@@ -140,7 +140,7 @@
 							<div class="row">
 								<div class="col-md-12">
 									<br />
-									<table class="table table-striped table-sm table-hover" id="incompleteBilling">
+									<table class="table table-striped table-sm table-hover" id="billedBilling" width="100%">
 										<thead>
 											<tr>
 												<th>Inc. Number</th>
@@ -158,6 +158,7 @@
 								</div>
 							</div>
 						</div>
+						<!--  
 						<div class="tab-pane fade" id="auditTab" role="tabpanel" aria-labelledby="audit-tab">
 							<div class="row">
 								<div class="col-md-12">
@@ -181,6 +182,7 @@
 								</div>
 							</div>
 						</div>
+						-->
 						<div class="tab-pane fade" id="pcrTab" role="tabpanel" aria-labelledby="pcr-tab">
 							<br />
 							<div class="row">
@@ -337,16 +339,16 @@
 		//Populate list of missing PCRs
 		$("#missingBilling").dataTable({
 			ajax : {
-				url : "EMS/GetMissingPCRs",
+				url : "EMS/GetPCRStatusList/Missing",
 				dataSrc : ""
 			},
 			order : [ [ 0, "desc" ] ],
 			responsive : true,
 			columns : [ {
-				"data" : "incidentNumber",
+				"data" : "emsIncidentNumber",
 				"orderable" : false
 			}, {
-				"data" : "incidentDate",
+				"data" : "activityDate",
 				"orderable" : false
 			}, {
 				"data" : "incidentLocation",
@@ -355,7 +357,7 @@
 				"data" : "outcome",
 				"orderable" : false
 			},{
-				"data" : "officerInCharge",
+				"data" : "officerIncharge",
 				"orderable" : false
 			}  ]
 		});
@@ -363,19 +365,19 @@
 		//Populate list of missing PCRs
 		$("#incompleteBilling").dataTable({
 			ajax : {
-				url : "EMS/GetIncompletePCRs",
+				url : "EMS/GetPCRStatusList/Incomplete",
 				dataSrc : ""
 			},
 			order : [ [ 0, "desc" ] ],
 			responsive : true,
 			columns : [ {
-				"data" : "incidentNumber",
+				"data" : "emsIncidentNumber",
 				"orderable" : false
 			}, {
 				"data" : "pcrid",
 				"orderable" : false
 			}, {
-				"data" : "incidentDate",
+				"data" : "activityDate",
 				"orderable" : false
 			}, {
 				"data" : "incidentLocation",
@@ -387,9 +389,39 @@
 				"data" : "pcrStatus",
 				"orderable" : false
 			}, {
-				"data" : "officerInCharge",
+				"data" : "officerIncharge",
 				"orderable" : false
 			}  ]
 		});
+		
+		//Populate list of billed PCRs
+		$("#billedBilling").dataTable({
+			ajax : {
+				url : "EMS/GetPCRStatusList/Billed",
+				dataSrc : ""
+			},
+			order : [ [ 0, "desc" ] ],
+			responsive : true,
+			columns : [ {
+				"data" : "emsIncidentNumber",
+				"orderable" : false
+			}, {
+				"data" : "pcrid",
+				"orderable" : false
+			}, {
+				"data" : "activityDate",
+				"orderable" : false
+			}, {
+				"data" : "incidentLocation",
+				"orderable" : false
+			}, {
+				"data" : "outcome",
+				"orderable" : false
+			}, {
+				"data" : "pcrStatus",
+				"orderable" : false
+			} ]
+		});
+		
 	});
 </script>

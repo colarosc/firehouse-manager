@@ -2,15 +2,11 @@ package com.volytica.ems.dao;
 
 import java.util.List;
 
-import com.volytica.model.storedprocedure.EMSGetBilledPCRs;
-import com.volytica.model.storedprocedure.EMSGetIncompletePCRs;
-import com.volytica.model.storedprocedure.EMSGetMissingPCRs;
+import com.volytica.model.storedprocedure.EMSGetPCRStatusList;
 import com.volytica.model.storedprocedure.EMSGetPCRs;
 
 public interface PCRDAO {
 	
-	public List<EMSGetPCRs> getPCRs(String pcrId);
-	public List<EMSGetMissingPCRs> getMissingPCRs();
-	public List<EMSGetIncompletePCRs> getIncompletePCRs();
-	public List<EMSGetBilledPCRs> getBilledPCRs();
+	public List<EMSGetPCRs> getPCRs(String pcrId, String emsIncidentNumber, String startDate, String endDate, String firstName, String lastName);
+	public List<EMSGetPCRStatusList> getPCRStatusList(String status);
 }

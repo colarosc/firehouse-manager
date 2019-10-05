@@ -8,9 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.volytica.ems.dao.ClaimsDAO;
 import com.volytica.ems.dao.PCRDAO;
-import com.volytica.model.storedprocedure.EMSGetBilledPCRs;
-import com.volytica.model.storedprocedure.EMSGetIncompletePCRs;
-import com.volytica.model.storedprocedure.EMSGetMissingPCRs;
+import com.volytica.model.storedprocedure.EMSGetPCRStatusList;
 import com.volytica.model.storedprocedure.EMSGetPCRs;
 
 @Service
@@ -24,29 +22,15 @@ public class PCRServiceImpl implements PCRService {
 
 	@Override
 	@Transactional
-	public List<EMSGetPCRs> getPCRs(String pcrId) {
+	public List<EMSGetPCRs> getPCRs(String pcrId, String emsIncidentNumber, String startDate, String endDate, String firstName, String lastName) {
 		
-		return pcrDAO.getPCRs(pcrId);
+		return pcrDAO.getPCRs(pcrId, emsIncidentNumber, startDate, endDate, firstName, lastName);
 	}
 
 	@Override
 	@Transactional
-	public List<EMSGetMissingPCRs> getMissingPCRs() {
+	public List<EMSGetPCRStatusList> getPCRStatusList(String status) {
 		
-		return pcrDAO.getMissingPCRs();
-	}
-
-	@Override
-	@Transactional
-	public List<EMSGetIncompletePCRs> getIncompletePCRs() {
-		
-		return pcrDAO.getIncompletePCRs();
-	}
-
-	@Override
-	@Transactional
-	public List<EMSGetBilledPCRs> getBilledPCRs() {
-		
-		return pcrDAO.getBilledPCRs();
+		return pcrDAO.getPCRStatusList(status);
 	}
 }

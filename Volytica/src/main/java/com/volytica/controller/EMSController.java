@@ -5,14 +5,14 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.mvc.LastModified;
 
 import com.volytica.ems.service.PCRService;
-import com.volytica.model.storedprocedure.EMSGetBilledPCRs;
-import com.volytica.model.storedprocedure.EMSGetIncompletePCRs;
-import com.volytica.model.storedprocedure.EMSGetMissingPCRs;
+import com.volytica.model.storedprocedure.EMSGetPCRStatusList;
 import com.volytica.model.storedprocedure.EMSGetPCRs;
 
 @Controller
@@ -39,36 +39,22 @@ public class EMSController {
 	
 	@GetMapping("/GetPCRs")
 	@ResponseBody
-	public List<EMSGetPCRs> getPCRs(String pcrId) {
+	public List<EMSGetPCRs> getPCRs(String pcrId, String emsIncidentNumber, String startDate, String endDate, String firstName, String lastName) {
 		
-		return pcrService.getPCRs(pcrId);
+		return pcrService.getPCRs(pcrId, emsIncidentNumber, startDate, endDate, firstName, lastName);
 	}
-	
+	/*
 	@GetMapping("/GetClaims")
 	@ResponseBody
 	public List<EMSGetPCRs> getClaims(String pcrId) {
 		
 		return pcrService.getPCRs(pcrId);
 	}
-	
-	@GetMapping("/GetMissingPCRs")
+*/
+	@GetMapping("/GetPCRStatusList/{status}")
 	@ResponseBody
-	public List<EMSGetMissingPCRs> getMissingPCRs() {
+	public List<EMSGetPCRStatusList> getPCRStatusLists(@PathVariable("status") String status) {
 		
-		return pcrService.getMissingPCRs();
-	}
-	
-	@GetMapping("/GetIncompletePCRs")
-	@ResponseBody
-	public List<EMSGetIncompletePCRs> getIncompletePCRs() {
-		
-		return pcrService.getIncompletePCRs();
-	}
-	
-	@GetMapping("/GetBilledPCRs")
-	@ResponseBody
-	public List<EMSGetBilledPCRs> getBilledPCRs() {
-		
-		return pcrService.getBilledPCRs();
+		return pcrService.getPCRStatusList(status);
 	}
 }
