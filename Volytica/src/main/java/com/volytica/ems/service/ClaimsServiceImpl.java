@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.volytica.ems.dao.ClaimsDAO;
 import com.volytica.model.storedprocedure.EMSGetClaims;
+import com.volytica.model.storedprocedure.EMSGetDashboardTotals;
 
 @Service
 public class ClaimsServiceImpl implements ClaimsService {
@@ -17,10 +18,8 @@ public class ClaimsServiceImpl implements ClaimsService {
 
 	@Override
 	@Transactional
-	public List<EMSGetClaims> getClaims(String PCRID, String BillingCompanyId) {
+	public List<EMSGetClaims> getClaims(String pcrId, String incidentNumber, String billingCompanyId, String startDate, String endDate) {
 		
-		return claimsDAO.getClaims(PCRID, BillingCompanyId);
+		return claimsDAO.getClaims(pcrId, incidentNumber, billingCompanyId, startDate, endDate);
 	}
-
-
 }

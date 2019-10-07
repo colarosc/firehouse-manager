@@ -12,147 +12,136 @@ import javax.persistence.Table;
 public class EMSGetPCRs {
 
 	@Id
-	@Column
-	private String PCRID;
+	@Column(name = "PCRID")
+	private String pcrId;
 	
-	@Column
-	private String SourceSystem;
+	@Column(name = "SourceSystem")
+	private String sourceSystem;
 	
-	@Column
-	private String IncidentNumber;
+	@Column(name = "IncidentNumber")
+	private String incidentNumber;
 	
-	@Column
-	private String IncidentDate;
+	@Column(name = "IncidentDate")
+	private String incidentDate;
 	
-	@Column
-	private String PCRStatus;
+	@Column(name = "PCRStatus")
+	private String pcrStatus;
 	
-	@Column
-	private Date CompleteDate;
+	@Column(name = "CompleteDate")
+	private Date completeDate;
 	
-	@Column
-	private String FirstName;
+	@Column(name = "PatientName")
+	private String patientName;
 	
-	@Column
-	private String LastName;
+	@Column(name = "DateOfBirth")
+	private String dateOfBirth;
 	
-	@Column
-	private String DateOfBirth;
+	@Column(name = "Outcome")
+	private String outcome;
 	
-	@Column
-	private String Outcome;
+	@Column(name = "Mileage")
+	private String mileage;
 	
-	@Column
-	private String Mileage;
+	@Column(name = "Created")
+	private Date created;
 	
-	@Column
-	private Date Created;
-	
-	@Column
-	private Date Updated;
+	@Column(name = "Updated")
+	private Date updated;
 
-	public String getPCRID() {
-		return PCRID;
+	public String getPcrId() {
+		return pcrId;
 	}
 
-	public void setPCRID(String pCRID) {
-		PCRID = pCRID;
+	public void setPcrId(String pcrId) {
+		this.pcrId = pcrId;
 	}
 
 	public String getSourceSystem() {
-		return SourceSystem;
+		return sourceSystem;
 	}
 
 	public void setSourceSystem(String sourceSystem) {
-		SourceSystem = sourceSystem;
+		this.sourceSystem = sourceSystem;
 	}
 
 	public String getIncidentNumber() {
-		return IncidentNumber;
+		return incidentNumber;
 	}
 
 	public void setIncidentNumber(String incidentNumber) {
-		IncidentNumber = incidentNumber;
+		this.incidentNumber = incidentNumber;
 	}
 
 	public String getIncidentDate() {
-		return IncidentDate;
+		return incidentDate;
 	}
 
 	public void setIncidentDate(String incidentDate) {
-		IncidentDate = incidentDate;
+		this.incidentDate = incidentDate;
 	}
 
-	public String getPCRStatus() {
-		return PCRStatus;
+	public String getPcrStatus() {
+		return pcrStatus;
 	}
 
-	public void setPCRStatus(String pCRStatus) {
-		PCRStatus = pCRStatus;
+	public void setPcrStatus(String pcrStatus) {
+		this.pcrStatus = pcrStatus;
 	}
 
 	public Date getCompleteDate() {
-		return CompleteDate;
+		return completeDate;
 	}
 
 	public void setCompleteDate(Date completeDate) {
-		CompleteDate = completeDate;
+		this.completeDate = completeDate;
 	}
 
-	public String getFirstName() {
-		return FirstName;
+	public String getPatientName() {
+		return patientName;
 	}
 
-	public void setFirstName(String firstName) {
-		FirstName = firstName;
-	}
-
-	public String getLastName() {
-		return LastName;
-	}
-
-	public void setLastName(String lastName) {
-		LastName = lastName;
+	public void setPatientName(String patientName) {
+		this.patientName = patientName;
 	}
 
 	public String getDateOfBirth() {
-		return DateOfBirth;
+		return dateOfBirth;
 	}
 
 	public void setDateOfBirth(String dateOfBirth) {
-		DateOfBirth = dateOfBirth;
+		this.dateOfBirth = dateOfBirth;
 	}
 
 	public String getOutcome() {
-		return Outcome;
+		return outcome;
 	}
 
 	public void setOutcome(String outcome) {
-		Outcome = outcome;
+		this.outcome = outcome;
 	}
 
 	public String getMileage() {
-		return Mileage;
+		return mileage;
 	}
 
 	public void setMileage(String mileage) {
-		this.Mileage = mileage;
+		this.mileage = mileage;
 	}
 
 	public Date getCreated() {
-		return Created;
+		return created;
 	}
 
 	public void setCreated(Date created) {
-		Created = created;
+		this.created = created;
 	}
 
 	public Date getUpdated() {
-		return Updated;
+		return updated;
 	}
 
 	public void setUpdated(Date updated) {
-		Updated = updated;
+		this.updated = updated;
 	}
 }
 

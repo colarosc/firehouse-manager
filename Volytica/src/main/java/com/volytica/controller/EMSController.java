@@ -4,16 +4,20 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
-import org.springframework.web.servlet.mvc.LastModified;
 
+import com.volytica.ems.service.ClaimsService;
 import com.volytica.ems.service.PCRService;
+import com.volytica.model.storedprocedure.EMSGetClaims;
 import com.volytica.model.storedprocedure.EMSGetPCRStatusList;
 import com.volytica.model.storedprocedure.EMSGetPCRs;
+import com.volytica.model.storedprocedure.EMSGetDashboardTotals;
 
 @Controller
 @RequestMapping("/EMS")
@@ -21,6 +25,9 @@ public class EMSController {
 	
 	@Autowired
 	PCRService pcrService;
+	
+	@Autowired
+	ClaimsService claimsService;
 	
 	@GetMapping("")
 	public ModelAndView getMain(ModelAndView theModel) {
@@ -37,20 +44,20 @@ public class EMSController {
 		return null;
 	}
 	
-	@GetMapping("/GetPCRs")
+	@RequestMapping("/GetPCRs")
 	@ResponseBody
-	public List<EMSGetPCRs> getPCRs(String pcrId, String emsIncidentNumber, String startDate, String endDate, String firstName, String lastName) {
+	public List<EMSGetPCRs> getPCRs(String pcrId, String incidentNumber, String startDate, String endDate, String firstName, String lastName) {
 		
-		return pcrService.getPCRs(pcrId, emsIncidentNumber, startDate, endDate, firstName, lastName);
+		return pcrService.getPCRs(pcrId, incidentNumber, startDate, endDate, firstName, lastName);
 	}
-	/*
-	@GetMapping("/GetClaims")
+	
+	@RequestMapping("/GetClaims")
 	@ResponseBody
-	public List<EMSGetPCRs> getClaims(String pcrId) {
+	public List<EMSGetClaims> getClaims(String pcrId, String incidentNumber, String billingCompanyId, String startDate, String endDate) {
 		
-		return pcrService.getPCRs(pcrId);
+		return claimsService.getClaims(pcrId, incidentNumber, billingCompanyId, startDate, endDate);
 	}
-*/
+
 	@GetMapping("/GetPCRStatusList/{status}")
 	@ResponseBody
 	public List<EMSGetPCRStatusList> getPCRStatusLists(@PathVariable("status") String status) {

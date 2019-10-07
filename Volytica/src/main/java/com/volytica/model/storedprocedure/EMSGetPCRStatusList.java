@@ -1,5 +1,6 @@
 package com.volytica.model.storedprocedure;
 
+import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import javax.persistence.Column;
@@ -58,8 +59,12 @@ public class EMSGetPCRStatusList {
 		this.emsIncidentNumber = emsIncidentNumber;
 	}
 
-	public Date getActivityDate() {
-		return activityDate;
+	public String getActivityDate() {
+		
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		String date = simpleDateFormat.format(activityDate);
+		
+		return date;
 	}
 
 	public void setActivityDate(Date activityDate) {

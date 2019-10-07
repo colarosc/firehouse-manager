@@ -8,7 +8,6 @@ import org.hibernate.SessionFactory;
 import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 
 import com.volytica.model.storedprocedure.EMSGetClaims;
 
@@ -19,8 +18,19 @@ public class ClaimsDAOImpl implements ClaimsDAO {
 	private SessionFactory sessionFactory;
 
 	@Override
-	public List<EMSGetClaims> getClaims(String PCRID, String BillingCompanyId) {
-		// TODO Auto-generated method stub
-		return null;
+	public List<EMSGetClaims> getClaims(String pcrId, String incidentNumber, String billingCompanyId, String startDate, String endDate) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<EMSGetClaims> query = currentSession.createNativeQuery("EXEC usp_EMS_GetClaims :PCRID, :IncidentNumber, :BillingCompanyID, :StartDate, :EndDate", EMSGetClaims.class);
+		query.setParameter("PCRID", pcrId);
+		query.setParameter("IncidentNumber", incidentNumber);
+		query.setParameter("BillingCompanyID", billingCompanyId);
+		query.setParameter("StartDate", startDate);
+		query.setParameter("EndDate", endDate);
+		
+		List<EMSGetClaims> claimsList = query.getResultList();
+		
+		return claimsList;
 	}
 }

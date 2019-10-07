@@ -1,6 +1,9 @@
 package com.volytica.model.storedprocedure;
 
+import java.text.NumberFormat;
+import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -12,256 +15,253 @@ import javax.persistence.Table;
 public class EMSGetClaims {
 	
 	@Id
-	@Column
-	private String PCRID;
+	@Column(name = "PCRID")
+	private String pcrId;
 	
-	@Column
-	private String IncidentNumber;
+	@Column(name = "EMSIncidentNumber")
+	private String emsIncidentNumber;
 
-	@Column
-	private String SourceSystem;
+	@Column(name = "IncidentDate")
+	private Date incidentDate;
+	
+	@Column(name = "SourceSystem")
+	private String sourceSystem;
 
-	@Column
-	private String BillingCompanyID;
+	@Column(name = "BillingCompanyID")
+	private String billingCompanyId;
 
-	@Column
-	private String Insurance;
+	@Column(name = "Insurance")
+	private String insurance;
 
-	@Column
-	private String Payor;
+	@Column(name = "Payor")
+	private String payor;
 
-	@Column
-	private String BillingCompanyStatus;
+	@Column(name = "BillingCompanyStatus")
+	private String billingCompanyStatus;
 
-	@Column
-	private String Unit;
+	@Column(name = "Unit")
+	private String unit;
 
-	@Column
-	private String GrossCharge;
+	@Column(name = "GrossCharge")
+	private Double grossCharge;
 
-	@Column
-	private String ContractualAllowance;
+	@Column(name = "ContractualAllowance")
+	private Double contractualAllowance;
 
-	@Column
-	private String NetCharge;
+	@Column(name = "NetCharge")
+	private Double netCharge;
 
-	@Column
-	private String RevenueAdjustment;
+	@Column(name = "RevenueAdjustment")
+	private Double revenueAdjustment;
 
-	@Column
-	private String Payment;
+	@Column(name = "Payment")
+	private Double payment;
 
-	@Column
-	private String WriteOff;
+	@Column(name = "WriteOff")
+	private Double writeOff;
 
-	@Column
-	private String Refund;
+	@Column(name = "Refund")
+	private Double refund;
 
-	@Column
-	private String Balance;
+	@Column(name = "Balance")
+	private Double balance;
 
-	@Column
-	private String BillingLevel;
+	@Column(name = "Created")
+	private Date created;
 
-	@Column
-	private String BillingCharge;
+	@Column(name = "Updated")
+	private Date updated;
 
-	@Column
-	private String InterceptCharge;
-
-	@Column
-	private String OtherCharge;
-
-	@Column
-	private String NetRevenue;
-
-	@Column
-	private Date Created;
-
-	@Column
-	private Date Updated;
-
-	public String getPCRID() {
-		return PCRID;
+	public String getPcrid() {
+		return pcrId;
 	}
 
-	public void setPCRID(String pCRID) {
-		PCRID = pCRID;
+	public void setPcrid(String pcrId) {
+		this.pcrId = pcrId;
 	}
 
-	public String getIncidentNumber() {
-		return IncidentNumber;
+	public String getPcrId() {
+		return pcrId;
 	}
 
-	public void setIncidentNumber(String incidentNumber) {
-		IncidentNumber = incidentNumber;
+	public void setPcrId(String pcrId) {
+		this.pcrId = pcrId;
+	}
+
+	public String getEmsIncidentNumber() {
+		return emsIncidentNumber;
+	}
+
+	public void setEmsIncidentNumber(String emsIncidentNumber) {
+		this.emsIncidentNumber = emsIncidentNumber;
+	}
+	
+	public String getIncidentDate() {
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		String date = simpleDateFormat.format(incidentDate);
+		
+		return date;
+	}
+
+	public void setIncidentDate(Date incidentDate) {
+		this.incidentDate = incidentDate;
 	}
 
 	public String getSourceSystem() {
-		return SourceSystem;
+		return sourceSystem;
 	}
 
 	public void setSourceSystem(String sourceSystem) {
-		SourceSystem = sourceSystem;
+		this.sourceSystem = sourceSystem;
 	}
 
-	public String getBillingCompanyID() {
-		return BillingCompanyID;
+	public String getBillingCompanyId() {
+		return billingCompanyId;
 	}
 
-	public void setBillingCompanyID(String billingCompanyID) {
-		BillingCompanyID = billingCompanyID;
+	public void setBillingCompanyId(String billingCompanyId) {
+		this.billingCompanyId = billingCompanyId;
 	}
 
 	public String getInsurance() {
-		return Insurance;
+		return insurance;
 	}
 
 	public void setInsurance(String insurance) {
-		Insurance = insurance;
+		this.insurance = insurance;
 	}
 
 	public String getPayor() {
-		return Payor;
+		return payor;
 	}
 
 	public void setPayor(String payor) {
-		Payor = payor;
+		this.payor = payor;
 	}
 
 	public String getBillingCompanyStatus() {
-		return BillingCompanyStatus;
+		return billingCompanyStatus;
 	}
 
 	public void setBillingCompanyStatus(String billingCompanyStatus) {
-		BillingCompanyStatus = billingCompanyStatus;
+		this.billingCompanyStatus = billingCompanyStatus;
 	}
 
 	public String getUnit() {
-		return Unit;
+		return unit;
 	}
 
 	public void setUnit(String unit) {
-		Unit = unit;
+		this.unit = unit;
 	}
 
 	public String getGrossCharge() {
-		return GrossCharge;
+		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+		String formatted = nf.format(grossCharge);
+		
+		return formatted;
 	}
 
-	public void setGrossCharge(String grossCharge) {
-		GrossCharge = grossCharge;
+	public void setGrossCharge(Double grossCharge) {
+		this.grossCharge = grossCharge;
 	}
 
 	public String getContractualAllowance() {
-		return ContractualAllowance;
+		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+		String formatted = nf.format(contractualAllowance);
+		
+		return formatted;
 	}
 
-	public void setContractualAllowance(String contractualAllowance) {
-		ContractualAllowance = contractualAllowance;
+	public void setContractualAllowance(Double contractualAllowance) {
+		this.contractualAllowance = contractualAllowance;
 	}
 
 	public String getNetCharge() {
-		return NetCharge;
+		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+		String formatted = nf.format(netCharge);
+		
+		return formatted;
 	}
 
-	public void setNetCharge(String netCharge) {
-		NetCharge = netCharge;
+	public void setNetCharge(Double netCharge) {
+		this.netCharge = netCharge;
 	}
 
 	public String getRevenueAdjustment() {
-		return RevenueAdjustment;
+		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+		String formatted = nf.format(revenueAdjustment);
+		
+		return formatted;
 	}
 
-	public void setRevenueAdjustment(String revenueAdjustment) {
-		RevenueAdjustment = revenueAdjustment;
+	public void setRevenueAdjustment(Double revenueAdjustment) {
+		this.revenueAdjustment = revenueAdjustment;
 	}
 
 	public String getPayment() {
-		return Payment;
+		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+		String formatted = nf.format(payment);
+		
+		return formatted;
 	}
 
-	public void setPayment(String payment) {
-		Payment = payment;
+	public void setPayment(Double payment) {
+		this.payment = payment;
 	}
 
 	public String getWriteOff() {
-		return WriteOff;
+		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+		String formatted = nf.format(writeOff);
+		
+		return formatted;
 	}
 
-	public void setWriteOff(String writeOff) {
-		WriteOff = writeOff;
+	public void setWriteOff(Double writeOff) {
+		this.writeOff = writeOff;
 	}
 
 	public String getRefund() {
-		return Refund;
+		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+		String formatted = nf.format(refund);
+		
+		return formatted;
 	}
 
-	public void setRefund(String refund) {
-		Refund = refund;
+	public void setRefund(Double refund) {
+		this.refund = refund;
 	}
 
 	public String getBalance() {
-		return Balance;
+		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+		String formatted = nf.format(balance);
+		
+		return formatted;
 	}
 
-	public void setBalance(String balance) {
-		Balance = balance;
+	public void setBalance(Double balance) {
+		this.balance = balance;
 	}
 
-	public String getBillingLevel() {
-		return BillingLevel;
-	}
-
-	public void setBillingLevel(String billingLevel) {
-		BillingLevel = billingLevel;
-	}
-
-	public String getBillingCharge() {
-		return BillingCharge;
-	}
-
-	public void setBillingCharge(String billingCharge) {
-		BillingCharge = billingCharge;
-	}
-
-	public String getInterceptCharge() {
-		return InterceptCharge;
-	}
-
-	public void setInterceptCharge(String interceptCharge) {
-		InterceptCharge = interceptCharge;
-	}
-
-	public String getOtherCharge() {
-		return OtherCharge;
-	}
-
-	public void setOtherCharge(String otherCharge) {
-		OtherCharge = otherCharge;
-	}
-
-	public String getNetRevenue() {
-		return NetRevenue;
-	}
-
-	public void setNetRevenue(String netRevenue) {
-		NetRevenue = netRevenue;
-	}
-
-	public Date getCreated() {
-		return Created;
+	public String getCreated() {
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		String date = simpleDateFormat.format(created);
+		
+		return date;
 	}
 
 	public void setCreated(Date created) {
-		Created = created;
+		this.created = created;
 	}
 
-	public Date getUpdated() {
-		return Updated;
+	public String getUpdated() {
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		String date = simpleDateFormat.format(updated);
+		
+		return date;
 	}
 
 	public void setUpdated(Date updated) {
-		Updated = updated;
+		this.updated = updated;
 	}
 }
