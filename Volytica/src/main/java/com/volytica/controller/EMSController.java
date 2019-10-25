@@ -71,4 +71,11 @@ public class EMSController {
 		
 		return pcrService.getPCRStatusList(status);
 	}
+	
+	@RequestMapping("/GetIntercepts")
+	@ResponseBody
+	public List<EMSGetClaims> getClaims() {
+		
+		return null;
+	}
 }
