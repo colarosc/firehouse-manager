@@ -19,12 +19,13 @@ public class PCRDAOImpl implements PCRDAO {
 	
 	
 	@Override
-	public List<EMSGetPCRs> getPCRs(String pcrId, String emsIncidentNumber, String startDate, String endDate, String firstName, String lastName) {
+	public List<EMSGetPCRs> getPCRs(Integer pcrId, String externalSourceId, String emsIncidentNumber, String startDate, String endDate, String firstName, String lastName) {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<EMSGetPCRs> query = currentSession.createNativeQuery("EXEC usp_EMS_GetPCRs :PCRID, :IncidentNumber, :StartDate, :EndDate, :FirstName, :LastName", EMSGetPCRs.class);
+		Query<EMSGetPCRs> query = currentSession.createNativeQuery("EXEC usp_EMS_GetPCRs :PCRID, :ExternalSourceID, :IncidentNumber, :StartDate, :EndDate, :FirstName, :LastName", EMSGetPCRs.class);
 		query.setParameter("PCRID", pcrId);
+		query.setParameter("ExternalSourceID", externalSourceId);
 		query.setParameter("IncidentNumber", emsIncidentNumber);
 		query.setParameter("StartDate", startDate);
 		query.setParameter("EndDate", endDate);

@@ -15,11 +15,8 @@ public class EMSGetPCRs {
 	@Column(name = "PCRID")
 	private String pcrId;
 	
-	@Column(name = "SourceSystem")
-	private String sourceSystem;
-	
-	@Column(name = "IncidentNumber")
-	private String incidentNumber;
+	@Column(name = "EMSIncidentNumber")
+	private String emsIncidentNumber;
 	
 	@Column(name = "IncidentDate")
 	private String incidentDate;
@@ -42,6 +39,12 @@ public class EMSGetPCRs {
 	@Column(name = "Mileage")
 	private String mileage;
 	
+	@Column(name = "ExternalSourceSystem")
+	private String externalSourceSystem;
+	
+	@Column(name = "ExternalSourceID")
+	private String externalSourceId;
+	
 	@Column(name = "Created")
 	private Date created;
 	
@@ -56,20 +59,12 @@ public class EMSGetPCRs {
 		this.pcrId = pcrId;
 	}
 
-	public String getSourceSystem() {
-		return sourceSystem;
+	public String getEmsIncidentNumber() {
+		return emsIncidentNumber;
 	}
 
-	public void setSourceSystem(String sourceSystem) {
-		this.sourceSystem = sourceSystem;
-	}
-
-	public String getIncidentNumber() {
-		return incidentNumber;
-	}
-
-	public void setIncidentNumber(String incidentNumber) {
-		this.incidentNumber = incidentNumber;
+	public void setEmsIncidentNumber(String emsIncidentNumber) {
+		this.emsIncidentNumber = emsIncidentNumber;
 	}
 
 	public String getIncidentDate() {
@@ -126,6 +121,22 @@ public class EMSGetPCRs {
 
 	public void setMileage(String mileage) {
 		this.mileage = mileage;
+	}
+
+	public String getExternalSourceSystem() {
+		return externalSourceSystem;
+	}
+
+	public void setExternalSourceSystem(String externalSourceSystem) {
+		this.externalSourceSystem = externalSourceSystem;
+	}
+
+	public String getExternalSourceId() {
+		return externalSourceId;
+	}
+
+	public void setExternalSourceId(String externalSourceId) {
+		this.externalSourceId = externalSourceId;
 	}
 
 	public Date getCreated() {

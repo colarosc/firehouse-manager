@@ -15,6 +15,7 @@
           
         </div>
       </div>
+      		<!-- 
       		<div class="row">
 				<div class="col-md-2">
 					<div class="card text-white bg-warning mb-3" style="max-width: 18rem;">
@@ -65,6 +66,7 @@
 					</div>
 				</div>
 			</div>
+			-->
 			<div class="row">
 				<div class="col-md-12">
 					<ul class="nav nav-tabs">
@@ -77,11 +79,6 @@
 					  <li class="nav-item">
 					    <a class="nav-link" id="billed-tab" data-toggle="tab" href="#billedTab" role="tab" aria-controls="billed" aria-selected="true">Billed <span class="badge badge-secondary">0</span></a>
 					  </li>
-					  <!-- 
-					  <li class="nav-item">
-					    <a class="nav-link" id="audit-tab" data-toggle="tab" href="#auditTab" role="tab" aria-controls="audit" aria-selected="true">Audit <span class="badge badge-secondary">0</span></a>
-					  </li>
-					  -->
 					  <li class="nav-item">
 					    <a class="nav-link" id="pcr-tab" data-toggle="tab" href="#pcrTab" role="tab" aria-controls="pcr" aria-selected="true">PCR</a>
 					  </li>
@@ -160,31 +157,6 @@
 								</div>
 							</div>
 						</div>
-						<!--  
-						<div class="tab-pane fade" id="auditTab" role="tabpanel" aria-labelledby="audit-tab">
-							<div class="row">
-								<div class="col-md-12">
-									<br />
-									<table class="table table-striped table-sm table-hover" id="incompleteBilling">
-										<thead>
-											<tr>
-												<th>Inc. Number</th>
-												<th>PCR ID</th>
-												<th>Dispatch</th>
-												<th>Location</th>
-												<th>Outcome</th>
-												<th>Status</th>
-												<th>Officer</th>
-											</tr>
-										</thead>
-										<tbody>
-
-										</tbody>
-									</table>
-								</div>
-							</div>
-						</div>
-						-->
 						<div class="tab-pane fade" id="pcrTab" role="tabpanel" aria-labelledby="pcr-tab">
 							<br />
 							<div class="row">
@@ -193,28 +165,28 @@
 										<form id="pcrSearchForm" name="pcrSearchForm">
 											<div class="form-row">
 												<div class="form-group col-md-1">
-													<label for="searchPcrId">PCR ID</label>
-													<input type="text" id="searchPcrId" name="searchPcrId" class="form-control form-control-sm" />
+													<label for="searchPcrExternalPcrId">PCR ID</label>
+													<input type="text" id="searchPcrExternalPcrId" name="searchPcrExternalPcrId" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
-													<label for="searchPcrId">Inc. Number</label>
-													<input type="text" id="searchIncidentNumber" name="searchIncidentNumber" class="form-control form-control-sm" />
+													<label for="searchPcrIncidentNumber">Inc. Number</label>
+													<input type="text" id="searchPcrIncidentNumber" name="searchPcrIncidentNumber" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
-													<label for="searchIncidentDate">Start Date</label>
+													<label for="searchPcrStartDate">Start Date</label>
 													<input type="text" id="searchPcrStartDate" name="searchPcrStartDate" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
-													<label for="searchIncidentDate">End Date</label>
+													<label for="searchPcrEndDate">End Date</label>
 													<input type="text" id="searchPcrEndDate" name="searchPcrEndDate" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-2">
-													<label for="searchIncidentDate">First Name</label>
-													<input type="text" id="searchFirstName" name="searchFirstName" class="form-control form-control-sm" />
+													<label for="searchPcrFirstName">First Name</label>
+													<input type="text" id="searchPcrFirstName" name="searchPcrFirstName" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-2">
-													<label for="searchIncidentDate">Last Name</label>
-													<input type="text" id="searchLastName" name="searchLastName" class="form-control form-control-sm" />
+													<label for="searchPcrLastName">Last Name</label>
+													<input type="text" id="searchPcrLastName" name="searchPcrLastName" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
 													<label for="clearPcrSearch" style="color: #FFFFFF;">. </label>
@@ -268,8 +240,8 @@
 													<input type="text" id="searchClaimsIncidentNumber" name="searchClaimsIncidentNumber" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
-													<label for="searchBillingId">Billing ID</label>
-													<input type="text" id="searchBillingId" name="searchBillingId" class="form-control form-control-sm" />
+													<label for="searchClaimsBillingCompanyId">Billing ID</label>
+													<input type="text" id="searchClaimsBillingCompanyId" name="searchClaimsBillingCompanyId" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
 													<label for="searchIncidentDate">Start Date</label>
@@ -324,7 +296,78 @@
 								</div>
 							</div>
 						</div>
-						<div class="tab-pane fade" id="interceptsTab" role="tabpanel" aria-labelledby="intercepts-tab">.gdsdsf</div>
+						<div class="tab-pane fade" id="interceptsTab" role="tabpanel" aria-labelledby="intercepts-tab">
+							<br />
+							<div class="row">
+								<div class="col-md-12">
+									<div id="interceptSearch">
+										<form id="interceptSearchForm" name="interceptSearchForm">
+											<div class="form-row">
+												<div class="form-group col-md-1">
+													<label for="searchInterceptPcrId">PCR ID</label>
+													<input type="text" id="searchInterceptPcrId" name="searchInterceptPcrId" class="form-control form-control-sm" />
+												</div>
+												<div class="form-group col-md-1">
+													<label for="searchClaimsIncidentNumber">Inc. Number</label>
+													<input type="text" id="searchClaimsIncidentNumber" name="searchClaimsIncidentNumber" class="form-control form-control-sm" />
+												</div>
+												<div class="form-group col-md-1">
+													<label for="searchBillingId">Billing ID</label>
+													<input type="text" id="searchBillingId" name="searchBillingId" class="form-control form-control-sm" />
+												</div>
+												<div class="form-group col-md-1">
+													<label for="searchClaimsStartDate">Start Date</label>
+													<input type="text" id="searchClaimsStartDate" name="searchClaimsStartDate" class="form-control form-control-sm" />
+												</div>
+												<div class="form-group col-md-1">
+													<label for="searchClaimsEndDate">End Date</label>
+													<input type="text" id="searchClaimsEndDate" name="searchClaimsEndDate" class="form-control form-control-sm" />
+												</div>
+												<div class="form-group col-md-2">
+													<label for="searchClaimsFirstName">First Name</label>
+													<input type="text" id="searchClaimsFirstName" name="searchClaimsFirstName" class="form-control form-control-sm" />
+												</div>
+												<div class="form-group col-md-2">
+													<label for="searchClaimsLastName">Last Name</label>
+													<input type="text" id="searchClaimsLastName" name="searchClaimsLastName" class="form-control form-control-sm" />
+												</div>
+												<div class="form-group col-md-1">
+													<label for="clearPcrSearch" style="color: #FFFFFF;">. </label>
+													<button type="button" id="clearInterceptSearch" name="clearInterceptSearch" class="btn btn-sm btn-secondary btn-block">
+														Clear
+													</button>
+												</div>
+												<div class="form-group col-md-1">
+													<label for="searchIntecepts" style="color: #FFFFFF;">. </label>
+													<button type="button" id="searchIntercepts" class="btn btn-sm btn-success btn-block">Search</button>
+												</div>
+											</div>
+										</form>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12">
+									<table class="table table-striped table-sm table-hover" id="interceptList" width="100%">
+										<thead>
+											<tr>
+												<th>Inc. Number</th>
+												<th>PCR ID</th>
+												<th>Intercept ID</th>
+												<th>Dispatch</th>
+												<th>Patient</th>
+												<th>Charge</th>
+												<th>Balance</th>
+												<th>Status</th>
+											</tr>
+										</thead>
+										<tbody>
+
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -334,6 +377,7 @@
 </div>
 
 <%@ include file="../Template/footer.html" %>
+<%@ include file="detailModal.jsp" %>
 
 <script>
 	$(document).ready(function(){
@@ -370,6 +414,11 @@
 			autoclose: true
 		});
 		
+		// Load detail modal
+		$('#missingBilling tbody').on( 'click', 'tr', function () {
+			$("#pcrBillingModal").modal("show");
+		});
+		
 		//Populate list of missing PCRs
 		$("#missingBilling").dataTable({
 			ajax : {
@@ -378,6 +427,11 @@
 			},
 			order : [ [ 0, "desc" ] ],
 			responsive : true,
+			createdRow: function (row, data, index) {
+	        	$(row).attr('activityid',data.activityId);
+	        	$(row).attr('pcrid',data.pcrId);
+				$(row).css('cursor','pointer');
+	       	},
 			columns : [ {
 				"data" : "emsIncidentNumber",
 				"orderable" : false
@@ -404,6 +458,11 @@
 			},
 			order : [ [ 0, "desc" ] ],
 			responsive : true,
+			createdRow: function (row, data, index) {
+	        	$(row).attr('activityid',data.activityId);
+	        	$(row).attr('pcrid',data.pcrId);
+				$(row).css('cursor','pointer');
+	       	},
 			columns : [ {
 				"data" : "emsIncidentNumber",
 				"orderable" : false
@@ -436,6 +495,11 @@
 			},
 			order : [ [ 0, "desc" ] ],
 			responsive : true,
+			createdRow: function (row, data, index) {
+	        	$(row).attr('activityid',data.activityId);
+	        	$(row).attr('pcrid',data.pcrid);
+				$(row).css('cursor','pointer');
+	       	},
 			columns : [ {
 				"data" : "emsIncidentNumber",
 				"orderable" : false
@@ -458,7 +522,7 @@
 		});
 		
 		// Set search pcrId = -1 to initialize empty result table
-		$("#searchPcrId, #searchClaimsPcrId").val("-1");
+		$("#searchPcrIncidentNumber, #searchClaimsPcrId").val("-1");
 		
 		// Initialize PCR list table
 		$("#pcrList").DataTable({
@@ -467,8 +531,8 @@
 				"type": 'POST',
 				"async": true,
 				"data": function(d){
-					d.pcrId = $("#searchPcrId").val();
-					d.incidentNumber = $("#searchPcrInidientNumber").val();
+					d.externalSourceId = $("#searchPcrExternalPcrId").val();
+					d.incidentNumber = $("#searchPcrIncidentNumber").val();
 					d.startDate = $("#searchPcrStartDate").val();
 					d.endDate = $("#searchPcrEndDate").val();
 					d.firstName = $("#searchPcrFirstName").val();
@@ -479,13 +543,13 @@
 			"order": [[0,"asc"]],
 	 		"responsive": true,
 	 		"createdRow": function (row, data, index) {
-	        	$(row).attr('donorDetail',data.pcrId);
+	        	$(row).attr('pcrId',data.pcrId);
 				$(row).css('cursor','pointer');
 	       	},
 			"columns": [
-				{ "data": "incidentNumber", "orderable": true},
-				{ "data": "pcrId", "orderable": true},
-	            { "data": "sourceSystem", "sourceSystem": true},
+				{ "data": "emsIncidentNumber", "orderable": true},
+				{ "data": "externalSourceId", "orderable": true},
+	            { "data": "externalSourceSystem", "sourceSystem": true},
 	            { "data": "incidentDate", "orderable": true},
 	            { "data": "patientName", "orderable": true},
 	            { "data": "outcome", "orderable": true},
@@ -500,9 +564,9 @@
 				"type": 'POST',
 				"async": true,
 				"data": function(d){
-						d.pcrId = $("#searchClaimsPcrId").val();
-						d.incidentNumber = $("#searchClaimsInidientNumber").val();
-						d.startDate = $("#searchClaimsBillingCompanyId").val();
+						d.externalPcrId = $("#searchClaimsPcrId").val();
+						d.emsIncidentNumber = $("#searchClaimsIncidentNumber").val();
+						d.externalSourceId = $("#searchClaimsBillingCompanyId").val();
 						d.startDate = $("#searchClaimsStartDate").val();
 						d.endDate = $("#searchClaimsEndDate").val();
 						d.firstName = $("#searchClaimsFirstName").val();
@@ -518,18 +582,18 @@
 	       	},
 			"columns": [
 				{ "data": "emsIncidentNumber", "orderable": true},
-				{ "data": "pcrId", "orderable": true},
-	            { "data": "billingCompanyId", "orderable": true},
+				{ "data": "externalPcrId", "orderable": true},
+	            { "data": "externalSourceId", "orderable": true},
 	            { "data": "incidentDate", "orderable": true},
-	            { "data": "sourceSystem", "orderable": true},
+	            { "data": "externalSourceSystem", "orderable": true},
 	            { "data": "grossCharge", "orderable": true},
 	            { "data": "balance", "orderable": true},
-	            { "data": "unit", "orderable": true}
+	            { "data": "billingLevel", "orderable": true}
 	          ]
 		});
 		
 		// Clear pcrId after search table initialization
-		$("#searchPcrId, #searchClaimsPcrId").val("");
+		$("#searchPcrIncidentNumber, #searchClaimsPcrId").val("");
 		
 		// Reload pcr search
 		function searchPcr(){

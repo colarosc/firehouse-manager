@@ -6,5 +6,5 @@ import com.volytica.model.storedprocedure.EMSGetClaims;
 
 public interface ClaimsDAO {
 
-		public List<EMSGetClaims> getClaims(String pcrId, String incidentNumber, String billingCompanyId, String startDate, String endDate);
+		public List<EMSGetClaims> getClaims(Integer emsClaimsId, String externalPcrId, String emsIncidentNumber, String externalSourceId, String startDate, String endDate, String firstName, String lastName);
 }

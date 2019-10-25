@@ -1,8 +1,7 @@
 package com.volytica.ems.service;
 
-import java.util.List;
-
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.volytica.model.storedprocedure.EMSGetDashboardTotals;
 
@@ -10,7 +9,8 @@ import com.volytica.model.storedprocedure.EMSGetDashboardTotals;
 public class EMSServiceImpl implements EMSService {
 
 	@Override
-	public List<EMSGetDashboardTotals> getDashboardTotals() {
+	@Transactional
+	public EMSGetDashboardTotals getDashboardTotals() {
 		// TODO Auto-generated method stub
 		return null;
 	}

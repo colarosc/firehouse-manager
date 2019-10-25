@@ -15,8 +15,11 @@ import javax.persistence.Table;
 public class EMSGetClaims {
 	
 	@Id
-	@Column(name = "PCRID")
-	private String pcrId;
+	@Column(name = "EMSClaimsID")
+	private Integer emsClaimsId;
+	
+	@Column(name = "ExternalPCRID")
+	private Integer externalPcrId;
 	
 	@Column(name = "EMSIncidentNumber")
 	private String emsIncidentNumber;
@@ -24,11 +27,11 @@ public class EMSGetClaims {
 	@Column(name = "IncidentDate")
 	private Date incidentDate;
 	
-	@Column(name = "SourceSystem")
-	private String sourceSystem;
-
-	@Column(name = "BillingCompanyID")
-	private String billingCompanyId;
+	@Column(name = "ExternalSourceSystem")
+	private String externalSourceSystem;
+	
+	@Column(name = "ExternalSourceID")
+	private String externalSourceId;
 
 	@Column(name = "Insurance")
 	private String insurance;
@@ -36,11 +39,11 @@ public class EMSGetClaims {
 	@Column(name = "Payor")
 	private String payor;
 
-	@Column(name = "BillingCompanyStatus")
-	private String billingCompanyStatus;
+	@Column(name = "ClaimsStatus")
+	private String claimsStatus;
 
-	@Column(name = "Unit")
-	private String unit;
+	@Column(name = "BillingLevel")
+	private String billingLevel;
 
 	@Column(name = "GrossCharge")
 	private Double grossCharge;
@@ -72,20 +75,20 @@ public class EMSGetClaims {
 	@Column(name = "Updated")
 	private Date updated;
 
-	public String getPcrid() {
-		return pcrId;
+	public Integer getEmsClaimsId() {
+		return emsClaimsId;
 	}
 
-	public void setPcrid(String pcrId) {
-		this.pcrId = pcrId;
+	public void setEmsClaimsId(Integer emsClaimsId) {
+		this.emsClaimsId = emsClaimsId;
 	}
 
-	public String getPcrId() {
-		return pcrId;
+	public Integer getExternalPcrId() {
+		return externalPcrId;
 	}
 
-	public void setPcrId(String pcrId) {
-		this.pcrId = pcrId;
+	public void setExternalPcrId(Integer pcrId) {
+		this.externalPcrId = pcrId;
 	}
 
 	public String getEmsIncidentNumber() {
@@ -107,20 +110,20 @@ public class EMSGetClaims {
 		this.incidentDate = incidentDate;
 	}
 
-	public String getSourceSystem() {
-		return sourceSystem;
+	public String getExternalSourceSystem() {
+		return externalSourceSystem;
 	}
 
-	public void setSourceSystem(String sourceSystem) {
-		this.sourceSystem = sourceSystem;
+	public void setExternalSourceSystem(String externalSourceSystem) {
+		this.externalSourceSystem = externalSourceSystem;
 	}
 
-	public String getBillingCompanyId() {
-		return billingCompanyId;
+	public String getExternalSourceId() {
+		return externalSourceId;
 	}
 
-	public void setBillingCompanyId(String billingCompanyId) {
-		this.billingCompanyId = billingCompanyId;
+	public void setExternalSourceId(String externalSourceId) {
+		this.externalSourceId = externalSourceId;
 	}
 
 	public String getInsurance() {
@@ -139,20 +142,20 @@ public class EMSGetClaims {
 		this.payor = payor;
 	}
 
-	public String getBillingCompanyStatus() {
-		return billingCompanyStatus;
+	public String getClaimsStatus() {
+		return claimsStatus;
 	}
 
-	public void setBillingCompanyStatus(String billingCompanyStatus) {
-		this.billingCompanyStatus = billingCompanyStatus;
+	public void setClaimsStatus(String claimsStatus) {
+		this.claimsStatus = claimsStatus;
 	}
 
-	public String getUnit() {
-		return unit;
+	public String getBillingLevel() {
+		return billingLevel;
 	}
 
-	public void setUnit(String unit) {
-		this.unit = unit;
+	public void setBillingLevel(String billingLevel) {
+		this.billingLevel = billingLevel;
 	}
 
 	public String getGrossCharge() {

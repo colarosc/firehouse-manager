@@ -18,8 +18,8 @@ public class ClaimsServiceImpl implements ClaimsService {
 
 	@Override
 	@Transactional
-	public List<EMSGetClaims> getClaims(String pcrId, String incidentNumber, String billingCompanyId, String startDate, String endDate) {
+	public List<EMSGetClaims> getClaims(Integer emsClaimsId, String externalPcrId, String emsIncidentNumber, String externalSourceId, String startDate, String endDate, String firstName, String lastName) {
 		
-		return claimsDAO.getClaims(pcrId, incidentNumber, billingCompanyId, startDate, endDate);
+		return claimsDAO.getClaims(emsClaimsId, externalPcrId, emsIncidentNumber, externalSourceId, startDate, endDate, firstName, lastName);
 	}
 }

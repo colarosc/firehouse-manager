@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
 
 import com.volytica.ems.service.ClaimsService;
+import com.volytica.ems.service.EMSService;
 import com.volytica.ems.service.PCRService;
 import com.volytica.model.storedprocedure.EMSGetClaims;
 import com.volytica.model.storedprocedure.EMSGetPCRStatusList;
@@ -29,9 +30,15 @@ public class EMSController {
 	@Autowired
 	ClaimsService claimsService;
 	
+	@Autowired
+	EMSService emsService;
+	
 	@GetMapping("")
 	public ModelAndView getMain(ModelAndView theModel) {
 		
+		EMSGetDashboardTotals dashboardTotals = emsService.getDashboardTotals();
+		
+		theModel.addObject("dashboardTotals", dashboardTotals);
 		theModel.setViewName("EMS/index"); 
 		
 		return theModel;
@@ -46,16 +53,16 @@ public class EMSController {
 	
 	@RequestMapping("/GetPCRs")
 	@ResponseBody
-	public List<EMSGetPCRs> getPCRs(String pcrId, String incidentNumber, String startDate, String endDate, String firstName, String lastName) {
+	public List<EMSGetPCRs> getPCRs(Integer pcrId, String externalSourceId, String incidentNumber, String startDate, String endDate, String firstName, String lastName) {
 		
-		return pcrService.getPCRs(pcrId, incidentNumber, startDate, endDate, firstName, lastName);
+		return pcrService.getPCRs(pcrId, externalSourceId, incidentNumber, startDate, endDate, firstName, lastName);
 	}
 	
 	@RequestMapping("/GetClaims")
 	@ResponseBody
-	public List<EMSGetClaims> getClaims(String pcrId, String incidentNumber, String billingCompanyId, String startDate, String endDate) {
+	public List<EMSGetClaims> getClaims(Integer emsClaimsId, String externalPcrId, String emsIncidentNumber, String externalSourceId, String startDate, String endDate, String firstName, String lastName) {
 		
-		return claimsService.getClaims(pcrId, incidentNumber, billingCompanyId, startDate, endDate);
+		return claimsService.getClaims(emsClaimsId, externalPcrId, emsIncidentNumber, externalSourceId, startDate, endDate, firstName, lastName);
 	}
 
 	@GetMapping("/GetPCRStatusList/{status}")

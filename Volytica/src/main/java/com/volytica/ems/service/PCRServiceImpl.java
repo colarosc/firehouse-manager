@@ -22,9 +22,9 @@ public class PCRServiceImpl implements PCRService {
 
 	@Override
 	@Transactional
-	public List<EMSGetPCRs> getPCRs(String pcrId, String emsIncidentNumber, String startDate, String endDate, String firstName, String lastName) {
+	public List<EMSGetPCRs> getPCRs(Integer pcrId, String externalSourceId, String emsIncidentNumber, String startDate, String endDate, String firstName, String lastName) {
 		
-		return pcrDAO.getPCRs(pcrId, emsIncidentNumber, startDate, endDate, firstName, lastName);
+		return pcrDAO.getPCRs(pcrId, externalSourceId, emsIncidentNumber, startDate, endDate, firstName, lastName);
 	}
 
 	@Override

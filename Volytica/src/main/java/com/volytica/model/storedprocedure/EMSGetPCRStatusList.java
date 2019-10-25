@@ -40,8 +40,8 @@ public class EMSGetPCRStatusList {
 	@Column(name = "PCRStatus")
 	public String pcrStatus;
 	
-	@Column(name = "BillingCompanyStatus")
-	public String billingCompanyStatus;
+	@Column(name = "ClaimsStatus")
+	public String claimsStatus;
 
 	public String getActivityId() {
 		return activityId;
@@ -119,11 +119,11 @@ public class EMSGetPCRStatusList {
 		this.pcrStatus = pcrStatus;
 	}
 
-	public String getBillingCompanyStatus() {
-		return billingCompanyStatus;
+	public String getClaimsStatus() {
+		return claimsStatus;
 	}
 
-	public void setBillingCompanyStatus(String billingCompanyStatus) {
-		this.billingCompanyStatus = billingCompanyStatus;
+	public void setClaimsStatus(String claimsStatus) {
+		this.claimsStatus = claimsStatus;
 	}
 }

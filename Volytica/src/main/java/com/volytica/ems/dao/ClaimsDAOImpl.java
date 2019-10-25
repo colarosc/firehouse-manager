@@ -18,16 +18,18 @@ public class ClaimsDAOImpl implements ClaimsDAO {
 	private SessionFactory sessionFactory;
 
 	@Override
-	public List<EMSGetClaims> getClaims(String pcrId, String incidentNumber, String billingCompanyId, String startDate, String endDate) {
+	public List<EMSGetClaims> getClaims(Integer emsClaimsId, String externalPcrId, String emsIncidentNumber, String externalSourceId, String startDate, String endDate, String firstName, String lastName) {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<EMSGetClaims> query = currentSession.createNativeQuery("EXEC usp_EMS_GetClaims :PCRID, :IncidentNumber, :BillingCompanyID, :StartDate, :EndDate", EMSGetClaims.class);
-		query.setParameter("PCRID", pcrId);
-		query.setParameter("IncidentNumber", incidentNumber);
-		query.setParameter("BillingCompanyID", billingCompanyId);
+		Query<EMSGetClaims> query = currentSession.createNativeQuery("EXEC usp_EMS_GetClaims :PCRID, :EMSIncidentNumber, :ExternalSourceID, :StartDate, :EndDate, :FirstName, :LastName", EMSGetClaims.class);
+		query.setParameter("PCRID", externalPcrId);
+		query.setParameter("EMSIncidentNumber", emsIncidentNumber);
+		query.setParameter("ExternalSourceID", externalSourceId);
 		query.setParameter("StartDate", startDate);
 		query.setParameter("EndDate", endDate);
+		query.setParameter("FirstName", firstName);
+		query.setParameter("LastName", lastName);
 		
 		List<EMSGetClaims> claimsList = query.getResultList();
 		
