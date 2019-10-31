@@ -408,6 +408,12 @@
 			$("#claimsSearchForm")[0].reset();
 		});
 		
+		// Clear form modal on close
+		$("#pcrBillingModal").on("hidden.bs.modal", function(){
+				$(this).find("form")[0].reset();
+			}	
+		);
+		
 		// Date picker for search fields
 		$("#searchPcrStartDate, #searchPcrEndDate, #searchClaimsStartDate, #searchClaimsEndDate").datepicker({
 			format: 'mm/dd/yyyy',
@@ -424,6 +430,10 @@
 			if(activityId == null) { activityId = -1}
 			if(emsClaimsId == null) { emsClaimsId = -1}
 			if(pcrId == null) { pcrId = -1}
+			
+			console.log("activityId: " + activityId);
+			console.log("emsClaimsId: " + emsClaimsId);
+			console.log("pcrId: " + pcrId);
 			
 			$.ajax({
 	            url:'EMS/GetPCRs',
@@ -458,7 +468,7 @@
 	            success: function (response) {
 	            	$('input[id="externalPcrId"]').val(response[0].externalPcrId);
 	            	$('input[id="externalSourceSystem"]').val(response[0].externalSourceSystem);
-	            	$('input[id="externalSourceId"]').val(response[0].externalSourceId);
+	            	$('input[id="externalSourceId"]').val(response[0].emsClaimsId);
 	            	$('input[id="netRevenue"]').val(null);
 	            	$('input[id="insurance"]').val(response[0].insurance);
 	            	$('input[id="payor"]').val(response[0].payor);

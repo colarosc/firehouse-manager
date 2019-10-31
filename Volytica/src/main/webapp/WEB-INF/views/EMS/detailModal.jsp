@@ -9,6 +9,7 @@
 				</button>
 			</div>
 			<div class="modal-body">
+				<form>
 				<div class="form-row">
 					<div class="col-md-12">
 						<ul class="nav nav-tabs">
@@ -445,6 +446,7 @@
 					</div>
 				</div>
 				</div>
+				</form>
 			</div>
 			<div class="modal-footer">
 				<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
