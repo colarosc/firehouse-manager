@@ -19,7 +19,7 @@ public class EMSGetClaims {
 	private Integer emsClaimsId;
 	
 	@Column(name = "ExternalPCRID")
-	private Integer externalPcrId;
+	private String externalPcrId;
 	
 	@Column(name = "EMSIncidentNumber")
 	private String emsIncidentNumber;
@@ -83,11 +83,11 @@ public class EMSGetClaims {
 		this.emsClaimsId = emsClaimsId;
 	}
 
-	public Integer getExternalPcrId() {
+	public String getExternalPcrId() {
 		return externalPcrId;
 	}
 
-	public void setExternalPcrId(Integer pcrId) {
+	public void setExternalPcrId(String pcrId) {
 		this.externalPcrId = pcrId;
 	}
 

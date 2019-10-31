@@ -22,7 +22,8 @@ public class ClaimsDAOImpl implements ClaimsDAO {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<EMSGetClaims> query = currentSession.createNativeQuery("EXEC usp_EMS_GetClaims :PCRID, :EMSIncidentNumber, :ExternalSourceID, :StartDate, :EndDate, :FirstName, :LastName", EMSGetClaims.class);
+		Query<EMSGetClaims> query = currentSession.createNativeQuery("EXEC usp_EMS_GetClaims :EMSClaimsID, :PCRID, :EMSIncidentNumber, :ExternalSourceID, :StartDate, :EndDate, :FirstName, :LastName", EMSGetClaims.class);
+		query.setParameter("EMSClaimsID", emsClaimsId);
 		query.setParameter("PCRID", externalPcrId);
 		query.setParameter("EMSIncidentNumber", emsIncidentNumber);
 		query.setParameter("ExternalSourceID", externalSourceId);

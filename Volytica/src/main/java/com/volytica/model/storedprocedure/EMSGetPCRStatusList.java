@@ -14,7 +14,7 @@ public class EMSGetPCRStatusList {
 
 	@Id
 	@Column(name = "ActivityID")
-	public String activityId;
+	public Integer activityId;
 	
 	@Column(name = "EMSIncidentNumber")
 	public String emsIncidentNumber;
@@ -35,19 +35,25 @@ public class EMSGetPCRStatusList {
 	public String officerIncharge;
 	
 	@Column(name = "PCRID")
-	public String pcrid;
+	public Integer pcrid;
+	
+	@Column(name = "ExternalSourceID")
+	public String externalSourceId;
 	
 	@Column(name = "PCRStatus")
 	public String pcrStatus;
 	
+	@Column(name = "EMSClaimsID")
+	public Integer emsClaimsId;
+	
 	@Column(name = "ClaimsStatus")
 	public String claimsStatus;
 
-	public String getActivityId() {
+	public Integer getActivityId() {
 		return activityId;
 	}
 
-	public void setActivityId(String activityId) {
+	public void setActivityId(Integer activityId) {
 		this.activityId = activityId;
 	}
 
@@ -103,11 +109,11 @@ public class EMSGetPCRStatusList {
 		this.officerIncharge = officerIncharge;
 	}
 
-	public String getPcrid() {
+	public Integer getPcrid() {
 		return pcrid;
 	}
 
-	public void setPcrid(String pcrid) {
+	public void setPcrid(Integer pcrid) {
 		this.pcrid = pcrid;
 	}
 
@@ -117,6 +123,22 @@ public class EMSGetPCRStatusList {
 
 	public void setPcrStatus(String pcrStatus) {
 		this.pcrStatus = pcrStatus;
+	}
+
+	public String getExternalSourceId() {
+		return externalSourceId;
+	}
+
+	public void setExternalSourceId(String externalSourceId) {
+		this.externalSourceId = externalSourceId;
+	}
+
+	public Integer getEmsClaimsId() {
+		return emsClaimsId;
+	}
+
+	public void setEmsClaimsId(Integer emsClaimsId) {
+		this.emsClaimsId = emsClaimsId;
 	}
 
 	public String getClaimsStatus() {

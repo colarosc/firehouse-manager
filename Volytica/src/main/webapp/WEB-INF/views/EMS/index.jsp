@@ -98,7 +98,7 @@
 									<table class="table table-striped table-sm table-hover" id="missingBilling" width="100%">
 										<thead>
 											<tr>
-												<th>Inc. Number</th>
+												<th>Inc. #</th>
 												<th>Dispatch</th>
 												<th>Location</th>
 												<th>Outcome</th>
@@ -119,7 +119,7 @@
 									<table class="table table-striped table-sm table-hover" id="incompleteBilling" width="100%">
 										<thead>
 											<tr>
-												<th>Inc. Number</th>
+												<th>Inc. #</th>
 												<th>PCR ID</th>
 												<th>Dispatch</th>
 												<th>Location</th>
@@ -142,7 +142,7 @@
 									<table class="table table-striped table-sm table-hover" id="billedBilling" width="100%">
 										<thead>
 											<tr>
-												<th>Inc. Number</th>
+												<th>Inc. #</th>
 												<th>PCR ID</th>
 												<th>Dispatch</th>
 												<th>Location</th>
@@ -169,7 +169,7 @@
 													<input type="text" id="searchPcrExternalPcrId" name="searchPcrExternalPcrId" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
-													<label for="searchPcrIncidentNumber">Inc. Number</label>
+													<label for="searchPcrIncidentNumber">Inc. #</label>
 													<input type="text" id="searchPcrIncidentNumber" name="searchPcrIncidentNumber" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
@@ -208,7 +208,7 @@
 									<table class="table table-striped table-sm table-hover" id="pcrList" width="100%">
 										<thead>
 											<tr>
-												<th>Inc. Number</th>
+												<th>Inc. #</th>
 												<th>PCR ID</th>
 												<th>Source</th>
 												<th>Dispatch</th>
@@ -236,7 +236,7 @@
 													<input type="text" id="searchClaimsPcrId" name="searchClaimsPcrId" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
-													<label for="searchPcrId">Inc. Number</label>
+													<label for="searchPcrId">Inc. #</label>
 													<input type="text" id="searchClaimsIncidentNumber" name="searchClaimsIncidentNumber" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
@@ -279,7 +279,7 @@
 									<table class="table table-striped table-sm table-hover" id="claimsList" width="100%">
 										<thead>
 											<tr>
-												<th>Inc. Number</th>
+												<th>Inc. #</th>
 												<th>PCR ID</th>
 												<th>Billing ID</th>
 												<th>Dispatch</th>
@@ -308,7 +308,7 @@
 													<input type="text" id="searchInterceptPcrId" name="searchInterceptPcrId" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
-													<label for="searchClaimsIncidentNumber">Inc. Number</label>
+													<label for="searchClaimsIncidentNumber">Inc. #</label>
 													<input type="text" id="searchClaimsIncidentNumber" name="searchClaimsIncidentNumber" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
@@ -351,7 +351,7 @@
 									<table class="table table-striped table-sm table-hover" id="interceptList" width="100%">
 										<thead>
 											<tr>
-												<th>Inc. Number</th>
+												<th>Inc. #</th>
 												<th>PCR ID</th>
 												<th>Intercept ID</th>
 												<th>Dispatch</th>
@@ -415,7 +415,71 @@
 		});
 		
 		// Load detail modal
-		$('#missingBilling tbody').on( 'click', 'tr', function () {
+		$('#missingBilling tbody, #incompleteBilling tbody, #billedBilling tbody').on( 'click', 'tr', function () {
+			
+			var activityId = $(this).attr("activityid");
+			var emsClaimsId = $(this).attr("emsclaimsid");;
+			var pcrId = $(this).attr("pcrid");
+
+			if(activityId == null) { activityId = -1}
+			if(emsClaimsId == null) { emsClaimsId = -1}
+			if(pcrId == null) { pcrId = -1}
+			
+			$.ajax({
+	            url:'EMS/GetPCRs',
+	            data: { "pcrId": pcrId },
+	            method: 'GET',
+	            dataType: "json",
+	            async: true,
+	            success: function (response) {
+	            	$('input[id="externalSourceId"]').val(response[0].externalSourceId);
+	            	$('input[id="externalSourceSystem"]').val(response[0].externalSourceSystem);
+	            	$('input[id="completeDate"]').val(response[0].completeDate);
+	            	$('input[id="outcome"]').val(response[0].outcome);
+	            	$('input[id="emsIncidentNumber"]').val(response[0].emsIncidentNumber);
+	            	$('input[id="incidentDate"]').val(response[0].incidentDate);
+	            	$('input[id="pcrStatus"]').val(response[0].pcrStatus);
+	            	$('input[id="mileage"]').val(response[0].mileage);
+	            	$('input[id="firstName"]').val(response[0].firstName);
+	            	$('input[id="lastName"]').val(response[0].lastName);
+	            	$('input[id="dateOfBirth"]').val(response[0].dateOfBirth);
+	            },
+	            error:function(data,status,er) {
+	                showErrorModal("Unable to Load PCR Data", "ERROR: Unable to load requested PCR details.");
+	            }
+	        });
+			
+			$.ajax({
+	            url:'EMS/GetClaims',
+	            data: { "emsClaimsId": emsClaimsId },
+	            method: 'GET',
+	            dataType: "json",
+	            async: true,
+	            success: function (response) {
+	            	$('input[id="externalPcrId"]').val(response[0].externalPcrId);
+	            	$('input[id="externalSourceSystem"]').val(response[0].externalSourceSystem);
+	            	$('input[id="externalSourceId"]').val(response[0].externalSourceId);
+	            	$('input[id="netRevenue"]').val(null);
+	            	$('input[id="insurance"]').val(response[0].insurance);
+	            	$('input[id="payor"]').val(response[0].payor);
+	            	$('input[id="claimStatus"]').val(response[0].claimStatus);
+	            	$('input[id="billingLevel"]').val(response[0].billingLevel);
+	            	$('input[id="grossCharge"]').val(response[0].grossCharge);
+	            	$('input[id="contractualAllowance"]').val(response[0].contractualAllowance);
+	            	$('input[id="netCharge"]').val(response[0].netCharge);
+	            	$('input[id="revenueAdjustment"]').val(response[0].revenueAdjustment);
+	            	$('input[id="payment"]').val(response[0].payment);
+	            	$('input[id="writeOff"]').val(response[0].writeOff);
+	            	$('input[id="refund"]').val(response[0].refund);
+	            	$('input[id="balance"]').val(response[0].balance);
+	            	$('input[id="billingFee"]').val(response[0].billingFee);
+	            },
+	            error:function(data,status,er) {
+	                showErrorModal("Unable to Load Claims Data", "ERROR: Unable to load requested claims details.");
+	            }
+	        });
+			
+			// Display modal
 			$("#pcrBillingModal").modal("show");
 		});
 		
@@ -428,25 +492,26 @@
 			order : [ [ 0, "desc" ] ],
 			responsive : true,
 			createdRow: function (row, data, index) {
-	        	$(row).attr('activityid',data.activityId);
-	        	$(row).attr('pcrid',data.pcrId);
+				$(row).attr('activityId',data.activityId);
+	        	$(row).attr('pcrId',data.pcrid);
+	        	$(row).attr('emsClaimsId',data.emsClaimsId);
 				$(row).css('cursor','pointer');
 	       	},
 			columns : [ {
 				"data" : "emsIncidentNumber",
-				"orderable" : false
+				"orderable" : true
 			}, {
 				"data" : "activityDate",
-				"orderable" : false
+				"orderable" : true
 			}, {
 				"data" : "incidentLocation",
-				"orderable" : false
+				"orderable" : true
 			},{
 				"data" : "outcome",
-				"orderable" : false
+				"orderable" : true
 			},{
 				"data" : "officerIncharge",
-				"orderable" : false
+				"orderable" : true
 			}  ]
 		});
 		
@@ -459,31 +524,32 @@
 			order : [ [ 0, "desc" ] ],
 			responsive : true,
 			createdRow: function (row, data, index) {
-	        	$(row).attr('activityid',data.activityId);
-	        	$(row).attr('pcrid',data.pcrId);
+				$(row).attr('activityId',data.activityId);
+				$(row).attr('pcrId',data.pcrid);
+	        	$(row).attr('emsClaimsId',data.emsClaimsId);
 				$(row).css('cursor','pointer');
 	       	},
 			columns : [ {
 				"data" : "emsIncidentNumber",
-				"orderable" : false
+				"orderable" : true
 			}, {
 				"data" : "pcrid",
-				"orderable" : false
+				"orderable" : true
 			}, {
 				"data" : "activityDate",
-				"orderable" : false
+				"orderable" : true
 			}, {
 				"data" : "incidentLocation",
-				"orderable" : false
+				"orderable" : true
 			}, {
 				"data" : "outcome",
-				"orderable" : false
+				"orderable" : true
 			}, {
 				"data" : "pcrStatus",
-				"orderable" : false
+				"orderable" : true
 			}, {
 				"data" : "officerIncharge",
-				"orderable" : false
+				"orderable" : true
 			}  ]
 		});
 		
@@ -496,28 +562,29 @@
 			order : [ [ 0, "desc" ] ],
 			responsive : true,
 			createdRow: function (row, data, index) {
-	        	$(row).attr('activityid',data.activityId);
-	        	$(row).attr('pcrid',data.pcrid);
+	        	$(row).attr('activityId',data.activityId);
+	        	$(row).attr('pcrId',data.pcrid);
+	        	$(row).attr('emsClaimsId',data.emsClaimsId);
 				$(row).css('cursor','pointer');
 	       	},
 			columns : [ {
 				"data" : "emsIncidentNumber",
-				"orderable" : false
+				"orderable" : true
 			}, {
 				"data" : "pcrid",
-				"orderable" : false
+				"orderable" : true
 			}, {
 				"data" : "activityDate",
-				"orderable" : false
+				"orderable" : true
 			}, {
 				"data" : "incidentLocation",
-				"orderable" : false
+				"orderable" : true
 			}, {
 				"data" : "outcome",
-				"orderable" : false
+				"orderable" : true
 			}, {
 				"data" : "pcrStatus",
-				"orderable" : false
+				"orderable" : true
 			} ]
 		});
 		
@@ -604,5 +671,6 @@
 		function searchClaims(){
 			$("#claimsList").DataTable().ajax.reload();
 		}
+		
 	});
 </script>

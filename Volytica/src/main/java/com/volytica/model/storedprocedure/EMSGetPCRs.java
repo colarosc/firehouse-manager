@@ -1,5 +1,6 @@
 package com.volytica.model.storedprocedure;
 
+import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import javax.persistence.Column;
@@ -19,7 +20,7 @@ public class EMSGetPCRs {
 	private String emsIncidentNumber;
 	
 	@Column(name = "IncidentDate")
-	private String incidentDate;
+	private Date incidentDate;
 	
 	@Column(name = "PCRStatus")
 	private String pcrStatus;
@@ -27,11 +28,14 @@ public class EMSGetPCRs {
 	@Column(name = "CompleteDate")
 	private Date completeDate;
 	
-	@Column(name = "PatientName")
-	private String patientName;
+	@Column(name = "FirstName")
+	private String firstName;
+	
+	@Column(name = "lastName")
+	private String lastName;
 	
 	@Column(name = "DateOfBirth")
-	private String dateOfBirth;
+	private Date dateOfBirth;
 	
 	@Column(name = "Outcome")
 	private String outcome;
@@ -68,10 +72,13 @@ public class EMSGetPCRs {
 	}
 
 	public String getIncidentDate() {
-		return incidentDate;
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		String date = simpleDateFormat.format(incidentDate);
+		
+		return date;
 	}
 
-	public void setIncidentDate(String incidentDate) {
+	public void setIncidentDate(Date incidentDate) {
 		this.incidentDate = incidentDate;
 	}
 
@@ -83,27 +90,38 @@ public class EMSGetPCRs {
 		this.pcrStatus = pcrStatus;
 	}
 
-	public Date getCompleteDate() {
-		return completeDate;
+	public String getCompleteDate() {
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		String date = simpleDateFormat.format(completeDate);
+		
+		return date;
 	}
 
 	public void setCompleteDate(Date completeDate) {
 		this.completeDate = completeDate;
 	}
 
-	public String getPatientName() {
-		return patientName;
+	public String getFirstName() {
+		return firstName;
 	}
 
-	public void setPatientName(String patientName) {
-		this.patientName = patientName;
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
 	}
 
-	public String getDateOfBirth() {
+	public String getLastName() {
+		return lastName;
+	}
+
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
+	}
+
+	public Date getDateOfBirth() {
 		return dateOfBirth;
 	}
 
-	public void setDateOfBirth(String dateOfBirth) {
+	public void setDateOfBirth(Date dateOfBirth) {
 		this.dateOfBirth = dateOfBirth;
 	}
 
@@ -139,16 +157,22 @@ public class EMSGetPCRs {
 		this.externalSourceId = externalSourceId;
 	}
 
-	public Date getCreated() {
-		return created;
+	public String getCreated() {
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		String date = simpleDateFormat.format(created);
+		
+		return date;
 	}
 
 	public void setCreated(Date created) {
 		this.created = created;
 	}
 
-	public Date getUpdated() {
-		return updated;
+	public String getUpdated() {
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		String date = simpleDateFormat.format(updated);
+		
+		return date;
 	}
 
 	public void setUpdated(Date updated) {
