@@ -105,20 +105,20 @@
 											<hr>
 										</div>
 										<div class="form-group col-3">
-											<label for="summaryPcrId">Billing ID</label> <input type="text"
-												id="summaryPcrId" class="form-control form-control-sm" disabled />
+											<label for="externalSourceId">Billing ID</label> <input type="text"
+												id="externalSourceId" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="summaryPcrStatus">Billed</label> <input type="text"
-												id="summaryPcrStatus" class="form-control form-control-sm" disabled />
+											<label for="grossCharge">Billed</label> <input type="text"
+												id="grossCharge" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="summaryCompleteDate">Collected</label> <input type="text"
-												id="summaryCompleteDate" class="form-control form-control-sm" disabled />
+											<label for="payment">Collected</label> <input type="text"
+												id="payment" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="summaryCompleteDate">Balance</label> <input type="text"
-												id="summaryCompleteDate" class="form-control form-control-sm" disabled />
+											<label for="balance">Balance</label> <input type="text"
+												id="balance" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 									<div class="form-row">
