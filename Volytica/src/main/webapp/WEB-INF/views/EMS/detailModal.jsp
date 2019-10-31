@@ -152,15 +152,15 @@
 										</div>
 										<div class="form-group col-3">
 											<label for="emsIncidentNumber">EMS Inc. #</label> <input type="text"
-												id="created" class="form-control form-control-sm" disabled />
+												id="emsIncidentNumber" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
 											<label for="fireIncidentNumber">Fire Inc. #</label> <input type="text"
 												id="fireIncidentNumber" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="incidentType">Incident Type</label> <input type="text"
-												id="incidentType" class="form-control form-control-sm" disabled />
+											<label for="activityType">Incident Type</label> <input type="text"
+												id="activityType" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 									<div class="form-row">
@@ -231,12 +231,12 @@
 												id="externalSystemId" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="incidentCreated">Created</label> <input type="text"
-												id="incidentCreated" class="form-control form-control-sm" disabled />
+											<label for="created">Created</label> <input type="text"
+												id="created" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="incidentUpdated">Updated</label> <input type="text"
-												id="incidentUpdated" class="form-control form-control-sm" disabled />
+											<label for="updated">Updated</label> <input type="text"
+												id="updated" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 									<div class="form-row">

@@ -479,6 +479,34 @@
 	            }
 	        });
 			
+			$.ajax({
+	            url:'EMS/GetActivity',
+	            data: { "activityId": activityId },
+	            method: 'GET',
+	            dataType: "json",
+	            async: true,
+	            success: function (response) {
+	            	$('input[id="activityDate"]').val(response[0].activityDate);
+	            	$('input[id="emsIncidentNumber"]').val(response[0].emsIncidentNumber);
+	            	$('input[id="fireIncidentNumber"]').val(response[0].fireIncidentNumber);
+	            	$('input[id="activityType"]').val(response[0].activityType);
+	            	$('input[id="incidentLocation"]').val(response[0].incidentLocation);
+	            	$('input[id="city"]').val(response[0].city);
+	            	$('input[id="als"]').val(response[0].als);
+	            	$('input[id="destination"]').val(response[0].destination);
+	            	$('input[id="outcome"]').val(response[0].outcome);
+	            	$('input[id="officer"]').val(response[0].officer);
+	            	$('input[id="driver"]').val(response[0].driver);
+	            	$('input[id="externalSourceSystem"]').val(response[0].externalSourceSystem);
+	            	$('input[id="externalSourceId"]').val(response[0].externalSourceId);
+	            	$('input[id="created"]').val(response[0].created);
+	            	$('input[id="updated"]').val(response[0].updated);
+	            },
+	            error:function(data,status,er) {
+	                showErrorModal("Unable to Load Claims Data", "ERROR: Unable to load requested claims details.");
+	            }
+	        });
+			
 			// Display modal
 			$("#pcrBillingModal").modal("show");
 		});

@@ -15,6 +15,7 @@ import org.springframework.web.servlet.ModelAndView;
 import com.volytica.ems.service.ClaimsService;
 import com.volytica.ems.service.EMSService;
 import com.volytica.ems.service.PCRService;
+import com.volytica.model.storedprocedure.EMSGetActivity;
 import com.volytica.model.storedprocedure.EMSGetClaims;
 import com.volytica.model.storedprocedure.EMSGetPCRStatusList;
 import com.volytica.model.storedprocedure.EMSGetPCRs;
@@ -77,5 +78,12 @@ public class EMSController {
 	public List<EMSGetClaims> getClaims() {
 		
 		return null;
+	}
+	
+	@RequestMapping("/GetActivity")
+	@ResponseBody
+	public List<EMSGetActivity> getActivity(int activityId) {
+		
+		return emsService.getActivity(activityId);
 	}
 }
