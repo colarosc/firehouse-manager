@@ -18,6 +18,12 @@ public class EMSGetClaims {
 	@Column(name = "EMSClaimsID")
 	private Integer emsClaimsId;
 	
+	@Column(name = "PCRID")
+	private Integer pcrId;
+	
+	@Column(name = "ActivityID")
+	private Integer activityId;
+	
 	@Column(name = "ExternalPCRID")
 	private String externalPcrId;
 	
@@ -81,6 +87,22 @@ public class EMSGetClaims {
 
 	public void setEmsClaimsId(Integer emsClaimsId) {
 		this.emsClaimsId = emsClaimsId;
+	}
+
+	public Integer getPcrId() {
+		return pcrId;
+	}
+
+	public void setPcrId(Integer pcrId) {
+		this.pcrId = pcrId;
+	}
+
+	public Integer getActivityId() {
+		return activityId;
+	}
+
+	public void setActivityId(Integer activityId) {
+		this.activityId = activityId;
 	}
 
 	public String getExternalPcrId() {

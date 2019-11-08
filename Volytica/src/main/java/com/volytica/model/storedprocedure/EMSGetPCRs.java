@@ -14,7 +14,13 @@ public class EMSGetPCRs {
 
 	@Id
 	@Column(name = "PCRID")
-	private String pcrId;
+	private Integer pcrId;
+	
+	@Column(name = "ActivityID")
+	private Integer activityId;
+	
+	@Column(name = "EMSClaimsID")
+	private Integer emsClaimsId;
 	
 	@Column(name = "EMSIncidentNumber")
 	private String emsIncidentNumber;
@@ -55,12 +61,28 @@ public class EMSGetPCRs {
 	@Column(name = "Updated")
 	private Date updated;
 
-	public String getPcrId() {
+	public Integer getPcrId() {
 		return pcrId;
 	}
 
-	public void setPcrId(String pcrId) {
+	public void setPcrId(Integer pcrId) {
 		this.pcrId = pcrId;
+	}
+	
+	public Integer getActivityId() {
+		return activityId;
+	}
+
+	public void setActivityId(Integer activityId) {
+		this.activityId = activityId;
+	}
+	
+	public Integer getEmsClaimsId() {
+		return emsClaimsId;
+	}
+
+	public void setEmsClaimsId(Integer emsClaimsId) {
+		this.emsClaimsId = emsClaimsId;
 	}
 
 	public String getEmsIncidentNumber() {

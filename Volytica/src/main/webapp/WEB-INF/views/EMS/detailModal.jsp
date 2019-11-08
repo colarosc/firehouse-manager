@@ -41,44 +41,44 @@
 											<hr>
 										</div>
 										<div class="form-group col-3">
-											<label for="activityDate">Dispatch</label> <input type="text"
-												id="activityDate" class="form-control form-control-sm" disabled />
+											<label for="summaryActivityDate">Dispatch</label> <input type="text"
+												id="summaryActivityDate" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="activityType]">Incident Type</label> <input type="text"
-												id="activityType" class="form-control form-control-sm" disabled />
+											<label for="summaryActivityType]">Incident Type</label> <input type="text"
+												id="summaryActivityType" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="emsIncidentNumber">EMS Inc. #</label> <input type="text"
-												id="emsIncidentNumber" class="form-control form-control-sm" disabled />
+											<label for="summaryEmsIncidentNumber">EMS Inc. #</label> <input type="text"
+												id="summaryEmsIncidentNumber" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="outcome">Outcome</label> <input type="text"
-												id="outcome" class="form-control form-control-sm" disabled />
+											<label for="summaryOutcome">Outcome</label> <input type="text"
+												id="summaryOutcome" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 									<div class="form-row">
 										<div class="form-group col-6">
-											<label for="incidentLocation">Location</label> <input type="text"
-												id="incidentLocation" class="form-control form-control-sm" disabled />
+											<label for="summaryIncidentLocation">Location</label> <input type="text"
+												id="summaryIncidentLocation" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="city">City</label> <input type="text"
-												id="city" class="form-control form-control-sm" disabled />
+											<label for="summaryCity">City</label> <input type="text"
+												id="summaryCity" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
 											<label for="als">ALS</label> <input type="text"
-												id="als" class="form-control form-control-sm" disabled />
+												id="summaryAls" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 									<div class="form-row">
 										<div class="form-group col-6">
-											<label for="officerInCharge">EMT</label> <input type="text"
-												id="officerInCharge" class="form-control form-control-sm" disabled />
+											<label for="summaryOfficerInCharge">EMT</label> <input type="text"
+												id="summaryOfficerInCharge" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-6">
-											<label for="driver">Driver</label> <input type="text"
-												id="driver" class="form-control form-control-sm" disabled />
+											<label for="summaryDriver">Driver</label> <input type="text"
+												id="summaryDriver" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 									<div class="form-row">
@@ -87,15 +87,15 @@
 											<hr>
 										</div>
 										<div class="form-group col-3">
-											<label for="externalSourceId">PCR ID</label> <input type="text"
-												id="externalSourceId" class="form-control form-control-sm" disabled />
+											<label for="summaryExternalPcrId">PCR ID</label> <input type="text"
+												id="summaryExternalPcrId" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="emsIncidentNumber">Status</label> <input type="text"
-												id="emsIncidentNumber" class="form-control form-control-sm" disabled />
+											<label for="summaryPcrStatus">Status</label> <input type="text"
+												id="summaryPcrStatus" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-6">
-											<label for="summaryCompleteDate">Patient</label> <input type="text"
+											<label for="summaryPatientName">Patient</label> <input type="text"
 												id="summaryPatientName" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
@@ -105,20 +105,20 @@
 											<hr>
 										</div>
 										<div class="form-group col-3">
-											<label for="externalSourceId">Billing ID</label> <input type="text"
-												id="externalSourceId" class="form-control form-control-sm" disabled />
+											<label for="summaryExternalClaimsId">Billing ID</label> <input type="text"
+												id="summaryExternalClaimsId" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="grossCharge">Billed</label> <input type="text"
-												id="grossCharge" class="form-control form-control-sm" disabled />
+											<label for="summaryGrossCharge">Billed</label> <input type="text"
+												id="summaryGrossCharge" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="payment">Collected</label> <input type="text"
-												id="payment" class="form-control form-control-sm" disabled />
+											<label for="summaryPayment">Collected</label> <input type="text"
+												id="summaryPayment" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="balance">Balance</label> <input type="text"
-												id="balance" class="form-control form-control-sm" disabled />
+											<label for="summaryBalance">Balance</label> <input type="text"
+												id="summaryBalance" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 									<div class="form-row">
@@ -127,16 +127,16 @@
 											<hr>
 										</div>
 										<div class="form-group col-6">
-											<label for="summaryPcrId">Provider</label> <input type="text"
-												id="summaryPcrId" class="form-control form-control-sm" disabled />
+											<label for="summaryALSProvider">Provider</label> <input type="text"
+												id="summaryALSProvider" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="summaryPcrStatus">Fee</label> <input type="text"
-												id="summaryPcrStatus" class="form-control form-control-sm" disabled />
+											<label for="summaryInterceptFee">Fee</label> <input type="text"
+												id="summaryInterceptFee" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="summaryCompleteDate">Balance</label> <input type="text"
-												id="summaryCompleteDate" class="form-control form-control-sm" disabled />
+											<label for="summaryInterceptBalance">Balance</label> <input type="text"
+												id="summaryInterceptBalance" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 								</div>
@@ -148,44 +148,44 @@
 									<br />
 									<div class="form-row">
 										<div class="form-group col-3">
-											<label for="activityDate">Dispatch</label> <input type="text"
-												id="activityDate" class="form-control form-control-sm" disabled />
+											<label for="incidentActivityDate">Dispatch</label> <input type="text"
+												id="incidentActivityDate" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="emsIncidentNumber">EMS Inc. #</label> <input type="text"
-												id="emsIncidentNumber" class="form-control form-control-sm" disabled />
+											<label for="incidentEmsIncidentNumber">EMS Inc. #</label> <input type="text"
+												id="incidentEmsIncidentNumber" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="fireIncidentNumber">Fire Inc. #</label> <input type="text"
-												id="fireIncidentNumber" class="form-control form-control-sm" disabled />
+											<label for="incidentFireIncidentNumber">Fire Inc. #</label> <input type="text"
+												id="incidentFireIncidentNumber" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="activityType">Incident Type</label> <input type="text"
-												id="activityType" class="form-control form-control-sm" disabled />
+											<label for="incidentActivityType">Incident Type</label> <input type="text"
+												id="incidentActivityType" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 									<div class="form-row">
 										<div class="form-group col-6">
-											<label for="incidentLocation">Location</label> <input type="text"
-												id="incidentLocation" class="form-control form-control-sm" disabled />
+											<label for="incidentIncidentLocation">Location</label> <input type="text"
+												id="incidentIncidentLocation" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="city">City</label> <input type="text"
-												id="city" class="form-control form-control-sm" disabled />
+											<label for="incidentCity">City</label> <input type="text"
+												id="incidentCity" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3 pl-3">
-											<label for="pcrBillable">Billable</label>
+											<label for="incidentPcrBillable">Billable</label>
 											<div>
 												<div class="form-check form-check-inline">
 													<input class="form-check-input" type="radio"
-														name="pcrBillable" id="pcrBillable1" value="1" /> <label
-														class="form-check-label" for="pcrBillable1">Yes
+														name="incidentPcrBillable" id="incidentPcrBillable1" value="1" /> <label
+														class="form-check-label" for="incidentPcrBillable1">Yes
 													</label>
 												</div>
 												<div class="form-check form-check-inline">
 													<input class="form-check-input" type="radio"
-														name="pcrBillable" id="pcrBillable0" value="0" /> <label
-														class="form-check-label" for="pcrBillable0">No
+														name="incidentPcrBillable" id="incidentPcrBillable0" value="0" /> <label
+														class="form-check-label" for="incidentPcrBillable0">No
 													</label>
 												</div>
 											</div>
@@ -193,30 +193,30 @@
 									</div>
 									<div class="form-row">
 										<div class="form-group col-3">
-											<label for="als">ALS</label> <input type="text"
-												id="als" class="form-control form-control-sm" disabled />
+											<label for="incidentAls">ALS</label> <input type="text"
+												id="incidentAls" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="destination">Destination</label> <input type="text"
-												id="destination" class="form-control form-control-sm" disabled />
+											<label for="incidentDestination">Destination</label> <input type="text"
+												id="incidentDestination" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="outcome">Outcome</label> <input type="text"
-												id="outcome" class="form-control form-control-sm" disabled />
+											<label for="incidentOutcome">Outcome</label> <input type="text"
+												id="incidentOutcome" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3 pl-3">
-											<label for="pcrBillable">PCR Required</label>
+											<label for="incidentPcrBillable">PCR Required</label>
 											<div>
 												<div class="form-check form-check-inline">
 													<input class="form-check-input" type="radio"
-														name="pcrBRequired" id="pcrRequired1" value="1" disabled /> <label
-														class="form-check-label" for="pcrRequired1">Yes
+														name="incidentPcrBRequired" id="incidentPcrRequired1" value="1" disabled /> <label
+														class="form-check-label" for="incidentPcrRequired1">Yes
 													</label>
 												</div>
 												<div class="form-check form-check-inline">
 													<input class="form-check-input" type="radio"
-														name="pcrBRequired" id="pcrBillable0" value="0" disabled /> <label
-														class="form-check-label" for="pcrRequired0">No
+														name="incidentPcrBRequired" id="incidentPcrBillable0" value="0" disabled /> <label
+														class="form-check-label" for="incidentPcrRequired0">No
 													</label>
 												</div>
 											</div>
@@ -224,30 +224,30 @@
 									</div>
 									<div class="form-row">
 										<div class="form-group col-3">
-											<label for="externalSourceSystem">Source System</label> <input type="text"
-												id="externalSourceSystem" class="form-control form-control-sm" disabled />
+											<label for="incidentExternalActivitySourceSystem">Source System</label> <input type="text"
+												id="incidentExternalActivitySourceSystem" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="externalSystemId">Source System ID</label> <input type="text"
-												id="externalSystemId" class="form-control form-control-sm" disabled />
+											<label for="incidentExternalActivityId">Source System ID</label> <input type="text"
+												id="incidentExternalActivityId" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="created">Created</label> <input type="text"
-												id="created" class="form-control form-control-sm" disabled />
+											<label for="incidentCreated">Created</label> <input type="text"
+												id="incidentCreated" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="updated">Updated</label> <input type="text"
-												id="updated" class="form-control form-control-sm" disabled />
+											<label for="incidentUpdated">Updated</label> <input type="text"
+												id="incidentUpdated" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 									<div class="form-row">
 										<div class="form-group col-6">
-											<label for="officer">EMT</label> <input type="text"
-												id="officer" class="form-control form-control-sm" disabled />
+											<label for="incidentOfficer">EMT</label> <input type="text"
+												id="incidentOfficer" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-6">
-											<label for="driver">Driver</label> <input type="text"
-												id="driver" class="form-control form-control-sm" disabled />
+											<label for="incidentDriver">Driver</label> <input type="text"
+												id="incidentDriver" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 								</div>
@@ -259,77 +259,52 @@
 									<br />
 									<div class="form-row">
 										<div class="form-group col-3">
-											<label for="externalSourceId">PCR ID</label> <input type="text"
-												id="externalSourceId" class="form-control form-control-sm" disabled />
+											<label for="pcrExternalPcrId">PCR ID</label> <input type="text"
+												id="pcrExternalPcrId" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="externalSourceSystem">Source System</label> <input type="text"
-												id="externalSourceSystem" class="form-control form-control-sm" disabled />
+											<label for="pcrExternalPcrSourceSystem">Source System</label> <input type="text"
+												id="pcrExternalPcrSourceSystem" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="completeDate">Completed Date</label> <input type="text"
-												id="completeDate" class="form-control form-control-sm" disabled />
+											<label for="pcrCompleteDate">Completed Date</label> <input type="text"
+												id="pcrCompleteDate" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="outcome">PCR Outcome</label> <input type="text"
-												id="outcome" class="form-control form-control-sm" disabled />
-										</div>
-									</div>
-									<div class="form-row">
-										<div class="form-group col-3">
-											<label for="emsIncidentNumber">PCR Inc. #</label> <input type="text"
-												id="emsIncidentNumber" class="form-control form-control-sm" disabled />
-										</div>
-										<div class="form-group col-3">
-											<label for="incidentDate">PCR Dispatch</label> <input type="text"
-												id="incidentDate" class="form-control form-control-sm" disabled />
-										</div>
-										<div class="form-group col-3">
-											<label for="pcrStatus">Status</label> <input type="text"
-												id="pcrStatus" class="form-control form-control-sm" disabled />
-										</div>
-										<div class="form-group col-3">
-											<label for="mileage">Mileage</label> <input type="text"
-												id="mileage" class="form-control form-control-sm" disabled />
+											<label for="pcrOutcome">PCR Outcome</label> <input type="text"
+												id="pcrOutcome" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 									<div class="form-row">
 										<div class="form-group col-3">
-											<label for="firstName">First Name</label> <input type="text"
-												id="firstName" class="form-control form-control-sm" disabled />
+											<label for="pcrEmsIncidentNumber">PCR Inc. #</label> <input type="text"
+												id="pcrEmsIncidentNumber" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="lastName">Last Name</label> <input type="text"
-												id="lastName" class="form-control form-control-sm" disabled />
+											<label for="pcrIncidentDate">PCR Dispatch</label> <input type="text"
+												id="pcrIncidentDate" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="dateOfBirth">DOB</label> <input type="text"
-												id="dateOfBirth" class="form-control form-control-sm" disabled />
+											<label for="pcrPcrStatus">Status</label> <input type="text"
+												id="pcrPcrStatus" class="form-control form-control-sm" disabled />
+										</div>
+										<div class="form-group col-3">
+											<label for="pcrMileage">Mileage</label> <input type="text"
+												id="pcrMileage" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
-								</div>
-							</div>
-						</div>
-						<div class="tab-pane fade" id="detailPcrTab" role="tabpanel" aria-labelledby="detailPcr-tab">
-							<br />
-							<div class="row">
-								<div class="col-md-12">
 									<div class="form-row">
 										<div class="form-group col-3">
-											<label for="billingPcrId">PCR ID</label> <input type="text"
-												id="activityDate" class="form-control form-control-sm" disabled />
+											<label for="pcrFirstName">First Name</label> <input type="text"
+												id="pcrFirstName" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="emsIncidentNumber">EMS Inc. #</label> <input type="text"
-												id="created" class="form-control form-control-sm" disabled />
+											<label for="pcrLastName">Last Name</label> <input type="text"
+												id="pcrLastName" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="fireIncidentNumber">Fire Inc. #</label> <input type="text"
-												id="fireIncidentNumber" class="form-control form-control-sm" disabled />
-										</div>
-										<div class="form-group col-3">
-											<label for="outcome">Outcome</label> <input type="text"
-												id="outcome" class="form-control form-control-sm" disabled />
+											<label for="pcrDateOfBirth">DOB</label> <input type="text"
+												id="pcrDateOfBirth" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 								</div>
@@ -342,80 +317,80 @@
 									<br />							
 									<div class="form-row">
 										<div class="form-group col-3">
-											<label for="externalPcrId">PCRID</label> <input type="text"
-												id="externalPcrId" class="form-control form-control-sm" disabled />
+											<label for="claimsExternalPcrId">PCRID</label> <input type="text"
+												id="claimsExternalPcrId" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="externalSourceSystem">System</label> <input type="text"
-												id="externalSourceSystem" class="form-control form-control-sm" disabled />
+											<label for="claimsExternalClaimsSourceSystem">System</label> <input type="text"
+												id="claimsExternalClaimsSourceSystem" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="externalSourceId">Billing ID</label> <input type="text"
-												id="externalSourceId" class="form-control form-control-sm" disabled />
+											<label for="claimsExternalClaimsId">Billing ID</label> <input type="text"
+												id="claimsExternalClaimsId" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="netRevenue">Net Revenue</label> <input type="text"
-												id="netRevenue" class="form-control form-control-sm" disabled />
-										</div>
-									</div>
-									<div class="form-row">
-										<div class="form-group col-3">
-											<label for="insurance">Insurance</label> <input type="text"
-												id="insurance" class="form-control form-control-sm" disabled />
-										</div>
-										<div class="form-group col-3">
-											<label for="payor">Payor</label> <input type="text"
-												id="payor" class="form-control form-control-sm" disabled />
-										</div>
-										<div class="form-group col-3">
-											<label for="claimStatus">Status</label> <input type="text"
-												id="claimStatus" class="form-control form-control-sm" disabled />
-										</div>
-										<div class="form-group col-3">
-											<label for="billingLevel">Billing Level</label> <input type="text"
-												id="billingLevel" class="form-control form-control-sm" disabled />
+											<label for="claimsNetRevenue">Net Revenue</label> <input type="text"
+												id="claimsNetRevenue" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 									<div class="form-row">
 										<div class="form-group col-3">
-											<label for="grossCharge">Gross Charge</label> <input type="text"
-												id="grossCharge" class="form-control form-control-sm" disabled />
+											<label for="claimsI">Insurance</label> <input type="text"
+												id="claimsInsurance" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="contractualAllowance">Contractual Allowance</label> <input type="text"
-												id="contractualAllowance" class="form-control form-control-sm" disabled />
+											<label for="claimsPayor">Payor</label> <input type="text"
+												id="claimsPayor" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="netCharge">Net Charge</label> <input type="text"
-												id="netCharge" class="form-control form-control-sm" disabled />
+											<label for="claimsClaimsStatus">Status</label> <input type="text"
+												id="claimsClaimsStatus" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
-											<label for="revenueAdjustment">Revenue Adjustment</label> <input type="text"
-												id="revenueAdjustment" class="form-control form-control-sm" disabled />
-										</div>
-									</div>
-									<div class="form-row">
-										<div class="form-group col-3">
-											<label for="payment">Payment</label> <input type="text"
-												id="payment" class="form-control form-control-sm" disabled />
-										</div>
-										<div class="form-group col-3">
-											<label for="writeOff">Write Off</label> <input type="text"
-												id="writeOff" class="form-control form-control-sm" disabled />
-										</div>
-										<div class="form-group col-3">
-											<label for="refund">Refund</label> <input type="text"
-												id="refund" class="form-control form-control-sm" disabled />
-										</div>
-										<div class="form-group col-3">
-											<label for="balance">Balance</label> <input type="text"
-												id="balance" class="form-control form-control-sm" disabled />
+											<label for="claimsBillingLevel">Billing Level</label> <input type="text"
+												id="claimsBillingLevel" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 									<div class="form-row">
 										<div class="form-group col-3">
-											<label for="billingFee">Billing Fee</label> <input type="text"
-												id="billingFee" class="form-control form-control-sm" disabled />
+											<label for="claimsGrossCharge">Gross Charge</label> <input type="text"
+												id="claimsGrossCharge" class="form-control form-control-sm" disabled />
+										</div>
+										<div class="form-group col-3">
+											<label for="claimsContractualAllowance">Contractual Allowance</label> <input type="text"
+												id="claimsContractualAllowance" class="form-control form-control-sm" disabled />
+										</div>
+										<div class="form-group col-3">
+											<label for="claimsNetCharge">Net Charge</label> <input type="text"
+												id="claimsNetCharge" class="form-control form-control-sm" disabled />
+										</div>
+										<div class="form-group col-3">
+											<label for="claimsRevenueAdjustment">Revenue Adjustment</label> <input type="text"
+												id="claimsRevenueAdjustment" class="form-control form-control-sm" disabled />
+										</div>
+									</div>
+									<div class="form-row">
+										<div class="form-group col-3">
+											<label for="claimsPayment">Payment</label> <input type="text"
+												id="claimsPayment" class="form-control form-control-sm" disabled />
+										</div>
+										<div class="form-group col-3">
+											<label for="claimsWriteOff">Write Off</label> <input type="text"
+												id="claimsWriteOff" class="form-control form-control-sm" disabled />
+										</div>
+										<div class="form-group col-3">
+											<label for="claimsRefund">Refund</label> <input type="text"
+												id="claimsRefund" class="form-control form-control-sm" disabled />
+										</div>
+										<div class="form-group col-3">
+											<label for="claimsBalance">Balance</label> <input type="text"
+												id="claimsBalance" class="form-control form-control-sm" disabled />
+										</div>
+									</div>
+									<div class="form-row">
+										<div class="form-group col-3">
+											<label for="claimsBillingFee">Billing Fee</label> <input type="text"
+												id="claimsBillingFee" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 									<br />
