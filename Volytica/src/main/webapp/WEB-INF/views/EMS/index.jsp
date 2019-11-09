@@ -681,7 +681,7 @@
 				{ "data": "externalSourceId", "orderable": true},
 	            { "data": "externalSourceSystem", "sourceSystem": true},
 	            { "data": "incidentDate", "orderable": true},
-	            { "data": "lastName", "orderable": true},
+	            { "data": "patientName", "orderable": true},
 	            { "data": "outcome", "orderable": true},
 	            { "data": "pcrStatus", "orderable": true}
 	          ]

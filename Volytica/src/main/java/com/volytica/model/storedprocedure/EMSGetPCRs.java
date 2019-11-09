@@ -37,8 +37,11 @@ public class EMSGetPCRs {
 	@Column(name = "FirstName")
 	private String firstName;
 	
-	@Column(name = "lastName")
+	@Column(name = "LastName")
 	private String lastName;
+	
+	@Column(name = "PatientName")
+	private String patientName;
 	
 	@Column(name = "DateOfBirth")
 	private Date dateOfBirth;
@@ -137,6 +140,14 @@ public class EMSGetPCRs {
 
 	public void setLastName(String lastName) {
 		this.lastName = lastName;
+	}
+
+	public String getPatientName() {
+		return patientName;
+	}
+
+	public void setPatientName(String patientName) {
+		this.patientName = patientName;
 	}
 
 	public Date getDateOfBirth() {
