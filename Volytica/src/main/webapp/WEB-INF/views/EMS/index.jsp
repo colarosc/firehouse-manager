@@ -308,31 +308,31 @@
 													<input type="text" id="searchInterceptPcrId" name="searchInterceptPcrId" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
-													<label for="searchClaimsIncidentNumber">Inc. #</label>
-													<input type="text" id="searchClaimsIncidentNumber" name="searchClaimsIncidentNumber" class="form-control form-control-sm" />
+													<label for="searchInterceptEmsIncidentNumber">Inc. #</label>
+													<input type="text" id="searchInterceptEmsIncidentNumber" name="searchClaimsIncidentNumber" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
-													<label for="searchBillingId">Billing ID</label>
-													<input type="text" id="searchBillingId" name="searchBillingId" class="form-control form-control-sm" />
+													<label for="searchInterceptId">Billing ID</label>
+													<input type="text" id="searchInterceptId" name="searchBillingId" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
-													<label for="searchClaimsStartDate">Start Date</label>
-													<input type="text" id="searchClaimsStartDate" name="searchClaimsStartDate" class="form-control form-control-sm" />
+													<label for="searchInterceptStartDate">Start Date</label>
+													<input type="text" id="searchInterceptStartDate" name="searchClaimsStartDate" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
-													<label for="searchClaimsEndDate">End Date</label>
-													<input type="text" id="searchClaimsEndDate" name="searchClaimsEndDate" class="form-control form-control-sm" />
+													<label for="searchInterceptEndDate">End Date</label>
+													<input type="text" id="searchInterceptEndDate" name="searchClaimsEndDate" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-2">
-													<label for="searchClaimsFirstName">First Name</label>
-													<input type="text" id="searchClaimsFirstName" name="searchClaimsFirstName" class="form-control form-control-sm" />
+													<label for="searchInterceptFirstName">First Name</label>
+													<input type="text" id="searchInterceptFirstName" name="searchClaimsFirstName" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-2">
-													<label for="searchClaimsLastName">Last Name</label>
-													<input type="text" id="searchClaimsLastName" name="searchClaimsLastName" class="form-control form-control-sm" />
+													<label for="searchInterceptLastName">Last Name</label>
+													<input type="text" id="searchInterceptLastName" name="searchClaimsLastName" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
-													<label for="clearPcrSearch" style="color: #FFFFFF;">. </label>
+													<label for="clearInterceptSearch" style="color: #FFFFFF;">. </label>
 													<button type="button" id="clearInterceptSearch" name="clearInterceptSearch" class="btn btn-sm btn-secondary btn-block">
 														Clear
 													</button>
@@ -357,7 +357,6 @@
 												<th>Dispatch</th>
 												<th>Patient</th>
 												<th>Charge</th>
-												<th>Balance</th>
 												<th>Status</th>
 											</tr>
 										</thead>
@@ -387,6 +386,12 @@
 			searchPcr();
 		});
 		
+		$("#pcrSearchForm").keyup(function(){
+			if(event.keyCode === 13){
+				$("#searchPcr").click();
+			}
+		});
+		
 		// Search Claims
 		$("#searchClaims").click(function(){
 			searchClaims();
@@ -395,6 +400,17 @@
 		$("#claimsSearchForm").keyup(function(){
 			if(event.keyCode === 13){
 				$("#searchClaims").click();
+			}
+		});
+		
+		// Search Intercepts
+		$("#searchIntercepts").click(function(){
+			searchIntercept();
+		});
+		
+		$("#interceptSearchForm").keyup(function(){
+			if(event.keyCode === 13){
+				$("#searchIntercepts").click();
 			}
 		});
 		
@@ -408,6 +424,11 @@
 			$("#claimsSearchForm")[0].reset();
 		});
 		
+		// Clear Claims search form
+		$("#clearInterceptSearch").click(function(){
+			$("#interceptSearchForm")[0].reset();
+		});
+		
 		// Clear form modal on close
 		$("#pcrBillingModal").on("hidden.bs.modal", function(){
 				$(this).find("form")[0].reset();
@@ -415,13 +436,13 @@
 		);
 		
 		// Date picker for search fields
-		$("#searchPcrStartDate, #searchPcrEndDate, #searchClaimsStartDate, #searchClaimsEndDate").datepicker({
+		$("#searchPcrStartDate, #searchPcrEndDate, #searchClaimsStartDate, #searchClaimsEndDate, #searchInterceptStartDate, #searchInterceptEndDate").datepicker({
 			format: 'mm/dd/yyyy',
 			autoclose: true
 		});
 		
 		// Load detail modal
-		$('#missingBilling tbody, #incompleteBilling tbody, #billedBilling tbody, #pcrList tbody, #claimsList tbody').on( 'click', 'tr', function () {
+		$('#missingBilling tbody, #incompleteBilling tbody, #billedBilling tbody, #pcrList tbody, #claimsList tbody, #interceptList tbody').on( 'click', 'tr', function () {
 			
 			var activityId = $(this).attr("activityid");
 			var emsClaimsId = $(this).attr("emsclaimsid");;
@@ -676,7 +697,7 @@
 		});
 		
 		// Set search pcrId = -1 to initialize empty result table
-		$("#searchPcrIncidentNumber, #searchClaimsPcrId").val("-1");
+		$("#searchPcrIncidentNumber, #searchClaimsPcrId, #searchInterceptPcrId").val("-1");
 		
 		// Initialize PCR list table
 		$("#pcrList").DataTable({
@@ -754,6 +775,43 @@
 	          ]
 		});
 		
+		// Initialize claims list table
+		$("#interceptList").DataTable({
+			"ajax": {
+				"url": 'EMS/GetIntercepts',
+				"type": 'POST',
+				"processing": true,
+				"async": true,
+				"data": function(d){
+						d.externalInterceptId = $("#searchClaimsPcrId").val();
+						/*d.emsIncidentNumber = $("#searchClaimsIncidentNumber").val();
+						d.externalSourceId = $("#searchClaimsBillingCompanyId").val();
+						d.startDate = $("#searchClaimsStartDate").val();
+						d.endDate = $("#searchClaimsEndDate").val();
+						d.firstName = $("#searchClaimsFirstName").val();
+						d.lastName = $("#searchClaimsLastName").val();*/
+				},
+				"dataSrc": ''
+			},
+			"order": [[0,"asc"]],
+	 		"responsive": true,
+	 		"createdRow": function (row, data, index) {
+	 			$(row).attr('pcrId',data.pcrId);
+	        	//$(row).attr('activityId',data.activityId);
+	        	//$(row).attr('emsClaimsId',data.emsClaimsId);
+	        	$(row).attr('interceptId',data.interceptId);
+				$(row).css('cursor','pointer');
+	       	},
+			"columns": [
+				{ "data": null, "orderable": true},
+				{ "data": null, "orderable": true},
+	            { "data": "externalSourceID", "orderable": true},
+	            { "data": "interceptDate", "orderable": true},
+	            { "data": "patientName", "orderable": true},
+	            { "data": "charge", "orderable": true}
+	          ]
+		});
+		
 		// Clear pcrId after search table initialization
 		$("#searchPcrIncidentNumber, #searchClaimsPcrId").val("");
 		
@@ -765,6 +823,11 @@
 		// Reload claims search
 		function searchClaims(){
 			$("#claimsList").DataTable().ajax.reload();
+		}
+		
+		// Reload intercept search
+		function searchIntercept(){
+			$("#interceptList").DataTable().ajax.reload();
 		}
 		
 	});

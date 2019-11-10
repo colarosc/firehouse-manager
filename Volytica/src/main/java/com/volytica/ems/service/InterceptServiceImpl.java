@@ -17,9 +17,9 @@ public class InterceptServiceImpl implements InterceptService {
 	
 	@Override
 	@Transactional
-	public List<EMSGetIntercepts> getIntercepts(Integer interceptId) {
+	public List<EMSGetIntercepts> getIntercepts(Integer interceptId, String pcrId, String emsIncidentNumber, String externalSourceId, String startDate, String endDate, String firstName, String lastName) {
 		
-		return interceptDAO.getIntercepts(interceptId);
+		return interceptDAO.getIntercepts(interceptId, pcrId, emsIncidentNumber, externalSourceId, startDate, endDate, firstName, lastName);
 	}
 
 }

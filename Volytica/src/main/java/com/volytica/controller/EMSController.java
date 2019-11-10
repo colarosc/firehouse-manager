@@ -80,9 +80,9 @@ public class EMSController {
 	
 	@RequestMapping("/GetIntercepts")
 	@ResponseBody
-	public List<EMSGetIntercepts> getIntercepts(Integer interceptId) {
+	public List<EMSGetIntercepts> getIntercepts(Integer interceptId, String pcrId, String emsIncidentNumber, String externalSourceId, String startDate, String endDate, String firstName, String lastName) {
 		
-		return interceptService.getIntercepts(interceptId);
+		return interceptService.getIntercepts(interceptId, pcrId, emsIncidentNumber, externalSourceId, startDate, endDate, firstName, lastName);
 	}
 	
 	@RequestMapping("/GetActivity")

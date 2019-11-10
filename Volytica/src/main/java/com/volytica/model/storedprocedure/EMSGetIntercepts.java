@@ -16,6 +16,9 @@ public class EMSGetIntercepts {
 	@Column(name = "InterceptID")
 	private Integer interceptId;
 	
+	@Column(name = "PCRID")
+	private Integer pcrId;
+	
 	@Column(name = "ALSProvider")
 	private String alsProvider;
 
@@ -36,6 +39,9 @@ public class EMSGetIntercepts {
 
 	@Column(name = "ExternalSourceID")
 	private String externalSourceID;
+	
+	@Column(name = "EMSIncidentNumber")
+	private String emsIncidentNumber;
 
 	public Integer getInterceptId() {
 		return interceptId;
@@ -43,6 +49,14 @@ public class EMSGetIntercepts {
 
 	public void setInterceptId(Integer interceptId) {
 		this.interceptId = interceptId;
+	}
+
+	public Integer getPcrId() {
+		return pcrId;
+	}
+
+	public void setPcrId(Integer pcrId) {
+		this.pcrId = pcrId;
 	}
 
 	public String getAlsProvider() {
@@ -105,5 +119,13 @@ public class EMSGetIntercepts {
 
 	public void setExternalSourceID(String externalSourceID) {
 		this.externalSourceID = externalSourceID;
+	}
+
+	public String getEmsIncidentNumber() {
+		return emsIncidentNumber;
+	}
+
+	public void setEmsIncidentNumber(String emsIncidentNumber) {
+		this.emsIncidentNumber = emsIncidentNumber;
 	}
 }
