@@ -22,6 +22,9 @@ public class EMSGetPCRs {
 	@Column(name = "EMSClaimsID")
 	private Integer emsClaimsId;
 	
+	@Column(name = "InterceptID")
+	private Integer interceptId;
+	
 	@Column(name = "EMSIncidentNumber")
 	private String emsIncidentNumber;
 	
@@ -86,6 +89,14 @@ public class EMSGetPCRs {
 
 	public void setEmsClaimsId(Integer emsClaimsId) {
 		this.emsClaimsId = emsClaimsId;
+	}
+
+	public Integer getInterceptId() {
+		return interceptId;
+	}
+
+	public void setInterceptId(Integer interceptId) {
+		this.interceptId = interceptId;
 	}
 
 	public String getEmsIncidentNumber() {

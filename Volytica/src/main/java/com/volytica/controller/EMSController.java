@@ -14,12 +14,14 @@ import org.springframework.web.servlet.ModelAndView;
 
 import com.volytica.ems.service.ClaimsService;
 import com.volytica.ems.service.EMSService;
+import com.volytica.ems.service.InterceptService;
 import com.volytica.ems.service.PCRService;
 import com.volytica.model.storedprocedure.EMSGetActivity;
 import com.volytica.model.storedprocedure.EMSGetClaims;
 import com.volytica.model.storedprocedure.EMSGetPCRStatusList;
 import com.volytica.model.storedprocedure.EMSGetPCRs;
 import com.volytica.model.storedprocedure.EMSGetDashboardTotals;
+import com.volytica.model.storedprocedure.EMSGetIntercepts;
 
 @Controller
 @RequestMapping("/EMS")
@@ -33,6 +35,9 @@ public class EMSController {
 	
 	@Autowired
 	EMSService emsService;
+	
+	@Autowired
+	InterceptService interceptService;
 	
 	@GetMapping("")
 	public ModelAndView getMain(ModelAndView theModel) {
@@ -75,9 +80,9 @@ public class EMSController {
 	
 	@RequestMapping("/GetIntercepts")
 	@ResponseBody
-	public List<EMSGetClaims> getClaims() {
+	public List<EMSGetIntercepts> getIntercepts(Integer interceptId) {
 		
-		return null;
+		return interceptService.getIntercepts(interceptId);
 	}
 	
 	@RequestMapping("/GetActivity")

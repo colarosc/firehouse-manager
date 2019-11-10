@@ -392,9 +392,9 @@
 			searchClaims();
 		});
 		
-		$("#pcrSearchForm").keyup(function(){
+		$("#claimsSearchForm").keyup(function(){
 			if(event.keyCode === 13){
-				$("#searchPcr").click();
+				$("#searchClaims").click();
 			}
 		});
 		
@@ -426,6 +426,7 @@
 			var activityId = $(this).attr("activityid");
 			var emsClaimsId = $(this).attr("emsclaimsid");;
 			var pcrId = $(this).attr("pcrid");
+			var interceptId = $(this).attr("interceptid");
 
 			if(activityId == null) { activityId = -1}
 			if(emsClaimsId == null) { emsClaimsId = -1}
@@ -540,6 +541,28 @@
 	            }
 	        });
 			
+			$.ajax({
+	            url:'EMS/GetIntercepts',
+	            data: { "interceptId": interceptId },
+	            method: 'GET',
+	            dataType: "json",
+	            async: true,
+	            success: function (response) {
+	            	// Summary tab
+	            	$('input[id="summaryAlsProvider"]').val(response[0].alsProvider);
+	            	$('input[id="summaryInterceptFee"]').val(response[0].charge);
+	            	$('input[id="summaryInterceptBalance"]').val(response[0].balance);
+	            	
+	            	// Intercept tab
+	            	$('input[id="interceptExternalInterceptId"]').val(response[0].externalSourceID);
+	            	$('input[id="interceptExternalInterceptSystem"]').val(response[0].externalSourceSystem);
+	            	$('input[id="interceptAlsProvider"]').val(response[0].alsProvider);
+	            },
+	            error:function(data,status,er) {
+	                showErrorModal("Unable to Load Intercept Data", "ERROR: Unable to load requested intercept details.");
+	            }
+	        });
+			
 			// Display modal
 			$("#pcrBillingModal").modal("show");
 		});
@@ -556,6 +579,7 @@
 				$(row).attr('activityId',data.activityId);
 	        	$(row).attr('pcrId',data.pcrid);
 	        	$(row).attr('emsClaimsId',data.emsClaimsId);
+	        	$(row).attr('interceptId',data.interceptId);
 				$(row).css('cursor','pointer');
 	       	},
 			columns : [ {
@@ -588,6 +612,7 @@
 				$(row).attr('activityId',data.activityId);
 				$(row).attr('pcrId',data.pcrid);
 	        	$(row).attr('emsClaimsId',data.emsClaimsId);
+	        	$(row).attr('interceptId',data.interceptId);
 				$(row).css('cursor','pointer');
 	       	},
 			columns : [ {
@@ -626,6 +651,7 @@
 	        	$(row).attr('activityId',data.activityId);
 	        	$(row).attr('pcrId',data.pcrid);
 	        	$(row).attr('emsClaimsId',data.emsClaimsId);
+	        	$(row).attr('interceptId',data.interceptId);
 				$(row).css('cursor','pointer');
 	       	},
 			columns : [ {
@@ -657,6 +683,7 @@
 			"ajax": {
 				"url": 'EMS/GetPCRs',
 				"type": 'POST',
+				"processing": true,
 				"async": true,
 				"data": function(d){
 					d.externalSourceId = $("#searchPcrExternalPcrId").val();
@@ -674,6 +701,7 @@
 	        	$(row).attr('pcrId',data.pcrId);
 	        	$(row).attr('activityId',data.activityId);
 	        	$(row).attr('emsClaimsId',data.emsClaimsId);
+	        	$(row).attr('interceptId',data.interceptId);
 				$(row).css('cursor','pointer');
 	       	},
 			"columns": [
@@ -692,6 +720,7 @@
 			"ajax": {
 				"url": 'EMS/GetClaims',
 				"type": 'POST',
+				"processing": true,
 				"async": true,
 				"data": function(d){
 						d.externalPcrId = $("#searchClaimsPcrId").val();
@@ -710,6 +739,7 @@
 	 			$(row).attr('pcrId',data.pcrId);
 	        	$(row).attr('activityId',data.activityId);
 	        	$(row).attr('emsClaimsId',data.emsClaimsId);
+	        	$(row).attr('interceptId',data.interceptId);
 				$(row).css('cursor','pointer');
 	       	},
 			"columns": [

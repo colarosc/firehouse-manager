@@ -16,6 +16,9 @@ public class EMSGetPCRStatusList {
 	@Column(name = "ActivityID")
 	public Integer activityId;
 	
+	@Column(name = "InterceptID")
+	public Integer interceptId;
+	
 	@Column(name = "EMSIncidentNumber")
 	public String emsIncidentNumber;
 	
@@ -55,6 +58,14 @@ public class EMSGetPCRStatusList {
 
 	public void setActivityId(Integer activityId) {
 		this.activityId = activityId;
+	}
+
+	public Integer getInterceptId() {
+		return interceptId;
+	}
+
+	public void setInterceptId(Integer interceptId) {
+		this.interceptId = interceptId;
 	}
 
 	public String getEmsIncidentNumber() {

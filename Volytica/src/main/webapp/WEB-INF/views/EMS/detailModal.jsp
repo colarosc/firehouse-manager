@@ -127,8 +127,8 @@
 											<hr>
 										</div>
 										<div class="form-group col-6">
-											<label for="summaryALSProvider">Provider</label> <input type="text"
-												id="summaryALSProvider" class="form-control form-control-sm" disabled />
+											<label for="summaryAlsProvider">Provider</label> <input type="text"
+												id="summaryAlsProvider" class="form-control form-control-sm" disabled />
 										</div>
 										<div class="form-group col-3">
 											<label for="summaryInterceptFee">Fee</label> <input type="text"
@@ -311,7 +311,6 @@
 							</div>
 						</div>
 						<div class="tab-pane fade" id="detailClaimsTab" role="tabpanel" aria-labelledby="detailClaims-tab">
-							<br />
 							<div class="row">
 								<div class="col-md-12">
 									<br />							
@@ -411,10 +410,23 @@
 							</div>
 						</div>
 						<div class="tab-pane fade" id="detailInterceptTab" role="tabpanel" aria-labelledby="detailIntercept-tab">
-							<br />
 							<div class="row">
 								<div class="col-md-12">
-									
+									<br />							
+									<div class="form-row">
+										<div class="form-group col-3">
+											<label for="interceptExternalInterceptId">Intercept ID</label> <input type="text"
+												id="interceptExternalInterceptId" class="form-control form-control-sm" disabled />
+										</div>
+										<div class="form-group col-3">
+											<label for="interceptExternalInterceptSystem">System</label> <input type="text"
+												id="interceptExternalInterceptSystem" class="form-control form-control-sm" disabled />
+										</div>
+										<div class="form-group col-6">
+											<label for="interceptAlsProvider">Provider</label> <input type="text"
+												id="interceptAlsProvider" class="form-control form-control-sm" disabled />
+										</div>
+									</div>
 								</div>
 							</div>
 						</div>

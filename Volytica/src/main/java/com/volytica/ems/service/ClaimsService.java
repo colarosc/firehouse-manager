@@ -8,6 +8,5 @@ import com.volytica.model.storedprocedure.EMSGetClaims;
 
 @Service
 public interface ClaimsService {
-	
 	public List<EMSGetClaims> getClaims(Integer emsClaimsId, String externalPcrId, String emsIncidentNumber, String externalSourceId, String startDate, String endDate, String firstName, String lastName);
 }

@@ -24,6 +24,9 @@ public class EMSGetClaims {
 	@Column(name = "ActivityID")
 	private Integer activityId;
 	
+	@Column(name = "InterceptID")
+	private Integer interceptId;
+	
 	@Column(name = "ExternalPCRID")
 	private String externalPcrId;
 	
@@ -103,6 +106,14 @@ public class EMSGetClaims {
 
 	public void setActivityId(Integer activityId) {
 		this.activityId = activityId;
+	}
+	
+	public Integer getInterceptId() {
+		return interceptId;
+	}
+
+	public void setInterceptId(Integer interceptId) {
+		this.interceptId = interceptId;
 	}
 
 	public String getExternalPcrId() {
