@@ -1,6 +1,8 @@
 package com.volytica.model.storedprocedure;
 
 import java.text.NumberFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Locale;
 
 import javax.persistence.Column;
@@ -19,11 +21,17 @@ public class EMSGetIntercepts {
 	@Column(name = "PCRID")
 	private Integer pcrId;
 	
+	@Column(name = "EMSClaimsID")
+	private Integer emsClaimsId;
+	
+	@Column(name = "ActivityID")
+	private Integer activityId;
+	
 	@Column(name = "ALSProvider")
 	private String alsProvider;
 
 	@Column(name = "InterceptDate")
-	private String interceptDate;
+	private Date interceptDate;
 
 	@Column(name = "PatientName")
 	private String patientName;
@@ -42,6 +50,9 @@ public class EMSGetIntercepts {
 	
 	@Column(name = "EMSIncidentNumber")
 	private String emsIncidentNumber;
+	
+	@Column(name = "ExternalPCRID")
+	private String externalPcrId;
 
 	public Integer getInterceptId() {
 		return interceptId;
@@ -59,6 +70,22 @@ public class EMSGetIntercepts {
 		this.pcrId = pcrId;
 	}
 
+	public Integer getEmsClaimsId() {
+		return emsClaimsId;
+	}
+
+	public void setEmsClaimsId(Integer emsClaimsId) {
+		this.emsClaimsId = emsClaimsId;
+	}
+
+	public Integer getActivityId() {
+		return activityId;
+	}
+
+	public void setActivityId(Integer activityId) {
+		this.activityId = activityId;
+	}
+
 	public String getAlsProvider() {
 		return alsProvider;
 	}
@@ -68,10 +95,13 @@ public class EMSGetIntercepts {
 	}
 
 	public String getInterceptDate() {
-		return interceptDate;
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		String date = simpleDateFormat.format(interceptDate);
+		
+		return date;
 	}
 
-	public void setInterceptDate(String interceptDate) {
+	public void setInterceptDate(Date interceptDate) {
 		this.interceptDate = interceptDate;
 	}
 
@@ -127,5 +157,13 @@ public class EMSGetIntercepts {
 
 	public void setEmsIncidentNumber(String emsIncidentNumber) {
 		this.emsIncidentNumber = emsIncidentNumber;
+	}
+
+	public String getExternalPcrId() {
+		return externalPcrId;
+	}
+
+	public void setExternalPcrId(String externalPcrId) {
+		this.externalPcrId = externalPcrId;
 	}
 }

@@ -305,35 +305,35 @@
 											<div class="form-row">
 												<div class="form-group col-md-1">
 													<label for="searchInterceptPcrId">PCR ID</label>
-													<input type="text" id="searchInterceptPcrId" name="searchInterceptPcrId" class="form-control form-control-sm" />
+													<input type="text" id="searchInterceptPcrId" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
 													<label for="searchInterceptEmsIncidentNumber">Inc. #</label>
-													<input type="text" id="searchInterceptEmsIncidentNumber" name="searchClaimsIncidentNumber" class="form-control form-control-sm" />
+													<input type="text" id="searchInterceptEmsIncidentNumber" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
-													<label for="searchInterceptId">Billing ID</label>
-													<input type="text" id="searchInterceptId" name="searchBillingId" class="form-control form-control-sm" />
+													<label for="searchInterceptId">Intercept ID</label>
+													<input type="text" id="searchInterceptId" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
 													<label for="searchInterceptStartDate">Start Date</label>
-													<input type="text" id="searchInterceptStartDate" name="searchClaimsStartDate" class="form-control form-control-sm" />
+													<input type="text" id="searchInterceptStartDate" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
 													<label for="searchInterceptEndDate">End Date</label>
-													<input type="text" id="searchInterceptEndDate" name="searchClaimsEndDate" class="form-control form-control-sm" />
+													<input type="text" id="searchInterceptEndDate" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-2">
 													<label for="searchInterceptFirstName">First Name</label>
-													<input type="text" id="searchInterceptFirstName" name="searchClaimsFirstName" class="form-control form-control-sm" />
+													<input type="text" id="searchInterceptFirstName" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-2">
 													<label for="searchInterceptLastName">Last Name</label>
-													<input type="text" id="searchInterceptLastName" name="searchClaimsLastName" class="form-control form-control-sm" />
+													<input type="text" id="searchInterceptLastName" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-1">
 													<label for="clearInterceptSearch" style="color: #FFFFFF;">. </label>
-													<button type="button" id="clearInterceptSearch" name="clearInterceptSearch" class="btn btn-sm btn-secondary btn-block">
+													<button type="button" id="clearInterceptSearch" class="btn btn-sm btn-secondary btn-block">
 														Clear
 													</button>
 												</div>
@@ -357,7 +357,6 @@
 												<th>Dispatch</th>
 												<th>Patient</th>
 												<th>Charge</th>
-												<th>Status</th>
 											</tr>
 										</thead>
 										<tbody>
@@ -783,13 +782,13 @@
 				"processing": true,
 				"async": true,
 				"data": function(d){
-						d.externalInterceptId = $("#searchClaimsPcrId").val();
-						/*d.emsIncidentNumber = $("#searchClaimsIncidentNumber").val();
-						d.externalSourceId = $("#searchClaimsBillingCompanyId").val();
-						d.startDate = $("#searchClaimsStartDate").val();
-						d.endDate = $("#searchClaimsEndDate").val();
-						d.firstName = $("#searchClaimsFirstName").val();
-						d.lastName = $("#searchClaimsLastName").val();*/
+						d.pcrId = $("#searchInterceptPcrId").val();
+						d.emsIncidentNumber = $("#searchInterceptEmsIncidentNumber").val();
+						d.externalSourceId = $("#searchInterceptId").val();
+						d.startDate = $("#searchInterceptStartDate").val();
+						d.endDate = $("#searchInterceptEndDate").val();
+						d.firstName = $("#searchInterceptFirstName").val();
+						d.lastName = $("#searchInterceptLastName").val();
 				},
 				"dataSrc": ''
 			},
@@ -797,14 +796,14 @@
 	 		"responsive": true,
 	 		"createdRow": function (row, data, index) {
 	 			$(row).attr('pcrId',data.pcrId);
-	        	//$(row).attr('activityId',data.activityId);
-	        	//$(row).attr('emsClaimsId',data.emsClaimsId);
+	        	$(row).attr('activityId',data.activityId);
+	        	$(row).attr('emsClaimsId',data.emsClaimsId);
 	        	$(row).attr('interceptId',data.interceptId);
 				$(row).css('cursor','pointer');
 	       	},
 			"columns": [
-				{ "data": null, "orderable": true},
-				{ "data": null, "orderable": true},
+				{ "data": "emsIncidentNumber", "orderable": true},
+				{ "data": "externalPcrId", "orderable": true},
 	            { "data": "externalSourceID", "orderable": true},
 	            { "data": "interceptDate", "orderable": true},
 	            { "data": "patientName", "orderable": true},
@@ -813,7 +812,7 @@
 		});
 		
 		// Clear pcrId after search table initialization
-		$("#searchPcrIncidentNumber, #searchClaimsPcrId").val("");
+		$("#searchPcrIncidentNumber, #searchClaimsPcrId, #searchInterceptPcrId").val("");
 		
 		// Reload pcr search
 		function searchPcr(){
