@@ -91,4 +91,12 @@ public class EMSController {
 		
 		return emsService.getActivity(activityId);
 	}
+	
+	@RequestMapping("/Intercepts")
+	public ModelAndView interceptHome(ModelAndView theModel) {
+		
+		theModel.setViewName("EMS/intercept"); 
+		
+		return theModel;
+	}
 }
