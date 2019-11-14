@@ -6,9 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.volytica.entities.Donor;
-import com.volytica.entities.DonorComment;
 import com.volytica.fundraising.dao.DonorDAO;
+import com.volytica.model.storedprocedure.Donor;
+import com.volytica.model.storedprocedure.DonorComment;
 
 @Service
 public class DonorServiceImpl implements DonorService {
@@ -50,6 +50,20 @@ public class DonorServiceImpl implements DonorService {
 	public List<DonorComment> getDonorComments(int donorId) {
 		
 		return donorDAO.getDonorComments(donorId);
+	}
+
+	@Override
+	@Transactional
+	public void saveDonorComment(int donorId, String donorComment) {
+		
+		donorDAO.saveDonorComment(donorId, donorComment);
+	}
+
+	@Override
+	@Transactional
+	public void deleteDonorComment(int donorCommentId) {
+		
+		donorDAO.deleteDonorComment(donorCommentId);
 	}
 
 }

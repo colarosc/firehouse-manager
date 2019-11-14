@@ -1,4 +1,4 @@
-package com.volytica.entities;
+package com.volytica.fundraising.model;
 
 import java.io.Serializable;
 

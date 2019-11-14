@@ -2,9 +2,9 @@ package com.volytica.ems.dao;
 
 import java.util.List;
 
-import com.volytica.entities.ClaimsTable;
+import com.volytica.model.storedprocedure.EMSGetClaims;
 
 public interface ClaimsDAO {
 
-		public List<ClaimsTable> getClaims();
+		public List<EMSGetClaims> getClaims(Integer emsClaimsId, String externalPcrId, String emsIncidentNumber, String externalSourceId, String startDate, String endDate, String firstName, String lastName);
 }

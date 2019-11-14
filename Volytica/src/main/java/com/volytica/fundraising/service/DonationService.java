@@ -2,10 +2,11 @@ package com.volytica.fundraising.service;
 
 import java.util.List;
 
-import com.volytica.entities.Donation;
+import com.volytica.model.storedprocedure.DonationGetDonations;
+import com.volytica.model.storedprocedure.DonationSaveDonation;
 
 public interface DonationService {
 	
-	public List<Donation> getDonationHistory(int donorId);
-	public List<Donation> getDonations(String startDate, String endDate, int campaignId);
+	public List<DonationGetDonations> getDonations(DonationGetDonations donations);
+	public void saveDonation(DonationSaveDonation donation);
 }

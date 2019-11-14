@@ -1,274 +1,734 @@
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@ taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
 
-<%@ include file="../Template/header.html" %>
-<%@ include file="../Template/leftnav.html" %>
+<%@ include file="../Template/header.html"%>
+<%@ include file="../Template/leftnav.jsp"%>
 
-    <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
-      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-        <h1 class="h2">Donations</h1>
-        <div class="btn-toolbar mb-2 mb-md-0">
-          <div class="btn-group mr-2">
-            <!-- <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
+<main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
+<div
+	class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+	<h1 class="h2">Donations</h1>
+	<div class="btn-toolbar mb-2 mb-md-0">
+		<div class="btn-group mr-2">
+			<!-- <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
             <button type="button" class="btn btn-sm btn-outline-secondary">Export</button> -->
-          </div>
-          <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle">
-            <span data-feather="calendar"></span>
-            Select Campaign...
-          </button>
-        </div>
-      </div>
-      		<form id="donationSearchForm">
-				<div class="form-row">
-					<div class="form-group col-2">
-						 <label for="startDate">Start Date</label>
-						 <div class="input-group input-group-sm">
-							<div class="input-group-prepend">
-								<span class="input-group-text" id="inputGroupPrepend2"><span class="oi oi-calendar"></span></span>
-							</div>
-						 	<input type="text" id="startDate" class="form-control form-control-sm" name="startDate" />
-						 </div>
+            <select id="selectCampaign" class="form-control form-control-sm">
+			<c:forEach items="${campaignList}" var="campaign">
+				<option value="${campaign.campaignId}">${campaign.campaignYear}
+					- ${campaign.campaignDescription}</option>
+			</c:forEach>
+		</select>
+		</div>
+	</div>
+</div>
+<div class="row">
+	<div class="col-md-3">
+		<form id="donationSearchForm">
+			<div class="form-row">
+				<div class="form-group col-12">
+					<label for="startDate">Start Date</label>
+					<div class="input-group input-group-sm">
+						<div class="input-group-prepend">
+							<span class="input-group-text" id="inputGroupPrepend2"><span
+								class="oi oi-calendar"></span></span>
+						</div>
+						<input type="text" id="startDate"
+							class="form-control form-control-sm" name="startDate" />
 					</div>
-				</div>
-				<div class="form-row">
-					<div class="form-group col-2">
-						 <label for="endDate">End Date</label>
-						 <div class="input-group input-group-sm">
-							<div class="input-group-prepend">
-								<span class="input-group-text" id="inputGroupPrepend2"><span class="oi oi-calendar"></span></span>
-							</div>
-						 	<input type="text" id="endDate" class="form-control form-control-sm" name="endDate" />
-						 </div>
-					</div>
-				</div>
-				<div class="form-row">
-					<div class="form-group col-2">
-						<label for="campaignStatus">Campaign</label>
-						<select class="form-control form-control-sm" id="campaignId" name="campaignId">
-							<option value=""></option>
-						 	<c:forEach items="${campaignList}" var="campaign">
-								<option value="${campaign.campaignId}">${campaign.campaignYear} - ${campaign.campaignDescription}</option>
-							</c:forEach>
-						</select>
-					</div>
-				</div>
-			</form>
-			<br />
-			<div class="row">
-				<div class="col-xl">
-					<table class="table table-striped table-sm table-hover table-bordered" id="donationHistory">
-						<thead>
-							<tr>
-								<th>Campaign Year</th>
-								<th>Payment Type</th>
-								<th>Amount</th>
-								<th>Entered By</th>
-								<th>Date</th>
-							</tr>
-						</thead>
-						<tbody>
-						
-						</tbody>
-					</table>
 				</div>
 			</div>
+			<div class="form-row">
+				<div class="form-group col-12">
+					<label for="endDate">End Date</label>
+					<div class="input-group input-group-sm">
+						<div class="input-group-prepend">
+							<span class="input-group-text" id="inputGroupPrepend2"><span
+								class="oi oi-calendar"></span></span>
+						</div>
+						<input type="text" id="endDate" class="form-control form-control-sm"
+							name="endDate" />
+					</div>
+				</div>
+			</div>
+			<div class="form-row">
+				<div class="form-group col-12">
+					<label for="campaignStatus">Campaign</label> <select
+						class="form-control form-control-sm" id="campaignId"
+						name="campaignId">
+						<option value="0"></option>
+						<option value="-1">(Option value removed on page load)</option>
+						<c:forEach items="${campaignList}" var="campaign">
+							<option value="${campaign.campaignId}">${campaign.campaignYear}
+								- ${campaign.campaignDescription}</option>
+						</c:forEach>
+					</select>
+				</div>
+			</div>
+			<div class="form-row">
+				<div class="form-group col-6">
+					<button type="button" id="searchDonations" name="searchDonations" class="btn btn-sm btn-primary btn-block">Search</button>
+				</div>
+				<div class="form-group col-6">
+					<button type="button" id="clearSearch" name="clearSearch" class="btn btn-sm btn-secondary btn-block">Clear Search</button>
+				</div>
+			</div>
+		</form>
+	</div>
+	<div class="col-md-1">
+	
+	</div>
+	<div class="col-md-8">
+		<form id="recordDonationForm">
+			<div class="form-row">
+				<div class="form-group col-2">
+					<label for="donorId">Donor ID</label>
+					<input type="text" id="donorId" name="donorId" class="form-control form-control-sm" />
+				</div>
+				<div class="form-group col-2" style="padding-top: 30px">
+					<button type="button" id="donorSearch" name="donorSearch" class="btn btn-sm btn-primary btn-block">Find</button>
+				</div>
+				<div class="form-group col-1">
+				
+				</div>
+				<div class="form-group col-3">
+					<label for="campaignStatus">Paid By</label> <select
+							class="form-control form-control-sm" id="paidBy"
+							name="paidBy">
+							<option value="1">Cash</option>
+							<option value="2">Check</option>
+							<option value="3">Credit Card</option>
+							<option value="4">Paypal</option>
+						</select>
+				</div>
+				<div class="form-group col-2">
+					<label for="amount">Amount</label>
+					<input type="text" id="amount" name="amount" class="form-control form-control-sm" />
+				</div>
+				<div class="form-group col-2" style="padding-top: 30px">
+					<button type="button" id="saveDonation" name="saveDonation" class="btn btn-sm btn-success btn-block" >Save</button>
+				</div>
+			</div>
+			<div class="form-row">
+				<div class="form-group col-10">
+					<label for="searchDisplayName">Name</label>
+					<input type="text" id="searchDisplayName" name="searchDisplayName" class="form-control form-control-sm" disabled />
+				</div>
+				<div class="form-group col-2" style="padding-top: 30px">
+					<button type="button" id="editDonor" name="editDonor" class="btn btn-sm btn-warning btn-block" disabled>Edit</button>
+				</div>
+			</div>
+			<div class="form-row">
+				<div class="form-group col-12">
+					<label for="searchAddress1">Address</label>
+					<input type="text" id="searchAddress1" name="searchAddress1" class="form-control form-control-sm" disabled />
+				</div>
+			</div>
+			<div class="form-row">
+				<div class="form-group col-5">
+					<label for="searchCity">City</label>
+					<input type="text" id="searchCity" name="searchCity" class="form-control form-control-sm" disabled />
+				</div>
+				<div class="form-group col-4">
+					<label for="searchState">State</label>
+					<input type="text" id="searchState" name="searchState" class="form-control form-control-sm" disabled />
+				</div>
+				<div class="form-group col-3">
+					<label for="searchZipCode">Zip Code</label>
+					<input type="text" id="searchZipCode" name="searchZipCode" class="form-control form-control-sm" disabled />
+				</div>
+			</div>
+		</form>
+	</div>
+</div>
+<br />
+<div class="row">
+	<div class="col-12">
+		<table class="table table-striped table-sm table-hover"
+			id="donationList">
+			<thead>
+				<tr>
+					<th>Campaign Year</th>
+					<th>Donor ID</th>
+					<th>Payment Type</th>
+					<th>Amount</th>
+					<th>Entered By</th>
+					<th>Date</th>
+				</tr>
+			</thead>
+			<tbody>
 
-    </main>
-  </div>
+			</tbody>
+		</table>
+	</div>
 </div>
 
-		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="campaignModal">
-			<div class="modal-dialog">
-				<div class="modal-content">
-					<div class="modal-header">
-						<h5 class="modal-title" id="campaignFormModal"></h5>
-						<button type="button" class="close" data-dismiss="modal"
-							aria-label="Close">
-							<span aria-hidden="true">&times;</span>
-						</button>
-					</div>
-					<div class="modal-body">
-						<form modelAttribute="campaignForm" id="campaignForm" method="post">
-							<div class="form-row">
-								<div class="form-group col-6">
-									 <label for="campaignYear">Campaign Year</label>
-									 <input type="text" id="campaignYear" class="form-control form-control-sm" maxlength="4" size="4" />
-								</div>
-								<div class="form-group col-6">
-									<label for="campaignStatus">Status</label>
-								 	<select class="form-control form-control-sm" id="campaignStatus">
-										<option value=""></option>
-										<option value="Active">Active</option>
-										<option value="Completed">Completed</option>
-									</select>
-								</div>
-							</div>
-							<div class="form-row">
-								<div class="form-group col-12">
-									<label for="campaignDescription">Campaign Description</label>
-									<input type="text" id="campaignDescription" class="form-control form-control-sm" maxlength="2000" />
-								</div>
-							</div>
-							<input type="hidden" id="campaignId" value="0" />
-						</form>
-					</div>
-					<div class="modal-footer">
-						<button type="button" class="btn btn-secondary btn-sm"
-							data-dismiss="modal">Close</button>
-						<button id="deleteCampaign" type="button" class="btn btn-danger btn-sm">Delete</button>
-						<button id="saveCampaign" type="button" class="btn btn-primary btn-sm">Save</button>
-					</div>
-				</div>
-			</div>
-		</div>
-		
-		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="confirmDeleteModal">
-			<div class="modal-dialog  modal-sm">
-				<div class="modal-content">
-					<div class="modal-header">
-						<h5 class="modal-title">Confirm Delete</h5>
-						<button type="button" class="close" data-dismiss="modal"
-							aria-label="Close">
-							<span aria-hidden="true">&times;</span>
-						</button>
-					</div>
-					<div class="modal-body">
-						<div class="form-row">
-							<div class="col text-center">
-								 Are you sure you want to delete this campaign?
-							</div>
-						</div>
-					</div>
-					<div class="modal-footer">
-						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
-						<button id="deleteCampaignConfirm" type="button" class="btn btn-danger btn-sm">Delete</button>
-					</div>
-				</div>
-			</div>
-		</div>
+</main>
+</div>
+</div>
 
+<%@ include file="errorModal.jsp"%>
 
+<%@ include file="donorModal.jsp"%>
 
-<%@ include file="../Template/footer.html" %>
-	       
+<%@ include file="../Template/footer.html"%>
+
+<script src="${pageContext.request.contextPath}/js/donor.js"></script>
+
 <script>
 	// Set menu link as active
-	$("#campaignsMenu").addClass("active");
+	$("#donationsMenu").addClass("active");
+	
+	// Global variables
+	var currentCampaign = "${currentCampaign}";
 
-	$(document).ready(function(){
+	$(document).ready(function() {
 		
-		$("#startDate,#endDate").datepicker();
-		
-		// Delete campaign
-		$("#deleteCampaign").click(function(){
-			$("#confirmDeleteModal").modal("show");
-		});
-		
-		$("#deleteCampaignConfirm").click(function(){
-			$("#confirmDeleteModal").modal("hide");
-			var campaignId = $("#campaignId").val();
-
-			if(campaignId == null) {
-				campaignId = 0;	
+		// Submit donor search
+		$("#recordDonationForm").keyup(function(){
+			if(event.keyCode === 13){
+				$("#donorSearch").click();
 			}
-
-			$.post("DeleteCampaign",{
-					"campaignId": campaignId
-				},
-				function(result){
-					$("#campaignList").DataTable().ajax.reload();
-					$("#campaignModal").modal("hide");
-					//$(this).find("form")[0].reset();
-				}	
-			);
 		});
 		
-		// Populate list of campaigns
+		// Submit donation search
+		$("#donationSearchForm").keyup(function(){
+			if(event.keyCode === 13){
+				$("#searchDonations").click();
+			}
+		});
+		
+		// Submit donation search
+		$("#amount").keyup(function(){
+			if(event.keyCode === 13){
+				$("#saveDonation").click();
+			}
+		});
+		
+		// Set campaign drop down to current campaign
+		$("#selectCampaign").val(currentCampaign);
+		
+		$("#startDate,#endDate").datepicker({
+			format: 'yyyy-mm-dd',
+			autoclose: true
+		});
+
+		// Clear search form
+		$("#clearSearch").click(function() {
+			$("#donationSearchForm")[0].reset();
+		});
+		
+		// Diable form fields on page load
+		$("#paidBy, #amount, #saveDonation").prop("disabled", true);
+		
+		// Set campaignId = -1 for table initialization
+		$("#campaignId").val("-1");
+
+		// Initialize search table
 		$("#donationList").dataTable({
 	 		ajax: {
 	                url: "GetDonations",
+	                type: 'GET',
+					async: true,
+					data: function(d){
+						return $("#donationSearchForm").serialize();
+					},
 	                dataSrc: ""
 	 			},
 	 		order: [[0,"desc"]],
 	 		responsive: true,
-	 		createdRow: function (row, data, index) {
-	        	$(row).attr('campaignDetail',data.campaignId);
-				$(row).css('cursor','pointer');
-	       	},
+	 		searching: false,
+	 		lengthChange: false,
 			columns: [
                 { "data": "campaignYear", "orderable": true},
-                { "data": "campaignDescription", "orderable": true},
-                { "data": "campaignStatus", "orderable": true},
-                { "data": "campaignTotal", "orderable": true}
+                { "data": "donorId", "orderable": true},
+                { "data": "paymentType", "orderable": true},
+                { "data": "amount", "orderable": true},
+                { "data": "createdBy", "orderable": true},
+                { "data": "created", "orderable": true}
               ]
 		});
-	
-		// Load modal for update
-		$('#campaignList tbody').on( 'click', 'tr', function () {
-	        campaignId = $(this).attr('campaignDetail');
+		
+		// Remove campaignId -1 option after initialization
+		$("#campaignId option[value='-1']").remove();
+		
+		// Populate donation search
+		$("#searchDonations").click(function(){
+			var startDate = $("#startDate").val();
+			var endDate = $("#endDate").val();
+			var campaignId = $("#campaignId").val();
+			
+			if(startDate.trim() != "") {
+				startDate = startDate + " 00:00:00";
+			}
+			
+			if(endDate.trim() != "") {
+				endDate = endDate + " 23:59:59";
+			}
+			
+			$('#donationList').DataTable().ajax.reload();
+		});
+		
+		// Find donor
+		$("#donorSearch").click(function(){
+			findDonor();
+		});
+		
+		// Save donation
+		$("#saveDonation").click(function(){
+			var isValid;
+			var donorId = $("#donorId").val();
+			var campaignId = $("#selectCampaign").val();
+			var paymentType = $("#paidBy").val();
+			var amount = $("#amount").val();
+
+			isValid = validateDonation();
+			
+			if(isValid == 1) {
+				
+				$.post(
+					"SaveDonation",
+					{
+						"donorId": donorId,
+						"campaignId": campaignId,
+						"paymentType": paymentType,
+						"checkNumber": null,
+						"amount": amount,
+						"user": null
+					},
+					function(result){
+						$("#paidBy, #amount, #editDonor").prop("disabled", true);
+						$("#recordDonationForm")[0].reset();
+						$("#donorId").focus();
+					}
+				);
+			}
+		});
+		
+		// Clear form modal on close
+		$("#donorModal").on("hidden.bs.modal", function(){
+				$(this).find("form")[0].reset();
+				$("#donor-tab").addClass("active");
+				$("#donation-tab").removeClass("active");
+				$("#note-tab").removeClass("active");
+				$("#donor").addClass("active show");
+				$("#donation").removeClass("active show");
+				$("#note").removeClass("active show");
+				validateDonorForm();
+			}	
+		);
+		
+		// Validate form on change
+		$("#donorDemographicsForm input").change(function(){
+			validateDonorForm();
+		});
+		
+		// Edit donor
+		$('#editDonor').click(function () {
+	        donorId = $("#donorId").val();
+	        
+	        $("#deleteDonor,#hideDonationTab,#hideCreatedBy,#hideNoteTab").show();
 	        
 	        $.ajax({
-	            url:'GetCampaign?campaignId=' + campaignId,
+	            url:'GetDonor',
+	            data: { "donorId": donorId },
 	            method: 'GET',
 	            dataType: "json",
 	            async: true,
 	            success: function (response) {
 	            	// Enable delete button
-	            	$("#deleteCampaign").show();
+	            	$("#deleteDonor").show();
 	            	
 	            	// Value form fields
-	          		$('input[id="campaignYear"]').val(response.campaignYear);
-	          		$('input[id="campaignDescription"]').val(response.campaignDescription);
-	          		$('select[id="campaignStatus"]').val(response.campaignStatus);
-	          		$('input[id="campaignId"]').val(response.campaignId);
-	          		$("#campaignFormModal").text("Campaign - Update")
+	            	$('input[id="donorId"]').val(response.donorId);
+	            	$('input[id="businessName"]').val(response.businessName);
+	            	$('select[id="prefix"]').val(response.prefix);
+	            	$('input[id="firstName"]').val(response.firstName);
+	          		$('input[id="middleInitial"]').val(response.middleInitial);
+	          		$('input[id="lastName"]').val(response.lastName);
+	          		$('select[id="suffix"]').val(response.suffix);
+	          		$('select[id="otherPrefix"]').val(response.otherPrefix);
+	            	$('input[id="otherFirstName"]').val(response.otherFirstName);
+	          		$('input[id="otherMiddleInitial"]').val(response.otherMiddleInitial);
+	          		$('input[id="otherLastName"]').val(response.otherLastName);
+	          		$('select[id="otherSuffix"]').val(response.otherSuffix);
+	          		$('input[id="phoneNumber"]').val(response.phoneNumber);
+	          		$('input[id="address1"]').val(response.address1);
+	          		$('input[id="address2"]').val(response.address2);
+	          		$('input[id="city"]').val(response.city);
+	          		$('select[id="state"]').val(response.state);
+	          		$('input[id="zipCode"]').val(response.zipCode);
+	          		$('input[id="donorType' + response.donorType + '"]').prop("checked", true);
+	          		if(response.noMailer == 1) { $("#noMailer").prop("checked", true); } else { $("#noMailer").prop("checked", false); }
+	          		if(response.doNotMail == 1) { $("#doNotMail").prop("checked", true); } else { $("#doNotMail").prop("checked", false); }
+	          		if(response.isMember == 1) { $("#isMember").prop("checked", true); } else { $("#isMember").prop("checked", false); }
+	          		if(response.unknownDonor == 1) { $("#unknownDonor").prop("checked", true); } else { $("#unknownDonor").prop("checked", false); }
+	            	$('input[id="createdBy"]').val(response.createdBy);
+	          		$('input[id="created"]').val(response.created);
+	          		$('input[id="updatedBy"]').val(response.updatedBy);
+	          		$('input[id="updated"]').val(response.updated);
+	
+	          		// Update donor header
+	          		$("#donorFormModal").text("Donor - Update")
 	          		
 	          		// Display modal
-	          		$("#campaignModal").modal("show");
+	          		$("#donorModal").modal("show");
 	          		
-	          		// Validate form
-	          		validateCampaignForm();
+	          		// Validate donor form
+	          		validateDonorForm();
 	            },
 	            error:function(data,status,er) {
-	                if (data.status == 901) {
-	                    showSessionTimeout();
-	                } else {
-	                    alert("error: " + data + " status: " + status + " er: " + er);
-	                }
+	                showErrorModal("Unable to Load Donor", "ERROR: Unable to load requested donor.");
 	            }
 	        });
 	    });
 		
-		function validateCampaignForm(){
+		// Populate donation history for donor
+		$("#donation-tab").click(function(){
+			var donorId = $("#donorId").val();
+			
+			if(donorId != 0) {
+				$("#donationHistory").dataTable().fnDestroy()
+				
+				$("#donationHistory").dataTable({
+			 		ajax: {
+			                url: "GetDonations",
+			                data: { "donorId": + donorId },
+			                dataSrc: ""
+			 			},
+			 		order: [[0,"desc"]],
+			 		responsive: true,
+			 		searching: false,
+			 		lengthChange: false,
+					columns: [
+		                { "data": "campaignYear", "orderable": false},
+		                { "data": "paymentType", "orderable": false},
+		                { "data": "amount", "orderable": false},
+		                { "data": "createdBy", "orderable": false},
+		                { "data": "created", "orderable": false}
+		              ]
+				});
+			}
+		});
+		
+		// Populate comments donor
+		$("#note-tab").click(function(){
+			var donorId = $("#donorId").val();
+			
+			if(donorId != 0) {
+				$("#donorComments").dataTable().fnDestroy()
+				
+				$("#donorComments").dataTable({
+			 		ajax: {
+			                url: "GetDonorComments",
+				            data: { "donorId": + donorId },
+			                dataSrc: ""
+			 			},
+			 		order: [[0,"desc"]],
+			 		responsive: true,
+			 		searching: false,
+			 		lengthChange: false,
+					columns: [
+		                { "data": "created", "orderable": false},
+		                { "data": "comment", "orderable": false},
+		                { "data": "donorCommentId",
+		                	"fnCreatedCell": 
+		                		function(nTd, sData, oData, iRow, iCol) {
+		                			$(nTd).html("<button type='button' class='btn btn-light btn-sm' id='deleteDonorComment' value='" + oData.donorCommentId + "'><span class='oi oi-trash text-danger'></span></a>");
+		                		},
+		                	"orderable": false
+		                }
+		              ]
+				});
+			}
+		});
+		
+		// Save donor
+		$("#saveDonor").click(function(){
+			
+			// Initialize variable for save
+			var donorId = $("#donorId").val();
+			var validated;		
+			var form = $("#donorDemographicsForm").serialize();
+			
+			// Set donor ID to 0 to create new donor
+			if(donorId == null) {
+				donorId = 0;	
+			}
+			
+			// Validate form
+			validated = validateDonorForm();
+
+			// Submit form if valid
+			if(validated == 1) {
+
+				$.post("SaveDonor", form,
+					function(result){
+						findDonor();
+						$("#donorModal").modal("hide");
+					}	
+				);
+			}
+		});
+		
+		// Save comment
+		$("#saveDonorComment").click(function(){
+			
+			// Initialize variable for save
+			var donorId = $("#donorId").val();
+			var donorComment = $("#donorComment").val();
+			
+			// Submit form if valid
+			if(donorComment.trim() != "") {
+				$.post("SaveDonorComment",{
+					"donorId": donorId,
+					"donorComment": donorComment
+				},
+				function(result){
+					$("#donorComment").removeClass("is-invalid");
+					$("#donorComments").DataTable().ajax.reload();
+					$("#donorComment").val("");
+				}	
+			);
+			} else {
+				$("#donorComment").addClass("is-invalid");
+			}
+	
+		});
+		
+		// Delete donor
+		$("#deleteDonor").click(function(){
+			$("#confirmDeleteModal").modal("show");
+			
+			$("#deleteDonorConfirm").click(function(){
+				$("#confirmDeleteModal").modal("hide");
+				var donorId = $("#donorId").val();
+	
+				if(donorId == null) {
+					donorId = 0;	
+				}
+	
+				$.post("DeleteDonor",{
+						"donorId": donorId
+					},
+					function(result){
+						$("#paidBy, #amount, #editDonor").prop("disabled", true);
+						$("#recordDonationForm")[0].reset();
+						$("#donorId").focus();
+						$("#donorModal").modal("hide");
+					}	
+				);
+			});
+		});
+		
+		// Delete Comment
+		$(document).on("click", "#deleteDonorComment", function(){
+			var donorCommentId = $(this).val();
+
+			$("#confirmDeleteCommentModal").modal("show");
+			
+			$("#deleteDonorCommentConfirm").click(function(){
+				$.post("DeleteDonorComment",{
+						"donorCommentId": donorCommentId
+					},
+					function(result){
+						$("#confirmDeleteCommentModal").modal("hide");
+						$("#donorComments").DataTable().ajax.reload();
+					}
+				);
+				
+			});
+		});
+		
+		// Change current campaign
+		$("#selectCampaign").change(function(){
+			var campaignId = $("#selectCampaign").val();
+			
+			setCurrentCampaign(campaignId);
+		});
+		
+		// Set current campaign
+		function setCurrentCampaign(campaignId) {
+			$.post("SetCurrentCampaign", { "campaignId": campaignId });
+			currentCampaign = campaignId;
+		}
+		
+		// Validate donor search
+		function validateDonorSearch(){
+			var validated = 1;
+			var donorId = $("#donorId").val();
+			
+			if(donorId.trim() == "") {
+				$("#donorId").addClass("is-invalid");
+				validated = 0;
+			} else {
+				$("#donorId").removeClass("is-invalid");
+			}
+
+			return validated;
+		};
+		
+		// Validate donation amount
+		function validateDonation(){
+			var validated = 1;
+			var amount = $("#amount").val();
+			var donorId = $("#donorId").val();
+			
+			if(amount.trim() == "") {
+				$("#amount").addClass("is-invalid");
+				validated = 0;
+			} else {
+				$("#amount").removeClass("is-invalid");
+			}
+			
+			if(donorId.trim() == "") {
+				$("#donorId").addClass("is-invalid");
+				validated = 0;
+			} else {
+				$("#donorId").removeClass("is-invalid");
+			}
+
+			return validated;
+		};
+		
+		// Donor form validation
+		function validateDonorForm(){
 			var validated = 1;
 			
-			var campaignYear = $("#campaignYear").val();
-			var campaignStatus = $("#campaignStatus").val();
-			var campaignDescription = $("#campaignDescription").val();
+			// Validation variables
+			var donorType = $("#donorDemographicsForm input[name='donorType']:checked").val();
+			var businessName = $("#businessName").val();
+			var firstName = $("#firstName").val();
+			var lastName = $("#lastName").val();
+			var address1 = $("#address1").val();
+			var city = $("#city").val();
+			var state = $("#state").val();
+			var zipCode = $("#zipCode").val();
 			
-			if(campaignYear == "") {
-				$("#campaignYear").addClass("is-invalid");
-				validated = 0;
-			} else {
-				$("#campaignYear").removeClass("is-invalid");
+			if(donorType == "3") {
+				$("#businessName").removeClass("is-invalid");
+				$("#firstName").removeClass("is-invalid");
+				$("#lastName").removeClass("is-invalid");
+				
+				if(businessName.trim() == "" ) {
+					$("#businessName").addClass("is-invalid");
+					validated = 0;
+				} else {
+					$("#businessName").removeClass("is-invalid");
+				}
 			}
 			
-			if(campaignStatus == "") {
-				$("#campaignStatus").addClass("is-invalid");
-				validated = 0;
-			} else {
-				$("#campaignStatus").removeClass("is-invalid");
+			if(donorType == ""){
+				$("input[name='donorType']").addClass("is-invalid");
 			}
 			
-			if(campaignDescription == "") {
-				$("#campaignDescription").addClass("is-invalid");
+			if(donorType == 1){
+				$("#businessName").removeClass("is-invalid");
+				$("#firstName").removeClass("is-invalid");
+				$("#lastName").removeClass("is-invalid");
+				
+				if(firstName.trim() == ""){
+					$("#firstName").addClass("is-invalid");
+					validated = 0;
+				} else {
+					$("#firstName").removeClass("is-invalid");
+				}
+				if(lastName.trim() == ""){
+					$("#lastName").addClass("is-invalid");
+					validated = 0;
+				} else {
+					$("#lastName").removeClass("is-invalid");
+				}
+			}
+			
+			if(address1 == "") {
+				$("#address1").addClass("is-invalid");
 				validated = 0;
 			} else {
-				$("#campaignDescription").removeClass("is-invalid");
+				$("#address1").removeClass("is-invalid");
+			}
+			
+			if(city == "") {
+				$("#city").addClass("is-invalid");
+				validated = 0;
+			} else {
+				$("#city").removeClass("is-invalid");
+			}
+			
+			if(state == "") {
+				$("#state").addClass("is-invalid");
+				validated = 0;
+			} else {
+				$("#state").removeClass("is-invalid");
+			}
+			
+			if(zipCode == "") {
+				$("#zipCode").addClass("is-invalid");
+				validated = 0;
+			} else {
+				$("#zipCode").removeClass("is-invalid");
 			}
 			
 			return validated;
 		}
+		
+		function showErrorModal(errorHeader, errorBody){
+			$("#errorHeader").html(errorHeader);
+			$("#errorBody").html(errorBody);
+			$("#errorModal").modal("show");
+		}
+		
+		function findDonor() {
+			var isValid;
+			
+			isValid = validateDonorSearch();
+			
+			if(isValid == 1) {
+				$.ajax({
+					url:'GetDonor',
+		            data: {
+		            	donorId: $("#donorId").val()
+		            },
+					method: 'GET',
+		            dataType: "json",
+		            async: true,
+		            success: function (response) {
+		            	if(response.donorId != null) { 
+		            		$("#paidBy, #amount, #saveDonation").prop("disabled", false);
+		            		$("#editDonor").prop("disabled", false);
+		            		$("#amount").focus();
+		            	}
+		            	
+		            	$("#searchDisplayName").val(response.displayName),
+		            	$("#searchAddress1").val(response.address1),
+		            	$("#searchCity").val(response.city),
+		            	$("#searchState").val(response.state),
+		            	$("#searchZipCode").val(response.zipCode)
+		            	
+					},
+					error: function(xhr, ajaxOptions, thrownError){
+						$("#paidBy, #amount, #saveDonation, #editDonor").prop("disabled", true); 
+						$("#searchDisplayName, #searchAddress1, #searchCity, #searchState, #searchZipCode, #amount").val("");
+						$("#amount").removeClass("is-invalid");
+						showErrorModal("No Record Found", "No donor record found for ID <b>" + $("#donorId").val() + "</b>");
+					}
+				});
+			}
+		}
+
+	});
+	
+	$(document).on('show.bs.modal', '.modal', function () {
+	    var zIndex = 1040 + (10 * $('.modal:visible').length);
+	    $(this).css('z-index', zIndex);
+	    setTimeout(function() {
+	        $('.modal-backdrop').not('.modal-stack').css('z-index', zIndex - 1).addClass('modal-stack');
+	    }, 0);
+	});
+	
+	$(document).on('hidden.bs.modal', '.modal', function () {
+	    $('.modal:visible').length && $(document.body).addClass('modal-open');
 	});
 </script>
 
+
+;

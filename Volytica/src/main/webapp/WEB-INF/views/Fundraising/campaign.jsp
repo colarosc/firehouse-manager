@@ -2,7 +2,7 @@
 <%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
 
 <%@ include file="../Template/header.html" %>
-<%@ include file="../Template/leftnav.html" %>
+<%@ include file="../Template/leftnav.jsp" %>
 
     <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
       <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
@@ -12,10 +12,6 @@
             <!-- <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
             <button type="button" class="btn btn-sm btn-outline-secondary">Export</button> -->
           </div>
-          <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle">
-            <span data-feather="calendar"></span>
-            Select Campaign...
-          </button>
         </div>
       </div>
 			<div class="row">
@@ -36,7 +32,7 @@
 						</tr>
 					</thead>
 					<tbody>
-					
+
 					</tbody>
 				</table>
 				</div>
@@ -61,7 +57,7 @@
 							<div class="form-row">
 								<div class="form-group col-6">
 									 <label for="campaignYear">Campaign Year</label>
-									 <input type="text" id="campaignYear" class="form-control form-control-sm" maxlength="4" size="4" />
+									 <input type="text" id="campaignYear" name="campaignYear" class="form-control form-control-sm" maxlength="4" size="4" />
 								</div>
 								<div class="form-group col-6">
 									<label for="campaignStatus">Status</label>
@@ -116,172 +112,11 @@
 			</div>
 		</div>
 
-
-
 <%@ include file="../Template/footer.html" %>
 	       
 <script>
 	// Set menu link as active
 	$("#campaignsMenu").addClass("active");
-
-	$(document).ready(function(){
-		
-		// Show cmapaign modal for add
-		$("#addCampaign").click(function(){
-			$("#deleteCampaign").hide();
-			$("#campaignFormModal").text("Campaign - New");
-			$("#campaignModal").modal("show");
-			validateCampaignForm();
-		});
-		
-		// Clear form modal on close
-		$("#campaignModal").on("hidden.bs.modal", function(){
-				$(this).find("form")[0].reset();
-			}	
-		);
-		
-		// Validate form on change
-		$("#campaignForm input").change(function(){
-			validateCampaignForm();
-		});
-		
-		// Save campaign
-		$("#saveCampaign").click(function(){
-			var campaignId = $("#campaignId").val();
-			var validated;
-
-			if(campaignId == null) {
-				campaignId = 0;	
-			}
-			
-			validated = validateCampaignForm();
-			
-			if(validated == 1) {
-				$.post("SaveCampaign",{
-						"campaignId": campaignId,
-						"campaignYear": $("#campaignYear").val(),
-						"campaignDescription": $("#campaignDescription").val(),
-						"campaignStatus": $("#campaignStatus").val()
-					},
-					function(result){
-						$("#campaignList").DataTable().ajax.reload();
-						$("#campaignModal").modal("hide");
-						//$(this).find("form")[0].reset();
-					}	
-				);
-			}
-		});
-		
-		// Delete campaign
-		$("#deleteCampaign").click(function(){
-			$("#confirmDeleteModal").modal("show");
-		});
-		
-		$("#deleteCampaignConfirm").click(function(){
-			$("#confirmDeleteModal").modal("hide");
-			var campaignId = $("#campaignId").val();
-
-			if(campaignId == null) {
-				campaignId = 0;	
-			}
-
-			$.post("DeleteCampaign",{
-					"campaignId": campaignId
-				},
-				function(result){
-					$("#campaignList").DataTable().ajax.reload();
-					$("#campaignModal").modal("hide");
-					//$(this).find("form")[0].reset();
-				}	
-			);
-		});
-		
-		// Populate list of campaigns
-		$("#campaignList").dataTable({
-	 		ajax: {
-	                url: "GetCampaigns",
-	                dataSrc: ""
-	 			},
-	 		order: [[0,"desc"]],
-	 		responsive: true,
-	 		createdRow: function (row, data, index) {
-	        	$(row).attr('campaignDetail',data.campaignId);
-				$(row).css('cursor','pointer');
-	       	},
-			columns: [
-                { "data": "campaignYear", "orderable": true},
-                { "data": "campaignDescription", "orderable": true},
-                { "data": "campaignStatus", "orderable": true},
-                { "data": "campaignTotal", "orderable": true}
-              ]
-		});
-	
-		// Load modal for update
-		$('#campaignList tbody').on( 'click', 'tr', function () {
-	        campaignId = $(this).attr('campaignDetail');
-	        
-	        $.ajax({
-	            url:'GetCampaign?campaignId=' + campaignId,
-	            method: 'GET',
-	            dataType: "json",
-	            async: true,
-	            success: function (response) {
-	            	// Enable delete button
-	            	$("#deleteCampaign").show();
-	            	
-	            	// Value form fields
-	          		$('input[id="campaignYear"]').val(response.campaignYear);
-	          		$('input[id="campaignDescription"]').val(response.campaignDescription);
-	          		$('select[id="campaignStatus"]').val(response.campaignStatus);
-	          		$('input[id="campaignId"]').val(response.campaignId);
-	          		$("#campaignFormModal").text("Campaign - Update")
-	          		
-	          		// Display modal
-	          		$("#campaignModal").modal("show");
-	          		
-	          		// Validate form
-	          		validateCampaignForm();
-	            },
-	            error:function(data,status,er) {
-	                if (data.status == 901) {
-	                    showSessionTimeout();
-	                } else {
-	                    alert("error: " + data + " status: " + status + " er: " + er);
-	                }
-	            }
-	        });
-	    });
-		
-		function validateCampaignForm(){
-			var validated = 1;
-			
-			var campaignYear = $("#campaignYear").val();
-			var campaignStatus = $("#campaignStatus").val();
-			var campaignDescription = $("#campaignDescription").val();
-			
-			if(campaignYear == "") {
-				$("#campaignYear").addClass("is-invalid");
-				validated = 0;
-			} else {
-				$("#campaignYear").removeClass("is-invalid");
-			}
-			
-			if(campaignStatus == "") {
-				$("#campaignStatus").addClass("is-invalid");
-				validated = 0;
-			} else {
-				$("#campaignStatus").removeClass("is-invalid");
-			}
-			
-			if(campaignDescription == "") {
-				$("#campaignDescription").addClass("is-invalid");
-				validated = 0;
-			} else {
-				$("#campaignDescription").removeClass("is-invalid");
-			}
-			
-			return validated;
-		}
-	});
 </script>
 
+<script src="${pageContext.request.contextPath}/js/campaign.js"></script>

@@ -1,4 +1,4 @@
-package com.volytica.entities;
+package com.volytica.model.storedprocedure;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -6,10 +6,12 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import java.text.NumberFormat;
+import java.util.Locale;
 
 @Entity
-@Table(name = "Campaign")
-public class Campaign {
+@Table(name = "CampaignGetCampaigns")
+public class CampaignGetCampaigns {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,6 +27,12 @@ public class Campaign {
 	@Column(name = "CampaignStatus")
 	private String campaignStatus;
 	
+	@Column(name = "CampaignTotal")
+	private Double campaignTotal;
+	
+	@Column(name = "TotalDonors")
+	private int totalDonors;
+	
 	@Column(name = "CreatedBy")
 	private String createdBy;
 	
@@ -37,10 +45,7 @@ public class Campaign {
 	@Column(name = "Updated")
 	private String updated;
 	
-	@Column(name = "CampaignTotal")
-	private String campaignTotal;
-	
-	public Campaign() {
+	public CampaignGetCampaigns() {
 		
 	}
 
@@ -76,6 +81,18 @@ public class Campaign {
 		this.campaignStatus = campaignStatus;
 	}
 
+	public int getTotalDonors() {
+		return totalDonors;
+	}
+
+	public void setTotalDonors(int totalDonors) {
+		this.totalDonors = totalDonors;
+	}
+
+	public void setCampaignTotal(Double campaignTotal) {
+		this.campaignTotal = campaignTotal;
+	}
+
 	public String getCreatedBy() {
 		return createdBy;
 	}
@@ -109,11 +126,11 @@ public class Campaign {
 	}
 
 	public String getCampaignTotal() {
-		return campaignTotal;
-	}
-
-	public void setCampaignTotal(String campaignTotal) {
-		this.campaignTotal = campaignTotal;
+		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+		String formattedCampaignTotal = nf.format(campaignTotal);
+		
+		return formattedCampaignTotal;
 	}
 	
 }
+;

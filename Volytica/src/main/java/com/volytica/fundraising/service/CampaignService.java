@@ -2,15 +2,12 @@ package com.volytica.fundraising.service;
 
 import java.util.List;
 
-import com.volytica.entities.Campaign;
+import com.volytica.model.storedprocedure.CampaignGetCampaigns;
 
 public interface CampaignService {
 
-		public List<Campaign> getCampaigns();
-		public Campaign getCampaign(int campaignId);
-		public List<Campaign> getCampaignHistory();
-		public Campaign getCurrentCampaign(int campaignId);
-		public void saveCampaign(Campaign campaign);
-		public void deleteCampaign(Campaign campaign);
+		public List<CampaignGetCampaigns> getCampaigns(Integer campaignId);
+		public void saveCampaign(CampaignGetCampaigns campaign);
+		public void deleteCampaign(CampaignGetCampaigns campaign);
 
 }

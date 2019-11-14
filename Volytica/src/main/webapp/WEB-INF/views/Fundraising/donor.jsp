@@ -2,7 +2,7 @@
 <%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
 
 <%@ include file="../Template/header.html" %>
-<%@ include file="../Template/leftnav.html" %>
+<%@ include file="../Template/leftnav.jsp" %>
 
     <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
       <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
@@ -12,10 +12,6 @@
             <!-- <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
             <button type="button" class="btn btn-sm btn-outline-secondary">Export</button> -->
           </div>
-          <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle">
-            <span data-feather="calendar"></span>
-            Select Campaign...
-          </button>
         </div>
       </div>
       		<div class="row">
@@ -109,7 +105,7 @@
 			<br />
 			<div class="row">
 				<div class="col-xl">
-					<table id="donorList" class="table table-striped table-sm table-hover table-bordered">
+					<table id="donorList" class="table table-striped table-sm table-hover">
 						<thead>
 							<tr>
 								<th>ID</th>
@@ -130,294 +126,13 @@
   </div>
 </div>
 
-		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="donorModal">
-			<div class="modal-dialog  modal-lg">
-				<div class="modal-content">
-					<div class="modal-header">
-						<h5 class="modal-title" id="donorFormModal"></h5>
-						<button type="button" class="close" data-dismiss="modal"
-							aria-label="Close">
-							<span aria-hidden="true">&times;</span>
-						</button>
-					</div>
-			<div class="modal-body">
-				<div class="row">
-						<div class="col">
-							<ul class="nav nav-tabs" id=donorTab" role="tablist">
-								<li class="nav-item"><a class="nav-link active" id="donor-tab" data-toggle="tab" href="#donor" role="tab" aria-controls="donor" aria-selected="true">Donor</a></li>
-								<li class="nav-item" id="hideDonationTab"><a class="nav-link" id="donation-tab" data-toggle="tab" href="#donation" role="tab" aria-controls="donation" aria-selected="false">Donations</a></li>
-								<li class="nav-item"><a class="nav-link" id="note-tab" data-toggle="tab" href="#note" role="tab" aria-controls="note" aria-selected="false">Notes</a></li>
-							</ul>
-							<div class="tab-content" id="donorContent">
-								<div class="tab-pane fade show active" id="donor" role="tabpanel" aria-labelledby="donor-tab">
-									<form modelAttribute="donorDemographicsForm" id="donorDemographicsForm" name="donorDemographicsForm" method="post">
-										<br />
-										<div class="form-row" id="hideCreatedBy">
-											<div class="form-group col-3">
-												<label for="createdBy">Created By</label>
-												<input type="text" id="createdBy" class="form-control form-control-sm" disabled />
-											</div>
-											<div class="form-group col-3">
-												<label for="created">Created</label>
-												<input type="text" id="created" class="form-control form-control-sm" disabled />
-											</div>
-											<div class="form-group col-3">
-												<label for="updatedBy">Updated By</label>
-												<input type="text" id="createdBy" class="form-control form-control-sm" disabled />
-											</div>
-											<div class="form-group col-3">
-												<label for="updated">Updated</label>
-												<input type="text" id="updated" class="form-control form-control-sm" disabled />
-											</div>
-										</div>
-										<div class="card">
-											<div class="card-body">
-												<div class="form-row" id="businessNameRow">
-													<div class="form-group col-6">
-														<label for="businessName">Business Name</label>
-														<input type="text" id="businessName" name="businessName" class="form-control form-control-sm" required />
-													</div>
-													<div class="form-group col-4 pl-3">
-														<label for="donorType">Donor Type</label>
-														<div>
-														<div class="form-check form-check-inline">
-															<input class="form-check-input" type="radio" name="donorType" id="donorType1" value="1" />
-															<label class="form-check-label" for="donorType1">Residence </label>
-														</div>
-														<div class="form-check form-check-inline">
-															<input class="form-check-input" type="radio" name="donorType" id="donorType3" value="3" />
-															<label class="form-check-label" for="donorType3">Business </label>
-														</div>
-														</div>
-													</div>
-													<div class="form-group col-2">
-														<label for="donorId">Donor ID</label>
-														<input class="form-control form-control-sm" type="text" name="donorIdDisplay" id="donorId" disabled />
-													</div>
-												</div> 
-												<div class="form-row">
-													<div class="form-group col-2">
-														<label for="donorPrefix">Prefix</label>
-														<select class="form-control form-control-sm" id="prefix" name="prefix">
-															<option value=""></option>
-															<c:forEach items="${namePrefix}" var="prefix">
-																<option value="${prefix.listValue}">${prefix.listValue}</option>
-															</c:forEach>
-														</select>
-													</div>
-													<div class="form-group col-3">
-														<label for="firstName">First Name</label>
-														<input type="text" id="firstName" name="firstName" class="form-control form-control-sm" />
-													</div>
-													<div class="form-group col-2">
-														<label for="middleInitial">MI</label>
-														<input type="text" id="middleInitial" name="middleInitial" class="form-control form-control-sm" />
-													</div>
-													<div class="form-group col-3">
-														<label for="lastName">Last Name</label>
-														<input type="text" id="lastName" name="lastName" class="form-control form-control-sm" />
-													</div>
-													<div class="form-group col-2">
-														<label for="suffix">Suffix</label>
-														<select class="form-control form-control-sm" id="suffix" name="suffix">
-															<option value=""></option>
-															<option value="Jr.">Jr.</option>
-															<option value="Sr.">Sr.</option>
-															<option value="I">I</option>
-															<option value="II">II</option>
-															<option value="III">III</option>
-															<option value="IV">IV</option>
-															<option value="V">V</option>
-															<option value="VI">VI</option>
-															<option value="VII">VII</option>
-															<option value="VIII">VIII</option>
-															<option value="VIIII">VIIII</option>
-															<option value="X">X</option>
-														</select>
-													</div>
-												</div>
-												<div class="form-row">
-													<div class="form-group col-3">
-														<label for="phoneNumber">Phone Number</label>
-														<input type="text" id="phoneNumber" name="phoneNumber" class="form-control form-control-sm" />
-													</div>
-													<div class="form-group col-8 text-right" style="padding-top:35px;">
-														<div class="form-check form-check-inline">
-															<input class="form-check-input" type="checkbox" id="doNotMail" name="doNotMail" value="1" >
-  															<label class="form-check-label" for="doNotMail">Do Not Mail </label>
-														</div>
-														<div class="form-check form-check-inline">
-															<input class="form-check-input" type="checkbox" id="isMember" name="isMember" value="1" >
-  															<label class="form-check-label" for="isMember">Member </label>
-														</div>
-														<div class="form-check form-check-inline">
-															<input class="form-check-input" type="checkbox" id="unkownDonor" name="unknownDonor" value="1" >
-  															<label class="form-check-label" for="unknownDonor">Unknown Donor </label>
-														</div>
-														<div class="form-check form-check-inline">
-															<input class="form-check-input" type="checkbox" id="noMailer" name="noMailer" value="1" >
-  															<label class="form-check-label" for="noMailer">No Mailer </label>
-														</div>
-													</div>
-												</div>
-												<div class="form-row">
-													<div class="form-group col-2">
-														<label for="otherDonorPrefix">Other Prefix</label>
-														<select class="form-control form-control-sm" id="otherPrefix" name="otherPrefix" >
-															<option value=""></option>
-															<c:forEach items="${namePrefix}" var="prefix">
-																<option value="${prefix.listValue}">${prefix.listValue}</option>
-															</c:forEach>
-														</select>
-													</div>
-													<div class="form-group col-3">
-														<label for="otherFirstName">Other First Name</label>
-														<input type="text" id="otherFirstName" name="otherFirstName" class="form-control form-control-sm" />
-													</div>
-													<div class="form-group col-2">
-														<label for="otherMiddleInitial">Other MI</label>
-														<input type="text" id="otherMiddleInitial" name="otherMiddleInitial" class="form-control form-control-sm" />
-													</div>
-													<div class="form-group col-3">
-														<label for="otherLastName">Other Last Name</label>
-														<input type="text" id="otherLastName" name="otherLastName" class="form-control form-control-sm" />
-													</div>
-													<div class="form-group col-2">
-														<label for="otherSuffix">Other Suffix</label>
-														<select class="form-control form-control-sm" id="otherSuffix" name="otherSuffix" >
-															<option value=""></option>
-															<option value="Jr.">Jr.</option>
-															<option value="Sr.">Sr.</option>
-															<option value="I">I</option>
-															<option value="II">II</option>
-															<option value="III">III</option>
-															<option value="IV">IV</option>
-															<option value="V">V</option>
-															<option value="VI">VI</option>
-															<option value="VII">VII</option>
-															<option value="VIII">VIII</option>
-															<option value="VIIII">VIIII</option>
-															<option value="X">X</option>
-														</select>
-													</div>
-												</div>
-												<div class="form-row">
-													<div class="form-group col-12">
-														<label for="address1">Address 1</label>
-															<input type="text" id="address1" name="address1" class="form-control form-control-sm" />
-													</div>
-												</div>
-												<div class="form-row">
-													<div class="form-group col-12">
-														<label for="address2">Address 2</label>
-														<input type="text" id="address2" name="address2" class="form-control form-control-sm" />
-													</div>
-												</div>
-												<div class="form-row">
-													<div class="form-group col-4">
-														<label for="city">City</label>
-														<input type="text" id="city" name="city" class="form-control form-control-sm" />
-													</div>
-													<div class="form-group col-4">
-														<label for="state">State</label>
-														<select class="form-control form-control-sm" id="state" name="state" >
-															<option value=""></option>
-															<c:forEach items="${stateList}" var="state">
-																<option value="${state.listValue}">${state.listValue}</option>
-															</c:forEach>
-														</select>
-													</div>
-													<div class="form-group col-4">
-														<label for="zipCode">Zip Code</label>
-														<input type="text" id="zipCode" name="zipCode" class="form-control form-control-sm" />
-													</div>
-												</div>
-												<div class="text-right">
-													<button id="deleteDonor" type="button" class="btn btn-danger btn-sm">Delete</button>
-													<button id="saveDonor" type="button" class="btn btn-primary btn-sm">Save</button>
-												</div>
-											</div>
-											
-										</div>
-										<input type="hidden" id="donorId" name="donorId" value="0" />
-									</form>
-								</div>
-								<div class="tab-pane fade" id="donation" role="tabpanel" aria-labelledby="donation-tab">
-									<br />
-									<table class="table table-striped table-sm table-hover table-bordered" id="donationHistory">
-										<thead>
-											<tr>
-												<th>Campaign Year</th>
-												<th>Payment Type</th>
-												<th>Amount</th>
-												<th>Entered By</th>
-												<th>Date</th>
-											</tr>
-										</thead>
-										<tbody>
-										
-										</tbody>
-									</table>
-								</div>
-								<div class="tab-pane fade" id="note" role="tabpanel" aria-labelledby="note-tab">
-									<br />
-									<form modelAttribute="donorCommentForm" method="post">
-										<div class="form-row">
-											<div class="form-group col-12">
-												<label for="comment">Comment</label>
-												<textarea id="comment" class="form-control form-control-sm" rows="3"></textarea>
-											</div>
-										</div>
-										<div class="row" id="commentRow">
-											
-										</div>
-										<input type="hidden" id="donorId" value="0" />
-									</form>
-								</div>
-							</div>
-						</div>
-					</div>
-						
-					</div>
-					<div class="modal-footer">
-						<button type="button" class="btn btn-secondary btn-sm"
-							data-dismiss="modal">Close</button>
-					</div>
-				</div>
-			</div>
-		</div>
+<%@ include file="donorModal.jsp" %>
 		
-		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="confirmDeleteModal">
-			<div class="modal-dialog  modal-sm">
-				<div class="modal-content">
-					<div class="modal-header">
-						<h5 class="modal-title">Confirm Delete</h5>
-						<button type="button" class="close" data-dismiss="modal"
-							aria-label="Close">
-							<span aria-hidden="true">&times;</span>
-						</button>
-					</div>
-					<div class="modal-body">
-						<div class="form-row">
-							<div class="col text-center">
-								 Are you sure you want to delete this donor?
-							</div>
-						</div>
-					</div>
-					<div class="modal-footer">
-						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
-						<button id="deleteDonorConfirm" type="button" class="btn btn-danger btn-sm">Delete</button>
-					</div>
-				</div>
-			</div>
-		</div>
-
-
-
 <%@ include file="../Template/footer.html" %>
-	       
+
 <script>
-	// Set menu link as active
+
+	//Set menu link as active
 	$("#donorsMenu").addClass("active");
 
 	$(document).ready(function(){
@@ -442,7 +157,7 @@
 			validateDonorForm();
 		});
 		
-		// Initialize data table
+		// Initialize donor list table
 		$("#donorList").DataTable({
 			"ajax": {
 				"url": 'GetDonors',
@@ -462,10 +177,10 @@
 			"columns": [
 				{ "data": "donorId", "orderable": true},
 				{ "data": "displayName", "orderable": true},
-                { "data": "address1", "orderable": true},
-                { "data": "city", "orderable": true},
-                { "data": "state", "orderable": true}
-              ]
+	            { "data": "address1", "orderable": true},
+	            { "data": "city", "orderable": true},
+	            { "data": "state", "orderable": true}
+	          ]
 		});
 		
 		// Clear donorId after search table initialization
@@ -480,7 +195,7 @@
 		
 		// Show donor modal for add
 		$("#addDonor").click(function(){
-			$("#deleteDonor,#hideDonationTab,#hideCreatedBy").hide();
+			$("#deleteDonor,#hideDonationTab,#hideCreatedBy,#hideNoteTab").hide();
 			$("#donorFormModal").text("Donor - New");
 			$("#donorModal").modal("show");
 			validateDonorForm();
@@ -491,8 +206,10 @@
 				$(this).find("form")[0].reset();
 				$("#donor-tab").addClass("active");
 				$("#donation-tab").removeClass("active");
+				$("#note-tab").removeClass("active");
 				$("#donor").addClass("active show");
 				$("#donation").removeClass("active show");
+				$("#note").removeClass("active show");
 				validateDonorForm();
 			}	
 		);
@@ -512,9 +229,10 @@
 			
 			// Validate form
 			validated = validateDonorForm();
-			
+
 			// Submit form if valid
 			if(validated == 1) {
+
 				$.post("SaveDonor", form,
 					function(result){
 						// Refresh donor list on save
@@ -523,29 +241,74 @@
 				);
 			}
 		});
-
+		
+		// Save comment
+		$("#saveDonorComment").click(function(){
+			
+			// Initialize variable for save
+			var donorId = $("#donorId").val();
+			var donorComment = $("#donorComment").val();
+			
+			// Submit form if valid
+			if(donorComment.trim() != "") {
+				$.post("SaveDonorComment",{
+					"donorId": donorId,
+					"donorComment": donorComment
+				},
+				function(result){
+					$("#donorComment").removeClass("is-invalid");
+					$("#donorComments").DataTable().ajax.reload();
+					$("#donorComment").val("");
+				}	
+			);
+			} else {
+				$("#donorComment").addClass("is-invalid");
+			}
+	
+		});
+	
 		// Delete donor
 		$("#deleteDonor").click(function(){
 			$("#confirmDeleteModal").modal("show");
+			
+			$("#deleteDonorConfirm").click(function(){
+				$("#confirmDeleteModal").modal("hide");
+				var donorId = $("#donorId").val();
+	
+				if(donorId == null) {
+					donorId = 0;	
+				}
+	
+				$.post("DeleteDonor",{
+						"donorId": donorId
+					},
+					function(result){
+						$("#donorList").DataTable().ajax.reload();
+						$("#donorModal").modal("hide");
+					}	
+				);
+			});
 		});
 		
-		$("#deleteDonorConfirm").click(function(){
-			$("#confirmDeleteModal").modal("hide");
-			var donorId = $("#donorId").val();
-
-			if(donorId == null) {
-				donorId = 0;	
-			}
-
-			$.post("DeleteDonor",{
-					"donorId": donorId
-				},
-				function(result){
-					$("#donorList").DataTable().ajax.reload();
-					$("#donorModal").modal("hide");
-				}	
-			);
+		// Delete Comment
+		$(document).on("click", "#deleteDonorComment", function(){
+			var donorCommentId = $(this).val();
+	
+			$("#confirmDeleteCommentModal").modal("show");
+			
+			$("#deleteDonorCommentConfirm").click(function(){
+				$.post("DeleteDonorComment",{
+						"donorCommentId": donorCommentId
+					},
+					function(result){
+						$("#confirmDeleteCommentModal").modal("hide");
+						$("#donorComments").DataTable().ajax.reload();
+					}
+				);
+				
+			});
 		});
+		
 		
 		// Reload donor list function for search/add/update
 		function loadDonorList(){
@@ -561,7 +324,7 @@
 				
 				$("#donationHistory").dataTable({
 			 		ajax: {
-			                url: "GetDonationHistory?donorId=" + donorId,
+			                url: "GetDonations?donorId=" + donorId,
 			                dataSrc: ""
 			 			},
 			 		order: [[0,"desc"]],
@@ -579,11 +342,42 @@
 			}
 		});
 		
+		// Populate comments donor
+		$("#note-tab").click(function(){
+			var donorId = $("#donorId").val();
+			
+			if(donorId != 0) {
+				$("#donorComments").dataTable().fnDestroy()
+				
+				$("#donorComments").dataTable({
+			 		ajax: {
+			                url: "GetDonorComments?donorId=" + donorId,
+			                dataSrc: ""
+			 			},
+			 		order: [[0,"desc"]],
+			 		responsive: true,
+			 		searching: false,
+			 		lengthChange: false,
+					columns: [
+		                { "data": "created", "orderable": false},
+		                { "data": "comment", "orderable": false},
+		                { "data": "donorCommentId",
+		                	"fnCreatedCell": 
+		                		function(nTd, sData, oData, iRow, iCol) {
+		                			$(nTd).html("<button type='button' class='btn btn-light btn-sm' id='deleteDonorComment' value='" + oData.donorCommentId + "'><span class='oi oi-trash text-danger'></span></a>");
+		                		},
+		                	"orderable": false
+		                }
+		              ]
+				});
+			}
+		});
+		
 		// Load modal for update
 		$('#donorList tbody').on( 'click', 'tr', function () {
 	        donorId = $(this).attr('donorDetail');
 	        
-	        $("#deleteDonor,#hideDonationTab,#hideCreatedBy").show();
+	        $("#deleteDonor,#hideDonationTab,#hideCreatedBy,#hideNoteTab").show();
 	        
 	        $.ajax({
 	            url:'GetDonor?donorId=' + donorId,
@@ -622,7 +416,7 @@
 	          		$('input[id="created"]').val(response.created);
 	          		$('input[id="updatedBy"]').val(response.updatedBy);
 	          		$('input[id="updated"]').val(response.updated);
-
+	
 	          		// Update donor header
 	          		$("#donorFormModal").text("Donor - Update")
 	          		
@@ -652,11 +446,17 @@
 			var state = $("#state").val();
 			var zipCode = $("#zipCode").val();
 			
-			if(businessName == "" && donorType == "3") {
-				$("#businessName").addClass("is-invalid");
-				validated = 0;
-			} else {
+			if(donorType == "3") {
 				$("#businessName").removeClass("is-invalid");
+				$("#firstName").removeClass("is-invalid");
+				$("#lastName").removeClass("is-invalid");
+				
+				if(businessName.trim() == "" ) {
+					$("#businessName").addClass("is-invalid");
+					validated = 0;
+				} else {
+					$("#businessName").removeClass("is-invalid");
+				}
 			}
 			
 			if(donorType == ""){
@@ -664,13 +464,17 @@
 			}
 			
 			if(donorType == 1){
-				if(firstName == ""){
+				$("#businessName").removeClass("is-invalid");
+				$("#firstName").removeClass("is-invalid");
+				$("#lastName").removeClass("is-invalid");
+				
+				if(firstName.trim() == ""){
 					$("#firstName").addClass("is-invalid");
 					validated = 0;
 				} else {
 					$("#firstName").removeClass("is-invalid");
 				}
-				if(lastName == ""){
+				if(lastName.trim() == ""){
 					$("#lastName").addClass("is-invalid");
 					validated = 0;
 				} else {
@@ -710,5 +514,17 @@
 		}
 		
 	});
+	
+	
+	$(document).on('show.bs.modal', '.modal', function () {
+	    var zIndex = 1040 + (10 * $('.modal:visible').length);
+	    $(this).css('z-index', zIndex);
+	    setTimeout(function() {
+	        $('.modal-backdrop').not('.modal-stack').css('z-index', zIndex - 1).addClass('modal-stack');
+	    }, 0);
+	});
+	
+	$(document).on('hidden.bs.modal', '.modal', function () {
+	    $('.modal:visible').length && $(document.body).addClass('modal-open');
+	});
 </script>
-

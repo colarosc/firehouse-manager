@@ -10,8 +10,8 @@ import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import com.volytica.entities.Donor;
-import com.volytica.entities.DonorComment;
+import com.volytica.model.storedprocedure.Donor;
+import com.volytica.model.storedprocedure.DonorComment;
 
 @Repository
 public class DonorDAOImpl implements DonorDAO {
@@ -123,6 +123,27 @@ public class DonorDAOImpl implements DonorDAO {
 		List<DonorComment> donorComments = query.getResultList();
 		
 		return donorComments;
+	}
+
+	@Override
+	public void saveDonorComment(int donorId, String donorComment) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<Donor> query = currentSession.createNativeQuery("EXEC usp_Donor_SaveComment :donorId, :donorComment",Donor.class);
+		query.setParameter("donorId", donorId);
+		query.setParameter("donorComment", donorComment);
+		query.executeUpdate();
+	}
+
+	@Override
+	public void deleteDonorComment(int donorCommentId) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<Donor> query = currentSession.createNativeQuery("EXEC usp_Donor_DeleteComment :donorCommentId",Donor.class);
+		query.setParameter("donorCommentId", donorCommentId);
+		query.executeUpdate();
 	}
 
 }
