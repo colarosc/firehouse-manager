@@ -18,74 +18,70 @@
       		<div class="row">
 				<div class="col-md-6">
 					<div class="card">
-						<h5 class="card-header">Manage Intecept</h5>
+						<h5 class="card-header">Manage Intercept</h5>
 						<div class="card-body">
-							<div class="form-row">
-								<div class="form-group col-6">
-									<label for="">ALS Provider</label> 
-									<select id="" class="form-control form-control-sm" disabled >
-										<option></option>
-										<option>Commonwealth Health EMS</option>
-										<option>Pennsylvania Ambulance</option>
-									</select>
+							<form id="manageInterceptForm">
+								<div class="form-row">
+									<div class="form-group col-6">
+										<label for="alsProvider">ALS Provider</label> 
+										<select id="alsProvider" name="alsProvider" class="form-control form-control-sm" disabled >
+											<option></option>
+											<option value="Commonwealth Health EMS">Commonwealth Health EMS</option>
+											<option value="Pennsylvania Ambulance">Pennsylvania Ambulance</option>
+										</select>
+									</div>
+									<div class="form-group col-3">
+										<label for="interceptDate">Intercept Date</label> 
+										<input type="text" id="interceptDate" class="form-control form-control-sm" disabled />
+									</div>
+									<div class="form-group col-3">
+										<label for="externalInterceptId">Source ID</label> 
+										<input type="text" id="externalInterceptId" class="form-control form-control-sm" disabled />
+									</div>
 								</div>
-								<div class="form-group col-3">
-									<label for="interceptDate">Intercept Date</label> 
-									<input type="text" id="interceptDate" class="form-control form-control-sm" disabled />
+								<div class="form-row">
+									<div class="form-group col-6">
+										<label for="patientName">Patient Name</label> 
+										<input type="text" id="patientName" class="form-control form-control-sm" disabled />
+									</div>
+									<div class="form-group col-3">
+										<label for="externalPcrId">PCR ID <a href="#"><span class="badge badge-secondary" id="matchSuggestion"><span class="oi oi-magnifying-glass"></span></span></a></label> 
+										<input type="text" id="externalPcrId" class="form-control form-control-sm" disabled />
+									</div>
+									<div class="form-group col-3">
+										<label for="emsIncidentNumber">Inc. #</label> 
+										<input type="text" id="emsIncidentNumber" class="form-control form-control-sm" disabled />
+									</div>
 								</div>
-								<div class="form-group col-3">
-									<label for="">Source ID</label> 
-									<input type="text" id="" class="form-control form-control-sm" disabled />
+								<div class="form-row">
+									<div class="form-group col-3">
+										<label for="charge">Fee</label> 
+										<input type="text" id="charge" class="form-control form-control-sm" disabled />
+									</div>
+									<div class="form-group col-3">
+										<label for="claimsPayment">Collected</label> 
+										<input type="text" id="claimsPayment" class="form-control form-control-sm" disabled />
+									</div>
 								</div>
-							</div>
-							<div class="form-row">
-								<div class="form-group col-6">
-									<label for="">Patient Name</label> 
-									<input type="text" id="" class="form-control form-control-sm" disabled />
+								<div class="form-row">
+									<div class="form-group col-12">
+										<button type="button" id="assignIntercept" class="btn btn-primary btn-sm" hidden><i class="far fa-save"></i> Save</button>
+										<button type="button" id="unassignIntercept" class="btn btn-warning btn-sm" hidden><i class="fas fa-undo"></i> Unassign</button>
+										<button type="button" id="deleteIntercept" class="btn btn-danger btn-sm" hidden><i class="far fa-trash-alt"></i> Delete</button>
+										<button type="button" id="clearIntercept" class="btn btn-secondary btn-sm" hidden><i class="fas fa-ban"></i> Clear</button>
+										<!-- 
+										
+										
+										<button type="button" class="btn btn-success btn-sm" ><i class="fas fa-check"></i> Approve</button>
+										<button type="button" class="btn btn-warning btn-sm" ><i class="fas fa-search"></i> Search</button>
+										
+										<button type="button" id="test" class="btn btn-secondary btn-sm" ><i class="far fa-times-circle"></i> Close</button>
+										 -->
+									</div>
 								</div>
-								<div class="form-group col-3">
-									<label for="">PCR ID</label> 
-									<input type="text" id="" class="form-control form-control-sm" disabled />
-								</div>
-								<div class="form-group col-3">
-									<label for="">Inc. #</label> 
-									<input type="text" id="" class="form-control form-control-sm" disabled />
-								</div>
-							</div>
-							<div class="form-row">
-								<div class="form-group col-3">
-									<label for="">Fee</label> 
-									<input type="text" id="" class="form-control form-control-sm" disabled />
-								</div>
-								<div class="form-group col-3">
-									<label for="">Collected</label> 
-									<input type="text" id="" class="form-control form-control-sm" disabled />
-								</div>
-								<div class="form-group col-3">
-									<label for="">Net Revenue</label> 
-									<input type="text" id="" class="form-control form-control-sm" disabled />
-								</div>
-							</div>
-							<div class="form-row">
-								<div class="form-group col-2">
-									<button type="button" class="btn btn-primary btn-sm">Save</button>
-								</div>
-								<div class="form-group col-2">
-									<button type="button" class="btn btn-danger btn-sm">Delete</button>
-								</div>
-								<div class="form-group col-2">
-									<button type="button" class="btn btn-success btn-sm">Approve</button>
-								</div>
-								<div class="form-group col-2">
-									<button type="button" class="btn btn-warning btn-sm">Search</button>
-								</div>
-								<div class="form-group col-2">
-									<button type="button" class="btn btn-secondary btn-sm">Clear</button>
-								</div>
-								<div class="form-group col-2">
-									<button type="button" class="btn btn-secondary btn-sm">Close</button>
-								</div>
-							</div>
+								<input type="hidden" id="interceptId" />
+								<input type="hidden" id="pcrId" />
+							</form>
 						</div>
 					</div>
 				</div>
@@ -124,7 +120,7 @@
 							<div class="row">
 								<div class="col-md-12">
 									<br />
-									<table class="table table-striped table-sm table-hover" id="pendingList" width="100%">
+									<table class="table table-striped table-sm table-hover	" id="pendingList" width="100%">
 										<thead>
 											<tr>
 												<th>ALS Provider</th>
@@ -144,30 +140,103 @@
 				</div>
 			</div>
 	
-					
-			<div class="row">
-				<div class="col-md-12">
-					<ul>
-						<li>Upload intercept file</li>
-						<li>match unmatched intercepts</li>
-						<li>create new intercept invoice to be paid</li>
-						<li>search previous invoices</li>
-						<li>view intercept errors</li>
-						<li>add refund</li>
-						<li>delete intercept</li>
-						<li>view intecepts by status</li>
-						<li>outstanding intercept balance</li>
-						<li></li>
-						<li></li>
-						<li></li>
-						<li></li>
-						<li></li>
-						<li></li>
-						<li></li>
-					</ul>
+		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="incidentMatchListModal">
+			<div class="modal-dialog  modal-lg">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Suggested Incident Match List</h5>
+						<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
+						<div class="modal-body">
+						<div class="form-row">
+							<div class="form-group col-4">
+								<label for="patientName">Patient Name</label> 
+								<input type="text" id="patientName" class="form-control form-control-sm" disabled />
+							</div>
+							<div class="form-group col-3">
+								<label for="interceptDate">Intercept Date</label> 
+								<input type="text" id="interceptDate" class="form-control form-control-sm" disabled />
+							</div>
+							<div class="form-group col-5">
+								<label for="alsProvider">ALS Provider</label> 
+								<input type="text" id="alsProvider" class="form-control form-control-sm" disabled />
+							</div>
+						</div>
+						<table id="incidentMatchList" class="table table-striped table-sm table-hover">
+							<thead>
+								<tr>
+									<th>Inc. #</th>
+									<th>Incident Date</th>
+									<th>Name</th>
+									<th>PCR ID</th>
+									<th>ALS Provider</th>
+								</tr>
+							</thead>
+							<tbody>
+							
+							</tbody>
+						</table>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal"><span class="oi oi-circle-x"></span> Cancel</button>
+						<button type="button" id="assignPcr" class="btn btn-primary btn-sm" data-dismiss="modal"><span class="oi oi-check"></span> Select</button>
+					</div>
 				</div>
 			</div>
- 
+		</div>
+		
+		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="confirmDeleteModal">
+			<div class="modal-dialog  modal-sm">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Confirm Delete</h5>
+						<button type="button" class="close" data-dismiss="modal"
+							aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						<div class="form-row">
+							<div class="col text-center">
+								 Are you sure you want to delete this intercpt charge?
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+						<button id="deleteInterceptConfirm" type="button" class="btn btn-danger btn-sm">Delete</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="confirmUnassignInterceptModal">
+			<div class="modal-dialog  modal-sm">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Confirm Unassign</h5>
+						<button type="button" class="close" data-dismiss="modal"
+							aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						<div class="form-row">
+							<div class="col text-center">
+								 Are you sure you want to unassign this PCR?
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+						<button id="unassignInterceptConfirm" type="button" class="btn btn-danger btn-sm">Unassign</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		
     </main>
 
 
@@ -182,10 +251,62 @@
 			autoclose: true
 		});
 		
+		// Highligh suggested incident match
+		$("#incidentMatchList tbody").on("click", "tr", function() {
+
+		    var selected = $(this).hasClass("table-primary");
+		    
+		    $("#incidentMatchList tr").removeClass("table-primary");
+		    
+		    if(!selected) {
+		            $(this).addClass("table-primary");
+		    }
+		});
+		
+		// Clear manage intercept form
+		$("#clearIntercept").click(function(){
+			clearInterceptForm();
+		});
+		
+		// Assign PCR to intercept
+		$("#assignIntercept").click(function(){
+			var interceptId = $("#interceptId").val();
+			var pcrId = $("#pcrId").val();
+			
+			if(pcrId.trim() == '') {
+				$("#externalPcrId").addClass("is-invalid");
+			} else {
+				assignIntercept(interceptId, pcrId);
+				$("#externalPcrId").removeClass("is-invalid");
+			}
+        });
+		
+		// Unassign PCR from intercept
+		$("#unassignIntercept").click(function(){
+			$("#confirmUnassignInterceptModal").modal("show");
+        });
+		
+		// Unassign PCR from intercept confirm
+		$("#unassignInterceptConfirm").click(function(){
+			unassignIntercept($("#interceptId").val());
+			$("#confirmUnassignInterceptModal").modal("hide");
+        });
+		
+		// Delete intercept
+		$("#deleteIntercept").click(function(){
+			$("#confirmDeleteModal").modal("show");
+        });
+		
+		// Delete intercept confirm
+		$("#deleteInterceptConfirm").click(function(){
+			deleteIntercept($("#interceptId").val());
+			$("#confirmDeleteModal").modal("hide");
+		});
+		
 		// Initialize unmathced list table
 		$("#unmatchedList").DataTable({
 			"ajax": {
-				"url": '/Volytica/EMS/GetIntercepts',
+				"url": '/Volytica/EMS/GetInterceptStatusList/Unmatched',
 				"type": 'GET',
 				"processing": true,
 				"async": true,
@@ -208,5 +329,170 @@
 	          ]
 		});
 		
+		// Initialize pending list table
+		$("#pendingList").DataTable({
+			"ajax": {
+				"url": '/Volytica/EMS/GetInterceptStatusList/Pending',
+				"type": 'GET',
+				"processing": true,
+				"async": true,
+				"data": function(d){
+						
+				},
+				"dataSrc": ''
+			},
+			"order": [[0,"asc"]],
+	 		"responsive": true,
+	 		"createdRow": function (row, data, index) {
+	        	$(row).attr('interceptId',data.interceptId);
+				$(row).css('cursor','pointer');
+	       	},
+			"columns": [
+				{ "data": "alsProvider", "orderable": true},
+				{ "data": "patientName", "orderable": true},
+	            { "data": "interceptDate", "orderable": true},
+	            { "data": "externalSourceID", "orderable": true},
+	          ]
+		});
+		
+		// Populate modify form
+		$("#unmatchedList tbody, #pendingList tbody").on( 'click', 'tr', function() {
+			loadInterceptForm($(this).attr("interceptid"));
+		});
+		
+		// Load suggested match modal
+		$("#matchSuggestion").click(function(){
+			var interceptDate = $("#interceptDate").val();
+
+			if(interceptDate != "") {
+				$.ajax({
+		            url:"/Volytica/EMS/GetPossibleInterceptPCRMatch",
+		            data: { "interceptDate": $("#interceptDate").val() },
+		            method: 'GET',
+		            dataType: "json",
+		            async: false,
+		            success: function (response) {
+		            	var list = "";
+		            	
+		            	$.each(response, function(i, item){
+		            		list += "<tr pcrid=\"" + item.pcrId + "\"><td>" + item.emsIncidentNumber + "</td><td>" + item.incidentDate + "</td><td>" + item.patientName + "</td><td>" + item.externalSourceID + "</td><td>" + item.als + "</td></tr>";
+		            	});
+		            	
+		            	$("#incidentMatchList tbody").html(list);
+		            	
+						$("#incidentMatchListModal").modal("show");
+		            },
+		            error:function(data,status,er) {
+		                alert("Unable to load match suggestion list.");
+		            }
+		        });
+			}
+		});
+		
+		// Update form with suggested match values
+		$("#assignPcr").click(function(){
+			$("#externalPcrId").val($(".table-primary").find('td:eq(3)').text());
+			$("#emsIncidentNumber").val($(".table-primary").find('td:eq(0)').text());
+			$("#pcrId").val($(".table-primary").attr("pcrid"));
+		});
+		
+		// Assign PCR to intercept
+		function assignIntercept(interceptId, pcrId){
+			$.ajax({
+	            url:"/Volytica/EMS/AssignPCRtoIntercept",
+	            data: { 
+	            	"interceptId": interceptId,
+	            	"pcrId": pcrId
+	            },
+	            method: 'POST',
+	            async: false,
+	            success: function (response) {
+	            	$('#unmatchedList, #pendingList').DataTable().ajax.reload();
+	            },
+	            error:function(data,status,er) {
+	                alert("Unable to save intercept.");
+	            }
+			});
+		}
+		
+		// Unassign PCR from intercept
+		function unassignIntercept(interceptId){
+			$.ajax({
+	            url:"/Volytica/EMS/UnassignPCRFromIntercept",
+	            data: { 
+	            	"interceptId": interceptId
+	            },
+	            method: 'POST',
+	            async: false,
+	            success: function (response) {
+	            	reloadInterceptStatusList();
+	            	loadInterceptForm(interceptId);
+	            },
+	            error:function(data,status,er) {
+	                alert("Unable to save intercept.");
+	            }
+			});
+		}
+		
+		// Delete intercept
+		function deleteIntercept(interceptId){
+			$.ajax({
+	            url:"/Volytica/EMS/DeleteIntercept",
+	            data: { 
+	            	"interceptId": interceptId
+	            },
+	            method: 'POST',
+	            async: false,
+	            success: function (response) {
+	            	reloadInterceptStatusList();
+	            	clearInterceptForm();
+	            },
+	            error:function(data,status,er) {
+	                alert("Unable to delete intercept.");
+	            }
+			});
+		}
+		
+		function loadInterceptForm(interceptId){
+			$.ajax({
+	            url:'/Volytica/EMS/GetIntercepts',
+	            data: { "interceptId": interceptId },
+	            method: 'GET',
+	            dataType: "json",
+	            async: false,
+	            success: function (response) {
+	            	// Enable buttons
+	            	$("#assignIntercept, #unassignIntercept, #deleteIntercept, #clearIntercept").removeAttr("hidden");
+	            			            	
+	            	// Value form fields
+	            	$('select[id="alsProvider"]').val(response[0].alsProvider);
+	            	$('input[id="alsProvider"]').val(response[0].alsProvider);
+	            	$('input[id="interceptDate"]').val(response[0].interceptDate);
+	            	$('input[id="externalInterceptId"]').val(response[0].externalSourceID);
+	            	$('input[id="patientName"]').val(response[0].patientName);
+	            	$('input[id="externalPcrId"]').val(response[0].externalPcrId);
+	            	$('input[id="emsIncidentNumber"]').val(response[0].emsIncidentNumber);
+	            	$('input[id="charge"]').val(response[0].charge);
+	            	$('input[id="claimsPayment"]').val(response[0].claimsPayment);
+	            	$('input[id="interceptId"]').val(response[0].interceptId);
+	            	$('input[id="pcrId"]').val(response[0].pcrId);
+	            },
+	            error:function(data,status,er) {
+	                alert("Unable to load intercept details.");
+	            }
+	        });
+		}
+		
+		// Clear intercept form
+		function clearInterceptForm(){
+			$("#manageInterceptForm")[0].reset();
+			$("#assignIntercept, #unassignIntercept, #deleteIntercept, #clearIntercept").attr("hidden","");
+		}
+		
+		// Reload intercept status lists
+		function reloadInterceptStatusList(){
+			$('#unmatchedList, #pendingList').DataTable().ajax.reload();
+		}
+				
 	});
 </script>

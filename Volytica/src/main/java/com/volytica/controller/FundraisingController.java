@@ -43,10 +43,7 @@ public class FundraisingController {
 	
 	@Autowired
 	private LookupListService lookupListService;
-	/*
-	@Autowired
-	private MailingService mailingService;
-	*/
+
 	// Fundraising home
 	@RequestMapping("")
 	public ModelAndView getDashboard(ModelAndView theModel) {

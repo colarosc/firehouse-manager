@@ -1,10 +1,10 @@
 package com.volytica.controller;
 
 import java.util.List;
+import java.util.logging.Logger;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,24 +20,26 @@ import com.volytica.model.storedprocedure.EMSGetActivity;
 import com.volytica.model.storedprocedure.EMSGetClaims;
 import com.volytica.model.storedprocedure.EMSGetPCRStatusList;
 import com.volytica.model.storedprocedure.EMSGetPCRs;
+import com.volytica.model.storedprocedure.InterceptGetActivityByDate;
+import com.volytica.model.storedprocedure.InterceptGetListByStatus;
 import com.volytica.model.storedprocedure.EMSGetDashboardTotals;
-import com.volytica.model.storedprocedure.EMSGetIntercepts;
+import com.volytica.model.storedprocedure.InterceptGetIntercepts;
 
 @Controller
 @RequestMapping("/EMS")
 public class EMSController {
 	
 	@Autowired
-	PCRService pcrService;
+	private PCRService pcrService;
 	
 	@Autowired
-	ClaimsService claimsService;
+	private ClaimsService claimsService;
 	
 	@Autowired
-	EMSService emsService;
+	private EMSService emsService;
 	
 	@Autowired
-	InterceptService interceptService;
+	private InterceptService interceptService;
 	
 	@GetMapping("")
 	public ModelAndView getMain(ModelAndView theModel) {
@@ -80,9 +82,51 @@ public class EMSController {
 	
 	@RequestMapping("/GetIntercepts")
 	@ResponseBody
-	public List<EMSGetIntercepts> getIntercepts(Integer interceptId, String pcrId, String emsIncidentNumber, String externalSourceId, String startDate, String endDate, String firstName, String lastName) {
+	public List<InterceptGetIntercepts> getIntercepts(Integer interceptId, String pcrId, String emsIncidentNumber, String externalSourceId, String startDate, String endDate, String firstName, String lastName) {
 		
 		return interceptService.getIntercepts(interceptId, pcrId, emsIncidentNumber, externalSourceId, startDate, endDate, firstName, lastName);
+	}
+	
+	@RequestMapping("/GetInterceptStatusList/{status}")
+	@ResponseBody
+	public List<InterceptGetListByStatus> getInterceptStatusList(@PathVariable("status") String status) {
+		
+		return interceptService.getInterceptStatusList(status);
+	}
+	
+	@RequestMapping("/GetPossibleInterceptPCRMatch")
+	@ResponseBody
+	public List<InterceptGetActivityByDate> getActivityByDate(String interceptDate) {
+		
+		return interceptService.getActivityByDate(interceptDate);
+	}
+	
+	@PostMapping("/SaveIntercept")
+	@ResponseBody
+	public void saveIntercept(InterceptGetIntercepts intercept) {
+		
+		interceptService.saveIntercept(intercept);
+	}
+	
+	@PostMapping("/DeleteIntercept")
+	@ResponseBody
+	public void deleteIntercept(InterceptGetIntercepts intercept) {
+		
+		interceptService.deleteIntercept(intercept);
+	}
+	
+	@PostMapping("/AssignPCRtoIntercept")
+	@ResponseBody
+	public void assignPCRtoIntercept(InterceptGetIntercepts intercept) {
+		
+		interceptService.assignPCRtoIntercept(intercept);
+	}
+	
+	@PostMapping("/UnassignPCRFromIntercept")
+	@ResponseBody
+	public void unassignPCRFromIntercept(InterceptGetIntercepts intercept) {
+		
+		interceptService.unassignPCRFromIntercept(intercept);
 	}
 	
 	@RequestMapping("/GetActivity")

@@ -12,7 +12,7 @@ import javax.persistence.Table;
 
 @Entity
 @Table(name = "EMSGetIntercepts")
-public class EMSGetIntercepts {
+public class InterceptGetIntercepts {
 
 	@Id
 	@Column(name = "InterceptID")
@@ -53,6 +53,9 @@ public class EMSGetIntercepts {
 	
 	@Column(name = "ExternalPCRID")
 	private String externalPcrId;
+	
+	@Column(name = "ClaimsPayment")
+	private Double claimsPayment;
 
 	public Integer getInterceptId() {
 		return interceptId;
@@ -95,7 +98,7 @@ public class EMSGetIntercepts {
 	}
 
 	public String getInterceptDate() {
-		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM-dd-yyyy");
 		String date = simpleDateFormat.format(interceptDate);
 		
 		return date;
@@ -165,5 +168,16 @@ public class EMSGetIntercepts {
 
 	public void setExternalPcrId(String externalPcrId) {
 		this.externalPcrId = externalPcrId;
+	}
+
+	public String getClaimsPayment() {
+		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+		String formatted = nf.format(claimsPayment);
+		
+		return formatted;
+	}
+
+	public void setClaimsPayment(Double claimsPayment) {
+		this.claimsPayment = claimsPayment;
 	}
 }

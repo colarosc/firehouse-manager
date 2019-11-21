@@ -444,7 +444,7 @@
 		$('#missingBilling tbody, #incompleteBilling tbody, #billedBilling tbody, #pcrList tbody, #claimsList tbody, #interceptList tbody').on( 'click', 'tr', function () {
 			
 			var activityId = $(this).attr("activityid");
-			var emsClaimsId = $(this).attr("emsclaimsid");;
+			var emsClaimsId = $(this).attr("emsclaimsid");
 			var pcrId = $(this).attr("pcrid");
 			var interceptId = $(this).attr("interceptid");
 
@@ -469,7 +469,7 @@
 	            	$('input[id="summaryPatientName"]').val(response[0].firstName + " " + response[0].lastName);
 	            	
 	            	// PCR tab
-	            	$('input[id="pcrExternalPcrId"]').val(response[0].externalSourceId);
+	            	$('select[id="pcrExternalPcrId"]').val(response[0].externalSourceId);
 	            	$('input[id="pcrExternalPcrSourceSystem"]').val(response[0].externalSourceSystem);
 	            	$('input[id="pcrCompleteDate"]').val(response[0].completeDate);
 	            	$('input[id="pcrOutcome"]').val(response[0].outcome);
