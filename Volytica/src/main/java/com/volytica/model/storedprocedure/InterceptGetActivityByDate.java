@@ -28,7 +28,7 @@ public class InterceptGetActivityByDate {
 		private String patientName;
 		
 		@Column(name = "ExternalSourceID")
-		private String externalSourceID;
+		private String externalSourceId;
 		
 		@Column(name = "ALS")
 		private String als;
@@ -74,12 +74,12 @@ public class InterceptGetActivityByDate {
 			this.patientName = patientName;
 		}
 
-		public String getExternalSourceID() {
-			return externalSourceID;
+		public String getExternalSourceId() {
+			return externalSourceId;
 		}
 
-		public void setExternalSourceID(String externalSourceID) {
-			this.externalSourceID = externalSourceID;
+		public void setExternalSourceId(String externalSourceId) {
+			this.externalSourceId = externalSourceId;
 		}
 
 		public String getAls() {

@@ -143,4 +143,11 @@ public class EMSController {
 		
 		return theModel;
 	}
+	
+	@PostMapping("/ProcessInterceptPayment")
+	@ResponseBody
+	public void processInterceptPayment() {
+		
+		interceptService.processInterceptPayment();
+	}
 }

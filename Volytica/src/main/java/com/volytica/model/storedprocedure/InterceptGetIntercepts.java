@@ -39,8 +39,8 @@ public class InterceptGetIntercepts {
 	@Column(name = "Charge")
 	private Double charge;
 
-	@Column(name = "Balance")
-	private Double balance;
+	@Column(name = "PaymentOverride")
+	private Integer paymentOverride;
 
 	@Column(name = "ExternalSourceSystem")
 	private String externalSourceSystem;
@@ -127,15 +127,13 @@ public class InterceptGetIntercepts {
 		this.charge = charge;
 	}
 
-	public String getBalance() {
-		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
-		String formatted = nf.format(balance);
+	public Integer getPaymentOverride() {
 		
-		return formatted;
+		return paymentOverride;
 	}
 
-	public void setBalance(Double balance) {
-		this.balance = balance;
+	public void setPaymentOverride(Integer paymentOverride) {
+		this.paymentOverride = paymentOverride;
 	}
 
 	public String getExternalSourceSystem() {

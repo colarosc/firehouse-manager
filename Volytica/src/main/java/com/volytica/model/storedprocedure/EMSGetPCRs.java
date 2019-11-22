@@ -66,6 +66,9 @@ public class EMSGetPCRs {
 	
 	@Column(name = "Updated")
 	private Date updated;
+	
+	@Column(name = "ALS")
+	private String als;
 
 	public Integer getPcrId() {
 		return pcrId;
@@ -221,6 +224,14 @@ public class EMSGetPCRs {
 
 	public void setUpdated(Date updated) {
 		this.updated = updated;
+	}
+
+	public String getAls() {
+		return als;
+	}
+
+	public void setAls(String als) {
+		this.als = als;
 	}
 }
 

@@ -101,9 +101,17 @@ public class InterceptDAOImpl implements InterceptDAO {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<InterceptGetIntercepts> query = currentSession.createNativeQuery("EXEC usp_Intercept_UnassignPCRFromIntercept :InterceptID", InterceptGetIntercepts.class);
+		Query query = currentSession.createNativeQuery("EXEC usp_Intercept_UnassignPCRFromIntercept :InterceptID");
 		query.setParameter("InterceptID", intercept.getInterceptId());
 		query.executeUpdate();
+	}
+
+	@Override
+	public void processInterceptPayment() {
 		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query query = currentSession.createNativeQuery("EXEC usp_Intercept_ProcessApproved");
+		query.executeUpdate();
 	}
 }

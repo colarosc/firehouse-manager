@@ -65,4 +65,11 @@ public class InterceptServiceImpl implements InterceptService {
 		
 		interceptDAO.unassignPCRFromIntercept(intercept);
 	}
+	
+	@Override
+	@Transactional
+	public void processInterceptPayment() {
+		
+		interceptDAO.processInterceptPayment();
+	}
 }

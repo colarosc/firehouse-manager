@@ -64,19 +64,20 @@
 									</div>
 								</div>
 								<div class="form-row">
-									<div class="form-group col-12">
+									<div class="form-group col-2">
 										<button type="button" id="assignIntercept" class="btn btn-primary btn-sm" hidden><i class="far fa-save"></i> Save</button>
+									</div>
+									<div class="form-group col-2">
 										<button type="button" id="unassignIntercept" class="btn btn-warning btn-sm" hidden><i class="fas fa-undo"></i> Unassign</button>
+									</div>
+									<div class="form-group col-2">
 										<button type="button" id="deleteIntercept" class="btn btn-danger btn-sm" hidden><i class="far fa-trash-alt"></i> Delete</button>
+									</div>
+									<div class="form-group col-2">
+										<button type="button" id="allowPayment" class="btn btn-secondary btn-sm" hidden><i class="fas fa-ban"></i> Approve Payment</button>
+									</div>
+									<div class="form-group col-2">
 										<button type="button" id="clearIntercept" class="btn btn-secondary btn-sm" hidden><i class="fas fa-ban"></i> Clear</button>
-										<!-- 
-										
-										
-										<button type="button" class="btn btn-success btn-sm" ><i class="fas fa-check"></i> Approve</button>
-										<button type="button" class="btn btn-warning btn-sm" ><i class="fas fa-search"></i> Search</button>
-										
-										<button type="button" id="test" class="btn btn-secondary btn-sm" ><i class="far fa-times-circle"></i> Close</button>
-										 -->
 									</div>
 								</div>
 								<input type="hidden" id="interceptId" />
@@ -150,6 +151,22 @@
 						</button>
 					</div>
 						<div class="modal-body">
+						<form id="pcrSearchForm">
+							<div class="form-row">
+								<div class="form-group col-4">
+									<label for="firstName">First Name</label> 
+									<input type="text" id="firstName" class="form-control form-control-sm" />
+								</div>
+								<div class="form-group col-3">
+									<label for="lastName">Last Name</label> 
+									<input type="text" id="lastName" class="form-control form-control-sm" />
+								</div>
+								<div class="form-group col-3">
+									<label for="searchSuggestion" style="color: #FFFFFF">. </label><br />
+									<button type="button" id="searchSuggestion" class="btn btn-primary btn-sm"><span class="oi oi-magnifying-glass"></span> Search</button>
+								</div>
+							</div>
+						</form>
 						<div class="form-row">
 							<div class="form-group col-4">
 								<label for="patientName">Patient Name</label> 
@@ -200,7 +217,7 @@
 					<div class="modal-body">
 						<div class="form-row">
 							<div class="col text-center">
-								 Are you sure you want to delete this intercpt charge?
+								 Are you sure you want to delete this intercept charge?
 							</div>
 						</div>
 					</div>
@@ -303,6 +320,11 @@
 			$("#confirmDeleteModal").modal("hide");
 		});
 		
+		// Search for PCRs to assign by name
+		$("#searchSuggestion").click(function(){
+			searchPcr($("#firstName").val(), $("#lastName").val());
+		});
+		
 		// Initialize unmathced list table
 		$("#unmatchedList").DataTable({
 			"ajax": {
@@ -375,7 +397,7 @@
 		            	var list = "";
 		            	
 		            	$.each(response, function(i, item){
-		            		list += "<tr pcrid=\"" + item.pcrId + "\"><td>" + item.emsIncidentNumber + "</td><td>" + item.incidentDate + "</td><td>" + item.patientName + "</td><td>" + item.externalSourceID + "</td><td>" + item.als + "</td></tr>";
+		            		list += "<tr pcrid=\"" + item.pcrId + "\"><td>" + item.emsIncidentNumber + "</td><td>" + item.incidentDate + "</td><td>" + item.patientName + "</td><td>" + item.externalSourceId + "</td><td>" + item.als + "</td></tr>";
 		            	});
 		            	
 		            	$("#incidentMatchList tbody").html(list);
@@ -453,6 +475,7 @@
 			});
 		}
 		
+		// Load manage intercept form
 		function loadInterceptForm(interceptId){
 			$.ajax({
 	            url:'/Volytica/EMS/GetIntercepts',
@@ -492,6 +515,47 @@
 		// Reload intercept status lists
 		function reloadInterceptStatusList(){
 			$('#unmatchedList, #pendingList').DataTable().ajax.reload();
+		}
+		
+		function searchPcr(firstName, lastName){
+			$.ajax({
+	            url:'/Volytica/EMS/GetPCRs',
+	            data: { 
+	            	"firstName": firstName,
+	            	"lastName": lastName
+	            },
+	            method: 'GET',
+	            dataType: "json",
+	            async: false,
+	            success: function (response) {
+	            	var list = "";
+	            	
+	            	$.each(response, function(i, item){
+	            		list += "<tr pcrid=\"" + item.pcrId + "\"><td>" + item.emsIncidentNumber + "</td><td>" + item.incidentDate + "</td><td>" + item.patientName + "</td><td>" + item.externalSourceId + "</td><td>" + item.als + "</td></tr>";
+	            	});
+	            	
+	            	$("#incidentMatchList tbody").html(list);
+	            },
+	            error:function(data,status,er) {
+	                alert("Unable to load PCR list.");
+	            }
+	        });
+		}
+		
+		// Process intercepts ready for payment and generate invoice
+		function processInterceptPayment(){
+			$.ajax({
+	            url:'/Volytica/EMS/ProcessInterceptPayment',
+	            method: 'POST',
+	            dataType: "json",
+	            async: false,
+	            success: function (response) {
+	            	
+	            },
+	            error:function(data,status,er) {
+	                alert("Unable to process intercepts for payment.");
+	            }
+	        });
 		}
 				
 	});

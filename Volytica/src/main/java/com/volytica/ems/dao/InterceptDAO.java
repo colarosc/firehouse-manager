@@ -15,4 +15,5 @@ public interface InterceptDAO {
 	public void deleteIntercept(InterceptGetIntercepts intercept);
 	public void assignPCRtoIntercept(InterceptGetIntercepts intercept);
 	public void unassignPCRFromIntercept(InterceptGetIntercepts intercept);
+	public void processInterceptPayment();
 }
