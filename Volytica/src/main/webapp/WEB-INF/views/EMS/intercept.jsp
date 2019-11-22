@@ -62,22 +62,23 @@
 										<label for="claimsPayment">Collected</label> 
 										<input type="text" id="claimsPayment" class="form-control form-control-sm" disabled />
 									</div>
+									<div class="form-group col-md-3">
+										<label for="approvePayment" style="color: #FFFFFF">Approve</label>
+										<button type="button" id="approvePayment" class="btn btn-secondary btn-sm btn-block" hidden><i class="fas fa-ban"></i> Approve Payment</button>
+									</div>
 								</div>
 								<div class="form-row">
-									<div class="form-group col-2">
-										<button type="button" id="assignIntercept" class="btn btn-primary btn-sm" hidden><i class="far fa-save"></i> Save</button>
+									<div class="form-group col-md-3">
+										<button type="button" id="assignIntercept" class="btn btn-primary btn-sm btn-block" hidden><i class="far fa-save"></i> Save</button>
 									</div>
-									<div class="form-group col-2">
-										<button type="button" id="unassignIntercept" class="btn btn-warning btn-sm" hidden><i class="fas fa-undo"></i> Unassign</button>
+									<div class="form-group col-md-3">
+										<button type="button" id="unassignIntercept" class="btn btn-warning btn-sm btn-block" hidden><i class="fas fa-undo"></i> Unassign</button>
 									</div>
-									<div class="form-group col-2">
-										<button type="button" id="deleteIntercept" class="btn btn-danger btn-sm" hidden><i class="far fa-trash-alt"></i> Delete</button>
+									<div class="form-group col-md-3">
+										<button type="button" id="deleteIntercept" class="btn btn-danger btn-sm btn-block" hidden><i class="far fa-trash-alt"></i> Delete</button>
 									</div>
-									<div class="form-group col-2">
-										<button type="button" id="allowPayment" class="btn btn-secondary btn-sm" hidden><i class="fas fa-ban"></i> Approve Payment</button>
-									</div>
-									<div class="form-group col-2">
-										<button type="button" id="clearIntercept" class="btn btn-secondary btn-sm" hidden><i class="fas fa-ban"></i> Clear</button>
+									<div class="form-group col-md-3">
+										<button type="button" id="clearIntercept" class="btn btn-secondary btn-sm btn-block" hidden><i class="fas fa-ban"></i> Clear</button>
 									</div>
 								</div>
 								<input type="hidden" id="interceptId" />
@@ -485,7 +486,7 @@
 	            async: false,
 	            success: function (response) {
 	            	// Enable buttons
-	            	$("#assignIntercept, #unassignIntercept, #deleteIntercept, #clearIntercept").removeAttr("hidden");
+	            	$("#assignIntercept, #unassignIntercept, #deleteIntercept, #approvePayment, #clearIntercept").removeAttr("hidden");
 	            			            	
 	            	// Value form fields
 	            	$('select[id="alsProvider"]').val(response[0].alsProvider);
@@ -509,7 +510,7 @@
 		// Clear intercept form
 		function clearInterceptForm(){
 			$("#manageInterceptForm")[0].reset();
-			$("#assignIntercept, #unassignIntercept, #deleteIntercept, #clearIntercept").attr("hidden","");
+			$("#assignIntercept, #unassignIntercept, #deleteIntercept, #approvePayment, #clearIntercept").attr("hidden","");
 		}
 		
 		// Reload intercept status lists
