@@ -18,4 +18,5 @@ public interface InterceptService {
 	public void assignPCRtoIntercept(InterceptGetIntercepts intercept);
 	public void unassignPCRFromIntercept(InterceptGetIntercepts intercept);
 	public void processInterceptPayment();
+	public void approvePaymentOverride(int interceptId);
 }

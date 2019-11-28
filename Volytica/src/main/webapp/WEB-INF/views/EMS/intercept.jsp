@@ -64,21 +64,18 @@
 									</div>
 									<div class="form-group col-md-3">
 										<label for="approvePayment" style="color: #FFFFFF">Approve</label>
-										<button type="button" id="approvePayment" class="btn btn-secondary btn-sm btn-block" hidden><i class="fas fa-ban"></i> Approve Payment</button>
+										<button type="button" id="approvePayment" class="btn btn-success btn-sm btn-block" hidden disabled ><i class="fas fa-check"></i> Approve Payment</button>
 									</div>
 								</div>
 								<div class="form-row">
 									<div class="form-group col-md-3">
-										<button type="button" id="assignIntercept" class="btn btn-primary btn-sm btn-block" hidden><i class="far fa-save"></i> Save</button>
+										<button type="button" id="unassignIntercept" class="btn btn-warning btn-sm btn-block" hidden disabled ><i class="fas fa-undo"></i> Unassign</button>
 									</div>
 									<div class="form-group col-md-3">
-										<button type="button" id="unassignIntercept" class="btn btn-warning btn-sm btn-block" hidden><i class="fas fa-undo"></i> Unassign</button>
+										<button type="button" id="deleteIntercept" class="btn btn-danger btn-sm btn-block" hidden disabled ><i class="far fa-trash-alt"></i> Delete</button>
 									</div>
 									<div class="form-group col-md-3">
-										<button type="button" id="deleteIntercept" class="btn btn-danger btn-sm btn-block" hidden><i class="far fa-trash-alt"></i> Delete</button>
-									</div>
-									<div class="form-group col-md-3">
-										<button type="button" id="clearIntercept" class="btn btn-secondary btn-sm btn-block" hidden><i class="fas fa-ban"></i> Clear</button>
+										<button type="button" id="clearIntercept" class="btn btn-secondary btn-sm btn-block" hidden ><i class="fas fa-ban"></i> Clear</button>
 									</div>
 								</div>
 								<input type="hidden" id="interceptId" />
@@ -94,6 +91,9 @@
 					  </li>
 					  <li class="nav-item">
 					  	<a class="nav-link" id="pending-tab" data-toggle="tab" href="#pendingTab" role="tab" aria-controls="pending" aria-selected="true">Pending</a>
+					  </li>
+					  <li class="nav-item">
+					  	<a class="nav-link" id="readyForPayment-tab" data-toggle="tab" href="#readyForPaymentTab" role="tab" aria-controls="readyForPayment" aria-selected="true">Ready for Payment</a>
 					  </li>
 					</ul>
 					
@@ -123,6 +123,26 @@
 								<div class="col-md-12">
 									<br />
 									<table class="table table-striped table-sm table-hover	" id="pendingList" width="100%">
+										<thead>
+											<tr>
+												<th>ALS Provider</th>
+												<th>Patient Name</th>
+												<th>Intercept Date</th>
+												<th>Intercept ID</th>
+											</tr>
+										</thead>
+										<tbody>
+
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+						<div class="tab-pane fade" id="readyForPaymentTab" role="tabpanel" aria-labelledby="readyForpayment-tab">
+							<div class="row">
+								<div class="col-md-12">
+									<br />
+									<table class="table table-striped table-sm table-hover	" id="readyForPaymentList" width="100%">
 										<thead>
 											<tr>
 												<th>ALS Provider</th>
@@ -199,7 +219,7 @@
 					</div>
 					<div class="modal-footer">
 						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal"><span class="oi oi-circle-x"></span> Cancel</button>
-						<button type="button" id="assignPcr" class="btn btn-primary btn-sm" data-dismiss="modal"><span class="oi oi-check"></span> Select</button>
+						<button type="button" id="assignPcr" class="btn btn-primary btn-sm"><i class="far fa-save"></i> Select</button>
 					</div>
 				</div>
 			</div>
@@ -255,6 +275,31 @@
 			</div>
 		</div>
 		
+		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="confirmPaymentOverrideModal">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Confirm Payment Override</h5>
+						<button type="button" class="close" data-dismiss="modal"
+							aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						<div class="form-row">
+							<div class="col text-center">
+								 Are you sure you want to authorize payment for this intercept?
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+						<button id="paymentOverrideConfirm" type="button" class="btn btn-danger btn-sm">Allow</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		
     </main>
 
 
@@ -262,12 +307,6 @@
 
 <script>
 	$(document).ready(function(){
-		
-		// Date picker
-		$("#interceptDate").datepicker({
-			format: 'mm/dd/yyyy',
-			autoclose: true
-		});
 		
 		// Highligh suggested incident match
 		$("#incidentMatchList tbody").on("click", "tr", function() {
@@ -287,15 +326,22 @@
 		});
 		
 		// Assign PCR to intercept
-		$("#assignIntercept").click(function(){
+		$("#assignPcr").click(function(){
 			var interceptId = $("#interceptId").val();
-			var pcrId = $("#pcrId").val();
+			var pcrId = $(".table-primary").attr("pcrid");
 			
-			if(pcrId.trim() == '') {
-				$("#externalPcrId").addClass("is-invalid");
+			console.log(pcrId);
+			console.log(interceptId);
+			
+			if(pcrId.trim() == '' || interceptId.trim() == '') {
+				alert("Unable to assign PCR to intercept.");
 			} else {
+				$("#pcrId").val($(".table-primary").attr("pcrid"));
 				assignIntercept(interceptId, pcrId);
-				$("#externalPcrId").removeClass("is-invalid");
+				loadInterceptForm(interceptId);
+				//$("#externalPcrId").val($(".table-primary").find('td:eq(3)').text());
+				//$("#emsIncidentNumber").val($(".table-primary").find('td:eq(0)').text());
+				$("#incidentMatchListModal").modal("hide");
 			}
         });
 		
@@ -319,6 +365,17 @@
 		$("#deleteInterceptConfirm").click(function(){
 			deleteIntercept($("#interceptId").val());
 			$("#confirmDeleteModal").modal("hide");
+		});
+		
+		// Approve payment override
+		$("#approvePayment").click(function(){
+			$("#confirmPaymentOverrideModal").modal("show");
+        });
+		
+		// Approve payment override
+		$("#paymentOverrideConfirm").click(function(){
+			paymentOverride($("#interceptId").val());
+			$("#confirmPaymentOverrideModal").modal("hide");
 		});
 		
 		// Search for PCRs to assign by name
@@ -378,8 +435,34 @@
 	          ]
 		});
 		
+		// Initialize ready for payment list table
+		$("#readyForPaymentList").DataTable({
+			"ajax": {
+				"url": '/Volytica/EMS/GetInterceptStatusList/ReadyForPayment',
+				"type": 'GET',
+				"processing": true,
+				"async": true,
+				"data": function(d){
+						
+				},
+				"dataSrc": ''
+			},
+			"order": [[0,"asc"]],
+	 		"responsive": true,
+	 		"createdRow": function (row, data, index) {
+	        	$(row).attr('interceptId',data.interceptId);
+				$(row).css('cursor','pointer');
+	       	},
+			"columns": [
+				{ "data": "alsProvider", "orderable": true},
+				{ "data": "patientName", "orderable": true},
+	            { "data": "interceptDate", "orderable": true},
+	            { "data": "externalSourceID", "orderable": true},
+	          ]
+		});
+		
 		// Populate modify form
-		$("#unmatchedList tbody, #pendingList tbody").on( 'click', 'tr', function() {
+		$("#unmatchedList tbody, #pendingList tbody, #readyForPaymentList tbody").on( 'click', 'tr', function() {
 			loadInterceptForm($(this).attr("interceptid"));
 		});
 		
@@ -412,13 +495,6 @@
 			}
 		});
 		
-		// Update form with suggested match values
-		$("#assignPcr").click(function(){
-			$("#externalPcrId").val($(".table-primary").find('td:eq(3)').text());
-			$("#emsIncidentNumber").val($(".table-primary").find('td:eq(0)').text());
-			$("#pcrId").val($(".table-primary").attr("pcrid"));
-		});
-		
 		// Assign PCR to intercept
 		function assignIntercept(interceptId, pcrId){
 			$.ajax({
@@ -430,7 +506,9 @@
 	            method: 'POST',
 	            async: false,
 	            success: function (response) {
-	            	$('#unmatchedList, #pendingList').DataTable().ajax.reload();
+	            	reloadInterceptStatusList();
+	            	$("#assignIntercept").attr("disabled");
+	            	console.log(response);
 	            },
 	            error:function(data,status,er) {
 	                alert("Unable to save intercept.");
@@ -450,6 +528,7 @@
 	            success: function (response) {
 	            	reloadInterceptStatusList();
 	            	loadInterceptForm(interceptId);
+	            	$("#assignIntercept").attr("disabled","");
 	            },
 	            error:function(data,status,er) {
 	                alert("Unable to save intercept.");
@@ -487,6 +566,13 @@
 	            success: function (response) {
 	            	// Enable buttons
 	            	$("#assignIntercept, #unassignIntercept, #deleteIntercept, #approvePayment, #clearIntercept").removeAttr("hidden");
+	            	$("#deleteIntercept").removeAttr("disabled");
+
+	            	if(!!response[0].pcrId) {
+	            		$("#unassignIntercept, #approvePayment").removeAttr("disabled");
+	            	} else {
+	            		$("#unassignIntercept, #approvePayment").attr("disabled","");
+	            	}
 	            			            	
 	            	// Value form fields
 	            	$('select[id="alsProvider"]').val(response[0].alsProvider);
@@ -515,7 +601,7 @@
 		
 		// Reload intercept status lists
 		function reloadInterceptStatusList(){
-			$('#unmatchedList, #pendingList').DataTable().ajax.reload();
+			$('#unmatchedList, #pendingList, #readyForPaymentList').DataTable().ajax.reload();
 		}
 		
 		function searchPcr(firstName, lastName){
@@ -548,13 +634,30 @@
 			$.ajax({
 	            url:'/Volytica/EMS/ProcessInterceptPayment',
 	            method: 'POST',
-	            dataType: "json",
 	            async: false,
 	            success: function (response) {
 	            	
 	            },
 	            error:function(data,status,er) {
 	                alert("Unable to process intercepts for payment.");
+	            }
+	        });
+		}
+		
+		// Set payment override flag
+		function paymentOverride(interceptId){
+			$.ajax({
+	            url:'/Volytica/EMS/ApprovePaymentOverride',
+	            data: { 
+	            	"interceptId": interceptId 
+	            },
+	            method: 'POST',
+	            async: false,
+	            success: function (response) {
+	            	reloadInterceptStatusList();
+	            },
+	            error:function(data,status,er) {
+	                alert("Unable to apply payment override.");
 	            }
 	        });
 		}

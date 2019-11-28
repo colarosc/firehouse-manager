@@ -2,6 +2,7 @@ package com.volytica.ems.service;
 
 import java.util.List;
 
+import org.omg.CORBA.PRIVATE_MEMBER;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -71,5 +72,12 @@ public class InterceptServiceImpl implements InterceptService {
 	public void processInterceptPayment() {
 		
 		interceptDAO.processInterceptPayment();
+	}
+
+	@Override
+	@Transactional
+	public void approvePaymentOverride(int interceptId) {
+		
+		interceptDAO.approvePaymentOverride(interceptId);
 	}
 }

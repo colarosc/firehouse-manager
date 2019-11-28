@@ -1,8 +1,8 @@
 package com.volytica.controller;
 
 import java.util.List;
-import java.util.logging.Logger;
 
+import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,12 +22,15 @@ import com.volytica.model.storedprocedure.EMSGetPCRStatusList;
 import com.volytica.model.storedprocedure.EMSGetPCRs;
 import com.volytica.model.storedprocedure.InterceptGetActivityByDate;
 import com.volytica.model.storedprocedure.InterceptGetListByStatus;
+
 import com.volytica.model.storedprocedure.EMSGetDashboardTotals;
 import com.volytica.model.storedprocedure.InterceptGetIntercepts;
 
 @Controller
 @RequestMapping("/EMS")
 public class EMSController {
+	
+	static Logger log = Logger.getLogger(EMSController.class);
 	
 	@Autowired
 	private PCRService pcrService;
@@ -40,15 +43,17 @@ public class EMSController {
 	
 	@Autowired
 	private InterceptService interceptService;
-	
+
 	@GetMapping("")
 	public ModelAndView getMain(ModelAndView theModel) {
+		
+		log.debug("!!! LOADING EMS HOME PAGE !!!");
 		
 		EMSGetDashboardTotals dashboardTotals = emsService.getDashboardTotals();
 		
 		theModel.addObject("dashboardTotals", dashboardTotals);
 		theModel.setViewName("EMS/index"); 
-		
+	
 		return theModel;
 	}
 	
@@ -149,5 +154,15 @@ public class EMSController {
 	public void processInterceptPayment() {
 		
 		interceptService.processInterceptPayment();
+	}
+	
+	@PostMapping("/ApprovePaymentOverride")
+	@ResponseBody
+	public void approvePaymentOverride(int interceptId) {
+		
+		log.debug("/ApprovePaymentOverride");
+		log.debug("Intercept ID: " + interceptId);
+		
+		interceptService.approvePaymentOverride(interceptId);
 	}
 }

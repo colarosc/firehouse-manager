@@ -36,6 +36,12 @@ public class InterceptGetActivityByDate {
 		@Column(name = "BillingLevel")
 		private String billingLevel;
 		
+		@Column(name = "IsAssigned")
+		private Integer isAssigned;
+
+		@Column(name = "IsLocked")
+		private Integer isLocked;
+		
 		@Column(name = "GrossCharge")
 		private Double grossCharge;
 
@@ -96,6 +102,22 @@ public class InterceptGetActivityByDate {
 
 		public void setBillingLevel(String billingLevel) {
 			this.billingLevel = billingLevel;
+		}
+
+		public Integer getIsAssigned() {
+			return isAssigned;
+		}
+
+		public void setIsAssigned(Integer isAssigned) {
+			this.isAssigned = isAssigned;
+		}
+
+		public Integer getIsLocked() {
+			return isLocked;
+		}
+
+		public void setIsLocked(Integer isLocked) {
+			this.isLocked = isLocked;
 		}
 
 		public String getGrossCharge() {

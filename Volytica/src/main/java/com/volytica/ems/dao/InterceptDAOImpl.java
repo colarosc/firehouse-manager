@@ -2,9 +2,12 @@ package com.volytica.ems.dao;
 
 import java.util.List;
 
+import javax.naming.spi.DirStateFactory.Result;
+
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.Query;
+import org.omg.CORBA.PRIVATE_MEMBER;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -112,6 +115,16 @@ public class InterceptDAOImpl implements InterceptDAO {
 		Session currentSession = sessionFactory.getCurrentSession();
 		
 		Query query = currentSession.createNativeQuery("EXEC usp_Intercept_ProcessApproved");
+		query.executeUpdate();
+	}
+	
+	@Override
+	public void approvePaymentOverride(int interceptId) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query query = currentSession.createNativeQuery("EXEC usp_Intercept_SetPaymentOverride :InterceptID");
+		query.setParameter("InterceptID", interceptId);
 		query.executeUpdate();
 	}
 }
