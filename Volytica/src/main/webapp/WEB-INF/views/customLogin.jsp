@@ -74,22 +74,22 @@
 			<div class="card">
 				<div class="card-header">Login</div>
 				<div class="card-body">
-					<form:form action="${pageContaxt.request.contactPath}/authenticateTheUser" method="POST">
+					<form:form action="AuthenticateUser" method="POST">
 						<div class="form-group row">
 							<div class="col-md">
 								<label for="username">User Name</label>
-								<input type="text" id="username" name="username" class="form-control form-control-sm" />
+								<input type="text" name="username" class="form-control form-control-sm" />
 							</div>
 						</div>
 						<div class="form-group row">
 							<div class="col-md">
 								<label for="password">Password</label>
-								<input type="password" id="password" name="password" class="form-control form-control-sm" />
+								<input type="password" name="password" class="form-control form-control-sm" />
 							</div>
 						</div>
 						<div class="form-group row">
 							<div class="col-md">
-								<button type="submit" id="login" name="login" class="btn btn-primary">Login</button>
+								<input type="submit" value="Login" class="btn btn-primary" />
 							</div>
 						</div>
 					</form:form>

@@ -238,7 +238,9 @@
 						// Refresh donor list on save
 						loadDonorList();
 					}	
-				);
+				).fail(function(){
+					alert("Unable to save donor.");
+				});
 			}
 		});
 		
@@ -260,7 +262,9 @@
 					$("#donorComments").DataTable().ajax.reload();
 					$("#donorComment").val("");
 				}	
-			);
+			).fail(function(){
+				alert("Unable to save donor comment.");
+			});
 			} else {
 				$("#donorComment").addClass("is-invalid");
 			}
@@ -286,7 +290,9 @@
 						$("#donorList").DataTable().ajax.reload();
 						$("#donorModal").modal("hide");
 					}	
-				);
+				).fail(function(){
+					alert("Unable to delete donor.");
+				});
 			});
 		});
 		
@@ -304,7 +310,9 @@
 						$("#confirmDeleteCommentModal").modal("hide");
 						$("#donorComments").DataTable().ajax.reload();
 					}
-				);
+				).fail(function(){
+					alert("Unable to delete donor comment.");
+				});
 				
 			});
 		});

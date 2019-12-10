@@ -1,5 +1,8 @@
 package com.volytica.model.storedprocedure;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
@@ -47,13 +50,13 @@ public class Address {
 	private String createdBy;
 	
 	@Column(name = "Created")
-	private String created;
+	private Date created;
 	
 	@Column(name = "UpdatedBy")
 	private String updatedBy;
 
 	@Column(name = "Updated")
-	private String updated;
+	private Date updated;
 
 	public Address() {
 
@@ -156,10 +159,14 @@ public class Address {
 	}
 
 	public String getCreated() {
-		return created;
+		
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		String date = simpleDateFormat.format(created);
+		
+		return date;
 	}
 
-	public void setCreated(String created) {
+	public void setCreated(Date created) {
 		this.created = created;
 	}
 
@@ -172,10 +179,14 @@ public class Address {
 	}
 
 	public String getUpdated() {
-		return updated;
+		
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		String date = simpleDateFormat.format(updated);
+		
+		return date;
 	}
 
-	public void setUpdated(String updated) {
+	public void setUpdated(Date updated) {
 		this.updated = updated;
 	}
 	

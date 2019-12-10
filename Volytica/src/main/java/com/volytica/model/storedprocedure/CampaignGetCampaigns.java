@@ -7,6 +7,8 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
 import java.text.NumberFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Locale;
 
 @Entity
@@ -14,7 +16,6 @@ import java.util.Locale;
 public class CampaignGetCampaigns {
 	
 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "CampaignID")
 	private int campaignId;
 	
@@ -37,13 +38,13 @@ public class CampaignGetCampaigns {
 	private String createdBy;
 	
 	@Column(name = "Created")
-	private String created;
+	private Date created;
 	
 	@Column(name = "UpdatedBy")
 	private String updatedBy;
 	
 	@Column(name = "Updated")
-	private String updated;
+	private Date updated;
 	
 	public CampaignGetCampaigns() {
 		
@@ -102,10 +103,14 @@ public class CampaignGetCampaigns {
 	}
 
 	public String getCreated() {
-		return created;
+		
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		String date = simpleDateFormat.format(created);
+		
+		return date;
 	}
 
-	public void setCreated(String created) {
+	public void setCreated(Date created) {
 		this.created = created;
 	}
 
@@ -118,10 +123,14 @@ public class CampaignGetCampaigns {
 	}
 
 	public String getUpdated() {
-		return updated;
+		
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		String date = simpleDateFormat.format(updated);
+		
+		return date;
 	}
 
-	public void setUpdated(String updated) {
+	public void setUpdated(Date updated) {
 		this.updated = updated;
 	}
 

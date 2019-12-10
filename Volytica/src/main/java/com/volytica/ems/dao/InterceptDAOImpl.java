@@ -2,18 +2,20 @@ package com.volytica.ems.dao;
 
 import java.util.List;
 
-import javax.naming.spi.DirStateFactory.Result;
-
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.Query;
-import org.omg.CORBA.PRIVATE_MEMBER;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.volytica.model.storedprocedure.InterceptGetIntercepts;
+import com.volytica.model.storedprocedure.IntercepDeleteIntercept;
+import com.volytica.model.storedprocedure.InterceptAssignPCRtoIntercept;
+import com.volytica.model.storedprocedure.InterceptAutoApproveInterceptPayment;
 import com.volytica.model.storedprocedure.InterceptGetActivityByDate;
 import com.volytica.model.storedprocedure.InterceptGetListByStatus;
+import com.volytica.model.storedprocedure.InterceptProcessApproved;
+import com.volytica.model.storedprocedure.InterceptUnassignPCRFromIntercept;
 
 @Repository
 public class InterceptDAOImpl implements InterceptDAO {
@@ -79,34 +81,43 @@ public class InterceptDAOImpl implements InterceptDAO {
 	}
 	
 	@Override
-	public void deleteIntercept(InterceptGetIntercepts intercept) {
+	public IntercepDeleteIntercept deleteIntercept(IntercepDeleteIntercept intercept) {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<InterceptGetIntercepts> query = currentSession.createNativeQuery("EXEC usp_Intercept_DeleteIntercept :InterceptID", InterceptGetIntercepts.class);
+		Query<IntercepDeleteIntercept> query = currentSession.createNativeQuery("EXEC usp_Intercept_DeleteIntercept :InterceptID", IntercepDeleteIntercept.class);
 		query.setParameter("InterceptID", intercept.getInterceptId());
-		query.executeUpdate();
+		
+		IntercepDeleteIntercept result = query.getSingleResult();
+		
+		return result;
 	}
 	
 	@Override
-	public void assignPCRtoIntercept(InterceptGetIntercepts intercept) {
+	public InterceptAssignPCRtoIntercept assignPCRtoIntercept(InterceptAssignPCRtoIntercept intercept) {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<InterceptGetIntercepts> query = currentSession.createNativeQuery("EXEC usp_Intercept_AssignPCRtoIntercept :InterceptID, :PCRID", InterceptGetIntercepts.class);
+		Query<InterceptAssignPCRtoIntercept> query = currentSession.createNativeQuery("EXEC usp_Intercept_AssignPCRtoIntercept :InterceptID, :PCRID", InterceptAssignPCRtoIntercept.class);
 		query.setParameter("InterceptID", intercept.getInterceptId());
 		query.setParameter("PCRID", intercept.getPcrId());
-		query.executeUpdate();
+		
+		InterceptAssignPCRtoIntercept result = query.getSingleResult();
+		
+		return  result;
 	}
 
 	@Override
-	public void unassignPCRFromIntercept(InterceptGetIntercepts intercept) {
+	public InterceptUnassignPCRFromIntercept unassignPCRFromIntercept(InterceptUnassignPCRFromIntercept intercept) {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query query = currentSession.createNativeQuery("EXEC usp_Intercept_UnassignPCRFromIntercept :InterceptID");
+		Query<InterceptUnassignPCRFromIntercept> query = currentSession.createNativeQuery("EXEC usp_Intercept_UnassignPCRFromIntercept :InterceptID", InterceptUnassignPCRFromIntercept.class);
 		query.setParameter("InterceptID", intercept.getInterceptId());
-		query.executeUpdate();
+		
+		InterceptUnassignPCRFromIntercept result = query.getSingleResult();
+		
+		return  result;
 	}
 
 	@Override
@@ -126,5 +137,29 @@ public class InterceptDAOImpl implements InterceptDAO {
 		Query query = currentSession.createNativeQuery("EXEC usp_Intercept_SetPaymentOverride :InterceptID");
 		query.setParameter("InterceptID", interceptId);
 		query.executeUpdate();
+	}
+	
+	@Override
+	public InterceptAutoApproveInterceptPayment autoApprovePayments() {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<InterceptAutoApproveInterceptPayment> query = currentSession.createNativeQuery("EXEC usp_Intercept_AutoApproveInterceptPayment", InterceptAutoApproveInterceptPayment.class);
+		
+		InterceptAutoApproveInterceptPayment result = query.getSingleResult();
+		
+		return  result;
+	}
+	
+	@Override
+	public InterceptProcessApproved processApprovedIntercepts() {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<InterceptProcessApproved> query = currentSession.createNativeQuery("EXEC usp_Intercept_ProcessApproved", InterceptProcessApproved.class);
+		
+		InterceptProcessApproved result = query.getSingleResult();
+		
+		return  result;
 	}
 }

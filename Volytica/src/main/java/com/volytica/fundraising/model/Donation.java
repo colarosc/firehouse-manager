@@ -1,6 +1,8 @@
 package com.volytica.fundraising.model;
 
 import java.io.Serializable;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 import javax.persistence.Column;
 import javax.persistence.ColumnResult;
@@ -52,13 +54,13 @@ public class Donation {
 	public String createdBy;
 
 	@Column(name = "Created")
-	public String created;
+	public Date created;
 
 	@Column(name = "UpdatedBy")
 	public String updatedBy;
 
 	@Column(name = "Updated")
-	public String updated;
+	public Date updated;
 
 	@Column(name = "TotalDonation")
 	public String totalDonation;
@@ -127,10 +129,14 @@ public class Donation {
 	}
 
 	public String getCreated() {
-		return created;
+		
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		String date = simpleDateFormat.format(created);
+		
+		return date;
 	}
 
-	public void setCreated(String created) {
+	public void setCreated(Date created) {
 		this.created = created;
 	}
 
@@ -143,10 +149,14 @@ public class Donation {
 	}
 
 	public String getUpdated() {
-		return updated;
+		
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		String date = simpleDateFormat.format(updated);
+		
+		return date;
 	}
 
-	public void setUpdated(String updated) {
+	public void setUpdated(Date updated) {
 		this.updated = updated;
 	}
 

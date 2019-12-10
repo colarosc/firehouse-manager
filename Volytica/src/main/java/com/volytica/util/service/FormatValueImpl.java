@@ -10,35 +10,43 @@ public class FormatValueImpl implements FormatValue {
 	@Override
 	public String formatDate(Date dateIn, int formatType) {
 		
-		String pattern;
-		
-		switch (formatType) {
-		case 1:
-			pattern = "MM/dd/yyyy";
-			break;
+		if(dateIn != null) {
+			String pattern;
 			
-		case 2:
-			pattern = "MM/dd/yyyy HH:mm";
-			break;
-
-		default:
-			pattern = "MM/dd/yyyy HH:mm:ss";
-			break;
+			switch (formatType) {
+			case 1:
+				pattern = "MM/dd/yyyy";
+				break;
+				
+			case 2:
+				pattern = "MM/dd/yyyy HH:mm";
+				break;
+	
+			default:
+				pattern = "MM/dd/yyyy HH:mm:ss";
+				break;
+			}
+			
+			SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
+			String date = simpleDateFormat.format(dateIn);
+			
+			return date;
+		} else {
+			return null;
 		}
-		
-		SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
-		String date = simpleDateFormat.format(dateIn);
-		
-		return date;
 	}
 
 	@Override
 	public String formatCurrency(Double doubleIn, int formatType) {
 		
-		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
-		String formatted = nf.format(doubleIn);
-		
-		return formatted;
+		if(doubleIn != null) {
+			NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+			String formatted = nf.format(doubleIn);
+			
+			return formatted;
+		} else {
+			return null;
+		}
 	}
 
 }

@@ -56,6 +56,9 @@ public class InterceptGetIntercepts {
 	
 	@Column(name = "ClaimsPayment")
 	private Double claimsPayment;
+	
+	@Column(name = "IsPaid")
+	private Integer isPaid;
 
 	public Integer getInterceptId() {
 		return interceptId;
@@ -177,5 +180,13 @@ public class InterceptGetIntercepts {
 
 	public void setClaimsPayment(Double claimsPayment) {
 		this.claimsPayment = claimsPayment;
+	}
+	
+	public void setIsPaid(Integer isPaid) {
+		this.isPaid = isPaid;
+	}
+
+	public Integer getIsPaid() {
+		return isPaid;
 	}
 }

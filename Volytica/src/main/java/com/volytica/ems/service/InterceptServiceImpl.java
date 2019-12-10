@@ -2,15 +2,19 @@ package com.volytica.ems.service;
 
 import java.util.List;
 
-import org.omg.CORBA.PRIVATE_MEMBER;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.volytica.ems.dao.InterceptDAO;
 import com.volytica.model.storedprocedure.InterceptGetIntercepts;
+import com.volytica.model.storedprocedure.IntercepDeleteIntercept;
+import com.volytica.model.storedprocedure.InterceptAssignPCRtoIntercept;
+import com.volytica.model.storedprocedure.InterceptAutoApproveInterceptPayment;
 import com.volytica.model.storedprocedure.InterceptGetActivityByDate;
 import com.volytica.model.storedprocedure.InterceptGetListByStatus;
+import com.volytica.model.storedprocedure.InterceptProcessApproved;
+import com.volytica.model.storedprocedure.InterceptUnassignPCRFromIntercept;
 
 @Service
 public class InterceptServiceImpl implements InterceptService {
@@ -48,23 +52,23 @@ public class InterceptServiceImpl implements InterceptService {
 	
 	@Override
 	@Transactional
-	public void deleteIntercept(InterceptGetIntercepts intercept) {
+	public IntercepDeleteIntercept deleteIntercept(IntercepDeleteIntercept intercept) {
 		
-		interceptDAO.deleteIntercept(intercept);
+		return interceptDAO.deleteIntercept(intercept);
 	}
 	
 	@Override
 	@Transactional
-	public void assignPCRtoIntercept(InterceptGetIntercepts intercept) {
+	public InterceptAssignPCRtoIntercept assignPCRtoIntercept(InterceptAssignPCRtoIntercept intercept) {
 		
-		interceptDAO.assignPCRtoIntercept(intercept);
+		return interceptDAO.assignPCRtoIntercept(intercept);
 	}
 	
 	@Override
 	@Transactional
-	public void unassignPCRFromIntercept(InterceptGetIntercepts intercept) {
+	public InterceptUnassignPCRFromIntercept unassignPCRFromIntercept(InterceptUnassignPCRFromIntercept intercept) {
 		
-		interceptDAO.unassignPCRFromIntercept(intercept);
+		return interceptDAO.unassignPCRFromIntercept(intercept);
 	}
 	
 	@Override
@@ -79,5 +83,19 @@ public class InterceptServiceImpl implements InterceptService {
 	public void approvePaymentOverride(int interceptId) {
 		
 		interceptDAO.approvePaymentOverride(interceptId);
+	}
+
+	@Override
+	@Transactional
+	public InterceptAutoApproveInterceptPayment autoApprovePayments() {
+		
+		return interceptDAO.autoApprovePayments();
+	}
+	
+	@Override
+	@Transactional
+	public InterceptProcessApproved processApprovedIntercepts() {
+		
+		return interceptDAO.processApprovedIntercepts();
 	}
 }

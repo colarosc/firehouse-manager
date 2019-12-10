@@ -5,8 +5,13 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.volytica.model.storedprocedure.InterceptGetIntercepts;
+import com.volytica.model.storedprocedure.IntercepDeleteIntercept;
+import com.volytica.model.storedprocedure.InterceptAssignPCRtoIntercept;
+import com.volytica.model.storedprocedure.InterceptAutoApproveInterceptPayment;
 import com.volytica.model.storedprocedure.InterceptGetActivityByDate;
 import com.volytica.model.storedprocedure.InterceptGetListByStatus;
+import com.volytica.model.storedprocedure.InterceptProcessApproved;
+import com.volytica.model.storedprocedure.InterceptUnassignPCRFromIntercept;
 
 @Service
 public interface InterceptService {
@@ -14,9 +19,11 @@ public interface InterceptService {
 	public List<InterceptGetListByStatus> getInterceptStatusList(String status);
 	public List<InterceptGetActivityByDate> getActivityByDate(String interceptDate);
 	public void saveIntercept(InterceptGetIntercepts intercept);
-	public void deleteIntercept(InterceptGetIntercepts intercept);
-	public void assignPCRtoIntercept(InterceptGetIntercepts intercept);
-	public void unassignPCRFromIntercept(InterceptGetIntercepts intercept);
+	public IntercepDeleteIntercept deleteIntercept(IntercepDeleteIntercept intercept);
+	public InterceptAssignPCRtoIntercept assignPCRtoIntercept(InterceptAssignPCRtoIntercept intercept);
+	public InterceptUnassignPCRFromIntercept unassignPCRFromIntercept(InterceptUnassignPCRFromIntercept intercept);
 	public void processInterceptPayment();
 	public void approvePaymentOverride(int interceptId);
+	public InterceptAutoApproveInterceptPayment autoApprovePayments();
+	public InterceptProcessApproved processApprovedIntercepts();
 }

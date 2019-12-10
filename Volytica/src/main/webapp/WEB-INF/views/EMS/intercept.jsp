@@ -18,7 +18,7 @@
       		<div class="row">
 				<div class="col-md-6">
 					<div class="card">
-						<h5 class="card-header">Manage Intercept</h5>
+						<div class="card-header">Manage Intercept</div>
 						<div class="card-body">
 							<form id="manageInterceptForm">
 								<div class="form-row">
@@ -119,6 +119,12 @@
 							</div>
 						</div>
 						<div class="tab-pane fade" id="pendingTab" role="tabpanel" aria-labelledby="pending-tab">
+							<br />
+							<div class="row">
+								<div class="col-md-3">
+									<button type="button" id="processIntercepts" class="btn btn-success btn-sm btn-block"><i class="fas fa-check" aria-hidden="true"></i> Auto Approve</button>
+								</div>
+							</div>
 							<div class="row">
 								<div class="col-md-12">
 									<br />
@@ -139,6 +145,12 @@
 							</div>
 						</div>
 						<div class="tab-pane fade" id="readyForPaymentTab" role="tabpanel" aria-labelledby="readyForpayment-tab">
+							<br />
+							<div class="row">
+								<div class="col-md-3">
+									<button type="button" id="addToInvoice" class="btn btn-success btn-sm btn-block"><i class="fas fa-file-invoice" aria-hidden="true"></i> Add to Invoice</button>
+								</div>
+							</div>
 							<div class="row">
 								<div class="col-md-12">
 									<br />
@@ -308,7 +320,10 @@
 <script>
 	$(document).ready(function(){
 		
-		// Highligh suggested incident match
+		// Intialize tooltips
+		$('[data-toggle="tooltip"]').tooltip();
+		
+		// Highlight suggested incident match
 		$("#incidentMatchList tbody").on("click", "tr", function() {
 
 		    var selected = $(this).hasClass("table-primary");
@@ -330,9 +345,6 @@
 			var interceptId = $("#interceptId").val();
 			var pcrId = $(".table-primary").attr("pcrid");
 			
-			console.log(pcrId);
-			console.log(interceptId);
-			
 			if(pcrId.trim() == '' || interceptId.trim() == '') {
 				alert("Unable to assign PCR to intercept.");
 			} else {
@@ -341,7 +353,6 @@
 				loadInterceptForm(interceptId);
 				//$("#externalPcrId").val($(".table-primary").find('td:eq(3)').text());
 				//$("#emsIncidentNumber").val($(".table-primary").find('td:eq(0)').text());
-				$("#incidentMatchListModal").modal("hide");
 			}
         });
 		
@@ -364,7 +375,6 @@
 		// Delete intercept confirm
 		$("#deleteInterceptConfirm").click(function(){
 			deleteIntercept($("#interceptId").val());
-			$("#confirmDeleteModal").modal("hide");
 		});
 		
 		// Approve payment override
@@ -381,6 +391,16 @@
 		// Search for PCRs to assign by name
 		$("#searchSuggestion").click(function(){
 			searchPcr($("#firstName").val(), $("#lastName").val());
+		});
+		
+		// Approve intercepts
+		$("#processIntercepts").click(function(){
+			autoApprove();
+		});
+		
+		// Create invoice and add intercepts
+		$("#addToInvoice").click(function(){
+			addToInvoice();
 		});
 		
 		// Initialize unmathced list table
@@ -506,9 +526,13 @@
 	            method: 'POST',
 	            async: false,
 	            success: function (response) {
-	            	reloadInterceptStatusList();
-	            	$("#assignIntercept").attr("disabled");
-	            	console.log(response);
+	            	if(response.returnCode == 0) {
+		            	reloadInterceptStatusList();
+		            	$("#assignIntercept").attr("disabled");
+		            	$("#incidentMatchListModal").modal("hide");
+	            	} else {
+	            		alert(response.returnMessage);
+	            	}
 	            },
 	            error:function(data,status,er) {
 	                alert("Unable to save intercept.");
@@ -546,8 +570,13 @@
 	            method: 'POST',
 	            async: false,
 	            success: function (response) {
-	            	reloadInterceptStatusList();
-	            	clearInterceptForm();
+	            	if(response.returnCode == 0) {
+		            	reloadInterceptStatusList();
+		            	clearInterceptForm();
+		            	$("#confirmDeleteModal").modal("hide");
+	            	} else {
+	            		alert(response.returnMessage);
+	            	}
 	            },
 	            error:function(data,status,er) {
 	                alert("Unable to delete intercept.");
@@ -571,6 +600,10 @@
 	            	if(!!response[0].pcrId) {
 	            		$("#unassignIntercept, #approvePayment").removeAttr("disabled");
 	            	} else {
+	            		$("#unassignIntercept, #approvePayment").attr("disabled","");
+	            	}
+	            	
+	            	if(response[0].isPaid == 1) {
 	            		$("#unassignIntercept, #approvePayment").attr("disabled","");
 	            	}
 	            			            	
@@ -658,6 +691,36 @@
 	            },
 	            error:function(data,status,er) {
 	                alert("Unable to apply payment override.");
+	            }
+	        });
+		}
+		
+		// Auto approve qualified intercepts
+		function autoApprove(){
+			$.ajax({
+	            url:'/Volytica/EMS/AutoApprovePayments',
+	            method: 'POST',
+	            async: false,
+	            success: function (response) {
+	            	reloadInterceptStatusList();
+	            },
+	            error:function(data,status,er) {
+	                alert("Unable to approve intercept payments.");
+	            }
+	        });
+		}
+		
+		// Assign intercepts ready for payment to invoice
+		function addToInvoice(){
+			$.ajax({
+	            url:'/Volytica/EMS/ProcessApprovedIntercepts',
+	            method: 'POST',
+	            async: false,
+	            success: function (response) {
+	            	reloadInterceptStatusList();
+	            },
+	            error:function(data,status,er) {
+	                alert("Unable create invoice and assign intercepts.");
 	            }
 	        });
 		}

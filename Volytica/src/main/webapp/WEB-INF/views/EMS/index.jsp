@@ -71,13 +71,13 @@
 				<div class="col-md-12">
 					<ul class="nav nav-tabs">
 					  <li class="nav-item">
-					  	<a class="nav-link active" id="missing-tab" data-toggle="tab" href="#missingTab" role="tab" aria-controls="missing" aria-selected="true">Missing <span class="badge badge-secondary">0</span></a>
+					  	<a class="nav-link active" id="missing-tab" data-toggle="tab" href="#missingTab" role="tab" aria-controls="missing" aria-selected="true">Missing</a>
 					  </li>
 					  <li class="nav-item">
-					    <a class="nav-link" id="incomplete-tab" data-toggle="tab" href="#incompleteTab" role="tab" aria-controls="incomplete" aria-selected="true">Incomplete <span class="badge badge-secondary">0</span></a>
+					    <a class="nav-link" id="incomplete-tab" data-toggle="tab" href="#incompleteTab" role="tab" aria-controls="incomplete" aria-selected="true">Incomplete</a>
 					  </li>
 					  <li class="nav-item">
-					    <a class="nav-link" id="billed-tab" data-toggle="tab" href="#billedTab" role="tab" aria-controls="billed" aria-selected="true">Billed <span class="badge badge-secondary">0</span></a>
+					    <a class="nav-link" id="billed-tab" data-toggle="tab" href="#billedTab" role="tab" aria-controls="billed" aria-selected="true">Billed</a>
 					  </li>
 					  <li class="nav-item">
 					    <a class="nav-link" id="pcr-tab" data-toggle="tab" href="#pcrTab" role="tab" aria-controls="pcr" aria-selected="true">PCR</a>
@@ -162,7 +162,7 @@
 							<div class="row">
 								<div class="col-md-12">
 									<div id="donorSearch">
-										<form id="pcrSearchForm" name="pcrSearchForm">
+										<form:form id="pcrSearchForm" name="pcrSearchForm">
 											<div class="form-row">
 												<div class="form-group col-md-1">
 													<label for="searchPcrExternalPcrId">PCR ID</label>
@@ -199,7 +199,7 @@
 													<button type="button" id="searchPcr" class="btn btn-sm btn-success btn-block">Search</button>
 												</div>
 											</div>
-										</form>
+										</form:form>
 									</div>
 								</div>
 							</div>
@@ -229,7 +229,7 @@
 							<div class="row">
 								<div class="col-md-12">
 									<div id="claimsSearch">
-										<form id="claimsSearchForm" name="claimsSearchForm">
+										<form:form id="claimsSearchForm" name="claimsSearchForm">
 											<div class="form-row">
 												<div class="form-group col-md-1">
 													<label for="searchPcrId">PCR ID</label>
@@ -270,7 +270,7 @@
 													<button type="button" id="searchClaims" class="btn btn-sm btn-success btn-block">Search</button>
 												</div>
 											</div>
-										</form>
+										</form:form>
 									</div>
 								</div>
 							</div>
@@ -301,7 +301,7 @@
 							<div class="row">
 								<div class="col-md-12">
 									<div id="interceptSearch">
-										<form id="interceptSearchForm" name="interceptSearchForm">
+										<form:form id="interceptSearchForm" name="interceptSearchForm">
 											<div class="form-row">
 												<div class="form-group col-md-1">
 													<label for="searchInterceptPcrId">PCR ID</label>
@@ -342,7 +342,7 @@
 													<button type="button" id="searchIntercepts" class="btn btn-sm btn-success btn-block">Search</button>
 												</div>
 											</div>
-										</form>
+										</form:form>
 									</div>
 								</div>
 							</div>
@@ -451,144 +451,154 @@
 			if(activityId == null) { activityId = -1}
 			if(emsClaimsId == null) { emsClaimsId = -1}
 			if(pcrId == null) { pcrId = -1}
+			if(interceptId == null) { interceptId = -1}
 			
 			console.log("activityId: " + activityId);
 			console.log("emsClaimsId: " + emsClaimsId);
 			console.log("pcrId: " + pcrId);
 			
-			$.ajax({
-	            url:'EMS/GetPCRs',
-	            data: { "pcrId": pcrId },
-	            method: 'GET',
-	            dataType: "json",
-	            async: true,
-	            success: function (response) {
-	            	// Summary tab
-	            	$('input[id="summaryExternalPcrId"]').val(response[0].externalSourceId);
-	            	$('input[id="summaryPcrStatus"]').val(response[0].pcrStatus);
-	            	$('input[id="summaryPatientName"]').val(response[0].firstName + " " + response[0].lastName);
-	            	
-	            	// PCR tab
-	            	$('select[id="pcrExternalPcrId"]').val(response[0].externalSourceId);
-	            	$('input[id="pcrExternalPcrSourceSystem"]').val(response[0].externalSourceSystem);
-	            	$('input[id="pcrCompleteDate"]').val(response[0].completeDate);
-	            	$('input[id="pcrOutcome"]').val(response[0].outcome);
-	            	$('input[id="pcrEmsIncidentNumber"]').val(response[0].emsIncidentNumber);
-	            	$('input[id="pcrIncidentDate"]').val(response[0].incidentDate);
-	            	$('input[id="pcrPcrStatus"]').val(response[0].pcrStatus);
-	            	$('input[id="pcrMileage"]').val(response[0].mileage);
-	            	$('input[id="pcrFirstName"]').val(response[0].firstName);
-	            	$('input[id="pcrLastName"]').val(response[0].lastName);
-	            	$('input[id="pcrDateOfBirth"]').val(response[0].dateOfBirth);
-	            },
-	            error:function(data,status,er) {
-	                showErrorModal("Unable to Load PCR Data", "ERROR: Unable to load requested PCR details.");
-	            }
-	        });
+			if(pcrId != -1) {
+				$.ajax({
+		            url:'EMS/GetPCRs',
+		            data: { "pcrId": pcrId },
+		            method: 'GET',
+		            dataType: "json",
+		            async: true,
+		            success: function (response) {
+		            	// Summary tab
+		            	$('input[id="summaryExternalPcrId"]').val(response[0].externalSourceId);
+		            	$('input[id="summaryPcrStatus"]').val(response[0].pcrStatus);
+		            	$('input[id="summaryPatientName"]').val(response[0].firstName + " " + response[0].lastName);
+		            	
+		            	// PCR tab
+		            	$('input[id="pcrExternalPcrId"]').val(response[0].externalSourceId);
+		            	$('input[id="pcrExternalPcrSourceSystem"]').val(response[0].externalSourceSystem);
+		            	$('input[id="pcrCompleteDate"]').val(response[0].completeDate);
+		            	$('input[id="pcrOutcome"]').val(response[0].outcome);
+		            	$('input[id="pcrEmsIncidentNumber"]').val(response[0].emsIncidentNumber);
+		            	$('input[id="pcrIncidentDate"]').val(response[0].incidentDate);
+		            	$('input[id="pcrPcrStatus"]').val(response[0].pcrStatus);
+		            	$('input[id="pcrMileage"]').val(response[0].mileage);
+		            	$('input[id="pcrFirstName"]').val(response[0].firstName);
+		            	$('input[id="pcrLastName"]').val(response[0].lastName);
+		            	$('input[id="pcrDateOfBirth"]').val(response[0].dateOfBirth);
+		            },
+		            error:function(data,status,er) {
+		                showErrorModal("Unable to Load PCR Data", "ERROR: Unable to load requested PCR details.");
+		            }
+		        });
+			}
 			
-			$.ajax({
-	            url:'EMS/GetClaims',
-	            data: { "emsClaimsId": emsClaimsId },
-	            method: 'GET',
-	            dataType: "json",
-	            async: true,
-	            success: function (response) {
-	            	// Summary tab
-	            	$('input[id="summaryExternalClaimsId"]').val(response[0].externalSourceId);
-	            	$('input[id="summaryGrossCharge"]').val(response[0].grossCharge);
-	            	$('input[id="summaryPayment"]').val(response[0].payment);
-	            	$('input[id="summaryBalance"]').val(response[0].balance);
-	            	
-	            	// Claims tab
-	            	$('input[id="claimsExternalPcrId"]').val(response[0].externalPcrId);
-	            	$('input[id="claimsExternalClaimsSourceSystem"]').val(response[0].externalSourceSystem);
-	            	$('input[id="claimsExternalClaimsId"]').val(response[0].externalSourceId);
-	            	$('input[id="claimsNetRevenue"]').val(null);
-	            	$('input[id="claimsInsurance"]').val(response[0].insurance);
-	            	$('input[id="claimsPayor"]').val(response[0].payor);
-	            	$('input[id="claimsClaimsStatus"]').val(response[0].claimsStatus);
-	            	$('input[id="claimsBillingLevel"]').val(response[0].billingLevel);
-	            	$('input[id="claimsGrossCharge"]').val(response[0].grossCharge);
-	            	$('input[id="claimsContractualAllowance"]').val(response[0].contractualAllowance);
-	            	$('input[id="claimsNetCharge"]').val(response[0].netCharge);
-	            	$('input[id="claimsRevenueAdjustment"]').val(response[0].revenueAdjustment);
-	            	$('input[id="claimsPayment"]').val(response[0].payment);
-	            	$('input[id="claimsWriteOff"]').val(response[0].writeOff);
-	            	$('input[id="claimsRefund"]').val(response[0].refund);
-	            	$('input[id="claimsBalance"]').val(response[0].balance);
-	            	$('input[id="claimsBillingFee"]').val(response[0].billingFee);
-	            },
-	            error:function(data,status,er) {
-	                showErrorModal("Unable to Load Claims Data", "ERROR: Unable to load requested claims details.");
-	            }
-	        });
+			if(emsClaimsId != -1) {
+				$.ajax({
+		            url:'EMS/GetClaims',
+		            data: { "emsClaimsId": emsClaimsId },
+		            method: 'GET',
+		            dataType: "json",
+		            async: true,
+		            success: function (response) {
+		            	
+		            	// Summary tab
+		            	$('input[id="summaryExternalClaimsId"]').val(response[0].externalSourceId);
+		            	$('input[id="summaryGrossCharge"]').val(response[0].grossCharge);
+		            	$('input[id="summaryPayment"]').val(response[0].payment);
+		            	$('input[id="summaryBalance"]').val(response[0].balance);
+		            	
+		            	// Claims tab
+		            	$('input[id="claimsExternalPcrId"]').val(response[0].externalPcrId);
+		            	$('input[id="claimsExternalClaimsSourceSystem"]').val(response[0].externalSourceSystem);
+		            	$('input[id="claimsExternalClaimsId"]').val(response[0].externalSourceId);
+		            	$('input[id="claimsNetRevenue"]').val(null);
+		            	$('input[id="claimsInsurance"]').val(response[0].insurance);
+		            	$('input[id="claimsPayor"]').val(response[0].payor);
+		            	$('input[id="claimsClaimsStatus"]').val(response[0].claimsStatus);
+		            	$('input[id="claimsBillingLevel"]').val(response[0].billingLevel);
+		            	$('input[id="claimsGrossCharge"]').val(response[0].grossCharge);
+		            	$('input[id="claimsContractualAllowance"]').val(response[0].contractualAllowance);
+		            	$('input[id="claimsNetCharge"]').val(response[0].netCharge);
+		            	$('input[id="claimsRevenueAdjustment"]').val(response[0].revenueAdjustment);
+		            	$('input[id="claimsPayment"]').val(response[0].payment);
+		            	$('input[id="claimsWriteOff"]').val(response[0].writeOff);
+		            	$('input[id="claimsRefund"]').val(response[0].refund);
+		            	$('input[id="claimsBalance"]').val(response[0].balance);
+		            	$('input[id="claimsBillingFee"]').val(response[0].billingFee);
+		            },
+		            error:function(data,status,er) {
+		                showErrorModal("Unable to Load Claims Data", "ERROR: Unable to load requested claims details.");
+		            }
+		        });
+			}
 			
-			$.ajax({
-	            url:'EMS/GetActivity',
-	            data: { "activityId": activityId },
-	            method: 'GET',
-	            dataType: "json",
-	            async: true,
-	            success: function (response) {
-	            	// Summary tab
-	            	$('input[id="summaryActivityDate"]').val(response[0].activityDate);
-	            	$('input[id="summaryActivityType"]').val(response[0].activityType);
-	            	$('input[id="summaryEmsIncidentNumber"]').val(response[0].emsIncidentNumber);
-	            	$('input[id="summaryOutcome"]').val(response[0].outcome);
-	            	$('input[id="summaryIncidentLocation"]').val(response[0].incidentLocation);
-	            	$('input[id="summaryCity"]').val(response[0].city);
-	            	$('input[id="summaryAls"]').val(response[0].als);
-	            	
-	            	// Incident tab
-	            	$('input[id="incidentActivityDate"]').val(response[0].activityDate);
-	            	$('input[id="incidentEmsIncidentNumber"]').val(response[0].emsIncidentNumber);
-	            	$('input[id="incidentFireIncidentNumber"]').val(response[0].fireIncidentNumber);
-	            	$('input[id="incidentActivityType"]').val(response[0].activityType);
-	            	$('input[id="incidentIncidentLocation"]').val(response[0].incidentLocation);
-	            	$('input[id="incidentCity"]').val(response[0].city);
-	            	$('input[id="incidentAls"]').val(response[0].als);
-	            	$('input[id="incidentDestination"]').val(response[0].destination);
-	            	$('input[id="incidentOutcome"]').val(response[0].outcome);
-	            	$('input[id="incidentOfficer"]').val(response[0].officer);
-	            	$('input[id="incidentDriver"]').val(response[0].driver);
-	            	$('input[id="incidentExternalActivitySourceSystem"]').val(response[0].externalSourceSystem);
-	            	$('input[id="incidentExternalActivityId"]').val(response[0].externalSourceId);
-	            	$('input[id="incidentCreated"]').val(response[0].created);
-	            	$('input[id="incidentUpdated"]').val(response[0].updated);
-	            },
-	            error:function(data,status,er) {
-	                showErrorModal("Unable to Load Incident Data", "ERROR: Unable to load requested incident details.");
-	            }
-	        });
+			if(activityId != -1) {
+				$.ajax({
+		            url:'EMS/GetActivity',
+		            data: { "activityId": activityId },
+		            method: 'GET',
+		            dataType: "json",
+		            async: true,
+		            success: function (response) {
+		            	// Summary tab
+		            	$('input[id="summaryActivityDate"]').val(response[0].activityDate);
+		            	$('input[id="summaryActivityType"]').val(response[0].activityType);
+		            	$('input[id="summaryEmsIncidentNumber"]').val(response[0].emsIncidentNumber);
+		            	$('input[id="summaryOutcome"]').val(response[0].outcome);
+		            	$('input[id="summaryIncidentLocation"]').val(response[0].incidentLocation);
+		            	$('input[id="summaryCity"]').val(response[0].city);
+		            	$('input[id="summaryAls"]').val(response[0].als);
+		            	
+		            	// Incident tab
+		            	$('input[id="incidentActivityDate"]').val(response[0].activityDate);
+		            	$('input[id="incidentEmsIncidentNumber"]').val(response[0].emsIncidentNumber);
+		            	$('input[id="incidentFireIncidentNumber"]').val(response[0].fireIncidentNumber);
+		            	$('input[id="incidentActivityType"]').val(response[0].activityType);
+		            	$('input[id="incidentIncidentLocation"]').val(response[0].incidentLocation);
+		            	$('input[id="incidentCity"]').val(response[0].city);
+		            	$('input[id="incidentAls"]').val(response[0].als);
+		            	$('input[id="incidentDestination"]').val(response[0].destination);
+		            	$('input[id="incidentOutcome"]').val(response[0].outcome);
+		            	$('input[id="incidentOfficer"]').val(response[0].officer);
+		            	$('input[id="incidentDriver"]').val(response[0].driver);
+		            	$('input[id="incidentExternalActivitySourceSystem"]').val(response[0].externalSourceSystem);
+		            	$('input[id="incidentExternalActivityId"]').val(response[0].externalSourceId);
+		            	$('input[id="incidentCreated"]').val(response[0].created);
+		            	$('input[id="incidentUpdated"]').val(response[0].updated);
+		            },
+		            error:function(data,status,er) {
+		                showErrorModal("Unable to Load Incident Data", "ERROR: Unable to load requested incident details.");
+		            }
+		        });
+			}
 			
-			$.ajax({
-	            url:'EMS/GetIntercepts',
-	            data: { "interceptId": interceptId },
-	            method: 'GET',
-	            dataType: "json",
-	            async: true,
-	            success: function (response) {
-	            	// Summary tab
-	            	$('input[id="summaryAlsProvider"]').val(response[0].alsProvider);
-	            	$('input[id="summaryInterceptFee"]').val(response[0].charge);
-	            	$('input[id="summaryInterceptBalance"]').val(response[0].balance);
-	            	
-	            	// Intercept tab
-	            	$('input[id="interceptExternalInterceptId"]').val(response[0].externalSourceID);
-	            	$('input[id="interceptExternalInterceptSystem"]').val(response[0].externalSourceSystem);
-	            	$('input[id="interceptAlsProvider"]').val(response[0].alsProvider);
-	            },
-	            error:function(data,status,er) {
-	                showErrorModal("Unable to Load Intercept Data", "ERROR: Unable to load requested intercept details.");
-	            }
-	        });
+			if(interceptId != -1) {
+				$.ajax({
+		            url:'EMS/GetIntercepts',
+		            data: { "interceptId": interceptId },
+		            method: 'GET',
+		            dataType: "json",
+		            async: true,
+		            success: function (response) {
+		            	// Summary tab
+		            	$('input[id="summaryAlsProvider"]').val(response[0].alsProvider);
+		            	$('input[id="summaryInterceptFee"]').val(response[0].charge);
+		            	$('input[id="summaryInterceptBalance"]').val(response[0].balance);
+		            	
+		            	// Intercept tab
+		            	$('input[id="interceptExternalInterceptId"]').val(response[0].externalSourceID);
+		            	$('input[id="interceptExternalInterceptSystem"]').val(response[0].externalSourceSystem);
+		            	$('input[id="interceptAlsProvider"]').val(response[0].alsProvider);
+		            },
+		            error:function(data,status,er) {
+		                showErrorModal("Unable to Load Intercept Data", "ERROR: Unable to load requested intercept details.");
+		            }
+		        });
+			}
 			
 			// Display modal
 			$("#pcrBillingModal").modal("show");
 		});
 		
 		//Populate list of missing PCRs
-		$("#missingBilling").dataTable({
+		$("#missingBilling").DataTable({
 			ajax : {
 				url : "EMS/GetPCRStatusList/Missing",
 				dataSrc : ""
@@ -603,20 +613,20 @@
 				$(row).css('cursor','pointer');
 	       	},
 			columns : [ {
-				"data" : "emsIncidentNumber",
-				"orderable" : true
+				data : "emsIncidentNumber",
+				orderable : true
 			}, {
-				"data" : "activityDate",
-				"orderable" : true
+				data : "activityDate",
+				orderable : true
 			}, {
-				"data" : "incidentLocation",
-				"orderable" : true
+				data : "incidentLocation",
+				orderable : true
 			},{
-				"data" : "outcome",
-				"orderable" : true
+				data : "outcome",
+				orderable : true
 			},{
-				"data" : "officerIncharge",
-				"orderable" : true
+				data : "officerIncharge",
+				orderable : true
 			}  ]
 		});
 		
@@ -636,26 +646,26 @@
 				$(row).css('cursor','pointer');
 	       	},
 			columns : [ {
-				"data" : "emsIncidentNumber",
-				"orderable" : true
+				data : "emsIncidentNumber",
+				orderable : true
 			}, {
-				"data" : "pcrid",
-				"orderable" : true
+				data : "externalSourceId",
+				orderable : true
 			}, {
-				"data" : "activityDate",
-				"orderable" : true
+				data : "activityDate",
+				orderable : true
 			}, {
-				"data" : "incidentLocation",
-				"orderable" : true
+				data : "incidentLocation",
+				orderable : true
 			}, {
-				"data" : "outcome",
-				"orderable" : true
+				data : "outcome",
+				orderable : true
 			}, {
-				"data" : "pcrStatus",
-				"orderable" : true
+				data : "pcrStatus",
+				orderable : true
 			}, {
-				"data" : "officerIncharge",
-				"orderable" : true
+				data : "officerIncharge",
+				orderable : true
 			}  ]
 		});
 		
@@ -675,23 +685,23 @@
 				$(row).css('cursor','pointer');
 	       	},
 			columns : [ {
-				"data" : "emsIncidentNumber",
-				"orderable" : true
+				data : "emsIncidentNumber",
+				orderable : true
 			}, {
-				"data" : "pcrid",
-				"orderable" : true
+				data : "externalSourceId",
+				orderable : true
 			}, {
-				"data" : "activityDate",
-				"orderable" : true
+				data : "activityDate",
+				orderable : true
 			}, {
-				"data" : "incidentLocation",
-				"orderable" : true
+				data : "incidentLocation",
+				orderable : true
 			}, {
-				"data" : "outcome",
-				"orderable" : true
+				data : "outcome",
+				orderable : true
 			}, {
-				"data" : "pcrStatus",
-				"orderable" : true
+				data : "pcrStatus",
+				orderable : true
 			} ]
 		});
 		
@@ -700,12 +710,12 @@
 		
 		// Initialize PCR list table
 		$("#pcrList").DataTable({
-			"ajax": {
-				"url": 'EMS/GetPCRs',
-				"type": 'POST',
-				"processing": true,
-				"async": true,
-				"data": function(d){
+			ajax: {
+				url: 'EMS/GetPCRs',
+				type: 'POST',
+				processing: true,
+				async: true,
+				data: function(d){
 					d.externalSourceId = $("#searchPcrExternalPcrId").val();
 					d.incidentNumber = $("#searchPcrIncidentNumber").val();
 					d.startDate = $("#searchPcrStartDate").val();
@@ -713,25 +723,25 @@
 					d.firstName = $("#searchPcrFirstName").val();
 					d.lastName = $("#searchPcrLastName").val();
 				},
-				"dataSrc": ''
+				dataSrc: ""
 			},
-			"order": [[0,"asc"]],
-	 		"responsive": true,
-	 		"createdRow": function (row, data, index) {
+			order: [[0,"asc"]],
+	 		responsive: true,
+	 		createdRow: function (row, data, index) {
 	        	$(row).attr('pcrId',data.pcrId);
 	        	$(row).attr('activityId',data.activityId);
 	        	$(row).attr('emsClaimsId',data.emsClaimsId);
 	        	$(row).attr('interceptId',data.interceptId);
 				$(row).css('cursor','pointer');
 	       	},
-			"columns": [
-				{ "data": "emsIncidentNumber", "orderable": true},
-				{ "data": "externalSourceId", "orderable": true},
-	            { "data": "externalSourceSystem", "sourceSystem": true},
-	            { "data": "incidentDate", "orderable": true},
-	            { "data": "patientName", "orderable": true},
-	            { "data": "outcome", "orderable": true},
-	            { "data": "pcrStatus", "orderable": true}
+			columns: [
+				{ data: "emsIncidentNumber", orderable: true},
+				{ data: "externalSourceId", orderable: true},
+	            { data: "externalSourceSystem", orderable: true},
+	            { data: "incidentDate", orderabl: true},
+	            { data: "patientName", orderable: true},
+	            { data: "outcome", orderable: true},
+	            { data: "pcrStatus", orderabl: true}
 	          ]
 		});
 		

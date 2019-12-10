@@ -1,6 +1,8 @@
 package com.volytica.model.storedprocedure;
 
 import java.text.NumberFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Locale;
 
 import javax.persistence.Column;
@@ -35,22 +37,22 @@ public class DonationGetDonations {
 	public Double amount;
 	
 	@Column(name = "StartDate")
-	public String startDate;
+	public Date startDate;
 	
 	@Column(name = "EndDate")
-	public String endDate;
+	public Date endDate;
 
 	@Column(name = "CreatedBy")
 	public String createdBy;
 
 	@Column(name = "Created")
-	public String created;
+	public Date created;
 
 	@Column(name = "UpdatedBy")
 	public String updatedBy;
 
 	@Column(name = "Updated")
-	public String updated;
+	public Date updated;
 
 	public int getDonationId() {
 		return donationId;
@@ -112,18 +114,34 @@ public class DonationGetDonations {
 	}
 
 	public String getStartDate() {
-		return startDate;
+		
+		if(startDate != null) {
+			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+			String date = simpleDateFormat.format(startDate);
+			
+			return date;
+		} else {
+			return null;
+		}
 	}
 
-	public void setStartDate(String startDate) {
+	public void setStartDate(Date startDate) {
 		this.startDate = startDate;
 	}
 
 	public String getEndDate() {
-		return endDate;
+		
+		if(startDate != null) {
+			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+			String date = simpleDateFormat.format(endDate);
+			
+			return date;
+		} else {
+			return null;
+		}
 	}
 
-	public void setEndDate(String endDate) {
+	public void setEndDate(Date endDate) {
 		this.endDate = endDate;
 	}
 
@@ -136,10 +154,18 @@ public class DonationGetDonations {
 	}
 
 	public String getCreated() {
-		return created;
+		
+		if(startDate != null) {
+			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+			String date = simpleDateFormat.format(created);
+			
+			return date;
+		} else {
+			return null;
+		}
 	}
 
-	public void setCreated(String created) {
+	public void setCreated(Date created) {
 		this.created = created;
 	}
 
@@ -152,10 +178,18 @@ public class DonationGetDonations {
 	}
 
 	public String getUpdated() {
-		return updated;
+		
+		if(startDate != null) {
+			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+			String date = simpleDateFormat.format(updated);
+			
+			return date;
+		} else {
+			return null;
+		}
 	}
 
-	public void setUpdated(String updated) {
+	public void setUpdated(Date updated) {
 		this.updated = updated;
 	}
 }

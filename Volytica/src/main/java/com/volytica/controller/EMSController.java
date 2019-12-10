@@ -20,9 +20,13 @@ import com.volytica.model.storedprocedure.EMSGetActivity;
 import com.volytica.model.storedprocedure.EMSGetClaims;
 import com.volytica.model.storedprocedure.EMSGetPCRStatusList;
 import com.volytica.model.storedprocedure.EMSGetPCRs;
+import com.volytica.model.storedprocedure.IntercepDeleteIntercept;
+import com.volytica.model.storedprocedure.InterceptAssignPCRtoIntercept;
+import com.volytica.model.storedprocedure.InterceptAutoApproveInterceptPayment;
 import com.volytica.model.storedprocedure.InterceptGetActivityByDate;
 import com.volytica.model.storedprocedure.InterceptGetListByStatus;
-
+import com.volytica.model.storedprocedure.InterceptProcessApproved;
+import com.volytica.model.storedprocedure.InterceptUnassignPCRFromIntercept;
 import com.volytica.model.storedprocedure.EMSGetDashboardTotals;
 import com.volytica.model.storedprocedure.InterceptGetIntercepts;
 
@@ -115,23 +119,23 @@ public class EMSController {
 	
 	@PostMapping("/DeleteIntercept")
 	@ResponseBody
-	public void deleteIntercept(InterceptGetIntercepts intercept) {
+	public IntercepDeleteIntercept deleteIntercept(IntercepDeleteIntercept intercept) {
 		
-		interceptService.deleteIntercept(intercept);
+		return interceptService.deleteIntercept(intercept);
 	}
 	
 	@PostMapping("/AssignPCRtoIntercept")
 	@ResponseBody
-	public void assignPCRtoIntercept(InterceptGetIntercepts intercept) {
+	public InterceptAssignPCRtoIntercept assignPCRtoIntercept(InterceptAssignPCRtoIntercept intercept) {
 		
-		interceptService.assignPCRtoIntercept(intercept);
+		return interceptService.assignPCRtoIntercept(intercept);
 	}
 	
 	@PostMapping("/UnassignPCRFromIntercept")
 	@ResponseBody
-	public void unassignPCRFromIntercept(InterceptGetIntercepts intercept) {
+	public InterceptUnassignPCRFromIntercept unassignPCRFromIntercept(InterceptUnassignPCRFromIntercept intercept) {
 		
-		interceptService.unassignPCRFromIntercept(intercept);
+		return interceptService.unassignPCRFromIntercept(intercept);
 	}
 	
 	@RequestMapping("/GetActivity")
@@ -160,9 +164,28 @@ public class EMSController {
 	@ResponseBody
 	public void approvePaymentOverride(int interceptId) {
 		
-		log.debug("/ApprovePaymentOverride");
-		log.debug("Intercept ID: " + interceptId);
-		
 		interceptService.approvePaymentOverride(interceptId);
+	}
+	
+	@PostMapping("/AutoApprovePayments")
+	@ResponseBody
+	public InterceptAutoApproveInterceptPayment autoApprovePayments() {
+		
+		return interceptService.autoApprovePayments();
+	}
+	
+	@PostMapping("/ProcessApprovedIntercepts")
+	@ResponseBody
+	public InterceptProcessApproved processApprovedIntercepts() {
+		
+		return interceptService.processApprovedIntercepts();
+	}
+	
+	@GetMapping("/InterceptInvoices")
+	public ModelAndView interceptInvoiceHome(ModelAndView theModel) {
+		
+		theModel.setViewName("EMS/invoice"); 
+		
+		return theModel;
 	}
 }

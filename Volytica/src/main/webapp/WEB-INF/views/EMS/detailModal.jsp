@@ -1,3 +1,5 @@
+<%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
+
 <div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="pcrBillingModal">
 	<div class="modal-dialog  modal-lg">
 		<div class="modal-content">
@@ -9,7 +11,7 @@
 				</button>
 			</div>
 			<div class="modal-body">
-				<form>
+				<form:form>
 				<div class="form-row">
 					<div class="col-md-12">
 						<ul class="nav nav-tabs">
@@ -433,7 +435,7 @@
 					</div>
 				</div>
 				</div>
-				</form>
+				</form:form>
 			</div>
 			<div class="modal-footer">
 				<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
