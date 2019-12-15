@@ -648,8 +648,11 @@
 		//Populate list of missing PCRs
 		$("#missingBilling").DataTable({
 			ajax : {
-				url : "EMS/GetPCRStatusList/Missing",
-				dataSrc : ""
+				url : "EMS/GetPCRStatusList",
+				dataSrc : "",
+				data: {
+					"status": "Missing"
+				}
 			},
 			order : [ [ 0, "desc" ] ],
 			responsive : true,
@@ -678,11 +681,14 @@
 			}  ]
 		});
 		
-		//Populate list of missing PCRs
+		//Populate list of incomplete PCRs
 		$("#incompleteBilling").dataTable({
 			ajax : {
-				url : "EMS/GetPCRStatusList/Incomplete",
-				dataSrc : ""
+				url : "EMS/GetPCRStatusList",
+				dataSrc : "",
+				data: {
+					"status": "Incomplete"
+				}
 			},
 			order : [ [ 0, "desc" ] ],
 			responsive : true,
@@ -720,8 +726,11 @@
 		//Populate list of billed PCRs
 		$("#billedBilling").dataTable({
 			ajax : {
-				url : "EMS/GetPCRStatusList/Billed",
-				dataSrc : ""
+				url : "EMS/GetPCRStatusList",
+				dataSrc : "",
+				data: {
+					"status": "Billed"
+				}
 			},
 			order : [ [ 0, "desc" ] ],
 			responsive : true,
@@ -756,8 +765,12 @@
 		//Populate list of billing records with issues
 		$("#issueTypeList").dataTable({
 			ajax : {
-				url : "EMS/GetPCRStatusList/InvalidIncidentNumber",
-				dataSrc : ""
+				url : "EMS/GetPCRStatusList",
+				dataSrc : "",
+				data: function(d){
+					d.status = $("#issueType").val();	
+				}
+		
 			},
 			order : [ [ 0, "desc" ] ],
 			responsive : true,

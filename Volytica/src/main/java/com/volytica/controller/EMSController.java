@@ -85,7 +85,7 @@ public class EMSController {
 		return claimsService.getClaims(emsClaimsId, externalPcrId, emsIncidentNumber, externalSourceId, startDate, endDate, firstName, lastName);
 	}
 
-	@GetMapping("/GetPCRStatusList")
+	@RequestMapping("/GetPCRStatusList")
 	@ResponseBody
 	public List<EMSGetPCRStatusList> getPCRStatusLists(String status) {
 		
