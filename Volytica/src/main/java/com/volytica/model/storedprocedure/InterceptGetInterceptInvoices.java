@@ -1,6 +1,9 @@
 package com.volytica.model.storedprocedure;
 
+import java.text.NumberFormat;
+import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -9,7 +12,7 @@ import javax.persistence.Table;
 
 @Entity
 @Table(name = "InterceptGetInterceptIvoices")
-public class InterceptGetInterceptIvoices {
+public class InterceptGetInterceptInvoices {
 
 	@Id
 	@Column(name = "InterceptInvoiceID")
@@ -18,11 +21,8 @@ public class InterceptGetInterceptIvoices {
 	@Column(name = "InvoiceNumber")
 	private String invoiceNumber;
 	
-	@Column(name = "ALSProvider")
-	private String alsProvider;
-	
 	@Column(name = "PaidDate")
-	private Date pasidDate;
+	private Date paidDate;
 	
 	@Column(name = "PaidAmount")
 	private Double paidAmount;
@@ -41,6 +41,12 @@ public class InterceptGetInterceptIvoices {
 	
 	@Column(name = "Updated")
 	private Date updated;
+	
+	@Column(name = "ALSProvider")
+	private String alsProvider;
+	
+	@Column(name = "InvoiceTotal")
+	private Double invoiceTotal;
 
 	public Integer getInterceptInvoiceId() {
 		return interceptInvoiceId;
@@ -66,16 +72,48 @@ public class InterceptGetInterceptIvoices {
 		this.alsProvider = alsProvider;
 	}
 
-	public Date getPasidDate() {
-		return pasidDate;
+	public String getInvoiceTotal() {
+		
+		if(invoiceTotal != null) {
+			NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+			String formatted = nf.format(invoiceTotal);
+			
+			return formatted;
+		} else {
+			return null;
+		}
 	}
 
-	public void setPasidDate(Date pasidDate) {
-		this.pasidDate = pasidDate;
+	public void setInvoiceTotal(Double invoiceTotal) {
+		this.invoiceTotal = invoiceTotal;
 	}
 
-	public Double getPaidAmount() {
-		return paidAmount;
+	public String getPaidDate() {
+		
+		if(paidDate != null) {
+			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy");
+			String date = simpleDateFormat.format(paidDate);
+			
+			return date;
+		} else {
+			return null;
+		}
+	}
+
+	public void setPaidDate(Date paidDate) {
+		this.paidDate = paidDate;
+	}
+
+	public String getPaidAmount() {
+		
+		if(paidAmount != null) {
+			NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+			String formatted = nf.format(paidAmount);
+			
+			return formatted;
+		} else {
+			return null;
+		}
 	}
 
 	public void setPaidAmount(Double paidAmount) {
@@ -98,8 +136,12 @@ public class InterceptGetInterceptIvoices {
 		this.createdBy = createdBy;
 	}
 
-	public Date getCreated() {
-		return created;
+	public String getCreated() {
+		
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		String date = simpleDateFormat.format(created);
+		
+		return date;
 	}
 
 	public void setCreated(Date created) {
@@ -114,8 +156,12 @@ public class InterceptGetInterceptIvoices {
 		this.updatedBy = updatedBy;
 	}
 
-	public Date getUpdated() {
-		return updated;
+	public String getUpdated() {
+		
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+		String date = simpleDateFormat.format(updated);
+		
+		return date;
 	}
 
 	public void setUpdated(Date updated) {

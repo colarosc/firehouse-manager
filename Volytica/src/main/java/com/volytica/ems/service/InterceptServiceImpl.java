@@ -12,8 +12,11 @@ import com.volytica.model.storedprocedure.IntercepDeleteIntercept;
 import com.volytica.model.storedprocedure.InterceptAssignPCRtoIntercept;
 import com.volytica.model.storedprocedure.InterceptAutoApproveInterceptPayment;
 import com.volytica.model.storedprocedure.InterceptGetActivityByDate;
+import com.volytica.model.storedprocedure.InterceptGetInterceptInvoices;
+import com.volytica.model.storedprocedure.InterceptGetInterceptPayments;
 import com.volytica.model.storedprocedure.InterceptGetListByStatus;
 import com.volytica.model.storedprocedure.InterceptProcessApproved;
+import com.volytica.model.storedprocedure.InterceptSaveInterceptInvoice;
 import com.volytica.model.storedprocedure.InterceptUnassignPCRFromIntercept;
 
 @Service
@@ -97,5 +100,26 @@ public class InterceptServiceImpl implements InterceptService {
 	public InterceptProcessApproved processApprovedIntercepts() {
 		
 		return interceptDAO.processApprovedIntercepts();
+	}
+
+	@Override
+	@Transactional
+	public List<InterceptGetInterceptInvoices> getInterceptInvoices(Integer interceptInvoiceId) {
+		
+		return interceptDAO.getInterceptInvoices(interceptInvoiceId);
+	}
+
+	@Override
+	@Transactional
+	public List<InterceptGetInterceptPayments> getInterceptPayments(Integer interceptPaymentId, Integer interceptInvoiceId) {
+		
+		return interceptDAO.getInterceptPayments(interceptPaymentId, interceptInvoiceId);
+	}
+
+	@Override
+	@Transactional
+	public InterceptSaveInterceptInvoice saveInterceptInvoice(InterceptSaveInterceptInvoice interceptInvoice) {
+		
+		return interceptDAO.saveInterceptInvoice(interceptInvoice);
 	}
 }

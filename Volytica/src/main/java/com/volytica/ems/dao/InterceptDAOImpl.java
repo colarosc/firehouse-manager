@@ -13,8 +13,11 @@ import com.volytica.model.storedprocedure.IntercepDeleteIntercept;
 import com.volytica.model.storedprocedure.InterceptAssignPCRtoIntercept;
 import com.volytica.model.storedprocedure.InterceptAutoApproveInterceptPayment;
 import com.volytica.model.storedprocedure.InterceptGetActivityByDate;
+import com.volytica.model.storedprocedure.InterceptGetInterceptInvoices;
+import com.volytica.model.storedprocedure.InterceptGetInterceptPayments;
 import com.volytica.model.storedprocedure.InterceptGetListByStatus;
 import com.volytica.model.storedprocedure.InterceptProcessApproved;
+import com.volytica.model.storedprocedure.InterceptSaveInterceptInvoice;
 import com.volytica.model.storedprocedure.InterceptUnassignPCRFromIntercept;
 
 @Repository
@@ -148,7 +151,7 @@ public class InterceptDAOImpl implements InterceptDAO {
 		
 		InterceptAutoApproveInterceptPayment result = query.getSingleResult();
 		
-		return  result;
+		return result;
 	}
 	
 	@Override
@@ -160,6 +163,49 @@ public class InterceptDAOImpl implements InterceptDAO {
 		
 		InterceptProcessApproved result = query.getSingleResult();
 		
-		return  result;
+		return result;
+	}
+
+	@Override
+	public List<InterceptGetInterceptInvoices> getInterceptInvoices(Integer interceptInvoiceId) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<InterceptGetInterceptInvoices> query = currentSession.createNativeQuery("EXEC usp_Intercept_GetInterceptInvoices :InterceptInvoiceID", InterceptGetInterceptInvoices.class);
+		query.setParameter("InterceptInvoiceID", interceptInvoiceId);
+		
+		List<InterceptGetInterceptInvoices> result = query.getResultList();
+		
+		return result;
+	}
+
+	@Override
+	public List<InterceptGetInterceptPayments> getInterceptPayments(Integer interceptPaymentId, Integer interceptInvoiceId) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<InterceptGetInterceptPayments> query = currentSession.createNativeQuery("EXEC usp_Intercept_GetInterceptPayments :InterceptPaymentID, :InterceptInvoiceID", InterceptGetInterceptPayments.class);
+		query.setParameter("InterceptPaymentID", interceptPaymentId);
+		query.setParameter("InterceptInvoiceID", interceptInvoiceId);
+		
+		List<InterceptGetInterceptPayments> result = query.getResultList();
+		
+		return result;
+	}
+	
+	@Override
+	public InterceptSaveInterceptInvoice saveInterceptInvoice(InterceptSaveInterceptInvoice interceptInvoice) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<InterceptSaveInterceptInvoice> query = currentSession.createNativeQuery("EXEC usp_Intercept_SaveInterceptInvoice :InterceptInvoiceID, :PaidDate, :PaidAmount, :CheckNumber", InterceptSaveInterceptInvoice.class);
+		query.setParameter("InterceptInvoiceID", interceptInvoice.getInterceptInvoiceId());
+		query.setParameter("PaidDate", interceptInvoice.getPaidDate());
+		query.setParameter("PaidAmount", interceptInvoice.getPaidAmount());
+		query.setParameter("CheckNumber", interceptInvoice.getCheckNumber());
+		
+		InterceptSaveInterceptInvoice result = query.getSingleResult();
+		
+		return result;
 	}
 }

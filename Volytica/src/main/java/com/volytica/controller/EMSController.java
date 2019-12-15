@@ -24,8 +24,11 @@ import com.volytica.model.storedprocedure.IntercepDeleteIntercept;
 import com.volytica.model.storedprocedure.InterceptAssignPCRtoIntercept;
 import com.volytica.model.storedprocedure.InterceptAutoApproveInterceptPayment;
 import com.volytica.model.storedprocedure.InterceptGetActivityByDate;
+import com.volytica.model.storedprocedure.InterceptGetInterceptInvoices;
+import com.volytica.model.storedprocedure.InterceptGetInterceptPayments;
 import com.volytica.model.storedprocedure.InterceptGetListByStatus;
 import com.volytica.model.storedprocedure.InterceptProcessApproved;
+import com.volytica.model.storedprocedure.InterceptSaveInterceptInvoice;
 import com.volytica.model.storedprocedure.InterceptUnassignPCRFromIntercept;
 import com.volytica.model.storedprocedure.EMSGetDashboardTotals;
 import com.volytica.model.storedprocedure.InterceptGetIntercepts;
@@ -82,9 +85,9 @@ public class EMSController {
 		return claimsService.getClaims(emsClaimsId, externalPcrId, emsIncidentNumber, externalSourceId, startDate, endDate, firstName, lastName);
 	}
 
-	@GetMapping("/GetPCRStatusList/{status}")
+	@GetMapping("/GetPCRStatusList")
 	@ResponseBody
-	public List<EMSGetPCRStatusList> getPCRStatusLists(@PathVariable("status") String status) {
+	public List<EMSGetPCRStatusList> getPCRStatusLists(String status) {
 		
 		return pcrService.getPCRStatusList(status);
 	}
@@ -187,5 +190,49 @@ public class EMSController {
 		theModel.setViewName("EMS/invoice"); 
 		
 		return theModel;
+	}
+	
+	@GetMapping("/GetInterceptInvoices")
+	@ResponseBody
+	public List<InterceptGetInterceptInvoices> getInterceptInvoiceList(Integer interceptInvoiceId) {
+		
+		return interceptService.getInterceptInvoices(interceptInvoiceId);
+	}
+	
+	@GetMapping("/GetInterceptPayments")
+	@ResponseBody
+	public List<InterceptGetInterceptPayments> getInterceptInoices(Integer interceptPaymentId, Integer interceptInvoiceId) {
+		
+		return interceptService.getInterceptPayments(interceptPaymentId, interceptInvoiceId);
+	}
+	
+	@PostMapping("/SaveInterceptInvoice")
+	@ResponseBody
+	public InterceptSaveInterceptInvoice saveInterceptInvoice(InterceptSaveInterceptInvoice interceptInvoice) {
+		
+		return interceptService.saveInterceptInvoice(interceptInvoice);
+	}
+	
+	@GetMapping("/PrintInterceptInvoice")
+	public ModelAndView printInterceptInvoice(ModelAndView theModel, Integer interceptInvoiceId) {
+		
+		List<InterceptGetInterceptInvoices> invoice = interceptService.getInterceptInvoices(interceptInvoiceId);
+		List<InterceptGetInterceptPayments> payments = interceptService.getInterceptPayments(null, interceptInvoiceId);
+		
+		theModel.setViewName("EMS/invoicePrint");
+		theModel.addObject("invoice", invoice);
+		theModel.addObject("payments", payments);
+		
+		return theModel;
+	}
+	
+	@SuppressWarnings("resource")
+	@RequestMapping("/UploadInterceptFile")
+	public String uploadInterceptFile() {
+		
+		 log.info("Intercept File Name: ");
+		 
+		//CSVReaderBuilder reader = new CSVReaderBuilder(new FileReader(""));
+		 return "redirect:/EMS/Intercepts";
 	}
 }

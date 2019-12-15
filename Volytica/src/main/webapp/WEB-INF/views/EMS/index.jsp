@@ -4,7 +4,7 @@
 <%@ include file="../Template/header.html" %>
 <%@ include file="../Template/leftnav.jsp" %>
 
-	 <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
+	 <main role="main" class="col-lg-9 ml-sm-auto col-lg-10 px-4">
       <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
         <h1 class="h2">EMS Operations</h1>
         <div class="btn-toolbar mb-2 mb-md-0">
@@ -80,6 +80,9 @@
 					    <a class="nav-link" id="billed-tab" data-toggle="tab" href="#billedTab" role="tab" aria-controls="billed" aria-selected="true">Billed</a>
 					  </li>
 					  <li class="nav-item">
+					  	<a class="nav-link" id="issues-tab" data-toggle="tab" href="#issuesTab" role="tab" aria-controls="isues" aria-selected="true">Issues</a>
+					  </li>
+					  <li class="nav-item">
 					    <a class="nav-link" id="pcr-tab" data-toggle="tab" href="#pcrTab" role="tab" aria-controls="pcr" aria-selected="true">PCR</a>
 					  </li>
 					  <li class="nav-item">
@@ -140,6 +143,46 @@
 								<div class="col-md-12">
 									<br />
 									<table class="table table-striped table-sm table-hover" id="billedBilling" width="100%">
+										<thead>
+											<tr>
+												<th>Inc. #</th>
+												<th>PCR ID</th>
+												<th>Dispatch</th>
+												<th>Location</th>
+												<th>Outcome</th>
+												<th>Status</th>
+											</tr>
+										</thead>
+										<tbody>
+
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+						<div class="tab-pane fade" id="issuesTab" role="tabpanel" aria-labelledby="issues-tab">
+							<br />
+							<div class="row">
+								<div class="col-md-12">
+									<form:form id="issuesForm" name="issuesForm">
+										<div class="form-row">
+											<div class="form-group col-md-3">
+												<label for="searchPcrExternalPcrId">Issue Type</label>
+												<select id="issueType" class="form-control form-control-sm">
+													<option value="Sent">No Billing Record</option>
+													<option value="DateOfService">Date of Service Mismatch</option>
+													<option value="Outcome">Outcome Mismatch</option>
+													<option value="InvalidIncidentNumber">Invalid Incident Number</option>
+												</select>
+											</div>
+										</div>
+									</form:form>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12">
+									<br />
+									<table class="table table-striped table-sm table-hover" id="issueTypeList" width="100%">
 										<thead>
 											<tr>
 												<th>Inc. #</th>
@@ -440,8 +483,13 @@
 			autoclose: true
 		});
 		
+		// Change issue list
+		$("#issueType").change(function(){
+			$("#issueTypeList").DataTable().ajax.reload();
+		});
+		
 		// Load detail modal
-		$('#missingBilling tbody, #incompleteBilling tbody, #billedBilling tbody, #pcrList tbody, #claimsList tbody, #interceptList tbody').on( 'click', 'tr', function () {
+		$('#missingBilling tbody, #incompleteBilling tbody, #billedBilling tbody, #pcrList tbody, #claimsList tbody, #interceptList tbody, #issueTypeList tbody').on( 'click', 'tr', function () {
 			
 			var activityId = $(this).attr("activityid");
 			var emsClaimsId = $(this).attr("emsclaimsid");
@@ -673,6 +721,42 @@
 		$("#billedBilling").dataTable({
 			ajax : {
 				url : "EMS/GetPCRStatusList/Billed",
+				dataSrc : ""
+			},
+			order : [ [ 0, "desc" ] ],
+			responsive : true,
+			createdRow: function (row, data, index) {
+	        	$(row).attr('activityId',data.activityId);
+	        	$(row).attr('pcrId',data.pcrid);
+	        	$(row).attr('emsClaimsId',data.emsClaimsId);
+	        	$(row).attr('interceptId',data.interceptId);
+				$(row).css('cursor','pointer');
+	       	},
+			columns : [ {
+				data : "emsIncidentNumber",
+				orderable : true
+			}, {
+				data : "externalSourceId",
+				orderable : true
+			}, {
+				data : "activityDate",
+				orderable : true
+			}, {
+				data : "incidentLocation",
+				orderable : true
+			}, {
+				data : "outcome",
+				orderable : true
+			}, {
+				data : "pcrStatus",
+				orderable : true
+			} ]
+		});
+		
+		//Populate list of billing records with issues
+		$("#issueTypeList").dataTable({
+			ajax : {
+				url : "EMS/GetPCRStatusList/InvalidIncidentNumber",
 				dataSrc : ""
 			},
 			order : [ [ 0, "desc" ] ],

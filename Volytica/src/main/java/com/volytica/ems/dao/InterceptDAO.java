@@ -7,8 +7,11 @@ import com.volytica.model.storedprocedure.IntercepDeleteIntercept;
 import com.volytica.model.storedprocedure.InterceptAssignPCRtoIntercept;
 import com.volytica.model.storedprocedure.InterceptAutoApproveInterceptPayment;
 import com.volytica.model.storedprocedure.InterceptGetActivityByDate;
+import com.volytica.model.storedprocedure.InterceptGetInterceptInvoices;
+import com.volytica.model.storedprocedure.InterceptGetInterceptPayments;
 import com.volytica.model.storedprocedure.InterceptGetListByStatus;
 import com.volytica.model.storedprocedure.InterceptProcessApproved;
+import com.volytica.model.storedprocedure.InterceptSaveInterceptInvoice;
 import com.volytica.model.storedprocedure.InterceptUnassignPCRFromIntercept;
 
 public interface InterceptDAO {
@@ -24,4 +27,7 @@ public interface InterceptDAO {
 	public void approvePaymentOverride(int interceptId);
 	public InterceptAutoApproveInterceptPayment autoApprovePayments();
 	public InterceptProcessApproved processApprovedIntercepts();
+	public List<InterceptGetInterceptInvoices> getInterceptInvoices(Integer interceptInvoiceId);
+	public List<InterceptGetInterceptPayments> getInterceptPayments(Integer interceptPaymentId, Integer interceptInvoiceId);
+	public InterceptSaveInterceptInvoice saveInterceptInvoice(InterceptSaveInterceptInvoice interceptInvoice);
 }

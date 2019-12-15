@@ -4,25 +4,26 @@
 <%@ include file="../Template/header.html" %>
 <%@ include file="../Template/leftnav.jsp" %>
 
-	 <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
+	 <main role="main" class="col-lg-9 ml-sm-auto col-lg-10 px-4">
 		<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-			<h1 class="h2">ALS Intercept</h1>
+			<h1 class="h2">Intercept Fees</h1>
 			<div class="btn-toolbar mb-2 mb-md-0">
 				<div class="btn-group mr-2">
-					<form id="uploadInterceptInvoice">
-						<input type="file" id="interceptInvoiceFile" class="form-control-file" />
+					<form id="uploadInterceptInvoice" method="POST" action="UploadInterceptFile">
+						<input type="file" id="interceptInvoiceFile" name="interceptInvoiceFile" class="form-control-file" />
+						<input type="submit" id="uploadInterceptFile" value="upload" />
 					</form>
 				</div>
 			</div>
 		</div>
       		<div class="row">
-				<div class="col-md-6">
+				<div class="col-lg-6">
 					<div class="card">
 						<div class="card-header">Manage Intercept</div>
 						<div class="card-body">
 							<form id="manageInterceptForm">
 								<div class="form-row">
-									<div class="form-group col-6">
+									<div class="form-group col-lg-6">
 										<label for="alsProvider">ALS Provider</label> 
 										<select id="alsProvider" name="alsProvider" class="form-control form-control-sm" disabled >
 											<option></option>
@@ -30,51 +31,51 @@
 											<option value="Pennsylvania Ambulance">Pennsylvania Ambulance</option>
 										</select>
 									</div>
-									<div class="form-group col-3">
+									<div class="form-group col-lg-3">
 										<label for="interceptDate">Intercept Date</label> 
 										<input type="text" id="interceptDate" class="form-control form-control-sm" disabled />
 									</div>
-									<div class="form-group col-3">
+									<div class="form-group col-lg-3">
 										<label for="externalInterceptId">Source ID</label> 
 										<input type="text" id="externalInterceptId" class="form-control form-control-sm" disabled />
 									</div>
 								</div>
 								<div class="form-row">
-									<div class="form-group col-6">
+									<div class="form-group col-lg-6">
 										<label for="patientName">Patient Name</label> 
 										<input type="text" id="patientName" class="form-control form-control-sm" disabled />
 									</div>
-									<div class="form-group col-3">
+									<div class="form-group col-lg-3">
 										<label for="externalPcrId">PCR ID <a href="#"><span class="badge badge-secondary" id="matchSuggestion"><span class="oi oi-magnifying-glass"></span></span></a></label> 
 										<input type="text" id="externalPcrId" class="form-control form-control-sm" disabled />
 									</div>
-									<div class="form-group col-3">
+									<div class="form-group col-lg-3">
 										<label for="emsIncidentNumber">Inc. #</label> 
 										<input type="text" id="emsIncidentNumber" class="form-control form-control-sm" disabled />
 									</div>
 								</div>
 								<div class="form-row">
-									<div class="form-group col-3">
+									<div class="form-group col-lg-3">
 										<label for="charge">Fee</label> 
 										<input type="text" id="charge" class="form-control form-control-sm" disabled />
 									</div>
-									<div class="form-group col-3">
+									<div class="form-group col-lg-3">
 										<label for="claimsPayment">Collected</label> 
 										<input type="text" id="claimsPayment" class="form-control form-control-sm" disabled />
 									</div>
-									<div class="form-group col-md-3">
+									<div class="form-group col-lg-3">
 										<label for="approvePayment" style="color: #FFFFFF">Approve</label>
 										<button type="button" id="approvePayment" class="btn btn-success btn-sm btn-block" hidden disabled ><i class="fas fa-check"></i> Approve Payment</button>
 									</div>
 								</div>
 								<div class="form-row">
-									<div class="form-group col-md-3">
+									<div class="form-group col-lg-3">
 										<button type="button" id="unassignIntercept" class="btn btn-warning btn-sm btn-block" hidden disabled ><i class="fas fa-undo"></i> Unassign</button>
 									</div>
-									<div class="form-group col-md-3">
+									<div class="form-group col-lg-3">
 										<button type="button" id="deleteIntercept" class="btn btn-danger btn-sm btn-block" hidden disabled ><i class="far fa-trash-alt"></i> Delete</button>
 									</div>
-									<div class="form-group col-md-3">
+									<div class="form-group col-lg-3">
 										<button type="button" id="clearIntercept" class="btn btn-secondary btn-sm btn-block" hidden ><i class="fas fa-ban"></i> Clear</button>
 									</div>
 								</div>
@@ -84,7 +85,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="col-md-6">
+				<div class="col-lg-6">
 					<ul class="nav nav-tabs">
 					  <li class="nav-item">
 					  	<a class="nav-link active" id="unmatched-tab" data-toggle="tab" href="#unmatchedTab" role="tab" aria-controls="unmatched" aria-selected="true">Unmatched</a>
@@ -100,7 +101,7 @@
 					<div class="tab-content" id="myTabContent">
 						<div class="tab-pane fade show active" id="unmatchedTab" role="tabpanel" aria-labelledby="unmatched-tab">
 							<div class="row">
-								<div class="col-md-12">
+								<div class="col-lg-12">
 									<br />
 									<table class="table table-striped table-sm table-hover" id="unmatchedList" width="100%">
 										<thead>
@@ -121,12 +122,12 @@
 						<div class="tab-pane fade" id="pendingTab" role="tabpanel" aria-labelledby="pending-tab">
 							<br />
 							<div class="row">
-								<div class="col-md-3">
+								<div class="col-lg-3">
 									<button type="button" id="processIntercepts" class="btn btn-success btn-sm btn-block"><i class="fas fa-check" aria-hidden="true"></i> Auto Approve</button>
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-12">
+								<div class="col-lg-12">
 									<br />
 									<table class="table table-striped table-sm table-hover	" id="pendingList" width="100%">
 										<thead>
@@ -147,12 +148,12 @@
 						<div class="tab-pane fade" id="readyForPaymentTab" role="tabpanel" aria-labelledby="readyForpayment-tab">
 							<br />
 							<div class="row">
-								<div class="col-md-3">
+								<div class="col-lg-3">
 									<button type="button" id="addToInvoice" class="btn btn-success btn-sm btn-block"><i class="fas fa-file-invoice" aria-hidden="true"></i> Add to Invoice</button>
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-12">
+								<div class="col-lg-12">
 									<br />
 									<table class="table table-striped table-sm table-hover	" id="readyForPaymentList" width="100%">
 										<thead>
@@ -201,15 +202,15 @@
 							</div>
 						</form>
 						<div class="form-row">
-							<div class="form-group col-4">
+							<div class="form-group col-lg-4">
 								<label for="patientName">Patient Name</label> 
 								<input type="text" id="patientName" class="form-control form-control-sm" disabled />
 							</div>
-							<div class="form-group col-3">
+							<div class="form-group col-lg-3">
 								<label for="interceptDate">Intercept Date</label> 
 								<input type="text" id="interceptDate" class="form-control form-control-sm" disabled />
 							</div>
-							<div class="form-group col-5">
+							<div class="form-group col-lg-5">
 								<label for="alsProvider">ALS Provider</label> 
 								<input type="text" id="alsProvider" class="form-control form-control-sm" disabled />
 							</div>
