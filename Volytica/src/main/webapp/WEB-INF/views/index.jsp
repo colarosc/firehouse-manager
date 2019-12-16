@@ -1,50 +1,60 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@ taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
 
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+<%@ include file="Template/header.html"%>
+<%@ include file="Template/leftnav.jsp"%>
 
-    <title>Hello, world!</title>
-  </head>
-  <body>
-    <nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-dark" role="navigation">
-  		<a class="navbar-brand" href="/Volytica">Volytica</a>
-  		
-  		<div class="collapse navbar-collapse" id="navbarNavDropdown">
-  			<ul class="navbar-nav mr-auto mt-2 mt-lg-0">
-  				<li class="nav-item">
-  					<a class="nav-link" href="/Volytica/Fundraising">Fundraising</a>
-  				</li>
-  				<li class="nav-item dropdown">
-  					<a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-			        	EMS
-			        </a>
-			        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-			          <a class="dropdown-item" href="#">Billing</a>
-			          <a class="dropdown-item" href="#">Incentive</a>
-			          <a class="dropdown-item" href="#">Shift Check</a>
-			        </div>
-  				</li>
-  			</ul>
-  		</div>
-	</nav>
-	<nav id="subnav" class="navbar navbar-default" role="navigation">
-		<ul class="navbar-nav mr-auto mt-2 mt-lg-0">
-		   <li><a class="nav-link" href="#">Link</a></li>
-		   <li><a class="nav-link" href="#">Link</a></li>
-		   <li><a class="nav-link" href="#">Link</a></li>
-		   <li><a class="nav-link" href="#">Link</a></li>
-		</ul>
-	</nav>
+<main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
+<div
+	class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+	<h1 class="h2">Home</h1>
+	<div class="btn-toolbar mb-2 mb-md-0">
+		<div class="btn-group mr-2">
+			<!-- <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary">Export</button> -->
+		</div>
+	</div>
+</div>
+<div class="row">
 
-    <!-- Optional JavaScript -->
-    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
-  </body>
-</html>
+	<a href="EMS" class="col-md-2">
+		<div class="card bg-light">
+			<div class="card-body">
+				<h1 class="card-title text-center">
+					<i class="fas fa-ambulance"></i>
+				</h1>
+				<h5 class="card-text text-center">EMS</h5>
+			</div>
+		</div>
+	</a> <a href="Fundraising" class="col-md-2">
+		<div class="card bg-light">
+			<div class="card-body">
+				<h1 class="card-title text-center">
+					<i class="fas fa-hand-holding-usd"></i>
+				</h1>
+				<h5 class="card-text text-center">Fundraising</h5>
+			</div>
+		</div>
+	</a> <a href="#" class="col-md-2">
+		<div class="card bg-light">
+			<div class="card-body">
+				<h1 class="card-title text-center">
+					<i class="fas fa-cogs"></i>
+				</h1>
+				<h5 class="card-text text-center">Settings</h5>
+			</div>
+	</div>
+</a>
+
+
+</main>
+</div>
+</div>
+
+<%@ include file="Template/footer.html"%>
+
+<script>
+	$(document).ready(function() {
+
+	});
+</script>

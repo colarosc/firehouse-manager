@@ -45,7 +45,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 			.formLogin()
 			.loginPage("/UserLogin")
     		.loginProcessingUrl("/AuthenticateUser")
-    		.defaultSuccessUrl("/EMS")
+    		.defaultSuccessUrl("/")
     		.permitAll()
     		.and()
     		.logout()

@@ -59,6 +59,15 @@ public class InterceptGetIntercepts {
 	
 	@Column(name = "IsPaid")
 	private Integer isPaid;
+	
+	@Column(name = "InvoiceNumber")
+	private String invoiceNumber;
+	
+	@Column(name = "PaidDate")
+	private Date paidDate;
+	
+	@Column(name = "Payment")
+	private Double payment;
 
 	public Integer getInterceptId() {
 		return interceptId;
@@ -101,10 +110,14 @@ public class InterceptGetIntercepts {
 	}
 
 	public String getInterceptDate() {
-		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM-dd-yyyy");
-		String date = simpleDateFormat.format(interceptDate);
-		
-		return date;
+		try {
+			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM-dd-yyyy");
+			String date = simpleDateFormat.format(interceptDate);
+			
+			return date;
+		} catch (Exception e) {
+			return "";
+		}
 	}
 
 	public void setInterceptDate(Date interceptDate) {
@@ -120,10 +133,14 @@ public class InterceptGetIntercepts {
 	}
 
 	public String getCharge() {
-		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
-		String formatted = nf.format(charge);
-		
-		return formatted;
+		try {
+			NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+			String formatted = nf.format(charge);
+			
+			return formatted;
+		} catch (Exception e) {
+			return "";
+		}
 	}
 
 	public void setCharge(Double charge) {
@@ -131,7 +148,6 @@ public class InterceptGetIntercepts {
 	}
 
 	public Integer getPaymentOverride() {
-		
 		return paymentOverride;
 	}
 
@@ -172,10 +188,14 @@ public class InterceptGetIntercepts {
 	}
 
 	public String getClaimsPayment() {
-		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
-		String formatted = nf.format(claimsPayment);
+		try {
+			NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+			String formatted = nf.format(claimsPayment);
 		
-		return formatted;
+			return formatted;
+		} catch (Exception e) {
+			return "";
+		}
 	}
 
 	public void setClaimsPayment(Double claimsPayment) {
@@ -188,5 +208,44 @@ public class InterceptGetIntercepts {
 
 	public Integer getIsPaid() {
 		return isPaid;
+	}
+
+	public String getInvoiceNumber() {
+		return invoiceNumber;
+	}
+
+	public void setInvoiceNumber(String invoiceNumber) {
+		this.invoiceNumber = invoiceNumber;
+	}
+
+	public String getPaidDate() {
+		try {
+			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM-dd-yyyy");
+			String date = simpleDateFormat.format(paidDate);
+			
+			return date;
+		
+		} catch(Exception e) {
+			return "";
+		}
+	}
+
+	public void setPaidDate(Date paidDate) {
+		this.paidDate = paidDate;
+	}
+
+	public String getPayment() {
+		try {
+			NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+			String formatted = nf.format(payment);
+			
+			return formatted;
+		} catch (Exception e) {
+			return "";
+		}
+	}
+
+	public void setPayment(Double payment) {
+		this.payment = payment;
 	}
 }
