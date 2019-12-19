@@ -19,6 +19,16 @@
 				<form>
 					<div class="form-row">
 						<div class="form-group col-md-3">
+							<label for="mailingType">Mailing Type</label>
+							<select id="mailingType" class="form-control form-control-sm">
+								<option value="initialMailing">Initial Mailing</option>
+								<option value="secondMailing">Second Mailing</option>
+							</select>
+						</div>
+						
+					</div>
+					<div class="form-row" id="campaignRow" hidden>
+						<div class="form-group col-md-3">
 							<label for="campaignId">Campaign</label>
 							<select id="campaignId" class="form-control form-control-sm">
 								<option value=""></option>
@@ -29,14 +39,9 @@
 							</select>
 						</div>
 					</div>
-		 			<div class="form-row">
+					<div class="form-row">
 						<div class="form-group col-md-3">
-							<label for="mailingType">Mailing Type</label>
-							<select id="mailingType" class="form-control form-control-sm">
-								<option value=""></option>
-								<option value="initialMailing">Initial Mailing</option>
-								<option value="secondMailing">Second Mailing</option>
-							</select>
+							<button type="button" class="btn btn-sm btn-success" id="createMailingList"><i class="fas fa-envelope-open-text"></i> Create Mailing List</button>
 						</div>
 					</div>
 				</form>
@@ -54,6 +59,32 @@
 	$("#mailingMenu").addClass("active");
 
 	$(document).ready(function(){
+		$("#mailingType").change(function(){
+			if($("#mailingType").val() == "secondMailing") {
+				$("#campaignRow").removeAttr("hidden");
+			} else {
+				$("#campaignRow").attr("hidden","hidden")
+			}
+		})
 		
+		$("#createMailingList").click(function(){
+			var mailingType = $("#mailingType").val();
+			var campaignId = $("#campaignId").val();
+			var validate = 1;
+			
+			if(mailingType == "secondMailing") {
+				if(campaignId == ""){
+					$("#campaignId").addClass("is-invalid");
+					validate = 0;
+				} else {
+					$("#campaignId").removeClass("is-invalid");
+					validate = 1
+				}
+			}
+			
+			if(validate == 1) {
+				alert(validate);
+			}
+		});
 	});
 </script>

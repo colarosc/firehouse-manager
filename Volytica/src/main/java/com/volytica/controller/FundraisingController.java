@@ -1,5 +1,9 @@
 package com.volytica.controller;
 
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +18,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.ModelAndView;
 
+import com.opencsv.CSVReader;
 import com.volytica.fundraising.service.CampaignService;
 import com.volytica.fundraising.service.DonationService;
 import com.volytica.fundraising.service.DonorService;
@@ -199,7 +204,7 @@ public class FundraisingController {
 		
 		donationService.saveDonation(donation);
 	}
-	/*
+	
 	// Mailing mappings
 	@RequestMapping("/Mailing")
 	public ModelAndView mailing(ModelAndView theModel) {
@@ -212,9 +217,11 @@ public class FundraisingController {
 		return theModel;
 	}
 	
-	@PostMapping("/DownloadMailingList")
-	public void downloadMailingList(String mailingType, int campaignId) {
+	@RequestMapping("/Mailing/CreateMailingFile")
+	public void createMailingFile() throws IOException {
 		
-		List<MailingCreateMailingList> mailingList = mailingService.createMailingListCSV(mailingType, campaignId);
-	}*/
+		ArrayList<Donor> donors = (ArrayList<Donor>) donorService.getDonors(null);
+		
+		
+	}
 }
