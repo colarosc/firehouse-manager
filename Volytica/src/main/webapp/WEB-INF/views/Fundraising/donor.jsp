@@ -23,21 +23,21 @@
 									<label for="searchDonorId">Donor ID</label>
 									<input type="text" id="searchDonorId" name="donorId" class="form-control form-control-sm" />
 								</div>
-								<div class="form-group col-md-2">
+								<div class="form-group col-md-1">
 									<label for="searchDonors" style="color: #FFFFFF;">. </label>
 									<button type="button" id="searchDonors" name="searchDonors" class="btn btn-sm btn-primary btn-block">
-										Search
+										<i class="fas fa-search"></i> Search
 									</button>
 								</div>
-								<div class="form-group col-md-2">
+								<div class="form-group col-md-1">
 									<label for="clearSearch" style="color: #FFFFFF;">. </label>
 									<button type="button" id="clearSearch" name="clearSearch" class="btn btn-sm btn-secondary btn-block">
-										Clear Search
+										<i class="fas fa-ban"></i> Clear Search
 									</button>
 								</div>
-								<div class="form-group col-md-2">
+								<div class="form-group col-md-1">
 									<label for="addDonor" style="color: #FFFFFF;">. </label>
-									<button type="button" id="addDonor" class="btn btn-sm btn-success btn-block">Add Donor</button>
+									<button type="button" id="addDonor" class="btn btn-sm btn-success btn-block"><i class="fas fa-plus"></i> Add Donor</button>
 								</div>
 							</div>
 							<div class="form-row">

@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
@@ -37,6 +38,8 @@ import com.volytica.util.service.LookupListService;
 @RequestMapping("/Fundraising")
 public class FundraisingController {
 
+	static Logger log = Logger.getLogger(FundraisingController.class);
+	
 	@Autowired
 	private DonorService donorService;
 	
@@ -191,7 +194,7 @@ public class FundraisingController {
 		return theModel;
 	}
 
-	@GetMapping("/GetDonations")
+	@RequestMapping("/GetDonations")
 	@ResponseBody
 	public List<DonationGetDonations> getDonations(DonationGetDonations donations) {
 		

@@ -16,43 +16,43 @@ public class DonationGetDonations {
 
 	@Id
 	@Column(name = "DonationID")
-	public int donationId;
+	private int donationId;
 	
 	@Column(name = "CampaignYear")
-	public int campaignYear;
+	private int campaignYear;
 
 	@Column(name = "DonorID")
-	public int donorId;
+	private int donorId;
 	
 	@Column(name = "CampaignID")
-	public int campaignId;
+	private int campaignId;
 
 	@Column(name = "PaymentType")
-	public String paymentType;
+	private String paymentType;
 
 	@Column(name = "CheckNumber")
-	public String checkNumber;
+	private String checkNumber;
 
 	@Column(name = "Amount")
-	public Double amount;
+	private Double amount;
 	
 	@Column(name = "StartDate")
-	public Date startDate;
+	private String startDate;
 	
-	@Column(name = "EndDate")
-	public Date endDate;
+	@Column(name = "endDate")
+	private String endDate;
 
 	@Column(name = "CreatedBy")
-	public String createdBy;
+	private String createdBy;
 
 	@Column(name = "Created")
-	public Date created;
+	private Date created;
 
 	@Column(name = "UpdatedBy")
-	public String updatedBy;
+	private String updatedBy;
 
 	@Column(name = "Updated")
-	public Date updated;
+	private Date updated;
 
 	public int getDonationId() {
 		return donationId;
@@ -103,10 +103,15 @@ public class DonationGetDonations {
 	}
 
 	public String getAmount() {
-		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
-		String donationAmount = nf.format(amount);
 		
-		return donationAmount;
+		try {
+			NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+			String donationAmount = nf.format(amount);
+			
+			return donationAmount;
+		} catch (Exception e) {
+			return null;
+		}
 	}
 
 	public void setAmount(Double amount) {
@@ -114,34 +119,18 @@ public class DonationGetDonations {
 	}
 
 	public String getStartDate() {
-		
-		if(startDate != null) {
-			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-			String date = simpleDateFormat.format(startDate);
-			
-			return date;
-		} else {
-			return null;
-		}
+		return startDate;
 	}
 
-	public void setStartDate(Date startDate) {
+	public void setStartDate(String startDate) {
 		this.startDate = startDate;
 	}
 
 	public String getEndDate() {
-		
-		if(startDate != null) {
-			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-			String date = simpleDateFormat.format(endDate);
-			
-			return date;
-		} else {
-			return null;
-		}
+		return endDate;
 	}
 
-	public void setEndDate(Date endDate) {
+	public void setEndDate(String endDate) {
 		this.endDate = endDate;
 	}
 
@@ -155,12 +144,12 @@ public class DonationGetDonations {
 
 	public String getCreated() {
 		
-		if(startDate != null) {
+		try {
 			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
 			String date = simpleDateFormat.format(created);
 			
 			return date;
-		} else {
+		} catch(Exception e) {
 			return null;
 		}
 	}
@@ -179,12 +168,12 @@ public class DonationGetDonations {
 
 	public String getUpdated() {
 		
-		if(startDate != null) {
+		try {
 			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
 			String date = simpleDateFormat.format(updated);
 			
 			return date;
-		} else {
+		} catch(Exception e) {
 			return null;
 		}
 	}

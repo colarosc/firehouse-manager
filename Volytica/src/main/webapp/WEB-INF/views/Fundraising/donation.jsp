@@ -66,10 +66,10 @@
 			</div>
 			<div class="form-row">
 				<div class="form-group col-6">
-					<button type="button" id="searchDonations" name="searchDonations" class="btn btn-sm btn-primary btn-block">Search</button>
+					<button type="button" id="searchDonations" name="searchDonations" class="btn btn-sm btn-primary btn-block"><i class="fas fa-search"></i> Search</button>
 				</div>
 				<div class="form-group col-6">
-					<button type="button" id="clearSearch" name="clearSearch" class="btn btn-sm btn-secondary btn-block">Clear Search</button>
+					<button type="button" id="clearSearch" name="clearSearch" class="btn btn-sm btn-secondary btn-block"><i class="fas fa-ban"></i> Clear Search</button>
 				</div>
 			</div>
 		</form>
@@ -85,7 +85,7 @@
 					<input type="text" id="donorId" name="donorId" class="form-control form-control-sm" />
 				</div>
 				<div class="form-group col-2" style="padding-top: 30px">
-					<button type="button" id="donorSearch" name="donorSearch" class="btn btn-sm btn-primary btn-block">Find</button>
+					<button type="button" id="donorSearch" name="donorSearch" class="btn btn-sm btn-primary btn-block"><i class="fas fa-binoculars"></i> Find</button>
 				</div>
 				<div class="form-group col-1">
 				
@@ -105,7 +105,7 @@
 					<input type="text" id="amount" name="amount" class="form-control form-control-sm" />
 				</div>
 				<div class="form-group col-2" style="padding-top: 30px">
-					<button type="button" id="saveDonation" name="saveDonation" class="btn btn-sm btn-success btn-block" >Save</button>
+					<button type="button" id="saveDonation" name="saveDonation" class="btn btn-sm btn-success btn-block" ><i class="far fa-save"></i> Save</button>
 				</div>
 			</div>
 			<div class="form-row">
@@ -114,7 +114,7 @@
 					<input type="text" id="searchDisplayName" name="searchDisplayName" class="form-control form-control-sm" disabled />
 				</div>
 				<div class="form-group col-2" style="padding-top: 30px">
-					<button type="button" id="editDonor" name="editDonor" class="btn btn-sm btn-warning btn-block" disabled>Edit</button>
+					<button type="button" id="editDonor" name="editDonor" class="btn btn-sm btn-warning btn-block" disabled><i class="fas fa-edit"></i> Edit</button>
 				</div>
 			</div>
 			<div class="form-row">
@@ -184,7 +184,7 @@
 	$(document).ready(function() {
 		
 		// Submit donor search
-		$("#recordDonationForm").keyup(function(){
+		$("#donorId").keyup(function(){
 			if(event.keyCode === 13){
 				$("#donorSearch").click();
 			}

@@ -1,23 +1,15 @@
 <li class="nav-item"><a id="dashboardMenu" class="nav-link"
-	href="${pageContext.request.contextPath}/Fundraising"> <span
-		data-feather="home"></span> Dashboard
+	href="${pageContext.request.contextPath}/Fundraising"> <i class="fas fa-home"></i> Dashboard
 </a></li>
 <li class="nav-item"><a id="campaignsMenu" class="nav-link"
-	href="${pageContext.request.contextPath}/Fundraising/Campaigns"> <span
-		data-feather="menu"></span> Campaigns
+	href="${pageContext.request.contextPath}/Fundraising/Campaigns"> <i class="fas fa-list"></i> Campaigns
 </a></li>
 <li class="nav-item"><a id="donationsMenu" class="nav-link"
-	href="${pageContext.request.contextPath}/Fundraising/Donation"> <span
-		data-feather="dollar-sign"></span> Donations
+	href="${pageContext.request.contextPath}/Fundraising/Donation"> <i class="fas fa-money-bill"></i></span> Donations
 </a></li>
 <li class="nav-item"><a id="donorsMenu" class="nav-link"
-	href="${pageContext.request.contextPath}/Fundraising/Donor"> <span
-		data-feather="users"></span> Donors
+	href="${pageContext.request.contextPath}/Fundraising/Donor"> <i class="fas fa-users"></i> Donors
 </a></li>
 <li class="nav-item"><a id="mailingMenu" class="nav-link"
-	href="${pageContext.request.contextPath}/Fundraising/Mailing"> <span
-		data-feather="mail"></span> Mailings
-</a></li>
-<li class="nav-item"><a class="nav-link" href="#"> <span
-		data-feather="settings"></span> Settings
+	href="${pageContext.request.contextPath}/Fundraising/Mailing"> <i class="fas fa-envelope"></i> Mailings
 </a></li>

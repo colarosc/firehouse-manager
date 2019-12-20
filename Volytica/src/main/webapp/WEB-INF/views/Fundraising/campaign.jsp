@@ -16,7 +16,7 @@
       </div>
 			<div class="row">
 				<div class="col-xl">
-					<button type="button" id="addCampaign" class="btn btn-success btn-sm">Add Campaign</button>	
+					<button type="button" id="addCampaign" class="btn btn-success btn-sm"><i class="fas fa-plus"></i> Add Campaign</button>	
 				</div>
 			</div>
 			<br />
@@ -79,9 +79,9 @@
 					</div>
 					<div class="modal-footer">
 						<button type="button" class="btn btn-secondary btn-sm"
-							data-dismiss="modal">Close</button>
-						<button id="deleteCampaign" type="button" class="btn btn-danger btn-sm">Delete</button>
-						<button id="saveCampaign" type="button" class="btn btn-primary btn-sm">Save</button>
+							data-dismiss="modal"><i class="fas fa-times"></i> Close</button>
+						<button id="deleteCampaign" type="button" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i> Delete</button>
+						<button id="saveCampaign" type="button" class="btn btn-primary btn-sm"><i class="far fa-save"></i> Save</button>
 					</div>
 				</div>
 			</div>
@@ -105,8 +105,8 @@
 						</div>
 					</div>
 					<div class="modal-footer">
-						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
-						<button id="deleteCampaignConfirm" type="button" class="btn btn-danger btn-sm">Delete</button>
+						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal"><i class="fas fa-times"></i> Close</button>
+						<button id="deleteCampaignConfirm" type="button" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i> Delete</button>
 					</div>
 				</div>
 			</div>

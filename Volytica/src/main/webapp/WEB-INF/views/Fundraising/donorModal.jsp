@@ -243,9 +243,9 @@
 											</div>
 											<div class="text-right">
 												<button id="deleteDonor" type="button"
-													class="btn btn-danger btn-sm">Delete</button>
+													class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i> Delete</button>
 												<button id="saveDonor" type="button"
-													class="btn btn-primary btn-sm">Save</button>
+													class="btn btn-primary btn-sm"><i class="far fa-save"></i> Save</button>
 											</div>
 										</div>
 
@@ -287,7 +287,7 @@
 									<div class="row">
 										<div class="col-12 text-right">
 											<button id="saveDonorComment" type="button"
-												class="btn btn-primary btn-sm">Save</button>
+												class="btn btn-primary btn-sm"><i class="far fa-save"></i> Save</button>
 										</div>
 									</div>
 									<br />
@@ -312,7 +312,7 @@
 			</div>
 			<div class="modal-footer">
 				<button type="button" class="btn btn-secondary btn-sm"
-					data-dismiss="modal">Close</button>
+					data-dismiss="modal"><i class="fas fa-times"></i> Close</button>
 			</div>
 		</div>
 	</div>
@@ -336,7 +336,7 @@
 				</div>
 			</div>
 			<div class="modal-footer">
-				<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+				<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal"><i class="fas fa-times"></i> Close</button>
 				<button id="deleteDonorConfirm" type="button" class="btn btn-danger btn-sm">Delete</button>
 			</div>
 		</div>

@@ -2,8 +2,6 @@ package com.volytica.fundraising.dao;
 
 import java.util.List;
 
-import javax.persistence.StoredProcedureQuery;
-
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.Query;
@@ -24,12 +22,12 @@ public class DonationDAOImpl implements DonationDAO {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<DonationGetDonations> query = currentSession.createNativeQuery("EXEC usp_Donation_GetDonations :startDate, :endDate, :campaignId, :donorId, :donationId", DonationGetDonations.class);
-		query.setParameter("startDate", donations.getStartDate());
-		query.setParameter("endDate", donations.getEndDate());
-		query.setParameter("campaignId", donations.getCampaignId());
-		query.setParameter("donorId", donations.getDonorId());
-		query.setParameter("donationId", donations.getDonationId());
+		Query<DonationGetDonations> query = currentSession.createNativeQuery("EXEC usp_Donation_GetDonations :StartDate, :EndDate, :CampaignID, :DonorID, :DonationID", DonationGetDonations.class);
+		query.setParameter("StartDate", donations.getStartDate());
+		query.setParameter("EndDate", donations.getEndDate());
+		query.setParameter("CampaignID", donations.getCampaignId());
+		query.setParameter("DonorID", donations.getDonorId());
+		query.setParameter("DonationID", donations.getDonationId());
 		
 		List<DonationGetDonations> donationList = query.getResultList();
 		
