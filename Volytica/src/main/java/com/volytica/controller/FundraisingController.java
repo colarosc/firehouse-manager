@@ -2,12 +2,20 @@ package com.volytica.controller;
 
 import java.io.File;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
+import javax.servlet.http.HttpServletResponse;
+
+import org.apache.commons.collections4.Put;
 import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,6 +28,11 @@ import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.ModelAndView;
 
 import com.opencsv.CSVReader;
+import com.opencsv.CSVWriter;
+import com.opencsv.bean.StatefulBeanToCsv;
+import com.opencsv.bean.StatefulBeanToCsvBuilder;
+import com.opencsv.exceptions.CsvDataTypeMismatchException;
+import com.opencsv.exceptions.CsvRequiredFieldEmptyException;
 import com.volytica.fundraising.service.CampaignService;
 import com.volytica.fundraising.service.DonationService;
 import com.volytica.fundraising.service.DonorService;
@@ -30,7 +43,7 @@ import com.volytica.model.storedprocedure.DonationSaveDonation;
 import com.volytica.model.storedprocedure.Donor;
 import com.volytica.model.storedprocedure.DonorComment;
 import com.volytica.model.storedprocedure.LookupList;
-import com.volytica.model.storedprocedure.MailingCreateMailingList;
+import com.volytica.model.storedprocedure.MailingGetMailingList;
 import com.volytica.util.service.LookupListService;
 
 @Controller
@@ -51,6 +64,9 @@ public class FundraisingController {
 	
 	@Autowired
 	private LookupListService lookupListService;
+	
+	@Autowired
+	private MailingService mailingService;
 
 	// Fundraising home
 	@RequestMapping("")
@@ -220,11 +236,27 @@ public class FundraisingController {
 		return theModel;
 	}
 	
-	@RequestMapping("/Mailing/CreateMailingFile")
-	public void createMailingFile() throws IOException {
+	@GetMapping("/Mailing/CreateMailingFile")
+	public void createMailingFile(HttpServletResponse response, String mailingType, Integer campaignId) throws Exception{
 		
-		ArrayList<Donor> donors = (ArrayList<Donor>) donorService.getDonors(null);
+		Date date = new Date();
 		
+		DateFormat dateFormat = new SimpleDateFormat("yyyymmddhhmmss");
+		
+		String dateString = dateFormat.format(date);
+		
+		String fileName = mailingType + "_MailingList_" + dateString + ".csv";
+		
+		response.setContentType("text/csv");
+		response.setHeader(HttpHeaders.CONTENT_DISPOSITION,"attachment; filename=\"" + fileName + "\"");
+		
+		StatefulBeanToCsv<MailingGetMailingList> writer = new StatefulBeanToCsvBuilder<MailingGetMailingList>(response.getWriter())
+                .withQuotechar('\"')
+                .withSeparator(CSVWriter.DEFAULT_SEPARATOR)
+                .withOrderedResults(true)
+                .build();
+
+        writer.write(mailingService.createMailingListCSV(mailingType, campaignId));
 		
 	}
 }

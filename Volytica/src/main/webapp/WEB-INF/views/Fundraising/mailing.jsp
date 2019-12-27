@@ -21,8 +21,8 @@
 						<div class="form-group col-md-3">
 							<label for="mailingType">Mailing Type</label>
 							<select id="mailingType" class="form-control form-control-sm">
-								<option value="initialMailing">Initial Mailing</option>
-								<option value="secondMailing">Second Mailing</option>
+								<option value="Initial">Initial Mailing</option>
+								<option value="Second">Second Mailing</option>
 							</select>
 						</div>
 						
@@ -60,7 +60,7 @@
 
 	$(document).ready(function(){
 		$("#mailingType").change(function(){
-			if($("#mailingType").val() == "secondMailing") {
+			if($("#mailingType").val() == "Second") {
 				$("#campaignRow").removeAttr("hidden");
 			} else {
 				$("#campaignRow").attr("hidden","hidden")
@@ -72,7 +72,7 @@
 			var campaignId = $("#campaignId").val();
 			var validate = 1;
 			
-			if(mailingType == "secondMailing") {
+			if(mailingType == "Second") {
 				if(campaignId == ""){
 					$("#campaignId").addClass("is-invalid");
 					validate = 0;
@@ -80,10 +80,12 @@
 					$("#campaignId").removeClass("is-invalid");
 					validate = 1
 				}
+			} else if(mailingType == "Initial") {
+				validate = 1;
 			}
 			
 			if(validate == 1) {
-				alert(validate);
+				window.location.href = "/Volytica/Fundraising/Mailing/CreateMailingFile?mailingType=" + mailingType + "&campaignId=" + campaignId;
 			}
 		});
 	});
