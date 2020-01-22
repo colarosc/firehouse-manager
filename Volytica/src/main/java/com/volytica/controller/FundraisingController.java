@@ -1,18 +1,12 @@
 package com.volytica.controller;
 
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
 import javax.servlet.http.HttpServletResponse;
 
-import org.apache.commons.collections4.Put;
 import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
@@ -27,12 +21,9 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.ModelAndView;
 
-import com.opencsv.CSVReader;
 import com.opencsv.CSVWriter;
 import com.opencsv.bean.StatefulBeanToCsv;
 import com.opencsv.bean.StatefulBeanToCsvBuilder;
-import com.opencsv.exceptions.CsvDataTypeMismatchException;
-import com.opencsv.exceptions.CsvRequiredFieldEmptyException;
 import com.volytica.fundraising.service.CampaignService;
 import com.volytica.fundraising.service.DonationService;
 import com.volytica.fundraising.service.DonorService;
@@ -182,15 +173,6 @@ public class FundraisingController {
 	public void currentCampaign(ModelMap modelMap, @RequestParam("campaignId") String campaignId) {
 		
 		modelMap.put("currentCampaign", campaignId);
-	}
-	
-	@RequestMapping("/ClearSessionVariables")
-	@ResponseBody
-	public String clearCurrentCampaign(ModelMap modelMap) {
-		
-		modelMap.put("currentCampaign", "");
-		
-		return "Session variables cleared...";
 	}
 
 	// Donation mappings
