@@ -101,11 +101,11 @@
 									<table class="table table-striped table-sm table-hover" id="missingBilling" width="100%">
 										<thead>
 											<tr>
+												<th></th>
 												<th>Inc. #</th>
 												<th>Dispatch</th>
 												<th>Location</th>
 												<th>Outcome</th>
-												<th>Officer</th>
 											</tr>
 										</thead>
 										<tbody>
@@ -122,13 +122,13 @@
 									<table class="table table-striped table-sm table-hover" id="incompleteBilling" width="100%">
 										<thead>
 											<tr>
+												<th></th>
 												<th>Inc. #</th>
 												<th>PCR ID</th>
 												<th>Dispatch</th>
 												<th>Location</th>
 												<th>Outcome</th>
 												<th>Status</th>
-												<th>Officer</th>
 											</tr>
 										</thead>
 										<tbody>
@@ -145,6 +145,7 @@
 									<table class="table table-striped table-sm table-hover" id="billedBilling" width="100%">
 										<thead>
 											<tr>
+												<th></th>
 												<th>Inc. #</th>
 												<th>PCR ID</th>
 												<th>Dispatch</th>
@@ -185,6 +186,7 @@
 									<table class="table table-striped table-sm table-hover" id="issueTypeList" width="100%">
 										<thead>
 											<tr>
+												<th></th>
 												<th>Inc. #</th>
 												<th>PCR ID</th>
 												<th>Dispatch</th>
@@ -251,6 +253,7 @@
 									<table class="table table-striped table-sm table-hover" id="pcrList" width="100%">
 										<thead>
 											<tr>
+												<th></th>
 												<th>Inc. #</th>
 												<th>PCR ID</th>
 												<th>Source</th>
@@ -295,8 +298,8 @@
 													<input type="text" id="searchClaimsEndDate" name="searchClaimsEndDate" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-2">
-													<label for="searchIncidentDate">First Name</label>
-													<input type="text" id="searchClaimsFirst" name="searchClaimsFirstName" class="form-control form-control-sm" />
+													<label for="searchClaimsFirstName">First Name</label>
+													<input type="text" id="searchClaimsFirstName" name="searchClaimsFirstName" class="form-control form-control-sm" />
 												</div>
 												<div class="form-group col-md-2">
 													<label for="searchIncidentDate">Last Name</label>
@@ -322,6 +325,7 @@
 									<table class="table table-striped table-sm table-hover" id="claimsList" width="100%">
 										<thead>
 											<tr>
+												<th></th>
 												<th>Inc. #</th>
 												<th>PCR ID</th>
 												<th>Billing ID</th>
@@ -394,10 +398,11 @@
 									<table class="table table-striped table-sm table-hover" id="interceptList" width="100%">
 										<thead>
 											<tr>
+												<th></th>
 												<th>Inc. #</th>
 												<th>PCR ID</th>
 												<th>Intercept ID</th>
-												<th>Dispatch</th>
+												<th>Date</th>
 												<th>Patient</th>
 												<th>Charge</th>
 											</tr>
@@ -491,122 +496,81 @@
 		//Populate list of missing PCRs
 		$("#missingBilling").DataTable({
 			ajax : {
-				url : "EMS/GetPCRStatusList",
-				dataSrc : "",
+				url: "EMS/GetPCRStatusList",
+				dataSrc: "",
 				data: {
 					"status": "Missing"
 				}
 			},
-			order : [ [ 0, "desc" ] ],
+			order : [ [ 1, "desc" ] ],
 			responsive : true,
-			createdRow: function (row, data, index) {
-				$(row).attr('activityId',data.activityId);
-	        	$(row).attr('pcrId',data.pcrid);
-	        	$(row).attr('emsClaimsId',data.emsClaimsId);
-	        	$(row).attr('interceptId',data.interceptId);
-				$(row).css('cursor','pointer');
-	       	},
-			columns : [ {
-				data : "emsIncidentNumber",
-				orderable : true
-			}, {
-				data : "activityDate",
-				orderable : true
-			}, {
-				data : "incidentLocation",
-				orderable : true
-			},{
-				data : "outcome",
-				orderable : true
-			},{
-				data : "officerIncharge",
-				orderable : true
-			}  ]
+			stateSave: true,
+			columns: [ 
+				{
+					render: function(data,type,full){return "<a href='#' class='success' id='openEmsDetail' activityId='" + full["activityId"] + "' pcrId='" + full["pcrid"] + "' emsClaimsId='" + full["emsClaimsId"] + "' interceptId='" + full["interceptId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+					orderable: false
+				},
+				{ data: "emsIncidentNumber" }, 
+				{ data: "activityDate" }, 
+				{ data : "incidentLocation"	},
+				{ data: "outcome" }
+			]
 		});
-		
+
 		//Populate list of incomplete PCRs
-		$("#incompleteBilling").dataTable({
+		$("#incompleteBilling").DataTable({
 			ajax : {
-				url : "EMS/GetPCRStatusList",
-				dataSrc : "",
+				url: "EMS/GetPCRStatusList",
+				dataSrc: "",
 				data: {
 					"status": "Incomplete"
 				}
 			},
-			order : [ [ 0, "desc" ] ],
+			order : [ [ 1, "desc" ] ],
 			responsive : true,
-			createdRow: function (row, data, index) {
-				$(row).attr('activityId',data.activityId);
-				$(row).attr('pcrId',data.pcrid);
-	        	$(row).attr('emsClaimsId',data.emsClaimsId);
-	        	$(row).attr('interceptId',data.interceptId);
-				$(row).css('cursor','pointer');
-	       	},
-			columns : [ {
-				data : "emsIncidentNumber",
-				orderable : true
-			}, {
-				data : "externalSourceId",
-				orderable : true
-			}, {
-				data : "activityDate",
-				orderable : true
-			}, {
-				data : "incidentLocation",
-				orderable : true
-			}, {
-				data : "outcome",
-				orderable : true
-			}, {
-				data : "pcrStatus",
-				orderable : true
-			}, {
-				data : "officerIncharge",
-				orderable : true
-			}  ]
+			stateSave: true,
+			columns: [ 
+				{
+					render: function(data,type,full){return "<a href='#' class='success' id='openEmsDetail' activityId='" + full["activityId"] + "' pcrId='" + full["pcrid"] + "' emsClaimsId='" + full["emsClaimsId"] + "' interceptId='" + full["interceptId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+					orderable: false
+				},
+				{ data: "emsIncidentNumber" }, 
+				{ data: "externalSourceId" }, 
+				{ data: "activityDate" }, 
+				{ data : "incidentLocation" },
+				{ data: "outcome" },
+				{ data: "pcrStatus" }
+			]
 		});
 		
 		//Populate list of billed PCRs
-		$("#billedBilling").dataTable({
+		$("#billedBilling").DataTable({
 			ajax : {
-				url : "EMS/GetPCRStatusList",
-				dataSrc : "",
+				url: "EMS/GetPCRStatusList",
+				dataSrc: "",
 				data: {
 					"status": "Billed"
 				}
 			},
-			order : [ [ 0, "desc" ] ],
+			order : [ [ 1, "desc" ] ],
 			responsive : true,
-			createdRow: function (row, data, index) {
-	        	$(row).attr('activityId',data.activityId);
-	        	$(row).attr('pcrId',data.pcrid);
-	        	$(row).attr('emsClaimsId',data.emsClaimsId);
-	        	$(row).attr('interceptId',data.interceptId);
-				$(row).css('cursor','pointer');
-	       	},
-			columns : [ {
-				data : "emsIncidentNumber",
-				orderable : true
-			}, {
-				data : "externalSourceId",
-				orderable : true
-			}, {
-				data : "activityDate",
-				orderable : true
-			}, {
-				data : "incidentLocation",
-				orderable : true
-			}, {
-				data : "outcome",
-				orderable : true
-			}, {
-				data : "pcrStatus",
-				orderable : true
-			} ]
+			stateSave: true,
+			columns: [ 
+				{
+					render: function(data,type,full){return "<a href='#' class='success' id='openEmsDetail' activityId='" + full["activityId"] + "' pcrId='" + full["pcrid"] + "' emsClaimsId='" + full["emsClaimsId"] + "' interceptId='" + full["interceptId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+					orderable: false
+				},
+				{ data: "emsIncidentNumber" }, 
+				{ data: "externalSourceId" }, 
+				{ data: "activityDate" }, 
+				{ data: "incidentLocation" },
+				{ data: "outcome" },
+				{ data: "claimsStatus" }
+			]
 		});
 		
 		//Populate list of billing records with issues
-		$("#issueTypeList").dataTable({
+		$("#issueTypeList").DataTable({
 			ajax : {
 				url : "EMS/GetPCRStatusList",
 				dataSrc : "",
@@ -617,32 +581,18 @@
 			},
 			order : [ [ 0, "desc" ] ],
 			responsive : true,
-			createdRow: function (row, data, index) {
-	        	$(row).attr('activityId',data.activityId);
-	        	$(row).attr('pcrId',data.pcrid);
-	        	$(row).attr('emsClaimsId',data.emsClaimsId);
-	        	$(row).attr('interceptId',data.interceptId);
-				$(row).css('cursor','pointer');
-	       	},
-			columns : [ {
-				data : "emsIncidentNumber",
-				orderable : true
-			}, {
-				data : "externalSourceId",
-				orderable : true
-			}, {
-				data : "activityDate",
-				orderable : true
-			}, {
-				data : "incidentLocation",
-				orderable : true
-			}, {
-				data : "outcome",
-				orderable : true
-			}, {
-				data : "pcrStatus",
-				orderable : true
-			} ]
+			columns : [ 
+				{
+					render: function(data,type,full){return "<a href='#' class='success' id='openEmsDetail' activityId='" + full["activityId"] + "' pcrId='" + full["pcrid"] + "' emsClaimsId='" + full["emsClaimsId"] + "' interceptId='" + full["interceptId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+					orderable: false
+				},
+				{ data : "emsIncidentNumber" }, 
+				{ data : "externalSourceId" }, 
+				{ data : "activityDate" }, 
+				{ data : "incidentLocation" }, 
+				{ data : "outcome" }, 
+				{ data : "pcrStatus" } 
+			]
 		});
 		
 		// Set search pcrId = -1 to initialize empty result table
@@ -665,34 +615,30 @@
 				},
 				dataSrc: ""
 			},
-			order: [[0,"asc"]],
+			order: [[1,"asc"]],
 	 		responsive: true,
-	 		createdRow: function (row, data, index) {
-	        	$(row).attr('pcrId',data.pcrId);
-	        	$(row).attr('activityId',data.activityId);
-	        	$(row).attr('emsClaimsId',data.emsClaimsId);
-	        	$(row).attr('interceptId',data.interceptId);
-				$(row).css('cursor','pointer');
-	       	},
-			columns: [
-				{ data: "emsIncidentNumber", orderable: true},
-				{ data: "externalSourceId", orderable: true},
-	            { data: "externalSourceSystem", orderable: true},
-	            { data: "incidentDate", orderabl: true},
-	            { data: "patientName", orderable: true},
-	            { data: "outcome", orderable: true},
-	            { data: "pcrStatus", orderabl: true}
+			columns: [ {
+					render: function(data,type,full){return "<a href='#' class='success' id='openEmsDetail' activityId='" + full["activityId"] + "' pcrId='" + full["pcrId"] + "' emsClaimsId='" + full["emsClaimsId"] + "' interceptId='" + full["interceptId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+					orderable: false
+				},
+				{ data: "emsIncidentNumber"},
+				{ data: "externalSourceId"},
+	            { data: "externalSourceSystem"},
+	            { data: "incidentDate"},
+	            { data: "patientName"},
+	            { data: "outcome"},
+	            { data: "pcrStatus"}
 	          ]
 		});
 		
 		// Initialize claims list table
 		$("#claimsList").DataTable({
-			"ajax": {
-				"url": 'EMS/GetClaims',
-				"type": 'POST',
-				"processing": true,
-				"async": true,
-				"data": function(d){
+			ajax: {
+				url: 'EMS/GetClaims',
+				type: 'POST',
+				processing: true,
+				async: true,
+				data: function(d){
 						d.externalPcrId = $("#searchClaimsPcrId").val();
 						d.emsIncidentNumber = $("#searchClaimsIncidentNumber").val();
 						d.externalSourceId = $("#searchClaimsBillingCompanyId").val();
@@ -701,37 +647,33 @@
 						d.firstName = $("#searchClaimsFirstName").val();
 						d.lastName = $("#searchClaimsLastName").val();
 				},
-				"dataSrc": ''
+				dataSrc: ''
 			},
-			"order": [[0,"asc"]],
-	 		"responsive": true,
-	 		"createdRow": function (row, data, index) {
-	 			$(row).attr('pcrId',data.pcrId);
-	        	$(row).attr('activityId',data.activityId);
-	        	$(row).attr('emsClaimsId',data.emsClaimsId);
-	        	$(row).attr('interceptId',data.interceptId);
-				$(row).css('cursor','pointer');
-	       	},
-			"columns": [
-				{ "data": "emsIncidentNumber", "orderable": true},
-				{ "data": "externalPcrId", "orderable": true},
-	            { "data": "externalSourceId", "orderable": true},
-	            { "data": "incidentDate", "orderable": true},
-	            { "data": "externalSourceSystem", "orderable": true},
-	            { "data": "grossCharge", "orderable": true},
-	            { "data": "balance", "orderable": true},
-	            { "data": "billingLevel", "orderable": true}
+			order: [[1,"asc"]],
+	 		responsive: true,
+			columns: [{
+					render: function(data,type,full){return "<a href='#' class='success' id='openEmsDetail' activityId='" + full["activityId"] + "' pcrId='" + full["pcrId"] + "' emsClaimsId='" + full["emsClaimsId"] + "' interceptId='" + full["interceptId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+					orderable: false
+				},
+				{ data: "emsIncidentNumber", "orderable": true},
+				{ data: "externalPcrId", "orderable": true},
+	            { data: "externalSourceId", "orderable": true},
+	            { data: "incidentDate", "orderable": true},
+	            { data: "patientName", "orderable": true},
+	            { data: "grossCharge", "orderable": true},
+	            { data: "balance", "orderable": true},
+	            { data: "billingLevel", "orderable": true}
 	          ]
 		});
 		
-		// Initialize claims list table
+		// Initialize intercept list table
 		$("#interceptList").DataTable({
-			"ajax": {
-				"url": 'EMS/GetIntercepts',
-				"type": 'POST',
-				"processing": true,
-				"async": true,
-				"data": function(d){
+			ajax: {
+				url: 'EMS/GetIntercepts',
+				type: 'POST',
+				processing: true,
+				async: true,
+				data: function(d){
 						d.pcrId = $("#searchInterceptPcrId").val();
 						d.emsIncidentNumber = $("#searchInterceptEmsIncidentNumber").val();
 						d.externalSourceId = $("#searchInterceptId").val();
@@ -740,24 +682,21 @@
 						d.firstName = $("#searchInterceptFirstName").val();
 						d.lastName = $("#searchInterceptLastName").val();
 				},
-				"dataSrc": ''
+				dataSrc: ''
 			},
-			"order": [[0,"asc"]],
-	 		"responsive": true,
-	 		"createdRow": function (row, data, index) {
-	 			$(row).attr('pcrId',data.pcrId);
-	        	$(row).attr('activityId',data.activityId);
-	        	$(row).attr('emsClaimsId',data.emsClaimsId);
-	        	$(row).attr('interceptId',data.interceptId);
-				$(row).css('cursor','pointer');
-	       	},
-			"columns": [
-				{ "data": "emsIncidentNumber", "orderable": true},
-				{ "data": "externalPcrId", "orderable": true},
-	            { "data": "externalSourceID", "orderable": true},
-	            { "data": "interceptDate", "orderable": true},
-	            { "data": "patientName", "orderable": true},
-	            { "data": "charge", "orderable": true}
+			order: [[1,"asc"]],
+	 		responsive: true,
+			columns: [
+				{
+					render: function(data,type,full){return "<a href='#' class='success' id='openEmsDetail' activityId='" + full["activityId"] + "' pcrId='" + full["pcrId"] + "' emsClaimsId='" + full["emsClaimsId"] + "' interceptId='" + full["interceptId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+					orderable: false
+				},
+				{ data: "emsIncidentNumber"},
+				{ data: "externalPcrId"},
+	            { data: "externalSourceID"},
+	            { data: "interceptDate"},
+	            { data: "patientName"},
+	            { data: "charge"}
 	          ]
 		});
 		

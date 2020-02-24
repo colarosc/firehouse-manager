@@ -36,6 +36,9 @@ public class EMSGetClaims {
 	@Column(name = "IncidentDate")
 	private Date incidentDate;
 	
+	@Column(name = "PatientName")
+	private String patientName;
+	
 	@Column(name = "ExternalSourceSystem")
 	private String externalSourceSystem;
 	
@@ -141,6 +144,14 @@ public class EMSGetClaims {
 
 	public void setIncidentDate(Date incidentDate) {
 		this.incidentDate = incidentDate;
+	}
+	
+	public String getPatientName() {
+		return patientName;
+	}
+
+	public void setPatientName(String patientName) {
+		this.externalSourceSystem = patientName;
 	}
 
 	public String getExternalSourceSystem() {

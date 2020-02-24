@@ -457,21 +457,16 @@
 <script>
 
 	//Load detail modal
-	$('#missingBilling tbody, #incompleteBilling tbody, #billedBilling tbody, #pcrList tbody, #claimsList tbody, #interceptList tbody, #issueTypeList tbody').on( 'click', 'tr', function () {
-		
+	$(document).on('click','#openEmsDetail', function(){
 		var activityId = $(this).attr("activityid");
 		var emsClaimsId = $(this).attr("emsclaimsid");
 		var pcrId = $(this).attr("pcrid");
 		var interceptId = $(this).attr("interceptid");
 	
-		if(activityId == null) { activityId = -1}
-		if(emsClaimsId == null) { emsClaimsId = -1}
-		if(pcrId == null) { pcrId = -1}
-		if(interceptId == null) { interceptId = -1}
-		
-		console.log("activityId: " + activityId);
-		console.log("emsClaimsId: " + emsClaimsId);
-		console.log("pcrId: " + pcrId);
+		if(activityId == "null") { activityId = -1}
+		if(emsClaimsId == "null") { emsClaimsId = -1}
+		if(pcrId == "null") { pcrId = -1}
+		if(interceptId == "null") { interceptId = -1}
 		
 		if(pcrId != -1) {
 			$.ajax({
