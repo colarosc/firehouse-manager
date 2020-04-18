@@ -209,7 +209,8 @@
 		
 		$("#startDate,#endDate").datepicker({
 			format: 'yyyy-mm-dd',
-			autoclose: true
+			autoclose: true,
+			todayHighlight: true
 		});
 
 		// Clear search form

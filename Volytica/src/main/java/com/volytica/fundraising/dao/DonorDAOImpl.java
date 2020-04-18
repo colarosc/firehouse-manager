@@ -18,7 +18,9 @@ public class DonorDAOImpl implements DonorDAO {
 	
 	@Autowired
 	private SessionFactory sessionFactory;
-
+	
+	//private String username = SecurityContextHolder.getContext().getAuthentication().getPrincipal().toString();
+	
 	@Override
 	public List<Donor> getDonors(Donor donor) {
 		
@@ -130,9 +132,10 @@ public class DonorDAOImpl implements DonorDAO {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<Donor> query = currentSession.createNativeQuery("EXEC usp_Donor_SaveComment :donorId, :donorComment",Donor.class);
+		Query<Donor> query = currentSession.createNativeQuery("EXEC usp_Donor_SaveComment :donorId, :donorComment, :userName",Donor.class);
 		query.setParameter("donorId", donorId);
 		query.setParameter("donorComment", donorComment);
+		query.setParameter("userName","");
 		query.executeUpdate();
 	}
 

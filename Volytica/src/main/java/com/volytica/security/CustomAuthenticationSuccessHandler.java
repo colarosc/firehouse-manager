@@ -9,6 +9,8 @@ import javax.servlet.http.HttpSession;
 
 import org.apache.log4j.Logger;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.stereotype.Component;
 
@@ -23,9 +25,14 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
 		
 		log.debug("!!! RUNNING CUSTOM AUTHENTICATION SUCCESS !!!");
 		
-		HttpSession session = request.getSession();
+		log.debug(authentication.getAuthorities().toString());
 		
-		;
+		//UserDetails principal = (UserDetails)SecurityContextHolder.getContext().getAuthentication().getDetails();
+		
+		
+		//log.debug(principal.getUsername());
+
+		HttpSession session = request.getSession();
 		
 		//session.setAttribute("username", user);
 		//session.setAttribute("authorities", authentication.getAuthorities().toString());
@@ -41,5 +48,5 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
 		// Redirect home
 		response.sendRedirect("/Volytica");
 	}
-
 }
+

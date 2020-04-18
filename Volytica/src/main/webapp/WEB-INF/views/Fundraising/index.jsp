@@ -23,7 +23,7 @@
 </div>
 
 <div class="row">
-	<div class="col-sm">
+	<div class="col-lg-6">
 		<div class="card">
 			<div class="card-header">Campaign History</div>
 			<div class="card-body">
@@ -42,7 +42,8 @@
 			</div>
 		</div>
 	</div>
-	<div class="col-sm">
+
+	<div class="col-lg-6">
 		<div class="card">
 			<div class="card-header">Current Campaign</div>
 			<div class="card-body">

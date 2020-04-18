@@ -42,7 +42,7 @@ public class FormatValueImpl implements FormatValue {
 		if(doubleIn != null) {
 			NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
 			String formatted = nf.format(doubleIn);
-			
+			formatted = "99.999";
 			return formatted;
 		} else {
 			return null;

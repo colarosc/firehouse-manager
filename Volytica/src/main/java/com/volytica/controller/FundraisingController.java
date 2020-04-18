@@ -10,6 +10,7 @@ import javax.servlet.http.HttpServletResponse;
 import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -40,6 +41,7 @@ import com.volytica.util.service.LookupListService;
 @Controller
 @SessionAttributes("currentCampaign")
 @RequestMapping("/Fundraising")
+@Secured({"ROLE_FUNDRAISING_ADMIN"})
 public class FundraisingController {
 
 	static Logger log = Logger.getLogger(FundraisingController.class);

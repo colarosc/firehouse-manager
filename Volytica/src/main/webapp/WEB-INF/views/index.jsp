@@ -1,5 +1,6 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@ taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
+<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
 
 <%@ include file="Template/header.html"%>
 <%@ include file="Template/leftnav.jsp"%>
@@ -16,7 +17,7 @@
 	</div>
 </div>
 <div class="row">
-
+	<sec:authorize access="hasRole('ROLE_EMS_ADMIN')">
 	<a href="EMS" class="col-md-2">
 		<div class="card bg-light">
 			<div class="card-body">
@@ -26,7 +27,11 @@
 				<h5 class="card-text text-center">EMS</h5>
 			</div>
 		</div>
-	</a> <a href="Fundraising" class="col-md-2">
+	
+	
+	</a> </sec:authorize>
+	<sec:authorize access="hasRole('ROLE_FUNDRAISING_ADMIN')">
+	<a href="Fundraising" class="col-md-2">
 		<div class="card bg-light">
 			<div class="card-body">
 				<h1 class="card-title text-center">
@@ -35,7 +40,11 @@
 				<h5 class="card-text text-center">Fundraising</h5>
 			</div>
 		</div>
-	</a> <a href="#" class="col-md-2">
+	
+	</a> 
+	</sec:authorize>
+	<sec:authorize access="hasRole('ROLE_ADMIN')">
+	<a href="#" class="col-md-2">
 		<div class="card bg-light">
 			<div class="card-body">
 				<h1 class="card-title text-center">
@@ -45,7 +54,7 @@
 			</div>
 	</div>
 </a>
-
+</sec:authorize>
 
 </main>
 </div>
