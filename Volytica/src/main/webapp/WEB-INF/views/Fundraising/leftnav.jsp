@@ -1,6 +1,3 @@
-<li class="nav-item"><a id="dashboardMenu" class="nav-link"
-	href="${pageContext.request.contextPath}/Fundraising"> <i class="fas fa-home"></i> Dashboard
-</a></li>
 <li class="nav-item"><a id="campaignsMenu" class="nav-link"
 	href="${pageContext.request.contextPath}/Fundraising/Campaigns"> <i class="fas fa-list"></i> Campaigns
 </a></li>

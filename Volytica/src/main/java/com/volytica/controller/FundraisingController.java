@@ -63,14 +63,9 @@ public class FundraisingController {
 
 	// Fundraising home
 	@RequestMapping("")
-	public ModelAndView getDashboard(ModelAndView theModel) {
+	public String defaultView() {
 		
-		List<CampaignGetCampaigns> campaignHistory = campaignService.getCampaigns(null);
-		
-		theModel.setViewName("Fundraising/index"); 
-		theModel.addObject("campaignHistory", campaignHistory);
-		
-		return theModel;
+		return "redirect:/Fundraising/Campaigns";
 	}
 	
 	// Donor mappings
@@ -141,7 +136,7 @@ public class FundraisingController {
 	@GetMapping("/Campaigns")
 	public ModelAndView campaignList(ModelAndView theModel) {
 		
-		List<CampaignGetCampaigns> campaigns = campaignService.getCampaigns(null);
+		List<CampaignGetCampaigns> campaigns = campaignService.getCampaigns(null, null);
 		
 		theModel.setViewName("Fundraising/campaign");
 		theModel.addObject("campaigns", campaigns);
@@ -151,9 +146,9 @@ public class FundraisingController {
 	
 	@GetMapping("/GetCampaigns")
 	@ResponseBody
-	public List<CampaignGetCampaigns> campaignDetails(@RequestParam(value = "campaignId", required = false) Integer campaignId) {
+	public List<CampaignGetCampaigns> campaignDetails(Integer campaignId, String campaignStatus) {
 
-		return campaignService.getCampaigns(campaignId);
+		return campaignService.getCampaigns(campaignId, campaignStatus);
 	}
 	
 	@PostMapping("/SaveCampaign")
@@ -181,12 +176,14 @@ public class FundraisingController {
 	@GetMapping("/Donation")
 	public ModelAndView donation(ModelAndView theModel) {
 		
-		List<CampaignGetCampaigns> campaignList = campaignService.getCampaigns(null);
+		List<CampaignGetCampaigns> campaignList = campaignService.getCampaigns(null, null);
+		List<CampaignGetCampaigns> activeCampaigns = campaignService.getCampaigns(null, "Active");
 		
 		List<LookupList> stateList = lookupListService.getLookupList("All", "States");
 		List<LookupList> namePrefix = lookupListService.getLookupList("Fundraising", "NamePrefix");
 		
 		theModel.addObject("campaignList", campaignList);
+		theModel.addObject("activeCampaigns", activeCampaigns);
 		theModel.addObject("stateList", stateList);
 		theModel.addObject("namePrefix", namePrefix);
 		theModel.setViewName("Fundraising/donation");
@@ -212,7 +209,7 @@ public class FundraisingController {
 	@RequestMapping("/Mailing")
 	public ModelAndView mailing(ModelAndView theModel) {
 		
-		List<CampaignGetCampaigns> campaignList = campaignService.getCampaigns(null);
+		List<CampaignGetCampaigns> campaignList = campaignService.getCampaigns(null, "Active");
 		
 		theModel.setViewName("Fundraising/mailing");
 		theModel.addObject("campaignList", campaignList);

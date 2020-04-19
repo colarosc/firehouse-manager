@@ -17,12 +17,13 @@ public class CampaignDAOImpl implements CampaignDAO {
 	private SessionFactory sessionFactory;
 	
 	@Override
-	public List<CampaignGetCampaigns> getCampaigns(Integer campaignId) {
+	public List<CampaignGetCampaigns> getCampaigns(Integer campaignId, String campaignStatus) {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<CampaignGetCampaigns> query = currentSession.createNativeQuery("EXEC usp_Campaign_GetCampaigns :campaignId", CampaignGetCampaigns.class);
+		Query<CampaignGetCampaigns> query = currentSession.createNativeQuery("EXEC usp_Campaign_GetCampaigns :campaignId, :campaignStatus", CampaignGetCampaigns.class);
 		query.setParameter("campaignId", campaignId);
+		query.setParameter("campaignStatus", campaignStatus);
 		
 		List<CampaignGetCampaigns> campaignList = query.getResultList();
 		

@@ -29,7 +29,7 @@
 					</div>
 					<div class="form-row" id="campaignRow" hidden>
 						<div class="form-group col-md-3">
-							<label for="campaignId">Campaign</label>
+							<label for="campaignId">Campaign <span class="badge badge-secondary" data-toggle="tooltip" data-placement="right" title="Only displays active campaigns.">?</span></label>
 							<select id="campaignId" class="form-control form-control-sm">
 								<option value=""></option>
 								<c:forEach items="${campaignList}" var="campaign">
@@ -59,6 +59,8 @@
 	$("#mailingMenu").addClass("active");
 
 	$(document).ready(function(){
+		$('[data-toggle="tooltip"]').tooltip();
+		
 		$("#mailingType").change(function(){
 			if($("#mailingType").val() == "Second") {
 				$("#campaignRow").removeAttr("hidden");

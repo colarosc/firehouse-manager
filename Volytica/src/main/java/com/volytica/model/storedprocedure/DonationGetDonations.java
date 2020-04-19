@@ -24,6 +24,9 @@ public class DonationGetDonations {
 	@Column(name = "DonorID")
 	private int donorId;
 	
+	@Column(name = "DisplayName")
+	private String displayName;
+
 	@Column(name = "CampaignID")
 	private int campaignId;
 
@@ -76,6 +79,14 @@ public class DonationGetDonations {
 
 	public void setDonorId(int donorId) {
 		this.donorId = donorId;
+	}
+
+	public String getDisplayName() {
+		return displayName;
+	}
+
+	public void setDisplayName(String displayName) {
+		this.displayName = displayName;
 	}
 
 	public int getCampaignId() {
