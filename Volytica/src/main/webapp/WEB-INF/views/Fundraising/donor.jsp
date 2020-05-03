@@ -4,7 +4,7 @@
 <%@ include file="../Template/header.html" %>
 <%@ include file="../Template/leftnav.jsp" %>
 
-    <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
+    <main role="main" class="col-md-10 ml-sm-auto px-4">
       <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
         <h1 class="h2">Donors</h1>
         <div class="btn-toolbar mb-2 mb-md-0">
@@ -14,86 +14,83 @@
           </div>
         </div>
       </div>
+  
       		<div class="row">
 				<div class="col-xl">
 					<div id="donorSearch">
 						<form id="donorSearchForm" name="donorSearchForm">
 							<div class="form-row">
-								<div class="form-group col-md-1">
+								<div class="form-group col-6 col-md-3 col-lg-2 col-xl-1">
 									<label for="searchDonorId">Donor ID</label>
 									<input type="text" id="searchDonorId" name="donorId" class="form-control form-control-sm" />
 								</div>
-								<div class="form-group col-md-1">
+								<div class="form-group col-6 col-md-3 col-lg-2 col-xl-1">
 									<label for="searchDonors" style="color: #FFFFFF;">. </label>
 									<button type="button" id="searchDonors" name="searchDonors" class="btn btn-sm btn-primary btn-block">
 										<i class="fas fa-search"></i> Search
 									</button>
 								</div>
-								<div class="form-group col-md-1">
+								<div class="form-group col-6 col-md-3 col-lg-2 col-xl-1">
 									<label for="clearSearch" style="color: #FFFFFF;">. </label>
 									<button type="button" id="clearSearch" name="clearSearch" class="btn btn-sm btn-secondary btn-block">
-										<i class="fas fa-ban"></i> Clear Search
+										<i class="fas fa-ban"></i> Clear
 									</button>
 								</div>
-								<div class="form-group col-md-1">
+								<div class="form-group col-6 col-md-3 col-lg-2 col-xl-1">
 									<label for="addDonor" style="color: #FFFFFF;">. </label>
 									<button type="button" id="addDonor" class="btn btn-sm btn-success btn-block"><i class="fas fa-plus"></i> Add Donor</button>
 								</div>
 							</div>
 							<div class="form-row">
-								<div class="form-group col-md-3">
+								<div class="form-group col-6 col-xl-3">
 									<label for="searchBusinessName">Business Name</label>
 									<input type="text" id="searchBusinessName" name="businessName" class="form-control form-control-sm" />
 								</div>
-								<div class="form-group col-md-2">
+								<div class="form-group col-6 col-xl-2">
 									<label for="searchPhoneNumber">Phone Number</label>
 									<input type="text" id="searchPhoneNumber" name="phoneNumber" class="form-control form-control-sm" />
 								</div>
-								<div class="form-group col-md-6">
+								<div class="form-group col-xl-6">
 									<label for="searchAddress1">Address 1</label>
 									<input type="text" id="searchAddress1" name="address1" class="form-control form-control-sm" />
 								</div>
-							</div>
-							<div class="form-row">
-								<div class="form-group col-md-2">
-									<label for="searchFirstName">FirstName</label>
+								<div class="form-group col-5 col-xl-2">
+									<label for="searchFirstName">First Name</label>
 									<input type="text" id="searchFirstName" name="firstName" class="form-control form-control-sm" />
 								</div>
-								<div class="form-group col-md-1">
+								<div class="form-group col-2 col-xl-1">
 									<label for="searchMiddleInitial">MI</label>
 									<input type="text" id="searchMiddleInitial" name="middleInitial" class="form-control form-control-sm" />
 								</div>
-								<div class="form-group col-md-2">
+								<div class="form-group col-5 col-xl-2">
 									<label for="searchLastName">Last Name</label>
 									<input type="text" id="searchLastName" name="LastName" class="form-control form-control-sm" />
 								</div>
-								<div class="form-group col-md-6">
+								<div class="form-group col-xl-6">
 									<label for="searchAddress1">Address 2</label>
 									<input type="text" id="searchAddress2" name="address2" class="form-control form-control-sm" />
 								</div>
-							</div>
-							<div class="form-row">
-								<div class="form-group col-md-2">
+								<div class="form-group col-5 col-xl-2">
 									<label for="searchOtherFirstName">Other First Name</label>
 									<input type="text" id="searchOtherFirstName" name="otherFirstName" class="form-control form-control-sm" />
 								</div>
-								<div class="form-group col-md-1">
+								<div class="form-group col-2 col-xl-1">
 									<label for="searchOtherMiddleInitial">Other MI</label>
 									<input type="text" id="searchOtherMiddleInitial" name="otherMiddleInitial" class="form-control form-control-sm" />
 								</div>
-								<div class="form-group col-md-2">
+								<div class="form-group col-5 col-xl-2">
 									<label for="searchOtherLastName">Other Last Name</label>
 									<input type="text" id="searchOtherLastName" name="otherLastName" class="form-control form-control-sm" />
 								</div>
-								<div class="form-group col-md-2">
+								<div class="form-group col-5 col-xl-2">
 									<label for="searchCity">City</label>
 									<input type="text" id="searchCity" name="city" class="form-control form-control-sm" />
 								</div>
-								<div class="form-group col-md-2">
+								<div class="form-group col-5 col-xl-2">
 									<label for="searchState">State</label>
 									<input type="text" id="searchState" name="state" class="form-control form-control-sm" />
 								</div>
-								<div class="form-group col-md-2">
+								<div class="form-group col-2 col-xl-2">
 									<label for="searchZipCode">Zip Code</label>
 									<input type="text" id="searchZipCode" name="zipCode" class="form-control form-control-sm" />
 								</div>

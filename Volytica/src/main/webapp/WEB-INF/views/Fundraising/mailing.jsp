@@ -4,7 +4,7 @@
 <%@ include file="../Template/header.html" %>
 <%@ include file="../Template/leftnav.jsp" %>
 
-	 <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
+	 <main role="main" class="col-md-10 ml-sm-auto px-4">
       <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
         <h1 class="h2">Mailings</h1>
         <div class="btn-toolbar mb-2 mb-md-0">
@@ -14,11 +14,12 @@
           </div>
         </div>
       </div>
+      	
       	<div class="row">
       		<div class="col-12">
 				<form>
 					<div class="form-row">
-						<div class="form-group col-md-3">
+						<div class="form-group col-6 col-lg-3">
 							<label for="mailingType">Mailing Type</label>
 							<select id="mailingType" class="form-control form-control-sm">
 								<option value="Initial">Initial Mailing</option>
@@ -28,7 +29,7 @@
 						
 					</div>
 					<div class="form-row" id="campaignRow" hidden>
-						<div class="form-group col-md-3">
+						<div class="form-group col-6 col-lg-3">
 							<label for="campaignId">Campaign <span class="badge badge-secondary" data-toggle="tooltip" data-placement="right" title="Only displays active campaigns.">?</span></label>
 							<select id="campaignId" class="form-control form-control-sm">
 								<option value=""></option>
@@ -40,7 +41,7 @@
 						</div>
 					</div>
 					<div class="form-row">
-						<div class="form-group col-md-3">
+						<div class="form-group col-6 col-lg-3">
 							<button type="button" class="btn btn-sm btn-success" id="createMailingList"><i class="fas fa-envelope-open-text"></i> Create Mailing List</button>
 						</div>
 					</div>

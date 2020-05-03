@@ -36,7 +36,7 @@ import com.volytica.model.storedprocedure.InterceptGetIntercepts;
 
 @Controller
 @RequestMapping("/EMS")
-@Secured({"ROLE_EMS_ADMIN"})
+@Secured({"ROLE_EMS_ADMIN","ROLE_ADMIN"})
 public class EMSController {
 	
 	static Logger log = Logger.getLogger(EMSController.class);

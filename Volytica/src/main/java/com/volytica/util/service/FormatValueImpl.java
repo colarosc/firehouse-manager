@@ -8,9 +8,9 @@ import java.util.Locale;
 public class FormatValueImpl implements FormatValue {
 
 	@Override
-	public String formatDate(Date dateIn, int formatType) {
+	public String formatDate(Date dateIn, Integer formatType) {
 		
-		if(dateIn != null) {
+		if(dateIn != null && formatType != null) {
 			String pattern;
 			
 			switch (formatType) {
@@ -37,9 +37,9 @@ public class FormatValueImpl implements FormatValue {
 	}
 
 	@Override
-	public String formatCurrency(Double doubleIn, int formatType) {
+	public String formatCurrency(Double doubleIn, Integer formatType) {
 		
-		if(doubleIn != null) {
+		if(doubleIn != null && formatType != null) {
 			NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
 			String formatted = nf.format(doubleIn);
 			formatted = "99.999";

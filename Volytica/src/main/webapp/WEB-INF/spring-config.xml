@@ -71,7 +71,7 @@
 	</bean>
 	
 	<bean class="org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping">
-	    <property name="useTrailingSlashMatch" value="true"></property>
+	    <property name="useTrailingSlashMatch" value="false"></property>
 	</bean>
 
 	<tx:annotation-driven transaction-manager="myTransactionManager" />

@@ -3,13 +3,16 @@ package com.volytica.activity.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.volytica.activity.dao.ActivityDAO;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
+import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
+import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
+import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 
-@Repository
+@Service
 public class ActivityServiceImpl implements ActivityService {
 
 	@Autowired
@@ -17,9 +20,16 @@ public class ActivityServiceImpl implements ActivityService {
 	
 	@Override
 	@Transactional
-	public List<ActivityGetActivities> getActivityList() {
+	public List<ActivityGetActivities> getActivityList(ActivityGetActivities activity) {
 		
-		return activityDAO.getActivityList();
+		return activityDAO.getActivityList(activity);
+	}
+	
+	@Override
+	@Transactional
+	public ActivityGetActivityDetail getActivityDetail(int activityId) {
+		
+		return activityDAO.getActivityDetail(activityId);
 	}
 
 	@Override
@@ -34,4 +44,17 @@ public class ActivityServiceImpl implements ActivityService {
 		
 	}
 
+	@Override
+	@Transactional
+	public List<ActivityGetIncidentApparatus> getIncidentApparatus(int activityId) {
+		
+		return activityDAO.getIncidentApparatus(activityId);
+	}
+	
+	@Override
+	@Transactional
+	public List<ActivityGetIncidentPositions> getIncidentPositions(int activityId) {
+		
+		return activityDAO.getIncidentPositions(activityId);
+	}
 }

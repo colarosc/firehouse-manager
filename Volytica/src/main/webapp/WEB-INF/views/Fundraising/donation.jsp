@@ -4,7 +4,7 @@
 <%@ include file="../Template/header.html"%>
 <%@ include file="../Template/leftnav.jsp"%>
 
-<main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
+<main role="main" class="col-md-10 ml-sm-auto px-4">
 <div
 	class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
 	<h1 class="h2">Donations</h1>
@@ -19,7 +19,7 @@
 	<div class="col-md-3">
 		<form id="donationSearchForm">
 			<div class="form-row">
-				<div class="form-group col-12">
+				<div class="form-group col-6 col-md-12">
 					<label for="startDate">Start Date</label>
 					<div class="input-group input-group-sm">
 						<div class="input-group-prepend">
@@ -30,9 +30,7 @@
 							class="form-control form-control-sm" name="startDate" />
 					</div>
 				</div>
-			</div>
-			<div class="form-row">
-				<div class="form-group col-12">
+				<div class="form-group col-6 col-md-12">
 					<label for="endDate">End Date</label>
 					<div class="input-group input-group-sm">
 						<div class="input-group-prepend">
@@ -43,8 +41,6 @@
 							name="endDate" />
 					</div>
 				</div>
-			</div>
-			<div class="form-row">
 				<div class="form-group col-12">
 					<label for="campaignStatus">Campaign</label> <select
 						class="form-control form-control-sm" id="campaignId"
@@ -57,13 +53,11 @@
 						</c:forEach>
 					</select>
 				</div>
-			</div>
-			<div class="form-row">
-				<div class="form-group col-6">
+				<div class="form-group col-lg-6">
 					<button type="button" id="searchDonations" name="searchDonations" class="btn btn-sm btn-primary btn-block"><i class="fas fa-search"></i> Search</button>
 				</div>
-				<div class="form-group col-6">
-					<button type="button" id="clearSearch" name="clearSearch" class="btn btn-sm btn-secondary btn-block"><i class="fas fa-ban"></i> Clear Search</button>
+				<div class="form-group col-lg-6">
+					<button type="button" id="clearSearch" name="clearSearch" class="btn btn-sm btn-secondary btn-block"><i class="fas fa-ban"></i> Clear</button>
 				</div>
 			</div>
 		</form>
@@ -74,14 +68,14 @@
 	<div class="col-md-8">
 		<form id="recordDonationForm">
 			<div class="form-row">
-				<div class="form-group col-2">
+				<div class="form-group col-6 col-lg-3 col-xl-2">
 					<label for="donorId">Donor ID</label>
 					<input type="text" id="donorId" name="donorId" class="form-control form-control-sm" />
 				</div>
-				<div class="form-group col-1" style="padding-top: 30px">
+				<div class="form-group col-6 col-lg-3 col-xl-2" style="padding-top: 30px">
 					<button type="button" id="donorSearch" name="donorSearch" class="btn btn-sm btn-primary btn-block"> Find</button>
 				</div>
-				<div class="form-group col-3">
+				<div class="form-group col-6 col-lg-3 col-xl-2">
 					<label for="campaignId">Campaign</label> 
 					<select id="donationCampaignId" class="form-control form-control-sm">
 						<option value=""></option>
@@ -91,7 +85,7 @@
 						</c:forEach>
 					</select>
 				</div>
-				<div class="form-group col-2">
+				<div class="form-group col-6 col-lg-3 col-xl-2">
 					<label for="paidBy">Paid By</label> <select
 							class="form-control form-control-sm" id="paidBy"
 							name="paidBy">
@@ -101,11 +95,11 @@
 							<option value="4">Paypal</option>
 						</select>
 				</div>
-				<div class="form-group col-2">
+				<div class="form-group col-6 col-lg-3 col-xl-2">
 					<label for="amount">Amount</label>
 					<input type="text" id="amount" name="amount" class="form-control form-control-sm" />
 				</div>
-				<div class="form-group col-2" style="padding-top: 30px">
+				<div class="form-group col-12 col-lg-3 col-xl-2" style="padding-top: 30px">
 					<button type="button" id="saveDonation" name="saveDonation" class="btn btn-sm btn-success btn-block" ><i class="far fa-save"></i> Save</button>
 				</div>
 			</div>
@@ -212,7 +206,7 @@
 			$("#donationSearchForm")[0].reset();
 		});
 		
-		// Diable form fields on page load
+		// Disable form fields on page load
 		$("#paidBy, #amount, #saveDonation").prop("disabled", true);
 		
 		// Set campaignId = -1 for table initialization
@@ -233,6 +227,7 @@
 	 		responsive: true,
 	 		searching: true,
 	 		lengthChange: true,
+	 		displayLength: 100,
 	 		columnDefs: [
 	 				{width: "15%", targets: 0},
 	 				{width: "15%", targets: 1},
@@ -247,6 +242,9 @@
                 { "data": "created", "orderable": true}
               ]
 		});
+		
+		// Remove -1 option from select list
+		$("#campaignId option[value='-1']").remove();
 		
 		// Populate donation search
 		$("#searchDonations").click(function(){

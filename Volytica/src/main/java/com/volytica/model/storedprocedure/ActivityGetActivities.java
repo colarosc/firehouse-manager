@@ -7,9 +7,13 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import javax.persistence.Transient;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
 @Table(name = "ActivityGetActivities")
+@JsonIgnoreProperties({"incidentNumber","startDate","endDate"})
 public class ActivityGetActivities {
 
 	@Id
@@ -34,20 +38,23 @@ public class ActivityGetActivities {
 	@Column(name = "City")
 	private String city;
 	
-	@Column(name = "Outcome")
-	private String outcome;
-	
-	@Column(name = "Destination")
-	private String destination;
-	
-	@Column(name = "ALS")
-	private String als;
+	@Column(name = "Locked")
+	private Integer locked;
 	
 	@Column(name = "Created")
 	private Date created;
 	
 	@Column(name = "Updated")
 	private Date updated;
+	
+	@Transient
+	private String incidentNumber;
+	
+	@Transient
+	private String startDate;
+	
+	@Transient
+	private String endDate;
 
 	public Integer getActivityId() {
 		return activityId;
@@ -113,28 +120,12 @@ public class ActivityGetActivities {
 		this.city = city;
 	}
 
-	public String getOutcome() {
-		return outcome;
+	public Integer getLocked() {
+		return locked;
 	}
 
-	public void setOutcome(String outcome) {
-		this.outcome = outcome;
-	}
-
-	public String getDestination() {
-		return destination;
-	}
-
-	public void setDestination(String destination) {
-		this.destination = destination;
-	}
-
-	public String getAls() {
-		return als;
-	}
-
-	public void setAls(String als) {
-		this.als = als;
+	public void setLocked(Integer locked) {
+		this.locked = locked;
 	}
 
 	public Date getCreated() {
@@ -151,5 +142,35 @@ public class ActivityGetActivities {
 
 	public void setUpdated(Date updated) {
 		this.updated = updated;
+	}
+
+	@Transient
+	public String getIncidentNumber() {
+		return incidentNumber;
+	}
+
+	@Transient
+	public void setIncidentNumber(String incidentNumber) {
+		this.incidentNumber = incidentNumber;
+	}
+	
+	@Transient
+	public String getStartDate() {
+		return startDate;
+	}
+
+	@Transient
+	public void setStartDate(String startDate) {
+		this.startDate = startDate;
+	}
+	
+	@Transient
+	public String getEndDate() {
+		return endDate;
+	}
+
+	@Transient
+	public void setEndDate(String endDate) {
+		this.endDate = endDate;
 	}
 }

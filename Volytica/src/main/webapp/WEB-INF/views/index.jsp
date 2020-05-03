@@ -5,7 +5,7 @@
 <%@ include file="Template/header.html"%>
 <%@ include file="Template/leftnav.jsp"%>
 
-<main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
+<main role="main" class="col-md-10 ml-sm-auto col-lg-10 px-4">
 <div
 	class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
 	<h1 class="h2">Home</h1>
@@ -17,8 +17,20 @@
 	</div>
 </div>
 <div class="row">
+	<a href="Activity" class="col-6 col-sm-6 col-md-4 col-lg-3 col-xl-2 pb-4">
+		<div class="card bg-light">
+			<div class="card-body">
+				<h1 class="card-title text-center">
+					<i class="fas fa-fire"></i>
+				</h1>
+				<h5 class="card-text text-center">Activity</h5>
+			</div>
+		</div>
+	
+	
+	</a>
 	<sec:authorize access="hasRole('ROLE_EMS_ADMIN')">
-	<a href="EMS" class="col-md-2">
+	<a href="EMS" class="col-6 col-sm-6 col-md-4 col-lg-3 col-xl-2 pb-4">
 		<div class="card bg-light">
 			<div class="card-body">
 				<h1 class="card-title text-center">
@@ -31,7 +43,7 @@
 	
 	</a> </sec:authorize>
 	<sec:authorize access="hasRole('ROLE_FUNDRAISING_ADMIN')">
-	<a href="Fundraising" class="col-md-2">
+	<a href="Fundraising" class="col-6 col-sm-6 col-md-4 col-lg-3 col-xl-2 pb-4">
 		<div class="card bg-light">
 			<div class="card-body">
 				<h1 class="card-title text-center">
@@ -43,8 +55,9 @@
 	
 	</a> 
 	</sec:authorize>
+
 	<sec:authorize access="hasRole('ROLE_ADMIN')">
-	<a href="#" class="col-md-2">
+	<a href="#" class="col-6 col-sm-6 col-md-4 col-lg-3 col-xl-2 pb-4">
 		<div class="card bg-light">
 			<div class="card-body">
 				<h1 class="card-title text-center">
@@ -55,7 +68,7 @@
 	</div>
 </a>
 </sec:authorize>
-
+</div>
 </main>
 </div>
 </div>
