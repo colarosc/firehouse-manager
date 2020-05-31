@@ -12,6 +12,9 @@ public class UserGetUserDetails {
 	@Id
 	@Column(name = "UserID")
 	private int UserID;
+	
+	@Column(name = "DefaultStationID")
+	private int defaultStationId;
 
 	public int getUserID() {
 		return UserID;
@@ -19,5 +22,13 @@ public class UserGetUserDetails {
 
 	public void setUserID(int userID) {
 		UserID = userID;
+	}
+
+	public int getDefaultStationId() {
+		return defaultStationId;
+	}
+
+	public void setDefaultStationId(int defaultStationId) {
+		this.defaultStationId = defaultStationId;
 	}
 }

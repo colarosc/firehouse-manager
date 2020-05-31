@@ -8,6 +8,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Repository;
 
 import com.volytica.model.storedprocedure.Donor;
@@ -100,7 +101,7 @@ public class DonorDAOImpl implements DonorDAO {
 		query.setParameter("isMember", donor.getIsMember());
 		query.setParameter("unknownDonor", donor.getUnknownDonor());
 		query.setParameter("isDeleted", "0");
-		query.setParameter("username", donor.getCreatedBy());
+		query.setParameter("username", SecurityContextHolder.getContext().getAuthentication().getName());
 		query.executeUpdate();
 	}
 
@@ -135,7 +136,7 @@ public class DonorDAOImpl implements DonorDAO {
 		Query<Donor> query = currentSession.createNativeQuery("EXEC usp_Donor_SaveComment :donorId, :donorComment, :userName",Donor.class);
 		query.setParameter("donorId", donorId);
 		query.setParameter("donorComment", donorComment);
-		query.setParameter("userName","");
+		query.setParameter("userName",SecurityContextHolder.getContext().getAuthentication().getName());
 		query.executeUpdate();
 	}
 
@@ -144,9 +145,10 @@ public class DonorDAOImpl implements DonorDAO {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<Donor> query = currentSession.createNativeQuery("EXEC usp_Donor_DeleteComment :donorCommentId",Donor.class);
+		Query<Donor> query = currentSession.createNativeQuery("EXEC usp_Donor_DeleteComment :donorCommentId, :username",Donor.class);
 		query.setParameter("donorCommentId", donorCommentId);
+		query.setParameter("username", SecurityContextHolder.getContext().getAuthentication().getName());
 		query.executeUpdate();
 	}
-
+	
 }

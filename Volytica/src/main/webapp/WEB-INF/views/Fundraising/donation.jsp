@@ -26,8 +26,8 @@
 							<span class="input-group-text" id="inputGroupPrepend2"><span
 								class="oi oi-calendar"></span></span>
 						</div>
-						<input type="text" id="startDate"
-							class="form-control form-control-sm" name="startDate" />
+						<input type="text" id="startDate" readonly="readonly"
+							class="form-control form-control-sm datepicker" name="startDate" />
 					</div>
 				</div>
 				<div class="form-group col-6 col-md-12">
@@ -37,7 +37,7 @@
 							<span class="input-group-text" id="inputGroupPrepend2"><span
 								class="oi oi-calendar"></span></span>
 						</div>
-						<input type="text" id="endDate" class="form-control form-control-sm"
+						<input type="text" id="endDate" readonly="readonly" class="form-control form-control-sm datepicker"
 							name="endDate" />
 					</div>
 				</div>
@@ -195,7 +195,7 @@
 			}
 		});
 		
-		$("#startDate,#endDate").datepicker({
+		$(".datepicker").datepicker({
 			format: 'yyyy-mm-dd',
 			autoclose: true,
 			todayHighlight: true
@@ -227,7 +227,11 @@
 	 		responsive: true,
 	 		searching: true,
 	 		lengthChange: true,
-	 		displayLength: 100,
+	 		processing: true,
+	        language: {
+
+	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
 	 		columnDefs: [
 	 				{width: "15%", targets: 0},
 	 				{width: "15%", targets: 1},
@@ -394,6 +398,11 @@
 			 		responsive: true,
 			 		searching: false,
 			 		lengthChange: false,
+			 		processing: true,
+			        language: {
+
+			            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+			        },
 					columns: [
 		                { "data": "campaignYear", "orderable": false},
 		                { "data": "paymentType", "orderable": false},
@@ -422,6 +431,11 @@
 			 		responsive: true,
 			 		searching: false,
 			 		lengthChange: false,
+			 		processing: true,
+			        language: {
+
+			            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+			        },
 					columns: [
 		                { "data": "created", "orderable": false},
 		                { "data": "comment", "orderable": false},

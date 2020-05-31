@@ -166,6 +166,11 @@
 				"dataSrc": ''
 			},
 			"order": [[0,"asc"]],
+			"processing": true,
+	        "language": {
+
+	            "processing": '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
 	 		"responsive": true,
 	 		"createdRow": function (row, data, index) {
 	        	$(row).attr('donorDetail',data.donorId);

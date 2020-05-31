@@ -1,12 +1,13 @@
 package com.volytica.model.storedprocedure;
 
-import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Table;
+
+import com.volytica.util.service.FormatValue;
 
 @Entity
 @Table(name = "EMSGetPCRs")
@@ -111,10 +112,8 @@ public class EMSGetPCRs {
 	}
 
 	public String getIncidentDate() {
-		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-		String date = simpleDateFormat.format(incidentDate);
 		
-		return date;
+		return FormatValue.formatDate(incidentDate, 2);
 	}
 
 	public void setIncidentDate(Date incidentDate) {
@@ -130,10 +129,8 @@ public class EMSGetPCRs {
 	}
 
 	public String getCompleteDate() {
-		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-		String date = simpleDateFormat.format(completeDate);
 		
-		return date;
+		return FormatValue.formatDate(completeDate, 2);
 	}
 
 	public void setCompleteDate(Date completeDate) {
@@ -205,10 +202,8 @@ public class EMSGetPCRs {
 	}
 
 	public String getCreated() {
-		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-		String date = simpleDateFormat.format(created);
 		
-		return date;
+		return FormatValue.formatDate(created, 2);
 	}
 
 	public void setCreated(Date created) {
@@ -216,10 +211,8 @@ public class EMSGetPCRs {
 	}
 
 	public String getUpdated() {
-		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-		String date = simpleDateFormat.format(updated);
 		
-		return date;
+		return FormatValue.formatDate(updated, 2);
 	}
 
 	public void setUpdated(Date updated) {

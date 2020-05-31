@@ -19,6 +19,9 @@ public class ActivityGetIncidentApparatus {
 	@Column(name = "DisplayOrder")
 	private Integer displayOrder;
 	
+	@Column(name = "IsApparatus")
+	private int isApparatus;
+	
 	public ActivityGetIncidentApparatus() {
 		
 	}
@@ -45,5 +48,13 @@ public class ActivityGetIncidentApparatus {
 
 	public void setDisplayOrder(Integer displayOrder) {
 		this.displayOrder = displayOrder;
+	}
+
+	public int getIsApparatus() {
+		return isApparatus;
+	}
+
+	public void setIsApparatus(int isApparatus) {
+		this.isApparatus = isApparatus;
 	}
 }

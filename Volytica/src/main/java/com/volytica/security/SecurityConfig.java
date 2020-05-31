@@ -35,7 +35,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 	
 	@Bean
 	public UserDetailsContextMapper userDetailsContextMapper() {
-	     return new CustomLdapUserDetailsMapper();
+	     return new CustomUserDetailsContextMapper();
 	}
 	
 	@Override
@@ -52,8 +52,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     		.permitAll()
     		.and()
     		.logout()
-    		.permitAll()
-    			.and().
-    		csrf().disable();
+    		.and().
+    		csrf().disable()
+    		;
 	}
 }

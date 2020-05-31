@@ -11,7 +11,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.volytica.model.storedprocedure.UserGetUserDetails;
-import com.volytica.model.storedprocedure.UserGetUserRoles;
+import com.volytica.model.storedprocedure.UserGetUserPermissions;
+import com.volytica.model.storedprocedure.UserSaveUser;
 
 @Repository
 public class UserDAOImpl implements UserDAO {
@@ -37,18 +38,41 @@ public class UserDAOImpl implements UserDAO {
 			return null;
 		}
 	}
+	
+	@Override
+	public UserSaveUser saveUser(UserSaveUser userSaveUser) {
+
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<UserSaveUser> query = currentSession.createNativeQuery("EXEC usp_User_SaveUser :UserID, :Username, :Password, :ExternalID", UserSaveUser.class);
+		query.setParameter("UserID", userSaveUser.getUserId());
+		query.setParameter("Username", userSaveUser.getUsername());
+		query.setParameter("Password", userSaveUser.getPassword());
+		query.setParameter("ExternalID", userSaveUser.getExternalId());
+		
+		UserSaveUser result = query.getSingleResult();
+		
+		try {
+			
+			return result;
+		}
+		catch(NoResultException ex) {
+			return null;
+		}
+	}
 
 	@Override
-	public List<UserGetUserRoles> getUserRoles(int userId){
+	public List<UserGetUserPermissions> getUserPermissions(int UserId, int stationId){
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<UserGetUserRoles> query = currentSession.createNativeQuery("EXEC usp_User_", UserGetUserRoles.class);
-		query.setParameter("userId", userId);
+		Query<UserGetUserPermissions> query = currentSession.createNativeQuery("EXEC usp_User_GetUserPermissions :UserID, :StationID", UserGetUserPermissions.class);
+		query.setParameter("UserID", UserId);
+		query.setParameter("StationID", stationId);
 		
-		List<UserGetUserRoles> userRoles = query.getResultList();
+		List<UserGetUserPermissions> result = query.getResultList();
 		
-		return userRoles;
+		return result;
 	}
 	
 }

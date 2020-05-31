@@ -5,7 +5,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport"
-	content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no">
 <meta name="description" content="">
 <meta name="author"
 	content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
@@ -70,7 +70,7 @@
 	<br />
 
 	<div class="container">
-		<div class="col-md-4 offset-md-4">
+		<div class="col-md-8 col-lg-6 col-xl-4 offset-md-2 offset-lg-3 offset-xl-4">
 			<div class="card">
 				<div class="card-header">Login</div>
 				<div class="card-body">
@@ -87,6 +87,13 @@
 								<input type="password" name="password" class="form-control form-control-sm" />
 							</div>
 						</div>
+						<!-- 
+						<div class="form-group form-check form-check-inline">
+							
+							<input type="checkbox" class="form-check-input" id="remember-me" name="remember-me" />
+							<label class="form-check-label" for="remember-me">Remember Me</label>
+						</div>
+						-->
 						<div class="form-group row">
 							<div class="col-md">
 								<input type="submit" value="Login" class="btn btn-primary" />

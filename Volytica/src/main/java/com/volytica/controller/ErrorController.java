@@ -32,6 +32,9 @@ public class ErrorController {
 				errorMessage = "Oops! Something went wrong.";
 				break;
 			}
+			default: {
+				errorMessage = "Unknown issue occurred.";
+			}
 		}
 		
 		model.setViewName("error");

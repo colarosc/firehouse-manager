@@ -1,0 +1,141 @@
+<%@tag description="Overall Page template" pageEncoding="UTF-8"%>
+<%@attribute name="title" fragment="true"%>
+<%@attribute name="content" fragment="true"%>
+
+
+<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
+<%@taglib uri="http://www.springframework.org/security/tags" prefix="sec"%>
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no">
+		<meta name="description" content="">
+
+		<title>Volytica - Data Management</title>
+		
+		<link rel="canonical" href="https://getbootstrap.com/docs/4.3/examples/dashboard/">
+		
+		<!-- Bootstrap core CSS -->
+		<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+		<link rel="stylesheet" type="text/css" href="//cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css">
+		
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/open-iconic/1.1.1/font/css/open-iconic-bootstrap.css" rel="stylesheet">
+		
+		<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.css" />
+		<link rel="stylesheet" href="/Volytica/resources/css/override.css" />
+		
+		<script src="https://kit.fontawesome.com/82e885f270.js" crossorigin="anonymous"></script>
+		
+		<style>
+			.bd-placeholder-img {
+				font-size: 1.125rem;
+				text-anchor: middle;
+				-webkit-user-select: none;
+				-moz-user-select: none;
+				-ms-user-select: none;
+				user-select: none;
+			}
+			
+			@media ( min-width : 768px) {
+				.bd-placeholder-img-lg {
+					font-size: 3.5rem;
+				}
+			}
+		</style>
+		<!-- Custom styles for this template -->
+		<link href="https://getbootstrap.com/docs/4.3/examples/dashboard/dashboard.css" rel="stylesheet">
+	</head>
+	<body>
+		<nav class="navbar navbar-dark fixed-top bg-dark navbar-expand-md flex-md-nowrap p-0 shadow">
+			<a class="navbar-brand col-md-2 mr-0 px-3" href="/Volytica">Volytica</a>
+			<button class="navbar-toggler position-absolute d-md-none collapsed" type="button" data-toggle="collapse" data-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
+			    <span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse">
+				<ul class="navbar-nav mr-auto">
+					<sec:authorize access="hasRole('ROLE_ACTIVITY_READ')">
+						<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Activity </a>
+							<div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+								<a class="dropdown-item" href="/Volytica/Activity">Incidents</a>
+							</div></li>
+					</sec:authorize>
+					<sec:authorize access="hasRole('ROLE_EMS_READ')">
+						<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> EMS </a>
+							<div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+								<a class="dropdown-item" href="/Volytica/EMS">Home</a> <a class="dropdown-item" href="/Volytica/EMS/Intercepts">Intercept Fees</a> <a class="dropdown-item" href="/Volytica/EMS/InterceptInvoices">Intercept Invoices</a>
+							</div></li>
+					</sec:authorize>
+					<sec:authorize access="hasRole('ROLE_FUNDRAISING_READ')">
+						<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Fundraising </a>
+							<div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+								<a class="dropdown-item" href="/Volytica/Fundraising/Campaigns">Campaigns</a> <a class="dropdown-item" href="/Volytica/Fundraising/Donation">Donations</a> <a class="dropdown-item" href="/Volytica/Fundraising/Donor">Donors</a> <a class="dropdown-item" href="/Volytica/Fundraising/Mailing">Mailings</a>
+							</div></li>
+					</sec:authorize>
+					<sec:authorize access="hasRole('ROLE_STATION_ADMIN')">
+						<li class="nav-item"><a href="/Volytica/Settings" class="nav-link">Settings</a></li>
+					</sec:authorize>
+				</ul>
+				<ul class="navbar-nav mr-2">
+					<li class="nav-item">
+						<span class="nav-link">Department:</span>
+					</li>
+					<li class="nav-item mt-1 mr-2">
+						<select class="form-control form-control-sm">
+							<option>Clarks Summit Fire Co.</option>
+						</select>
+					</li>
+					<li class="nav-item mr-2">
+						<span class="nav-link">Station:</span>
+					</li>
+					<li class="nav-item mt-1 mr-2">
+						<select class="form-control form-control-sm">
+							<option>Headquarters</option>
+						</select>
+					</li>
+					<li class="nav-item">
+						<form:form id="logout" action="/Volytica/logout" method="POST">
+							<a href="#" onclick="document.getElementById('logout').submit();" class="nav-link">Sign Out</a>
+						</form:form>
+					</li>
+				</ul>
+			</div>
+		</nav>
+		<div class="container-fluid">
+			<div class="row">
+				<nav class="col-md-2 d-none d-md-block bg-light sidebar">
+					<div class="sidebar-sticky">
+						<ul class="nav flex-column">
+							<jsp:include page="leftnav.jsp" />
+						</ul>
+					</div>
+				</nav>
+			</div>
+		</div>
+		<main role="main" class="col-md-10 ml-sm-auto px-4">
+			<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+				<h1 class="h2"><jsp:invoke fragment="title"/></h1>
+				<div class="btn-toolbar mb-2 mb-md-0">
+					<div class="btn-group mr-2"></div>
+				</div>
+			</div>
+			<jsp:invoke fragment="content"/>
+		</main>
+	
+		<script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+		<script>
+			window.jQuery || document.write('<script src="/docs/4.3/assets/js/vendor/jquery.min.js"><\/script>')
+		</script>
+		<script src="https://getbootstrap.com/docs/4.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-xrRywqdh3PHs8keKZN+8zzc5TX0GRTLCcmivcbNJWm2rs5C8PRhcEn3czEjhAO9o" crossorigin="anonymous"></script>
+		<script type="text/javascript" charset="utf8" src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.0/dist/jquery.validate.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.9.0/feather.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.3/Chart.min.js"></script>
+		<script src="https://getbootstrap.com/docs/4.3/examples/dashboard/dashboard.js"></script>
+		<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.js"></script>
+	
+	</body>
+</html>

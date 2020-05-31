@@ -50,17 +50,14 @@
 										<label for="alsProvider">ALS Provider</label> 
 										<input type="text" id="alsProvider" class="form-control form-control-sm" disabled />
 									</div>
-									<div class="form-group col-lg-2">
+									<div class="form-group col-lg-3 col-xl-2">
 										<label for="created">Created</label> 
 										<input type="text" id="created" class="form-control form-control-sm" disabled />
 									</div>
-									<div class="form-group col-lg-2">
+									<div class="form-group col-lg-3 col-xl-2">
 										<label for="updated">Updated</label> 
 										<input type="text" id="updated" class="form-control form-control-sm" disabled />
 									</div>
-								</div>
-								<br />
-								<div class="form-row">
 									<div class="form-group col-lg-2">
 										<label for="invoiceTotal">Total</label> 
 										<input type="text" id="invoiceTotal" class="form-control form-control-sm" disabled />
@@ -73,20 +70,20 @@
 										<label for="checkNumber">Check Number</label> 
 										<input type="text" id="checkNumber" class="form-control form-control-sm" />
 									</div>
-									<div class="form-group col-lg-2">
+									<div class="form-group col-lg-3 col-xl-2">
 										<label for="paidDate">Paid Date</label> 
-										<input type="text" id="paidDate" class="form-control form-control-sm" />
+										<input type="text" id="paidDate" readonly="readonly" class="form-control form-control-sm" />
 									</div>
 									<div class="form-group col-lg-1">
 										<label for="saveInterceptInvoiceForm" style="color: #FFFFFF;">. </label>
 										<button type="button" id="saveInterceptInvoiceForm" class="btn btn-sm btn-success btn-block" disabled >
-											<i class="far fa-save"></i> Save
+											Save
 										</button>
 									</div>
 									<div class="form-group col-lg-1">
 										<label for="printInterceptInvoice" style="color: #FFFFFF;">. </label>
 										<button type="button" id="printInterceptInvoice" class="btn btn-sm btn-secondary btn-block" disabled >
-											<i class="fas fa-print"></i> Print
+											Print
 										</button>
 									</div>
 								</div>
@@ -165,6 +162,11 @@
 			},
 			order : [ [ 0, "desc" ] ],
 			responsive : true,
+			processing: true,
+	        language: {
+
+	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
 			createdRow: function (row, data, index) {
 				$(row).attr('interceptInvoiceId',data.interceptInvoiceId);
 				$(row).css('cursor','pointer');
@@ -201,6 +203,11 @@
 			},
 			order : [ [ 0, "desc" ] ],
 			responsive : true,
+			processing: true,
+	        language: {
+
+	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
 			paging: false,
 			
 			columns : [ {

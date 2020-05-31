@@ -22,6 +22,9 @@ public class ActivityGetIncidentPositions {
 	@Column(name = "PositionAbbrevitation")
 	private String positionAbbreviation;
 	
+	@Column(name = "StaffID")
+	private Integer staffId;
+	
 	public ActivityGetIncidentPositions() {
 		
 	}
@@ -56,5 +59,13 @@ public class ActivityGetIncidentPositions {
 
 	public void setPositionAbbreviation(String positionAbbreviation) {
 		this.positionAbbreviation = positionAbbreviation;
+	}
+
+	public Integer getStaffId() {
+		return staffId;
+	}
+
+	public void setStaffId(Integer staffId) {
+		this.staffId = staffId;
 	}
 }

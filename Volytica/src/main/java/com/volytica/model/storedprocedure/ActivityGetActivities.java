@@ -1,6 +1,5 @@
 package com.volytica.model.storedprocedure;
 
-import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import javax.persistence.Column;
@@ -10,6 +9,7 @@ import javax.persistence.Table;
 import javax.persistence.Transient;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.volytica.util.service.FormatValue;
 
 @Entity
 @Table(name = "ActivityGetActivities")
@@ -55,6 +55,9 @@ public class ActivityGetActivities {
 	
 	@Transient
 	private String endDate;
+	
+	@Transient
+	private Integer defaultStationId;
 
 	public Integer getActivityId() {
 		return activityId;
@@ -66,14 +69,7 @@ public class ActivityGetActivities {
 
 	public String getActivityDate() {
 		
-		try {
-			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy hh:mm");
-			String date = simpleDateFormat.format(activityDate);
-			
-			return date;
-		} catch(Exception e) {
-			return null;
-		}
+		return FormatValue.formatDate(activityDate, 2);
 	}
 
 	public void setActivityDate(Date activityDate) {
@@ -172,5 +168,13 @@ public class ActivityGetActivities {
 	@Transient
 	public void setEndDate(String endDate) {
 		this.endDate = endDate;
+	}
+
+	public Integer getDefaultStationId() {
+		return defaultStationId;
+	}
+
+	public void setDefaultStationId(Integer defaultStationId) {
+		this.defaultStationId = defaultStationId;
 	}
 }

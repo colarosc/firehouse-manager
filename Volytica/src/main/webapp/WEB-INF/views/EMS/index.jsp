@@ -219,11 +219,11 @@
 												</div>
 												<div class="form-group col-md-1">
 													<label for="searchPcrStartDate">Start Date</label>
-													<input type="text" id="searchPcrStartDate" name="searchPcrStartDate" class="form-control form-control-sm" />
+													<input type="text" id="searchPcrStartDate" name="searchPcrStartDate" readonly="readonly" class="form-control form-control-sm datepicker" />
 												</div>
 												<div class="form-group col-md-1">
 													<label for="searchPcrEndDate">End Date</label>
-													<input type="text" id="searchPcrEndDate" name="searchPcrEndDate" class="form-control form-control-sm" />
+													<input type="text" id="searchPcrEndDate" name="searchPcrEndDate" readonly="readonly" class="form-control form-control-sm datepicker" />
 												</div>
 												<div class="form-group col-md-2">
 													<label for="searchPcrFirstName">First Name</label>
@@ -291,11 +291,11 @@
 												</div>
 												<div class="form-group col-md-1">
 													<label for="searchIncidentDate">Start Date</label>
-													<input type="text" id="searchClaimsStartDate" name="searchClaimsStartDate" class="form-control form-control-sm" />
+													<input type="text" id="searchClaimsStartDate" name="searchClaimsStartDate" readonly="readonly" class="form-control form-control-sm datepicker" />
 												</div>
 												<div class="form-group col-md-1">
 													<label for="searchIncidentDate">End Date</label>
-													<input type="text" id="searchClaimsEndDate" name="searchClaimsEndDate" class="form-control form-control-sm" />
+													<input type="text" id="searchClaimsEndDate" name="searchClaimsEndDate" readonly="readonly" class="form-control form-control-sm datepicker" />
 												</div>
 												<div class="form-group col-md-2">
 													<label for="searchClaimsFirstName">First Name</label>
@@ -364,11 +364,11 @@
 												</div>
 												<div class="form-group col-md-1">
 													<label for="searchInterceptStartDate">Start Date</label>
-													<input type="text" id="searchInterceptStartDate" class="form-control form-control-sm" />
+													<input type="text" id="searchInterceptStartDate" readonly="readonly" class="form-control form-control-sm datepicker" />
 												</div>
 												<div class="form-group col-md-1">
 													<label for="searchInterceptEndDate">End Date</label>
-													<input type="text" id="searchInterceptEndDate" class="form-control form-control-sm" />
+													<input type="text" id="searchInterceptEndDate" readonly="readonly" class="form-control form-control-sm datepicker" />
 												</div>
 												<div class="form-group col-md-2">
 													<label for="searchInterceptFirstName">First Name</label>
@@ -483,9 +483,10 @@
 		);
 		
 		// Date picker for search fields
-		$("#searchPcrStartDate, #searchPcrEndDate, #searchClaimsStartDate, #searchClaimsEndDate, #searchInterceptStartDate, #searchInterceptEndDate").datepicker({
+		$(".datepicker").datepicker({
 			format: 'mm/dd/yyyy',
-			autoclose: true
+			autoclose: true,
+			todayHighlight: true
 		});
 		
 		// Change issue list
@@ -503,6 +504,11 @@
 				}
 			},
 			order : [ [ 1, "desc" ] ],
+			processing: true,
+	        language: {
+
+	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
 			responsive : true,
 			stateSave: true,
 			columns: [ 
@@ -527,7 +533,11 @@
 				}
 			},
 			order : [ [ 1, "desc" ] ],
-			responsive : true,
+			processing: true,
+	        language: {
+
+	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
 			stateSave: true,
 			columns: [ 
 				{
@@ -553,6 +563,11 @@
 				}
 			},
 			order : [ [ 1, "desc" ] ],
+			processing: true,
+	        language: {
+
+	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
 			responsive : true,
 			stateSave: true,
 			columns: [ 
@@ -580,6 +595,11 @@
 		
 			},
 			order : [ [ 0, "desc" ] ],
+			processing: true,
+	        language: {
+
+	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
 			responsive : true,
 			columns : [ 
 				{
@@ -603,7 +623,6 @@
 			ajax: {
 				url: 'EMS/GetPCRs',
 				type: 'POST',
-				processing: true,
 				async: true,
 				data: function(d){
 					d.externalSourceId = $("#searchPcrExternalPcrId").val();
@@ -616,6 +635,11 @@
 				dataSrc: ""
 			},
 			order: [[1,"asc"]],
+			processing: true,
+	        language: {
+
+	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
 	 		responsive: true,
 			columns: [ {
 					render: function(data,type,full){return "<a href='#' class='success' id='openEmsDetail' activityId='" + full["activityId"] + "' pcrId='" + full["pcrId"] + "' emsClaimsId='" + full["emsClaimsId"] + "' interceptId='" + full["interceptId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
@@ -636,8 +660,6 @@
 			ajax: {
 				url: 'EMS/GetClaims',
 				type: 'POST',
-				processing: true,
-				async: true,
 				data: function(d){
 						d.externalPcrId = $("#searchClaimsPcrId").val();
 						d.emsIncidentNumber = $("#searchClaimsIncidentNumber").val();
@@ -651,6 +673,12 @@
 			},
 			order: [[1,"asc"]],
 	 		responsive: true,
+	 		processing: true,
+	        language: {
+
+	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
+			async: true,
 			columns: [{
 					render: function(data,type,full){return "<a href='#' class='success' id='openEmsDetail' activityId='" + full["activityId"] + "' pcrId='" + full["pcrId"] + "' emsClaimsId='" + full["emsClaimsId"] + "' interceptId='" + full["interceptId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
 					orderable: false
@@ -671,7 +699,6 @@
 			ajax: {
 				url: 'EMS/GetIntercepts',
 				type: 'POST',
-				processing: true,
 				async: true,
 				data: function(d){
 						d.pcrId = $("#searchInterceptPcrId").val();
@@ -685,6 +712,11 @@
 				dataSrc: ''
 			},
 			order: [[1,"asc"]],
+			processing: true,
+	        language: {
+
+	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
 	 		responsive: true,
 			columns: [
 				{

@@ -80,6 +80,11 @@ $(document).ready(function(){
  			},
  		order: [[0,"desc"]],
  		responsive: true,
+ 		processing: true,
+        language: {
+
+            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+        },
  		createdRow: function (row, data, index) {
         	$(row).attr('campaignDetail',data.campaignId);
 			$(row).css('cursor','pointer');
@@ -105,6 +110,11 @@ $(document).ready(function(){
             method: 'GET',
             dataType: "json",
             async: true,
+            processing: true,
+	        language: {
+
+	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
             success: function (response) {
             	// Enable delete button
             	$("#deleteCampaign").show();

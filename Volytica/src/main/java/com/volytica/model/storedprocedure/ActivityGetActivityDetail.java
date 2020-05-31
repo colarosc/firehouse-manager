@@ -1,11 +1,13 @@
 package com.volytica.model.storedprocedure;
 
-import java.sql.Date;
+import java.util.Date;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Table;
+
+import com.volytica.util.service.FormatValue;
 
 @Entity
 @Table(name = "ActivityGetActivityDetail")
@@ -18,8 +20,8 @@ public class ActivityGetActivityDetail {
 	@Column(name = "ActivityDate")
 	private Date activityDate;
 
-	@Column(name = "ActivityType")
-	private String activityType;
+	@Column(name = "ActivityTypeID")
+	private Integer activityTypeId;
 
 	@Column(name = "FireIncidentNumber")
 	private String fireIncidentNumber;
@@ -66,20 +68,20 @@ public class ActivityGetActivityDetail {
 		this.activityId = activityId;
 	}
 
-	public Date getActivityDate() {
-		return activityDate;
+	public String getActivityDate() {
+		return FormatValue.formatDate(activityDate, 1);
 	}
 
 	public void setActivityDate(Date activityDate) {
 		this.activityDate = activityDate;
 	}
 
-	public String getActivityType() {
-		return activityType;
+	public Integer getActivityTypeId() {
+		return activityTypeId;
 	}
 
-	public void setActivityType(String activityType) {
-		this.activityType = activityType;
+	public void setActivityTypeId(Integer activityTypeId) {
+		this.activityTypeId = activityTypeId;
 	}
 
 	public String getFireIncidentNumber() {
@@ -168,5 +170,9 @@ public class ActivityGetActivityDetail {
 
 	public void setComment(String comment) {
 		this.comment = comment;
+	}
+	
+	public String getActivityTime() {
+		return FormatValue.formatDate(activityDate, 3);
 	}
 }

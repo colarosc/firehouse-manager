@@ -5,7 +5,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no">
     <meta name="description" content="">
     <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
     <meta name="generator" content="Jekyll v3.8.5">
@@ -49,7 +49,7 @@
 	  <a class="navbar-brand col-sm-3 col-md-2 mr-0" href="/Volytica">Volytica</a>
 <div class="collapse navbar-collapse">
 	  <ul class="navbar-nav mr-auto">
-	    <sec:authorize access="hasRole('ROLE_ACTIVITY_ADMIN')">
+	    <sec:authorize access="hasRole('ROLE_ACTIVITY_READ')">
 	    <li class="nav-item dropdown">
 	        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 	          Activity
@@ -59,7 +59,7 @@
 	        </div>
 	    </li>
 	    </sec:authorize>
-	    <sec:authorize access="hasRole('ROLE_EMS_ADMIN')">
+	    <sec:authorize access="hasRole('ROLE_EMS_READ')">
 	    <li class="nav-item dropdown">
 	        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 	          EMS
@@ -71,7 +71,7 @@
 	        </div>
 	    </li>
 	    </sec:authorize>
-	    <sec:authorize access="hasRole('ROLE_FUNDRAISING_ADMIN')">
+	    <sec:authorize access="hasRole('ROLE_FUNDRAISING_READ')">
 	    <li class="nav-item dropdown">
 	        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 	          Fundraising
@@ -84,7 +84,7 @@
 	        </div>
 	    </li>
 	    </sec:authorize>
-	    <sec:authorize access="hasRole('ROLE_ADMIN')">
+	    <sec:authorize access="hasRole('ROLE_STATION_ADMIN')">
 	    <li class="nav-item"><a href="/Volytica/Settings" class="nav-link">Settings</a></li>
 	    </sec:authorize>
 	  </ul>

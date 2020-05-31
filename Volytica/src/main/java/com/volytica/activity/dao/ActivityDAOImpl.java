@@ -11,8 +11,12 @@ import org.springframework.stereotype.Repository;
 
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
+import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
+import com.volytica.model.storedprocedure.ActivityGetAssignedStaff;
 import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
+import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
+import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
 import com.volytica.security.SecurityConfig;
 
 @Repository
@@ -26,16 +30,19 @@ public class ActivityDAOImpl implements ActivityDAO {
 	public List<ActivityGetActivities> getActivityList(ActivityGetActivities activity){
 		
 		log.debug("Locked: " + activity.getLocked().toString());
+		log.debug("StationID: " + activity.getDefaultStationId());
+		
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<ActivityGetActivities> query = currentSession.createNativeQuery("EXEC usp_Activity_GetActivities :ActivityID, :IncidentNumber, :Locked, :ActivityType, :StartDate, :EndDate", ActivityGetActivities.class);
+		Query<ActivityGetActivities> query = currentSession.createNativeQuery("EXEC usp_Activity_GetActivities :ActivityID, :IncidentNumber, :Locked, :ActivityType, :StartDate, :EndDate, :StationID", ActivityGetActivities.class);
 		query.setParameter("ActivityID", activity.getActivityId());
 		query.setParameter("IncidentNumber", activity.getIncidentNumber());
 		query.setParameter("Locked", activity.getLocked());
 		query.setParameter("ActivityType", activity.getActivityType());
 		query.setParameter("StartDate", activity.getStartDate());
 		query.setParameter("EndDate", activity.getEndDate());
+		query.setParameter("StationID", activity.getDefaultStationId());
 		
 		
 		List<ActivityGetActivities> result = query.getResultList();
@@ -43,12 +50,13 @@ public class ActivityDAOImpl implements ActivityDAO {
 		return result;
 	}
 	
-	public ActivityGetActivityDetail getActivityDetail(int activityId){
+	public ActivityGetActivityDetail getActivityDetail(int activityId, int stationId){
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<ActivityGetActivityDetail> query = currentSession.createNativeQuery("EXEC usp_Activity_GetActivityDetail :ActivityID", ActivityGetActivityDetail.class);
+		Query<ActivityGetActivityDetail> query = currentSession.createNativeQuery("EXEC usp_Activity_GetActivityDetail :ActivityID, :StationID", ActivityGetActivityDetail.class);
 		query.setParameter("ActivityID", activityId);
+		query.setParameter("StationID", stationId);
 		
 		try {
 			ActivityGetActivityDetail result = query.getSingleResult();
@@ -78,6 +86,58 @@ public class ActivityDAOImpl implements ActivityDAO {
 		query.setParameter("ActivityID", activityId);
 		
 		List<ActivityGetIncidentPositions> result = query.getResultList();
+		
+		return result;
+	}
+	
+	public List<ActivityGetIncidentStaff> getIncidentStaff(int activityId){
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivityGetIncidentStaff> query = currentSession.createNativeQuery("EXEC usp_Activity_GetIncidentStaff :ActivityID", ActivityGetIncidentStaff.class);
+		query.setParameter("ActivityID", activityId);
+		
+		List<ActivityGetIncidentStaff> result = query.getResultList();
+		
+		return result;
+	}
+	
+	public List<ActivityGetAssignedStaff> getAssignedStaff(int activityId, int stationId){
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivityGetAssignedStaff> query = currentSession.createNativeQuery("EXEC usp_Activity_GetAssignedStaff :ActivityID, :StationID", ActivityGetAssignedStaff.class);
+		query.setParameter("ActivityID", activityId);
+		query.setParameter("StationID", stationId);
+		
+		List<ActivityGetAssignedStaff> result = query.getResultList();
+		
+		return result;
+	}
+
+	public List<ActivityGetIncidentRoles> getIncidentRoles(int activityId, int stationId) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivityGetIncidentRoles> query = currentSession.createNativeQuery("EXEC usp_Activity_GetIncidentRoles :ActivityID, :StationID", ActivityGetIncidentRoles.class);
+		query.setParameter("ActivityID", activityId);
+		query.setParameter("StationID", stationId);
+		
+		List<ActivityGetIncidentRoles> result = query.getResultList();
+		
+		return result;
+	}
+	
+	public List<ActivityGetActivityTypes> getActivityTypes(int activityId, int stationId, Integer isIncident) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivityGetActivityTypes> query = currentSession.createNativeQuery("EXEC usp_Activity_GetActivityTypes :ActivityID, :StationID, :IsIncident", ActivityGetActivityTypes.class);
+		query.setParameter("ActivityID", activityId);
+		query.setParameter("StationID", stationId);
+		query.setParameter("IsIncident", isIncident);
+		
+		List<ActivityGetActivityTypes> result = query.getResultList();
 		
 		return result;
 	}

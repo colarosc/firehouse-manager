@@ -8,7 +8,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.volytica.ems.dao.ClaimsDAO;
 import com.volytica.model.storedprocedure.EMSGetClaims;
-import com.volytica.model.storedprocedure.EMSGetDashboardTotals;
 
 @Service
 public class ClaimsServiceImpl implements ClaimsService {

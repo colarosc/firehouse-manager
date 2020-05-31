@@ -33,6 +33,11 @@ $(document).ready(function(){
 		},
 		"order": [[0,"asc"]],
  		"responsive": true,
+ 		"processing": true,
+        "language": {
+
+            "processing": '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+        },
  		"createdRow": function (row, data, index) {
         	$(row).attr('donorDetail',data.donorId);
 			$(row).css('cursor','pointer');
@@ -193,6 +198,11 @@ $(document).ready(function(){
 		 		responsive: true,
 		 		searching: false,
 		 		lengthChange: false,
+		 		processing: true,
+		        language: {
+
+		            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+		        },
 				columns: [
 	                { "data": "campaignYear", "orderable": false},
 	                { "data": "paymentType", "orderable": false},

@@ -1,7 +1,6 @@
 package com.volytica.security;
 
 import java.io.IOException;
-import java.security.Principal;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
@@ -9,51 +8,42 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 import org.apache.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.stereotype.Component;
 
+import com.volytica.model.storedprocedure.UserSaveUser;
+import com.volytica.model.table.User;
+import com.volytica.user.service.UserService;
+
 @Component
 public class CustomAuthenticationSuccessHandler implements AuthenticationSuccessHandler {
 	
 	static Logger log = Logger.getLogger(CustomAuthenticationSuccessHandler.class);
+	
+	@Autowired
+	private UserService userService;
 
 	@Override
 	public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
 			Authentication authentication) throws IOException, ServletException {
-		/*
-		String username = "";
-		String domain = "";
 		
-		log.debug("!!! RUNNING CUSTOM AUTHENTICATION SUCCESS !!!");
+		User user = (User)SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		
-		log.debug(authentication.getAuthorities().toString());
+		UserSaveUser saveUser = new UserSaveUser();
+		saveUser.setUsername(user.getUsername());
+		saveUser.setExternalId(user.getExternalId());
 		
-		Principal principal = (Principal) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+		// Save or update user in user table
+		saveUser = userService.saveUser(saveUser);
 		
-		username =  principal.getName();
-		
-		if(username.contains("@")) {
-			domain = username.substring(username.indexOf("@") + 1);
-			username = username.substring(0, username.indexOf("@") - 1);
-		}
-		
-		log.debug("Username: " + username);
-		log.debug("Domain: " + domain);
-*/
 		HttpSession session = request.getSession();
 		
-		//session.setAttribute("username", user);
-		//session.setAttribute("authorities", authentication.getAuthorities().toString());
-		session.setAttribute("departments", "1");
-		session.setAttribute("stations", "1,2,3");
-		session.setAttribute("defaultDepartment", "");
-		session.setAttribute("defaultStation", "");
-		
-		// Update user information
-		// Get user properties
-		// Get roles
+		session.setAttribute("username", user.getUsername());
+		session.setAttribute("userId", user.getUserId());
+		session.setAttribute("defaultStation", user.getDefaultStation());
 		
 		// Redirect home
 		response.sendRedirect(request.getContextPath());

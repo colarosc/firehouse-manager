@@ -7,7 +7,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.volytica.model.storedprocedure.UserGetUserDetails;
-import com.volytica.model.storedprocedure.UserGetUserRoles;
+import com.volytica.model.storedprocedure.UserGetUserPermissions;
+import com.volytica.model.storedprocedure.UserSaveUser;
 import com.volytica.user.dao.UserDAO;
 
 @Service
@@ -27,9 +28,18 @@ public class UserServiceImpl implements UserService {
 
 	@Override
 	@Transactional
-	public List<UserGetUserRoles> getUserRoles(int userId) {
+	public UserSaveUser saveUser(UserSaveUser userSaveUser) {
 		
-		List<UserGetUserRoles> userRoles = userDAO.getUserRoles(userId);
+		UserSaveUser userSaveUser2 = userDAO.saveUser(userSaveUser);
+		
+		return userSaveUser2;
+	}
+	
+	@Override
+	@Transactional
+	public List<UserGetUserPermissions> getUserPermissions (int userId, int stationId) {
+		
+		List<UserGetUserPermissions> userRoles = userDAO.getUserPermissions(userId, stationId);
 		
 		return userRoles;
 	}

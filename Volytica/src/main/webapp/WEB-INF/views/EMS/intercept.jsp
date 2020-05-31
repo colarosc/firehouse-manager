@@ -417,6 +417,11 @@
 				"dataSrc": ''
 			},
 			"order": [[0,"asc"]],
+			"processing": true,
+	        "language": {
+
+	            "processing": '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
 	 		"responsive": true,
 	 		"createdRow": function (row, data, index) {
 	        	$(row).attr('interceptId',data.interceptId);
@@ -444,6 +449,11 @@
 			},
 			"order": [[0,"asc"]],
 	 		"responsive": true,
+	 		"processing": true,
+	        "language": {
+
+	            "processing": '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
 	 		"createdRow": function (row, data, index) {
 	        	$(row).attr('interceptId',data.interceptId);
 				$(row).css('cursor','pointer');
@@ -470,6 +480,11 @@
 			},
 			"order": [[0,"asc"]],
 	 		"responsive": true,
+	 		"processing": true,
+	        "language": {
+
+	            "processing": '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
 	 		"createdRow": function (row, data, index) {
 	        	$(row).attr('interceptId',data.interceptId);
 				$(row).css('cursor','pointer');

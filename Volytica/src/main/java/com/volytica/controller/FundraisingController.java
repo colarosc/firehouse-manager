@@ -41,7 +41,7 @@ import com.volytica.util.service.LookupListService;
 @Controller
 @SessionAttributes("currentCampaign")
 @RequestMapping("/Fundraising")
-@Secured({"ROLE_FUNDRAISING_ADMIN"})
+@Secured({"ROLE_FUNDRAISING_READ"})
 public class FundraisingController {
 
 	static Logger log = Logger.getLogger(FundraisingController.class);
@@ -99,7 +99,7 @@ public class FundraisingController {
 	@PostMapping("/SaveDonor")
 	@ResponseBody
 	public void saveDonor(@ModelAttribute("donorDemographicsForm") Donor donor) {
-		
+
 		donorService.saveDonor(donor);
 	}
 	

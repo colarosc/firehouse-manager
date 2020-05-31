@@ -19,6 +19,7 @@ import com.volytica.ems.service.InterceptService;
 import com.volytica.ems.service.PCRService;
 import com.volytica.model.storedprocedure.EMSGetActivity;
 import com.volytica.model.storedprocedure.EMSGetClaims;
+import com.volytica.model.storedprocedure.EMSGetDashboardTotals;
 import com.volytica.model.storedprocedure.EMSGetPCRStatusList;
 import com.volytica.model.storedprocedure.EMSGetPCRs;
 import com.volytica.model.storedprocedure.IntercepDeleteIntercept;
@@ -27,16 +28,15 @@ import com.volytica.model.storedprocedure.InterceptAutoApproveInterceptPayment;
 import com.volytica.model.storedprocedure.InterceptGetActivityByDate;
 import com.volytica.model.storedprocedure.InterceptGetInterceptInvoices;
 import com.volytica.model.storedprocedure.InterceptGetInterceptPayments;
+import com.volytica.model.storedprocedure.InterceptGetIntercepts;
 import com.volytica.model.storedprocedure.InterceptGetListByStatus;
 import com.volytica.model.storedprocedure.InterceptProcessApproved;
 import com.volytica.model.storedprocedure.InterceptSaveInterceptInvoice;
 import com.volytica.model.storedprocedure.InterceptUnassignPCRFromIntercept;
-import com.volytica.model.storedprocedure.EMSGetDashboardTotals;
-import com.volytica.model.storedprocedure.InterceptGetIntercepts;
 
 @Controller
 @RequestMapping("/EMS")
-@Secured({"ROLE_EMS_ADMIN","ROLE_ADMIN"})
+@Secured("ROLE_EMS_READ")
 public class EMSController {
 	
 	static Logger log = Logger.getLogger(EMSController.class);
