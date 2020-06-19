@@ -12,6 +12,7 @@ import com.volytica.model.storedprocedure.IntercepDeleteIntercept;
 import com.volytica.model.storedprocedure.InterceptAssignPCRtoIntercept;
 import com.volytica.model.storedprocedure.InterceptAutoApproveInterceptPayment;
 import com.volytica.model.storedprocedure.InterceptGetActivityByDate;
+import com.volytica.model.storedprocedure.InterceptGetInterceptImportProviders;
 import com.volytica.model.storedprocedure.InterceptGetInterceptInvoices;
 import com.volytica.model.storedprocedure.InterceptGetInterceptPayments;
 import com.volytica.model.storedprocedure.InterceptGetIntercepts;
@@ -205,6 +206,19 @@ public class InterceptDAOImpl implements InterceptDAO {
 		query.setParameter("CheckNumber", interceptInvoice.getCheckNumber());
 		
 		InterceptSaveInterceptInvoice result = query.getSingleResult();
+		
+		return result;
+	}
+
+	@Override
+	public List<InterceptGetInterceptImportProviders> getInterceptImportProviders(int stationId) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<InterceptGetInterceptImportProviders> query = currentSession.createNativeQuery("EXEC usp_Intercept_GetInterceptImportProviders :StationID", InterceptGetInterceptImportProviders.class);
+		query.setParameter("StationID", stationId);
+		
+		List<InterceptGetInterceptImportProviders> result = query.getResultList();
 		
 		return result;
 	}

@@ -3,15 +3,28 @@
 
 <%@ include file="../Template/header.html" %>
 <%@ include file="../Template/leftnav.jsp" %>
-
 	 <main role="main" class="col-lg-9 ml-sm-auto col-lg-10 px-4">
 		<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
 			<h1 class="h2">Intercept Fees</h1>
 			<div class="btn-toolbar mb-2 mb-md-0">
 				<div class="btn-group mr-2">
-					<form id="uploadInterceptInvoice" method="POST" action="UploadInterceptFile">
-						<input type="file" id="interceptInvoiceFile" name="interceptInvoiceFile" class="form-control-file" />
-						<input type="submit" id="uploadInterceptFile" value="upload" />
+					<form id="uploadInterceptInvoice" method="POST" action="UploadInterceptFile" enctype="multipart/form-data" >
+						<div class="form-row align-items-center">
+							<div class="col-auto">
+							<select id="uploadAlsProvider" name="interceptImportSettingsId" class="form-control form-control-sm">
+								<option></option>
+								<c:forEach items="${interceptProviders}" var="provider">
+									<option value="${provider.interceptImportSettingsId}">${provider.alsProvider}</option>
+								</c:forEach>
+							</select>
+							</div>
+							<div class="col-auto">
+								<input type="file" id="interceptInvoiceFile" name="interceptInvoiceFile" class="form-control-file" style="border: 1px;"/>
+							</div>
+							<div class="col-auto">
+								<input type="submit" id="upload" value="upload"/>
+							</div>
+						</div>
 					</form>
 				</div>
 			</div>
@@ -332,7 +345,19 @@
 		    $("#incidentMatchList tr").removeClass("table-primary");
 		    
 		    if(!selected) {
-		            $(this).addClass("table-primary");
+		    	$(this).addClass("table-primary");
+		    }
+		});
+		
+		// Highlight clicked row
+		$("#unmatchedList tbody, #pendingList tbody, #readyForPaymentList tbody").on("click", "tr", function() {
+
+		    var selected = $(this).hasClass("table-primary");
+		    
+		    $("#unmatchedList tr, #pendingList tr, #readyForPaymentList tr").removeClass("table-primary");
+		    
+		    if(!selected) {
+		    	$(this).addClass("table-primary");
 		    }
 		});
 		
@@ -344,16 +369,14 @@
 		// Assign PCR to intercept
 		$("#assignPcr").click(function(){
 			var interceptId = $("#interceptId").val();
-			var pcrId = $(".table-primary").attr("pcrid");
-			
+			var pcrId = $("#incidentMatchList .table-primary").attr("pcrid");
+
 			if(pcrId.trim() == '' || interceptId.trim() == '') {
 				alert("Unable to assign PCR to intercept.");
 			} else {
 				$("#pcrId").val($(".table-primary").attr("pcrid"));
 				assignIntercept(interceptId, pcrId);
 				loadInterceptForm(interceptId);
-				//$("#externalPcrId").val($(".table-primary").find('td:eq(3)').text());
-				//$("#emsIncidentNumber").val($(".table-primary").find('td:eq(0)').text());
 			}
         });
 		
@@ -383,7 +406,7 @@
 			$("#confirmPaymentOverrideModal").modal("show");
         });
 		
-		// Approve payment override
+		// Approve payment override confirm
 		$("#paymentOverrideConfirm").click(function(){
 			paymentOverride($("#interceptId").val());
 			$("#confirmPaymentOverrideModal").modal("hide");
@@ -402,6 +425,11 @@
 		// Create invoice and add intercepts
 		$("#addToInvoice").click(function(){
 			addToInvoice();
+		});
+		
+		// Validate upload form
+		$("#uploadInterceptInvoice").submit(function(event){
+			validateUpload(event);
 		});
 		
 		// Initialize unmathced list table
@@ -740,6 +768,28 @@
 	            }
 	        });
 		}
-				
+		
+		// Validate upload form
+		function validateUpload(event){
+			var provider = $("#uploadAlsProvider").val();
+			var file = $("#interceptInvoiceFile").val();
+			var isValid = 1;
+
+			if(provider.trim() == ""){
+				$("#uploadAlsProvider").addClass("is-invalid");
+				isValid = 0;
+			} else {
+				$("#uploadAlsProvider").removeClass("is-invalid");
+			}
+			
+			if(file.trim() == ""){
+				alert("Please select a file to upload.");
+				isValid = 0;
+			}
+
+			if(isValid == 0){
+				event.prevenDefault();
+			}
+		};
 	});
 </script>

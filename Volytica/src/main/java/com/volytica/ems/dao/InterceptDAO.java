@@ -6,6 +6,7 @@ import com.volytica.model.storedprocedure.IntercepDeleteIntercept;
 import com.volytica.model.storedprocedure.InterceptAssignPCRtoIntercept;
 import com.volytica.model.storedprocedure.InterceptAutoApproveInterceptPayment;
 import com.volytica.model.storedprocedure.InterceptGetActivityByDate;
+import com.volytica.model.storedprocedure.InterceptGetInterceptImportProviders;
 import com.volytica.model.storedprocedure.InterceptGetInterceptInvoices;
 import com.volytica.model.storedprocedure.InterceptGetInterceptPayments;
 import com.volytica.model.storedprocedure.InterceptGetIntercepts;
@@ -30,4 +31,5 @@ public interface InterceptDAO {
 	public List<InterceptGetInterceptInvoices> getInterceptInvoices(Integer interceptInvoiceId);
 	public List<InterceptGetInterceptPayments> getInterceptPayments(Integer interceptPaymentId, Integer interceptInvoiceId);
 	public InterceptSaveInterceptInvoice saveInterceptInvoice(InterceptSaveInterceptInvoice interceptInvoice);
+	public List<InterceptGetInterceptImportProviders> getInterceptImportProviders(int stationId);
 }

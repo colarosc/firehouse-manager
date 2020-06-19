@@ -11,6 +11,7 @@ import com.volytica.model.storedprocedure.IntercepDeleteIntercept;
 import com.volytica.model.storedprocedure.InterceptAssignPCRtoIntercept;
 import com.volytica.model.storedprocedure.InterceptAutoApproveInterceptPayment;
 import com.volytica.model.storedprocedure.InterceptGetActivityByDate;
+import com.volytica.model.storedprocedure.InterceptGetInterceptImportProviders;
 import com.volytica.model.storedprocedure.InterceptGetInterceptInvoices;
 import com.volytica.model.storedprocedure.InterceptGetInterceptPayments;
 import com.volytica.model.storedprocedure.InterceptGetIntercepts;
@@ -121,5 +122,12 @@ public class InterceptServiceImpl implements InterceptService {
 	public InterceptSaveInterceptInvoice saveInterceptInvoice(InterceptSaveInterceptInvoice interceptInvoice) {
 		
 		return interceptDAO.saveInterceptInvoice(interceptInvoice);
+	}
+
+	@Override
+	@Transactional
+	public List<InterceptGetInterceptImportProviders> getInterceptImportProviders(int stationId) {
+
+		return interceptDAO.getInterceptImportProviders(stationId);
 	}
 }

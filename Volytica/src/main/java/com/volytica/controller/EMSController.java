@@ -1,6 +1,9 @@
 package com.volytica.controller;
 
+import java.io.IOException;
 import java.util.List;
+
+import javax.servlet.http.HttpSession;
 
 import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,7 +13,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.ModelAndView;
 
 import com.volytica.ems.service.ClaimsService;
@@ -26,6 +31,7 @@ import com.volytica.model.storedprocedure.IntercepDeleteIntercept;
 import com.volytica.model.storedprocedure.InterceptAssignPCRtoIntercept;
 import com.volytica.model.storedprocedure.InterceptAutoApproveInterceptPayment;
 import com.volytica.model.storedprocedure.InterceptGetActivityByDate;
+import com.volytica.model.storedprocedure.InterceptGetInterceptImportProviders;
 import com.volytica.model.storedprocedure.InterceptGetInterceptInvoices;
 import com.volytica.model.storedprocedure.InterceptGetInterceptPayments;
 import com.volytica.model.storedprocedure.InterceptGetIntercepts;
@@ -33,6 +39,7 @@ import com.volytica.model.storedprocedure.InterceptGetListByStatus;
 import com.volytica.model.storedprocedure.InterceptProcessApproved;
 import com.volytica.model.storedprocedure.InterceptSaveInterceptInvoice;
 import com.volytica.model.storedprocedure.InterceptUnassignPCRFromIntercept;
+import com.volytica.util.service.FileUploadService;
 
 @Controller
 @RequestMapping("/EMS")
@@ -52,6 +59,12 @@ public class EMSController {
 	
 	@Autowired
 	private InterceptService interceptService;
+	
+	@Autowired
+	private FileUploadService fileUploadService;
+	
+	@Autowired
+	private HttpSession session;
 
 	@GetMapping("")
 	public ModelAndView getMain(ModelAndView theModel) {
@@ -153,6 +166,9 @@ public class EMSController {
 	@RequestMapping("/Intercepts")
 	public ModelAndView interceptHome(ModelAndView theModel) {
 		
+		List<InterceptGetInterceptImportProviders> interceptProviders = interceptService.getInterceptImportProviders(1);
+		
+		theModel.addObject("interceptProviders", interceptProviders);
 		theModel.setViewName("EMS/intercept"); 
 		
 		return theModel;
@@ -230,11 +246,16 @@ public class EMSController {
 	
 	@SuppressWarnings("resource")
 	@RequestMapping("/UploadInterceptFile")
-	public String uploadInterceptFile() {
+	public String uploadInterceptFile(@RequestParam("interceptImportSettingsId") int interceptImportSettingsId,@RequestParam("interceptInvoiceFile") MultipartFile file) throws IOException {
+	
+		try {
+			fileUploadService.uploadInterceptFile(file, interceptImportSettingsId, (Integer) session.getAttribute("defaultStation"));
+			
+			return "redirect:/EMS/Intercepts";
+		} catch (Exception e) {
+			
+			return "redirect:/EMS/Intercepts#ImportError";
+		}
 		
-		 log.info("Intercept File Name: ");
-		 
-		//CSVReaderBuilder reader = new CSVReaderBuilder(new FileReader(""));
-		 return "redirect:/EMS/Intercepts";
 	}
 }

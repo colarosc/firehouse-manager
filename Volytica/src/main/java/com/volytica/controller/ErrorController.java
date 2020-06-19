@@ -28,6 +28,10 @@ public class ErrorController {
 				errorMessage = "Resource not found.";
 				break;
 			}
+			case 405: {
+				errorMessage = "Method not allowed.";
+				break;
+			}
 			case 500: {
 				errorMessage = "Oops! Something went wrong.";
 				break;

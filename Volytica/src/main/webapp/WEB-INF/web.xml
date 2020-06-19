@@ -13,6 +13,11 @@
             <param-value>/WEB-INF/spring-config.xml</param-value>
         </init-param>
         <load-on-startup>1</load-on-startup>
+        <multipart-config>
+		    <location>/tmp</location>
+		    <max-request-size>418018841</max-request-size>
+		    <file-size-threshold>1048576</file-size-threshold>
+		</multipart-config>
     </servlet>
 
     <servlet-mapping>

@@ -15,58 +15,8 @@
           
         </div>
       </div>
-      		<!-- 
-      		<div class="row">
-				<div class="col-md-2">
-					<div class="card text-white bg-warning mb-3" style="max-width: 18rem;">
-						<div class="card-body">
-							<h6 class="card-title">Outstanding Balance</h6>
-							<p class="card-text">$65,654</p>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-2">
-					<div class="card text-white bg-success mb-3" style="max-width: 18rem;">
-						<div class="card-body">
-							<h6 class="card-title">Collected Last 30 Days</h6>
-							<p class="card-text">$65,654</p>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-2">
-					<div class="card text-white bg-primary mb-3" style="max-width: 18rem;">
-						<div class="card-body">
-							<h6 class="card-title">Average Collection Time</h6>
-							<p class="card-text">$65,654</p>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-2">
-					<div class="card text-white bg-primary mb-3" style="max-width: 18rem;">
-						<div class="card-body">
-							<h6 class="card-title">Collected YTD</h6>
-							<p class="card-text">$65,654</p>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-2">
-					<div class="card text-white bg-secondary mb-3" style="max-width: 18rem;">
-						<div class="card-body">
-							<h6 class="card-title">Intercept Paid YTD</h6>
-							<p class="card-text">$65,654</p>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-2">
-					<div class="card text-white bg-danger mb-3" style="max-width: 18rem;">
-						<div class="card-body">
-							<h6 class="card-title">Intercept Balance</h6>
-							<p class="card-text">$65,654</p>
-						</div>
-					</div>
-				</div>
-			</div>
-			-->
+  
+			
 			<div class="row">
 				<div class="col-md-12">
 					<ul class="nav nav-tabs">
