@@ -23,6 +23,9 @@ public class ActivityGetActivities {
 	@Column(name = "ActivityDate")
 	private Date activityDate;
 	
+	@Column(name = "ActivityTypeID")
+	private Integer activityTypeId;
+	
 	@Column(name = "ActivityType")
 	private String activityType;
 	
@@ -74,6 +77,14 @@ public class ActivityGetActivities {
 
 	public void setActivityDate(Date activityDate) {
 		this.activityDate = activityDate;
+	}
+
+	public Integer getActivityTypeId() {
+		return activityTypeId;
+	}
+
+	public void setActivityTypeId(Integer activityTypeId) {
+		this.activityTypeId = activityTypeId;
 	}
 
 	public String getActivityType() {

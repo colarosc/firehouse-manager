@@ -1,121 +1,113 @@
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
-<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 
-<%@ include file="../Template/header.html" %>
-<%@ include file="../Template/leftnav.jsp" %>
+<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
+<%@taglib uri="http://www.springframework.org/security/tags" prefix="sec"%>
 
-	 <main role="main" class="col-lg-9 ml-sm-auto col-lg-10 px-4">
-		<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-			<h1 class="h2">Intercept Invoices</h1>
-			<div class="btn-toolbar mb-2 mb-md-0">
-				<div class="btn-group mr-2">
+<t:default>
 
-				</div>
-			</div>
-		</div>
-
-      		<div class="row">
-				<div class="col-lg-8">
-					<table class="table table-striped table-sm table-hover" id="invoiceList" width="100%">
-						<thead>
-							<tr>
-								<th>Invoice ID</th>
-								<th>ALS Provider</th>
-								<th>Total Due</th>
-								<th>Check Amount</th>
-								<th>Check Number</th>
-								<th>Paid Date</th>
-							</tr>
-						</thead>
-						<tbody>
+	<jsp:attribute name="title">
+		Intercept Invoices
+	</jsp:attribute>
+  
+	<jsp:attribute name="content">	
+	    <div class="row">
+			<div class="col-12 pb-5">
+				<table class="table table-striped table-sm table-hover" id="invoiceList" width="100%">
+					<thead>
+						<tr>
+							<th>Invoice ID</th>
+							<th>ALS Provider</th>
+							<th>Total Due</th>
+							<th>Check Amount</th>
+							<th>Check Number</th>
+							<th>Paid Date</th>
+						</tr>
+					</thead>
+					<tbody>
 	
-						</tbody>
-					</table>
-				</div>
+					</tbody>
+				</table>
 			</div>
-			<br />
-			<div class="row">
-				<div class="col-lg-12">
-						<div class="card">
-						<div class="card-header">Invoice Detail</div>
-						<div class="card-body">
-							<form id="manageInterceptInvoiceForm">
-								<div class="form-row">
-									<div class="form-group col-lg-2">
-										<label for="invoiceNumber">Invoice #</label> 
-										<input type="text" id="invoiceNumber" class="form-control form-control-sm" disabled />
-									</div>
-									<div class="form-group col-lg-4">
-										<label for="alsProvider">ALS Provider</label> 
-										<input type="text" id="alsProvider" class="form-control form-control-sm" disabled />
-									</div>
-									<div class="form-group col-lg-3 col-xl-2">
-										<label for="created">Created</label> 
-										<input type="text" id="created" class="form-control form-control-sm" disabled />
-									</div>
-									<div class="form-group col-lg-3 col-xl-2">
-										<label for="updated">Updated</label> 
-										<input type="text" id="updated" class="form-control form-control-sm" disabled />
-									</div>
-									<div class="form-group col-lg-2">
-										<label for="invoiceTotal">Total</label> 
-										<input type="text" id="invoiceTotal" class="form-control form-control-sm" disabled />
-									</div>
-									<div class="form-group col-lg-2">
-										<label for="checkAmount">Check Amount</label> 
-										<input type="text" id="checkAmount" class="form-control form-control-sm" />
-									</div>
-									<div class="form-group col-lg-2">
-										<label for="checkNumber">Check Number</label> 
-										<input type="text" id="checkNumber" class="form-control form-control-sm" />
-									</div>
-									<div class="form-group col-lg-3 col-xl-2">
-										<label for="paidDate">Paid Date</label> 
-										<input type="text" id="paidDate" readonly="readonly" class="form-control form-control-sm" />
-									</div>
-									<div class="form-group col-lg-1">
-										<label for="saveInterceptInvoiceForm" style="color: #FFFFFF;">. </label>
-										<button type="button" id="saveInterceptInvoiceForm" class="btn btn-sm btn-success btn-block" disabled >
-											Save
-										</button>
-									</div>
-									<div class="form-group col-lg-1">
-										<label for="printInterceptInvoice" style="color: #FFFFFF;">. </label>
-										<button type="button" id="printInterceptInvoice" class="btn btn-sm btn-secondary btn-block" disabled >
-											Print
-										</button>
-									</div>
+	
+			<div class="col-12">
+				<div class="card">
+					<div class="card-header">Invoice Detail</div>
+					<div class="card-body">
+						<form id="manageInterceptInvoiceForm">
+							<div class="form-row">
+								<div class="form-group col-6 col-lg-2">
+									<label for="invoiceNumber">Invoice #</label> 
+									<input type="text" id="invoiceNumber" class="form-control form-control-sm" disabled />
 								</div>
-								<input type="hidden" id="interceptInvoiceId" value="-1" />
-							</form>
-							<div class="row">
-								<div class="col-lg-12">
-									<table class="table table-striped table-sm table-hover" id="interceptList" width="100%">
-										<thead>
-											<tr>
-												<th>Date</th>
-												<th>Intercept ID</th>
-												<th>Patient Name</th>
-												<th>Charge</th>
-												<th>PCR ID</th>
-											</tr>
-										</thead>
-										<tbody>
-					
-										</tbody>
-									</table>
+								<div class="form-group col-6 col-lg-4">
+									<label for="alsProvider">ALS Provider</label> 
+									<input type="text" id="alsProvider" class="form-control form-control-sm" disabled />
 								</div>
+								<div class="form-group col-6 col-lg-3 col-xl-2">
+									<label for="created">Created</label> 
+									<input type="text" id="created" class="form-control form-control-sm" disabled />
+								</div>
+								<div class="form-group col-6 col-lg-3 col-xl-2">
+									<label for="updated">Updated</label> 
+									<input type="text" id="updated" class="form-control form-control-sm" disabled />
+								</div>
+								<div class="form-group col-6 col-lg-2">
+									<label for="invoiceTotal">Total</label> 
+									<input type="text" id="invoiceTotal" class="form-control form-control-sm" disabled />
+								</div>
+								<div class="form-group col-6 col-lg-2">
+									<label for="checkAmount">Check Amount</label> 
+									<input type="text" id="checkAmount" class="form-control form-control-sm" />
+								</div>
+								<div class="form-group col-6 col-lg-2">
+									<label for="checkNumber">Check Number</label> 
+									<input type="text" id="checkNumber" class="form-control form-control-sm" />
+								</div>
+								<div class="form-group col-6 col-lg-3 col-xl-2">
+									<label for="paidDate">Paid Date</label> 
+									<input type="text" id="paidDate" readonly="readonly" class="form-control form-control-sm" />
+								</div>
+								<div class="form-group col-6 col-lg-1">
+									<label for="saveInterceptInvoiceForm" style="color: #FFFFFF;">. </label>
+									<button type="button" id="saveInterceptInvoiceForm" class="btn btn-sm btn-success btn-block" disabled >
+										Save
+									</button>
+								</div>
+								<div class="form-group col-6 col-lg-1">
+									<label for="printInterceptInvoice" style="color: #FFFFFF;">. </label>
+									<button type="button" id="printInterceptInvoice" class="btn btn-sm btn-secondary btn-block" disabled >
+										Print
+									</button>
+								</div>
+							</div>
+							<input type="hidden" id="interceptInvoiceId" value="-1" />
+						</form>
+						<div class="row">
+							<div class="col-lg-12">
+								<table class="table table-striped table-sm table-hover" id="interceptList" width="100%">
+									<thead>
+										<tr>
+											<th>Date</th>
+											<th>Intercept ID</th>
+											<th>Patient Name</th>
+											<th>Charge</th>
+											<th>PCR ID</th>
+										</tr>
+									</thead>
+									<tbody>
+				
+									</tbody>
+								</table>
 							</div>
 						</div>
 					</div>
 				</div>
 			</div>
-						
-    </main>
-
-
-<%@ include file="../Template/footer.html" %>
+		</div>
+	</jsp:attribute>
+</t:default>
 
 <script>
 	$(document).ready(function(){

@@ -1,7 +1,7 @@
 <%@tag description="Overall Page template" pageEncoding="UTF-8"%>
 <%@attribute name="title" fragment="true"%>
+<%@attribute name="buttonGroup" fragment="true"%>
 <%@attribute name="content" fragment="true"%>
-
 
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
@@ -16,8 +16,6 @@
 
 		<title>Volytica - Data Management</title>
 		
-		<link rel="canonical" href="https://getbootstrap.com/docs/4.3/examples/dashboard/">
-		
 		<!-- Bootstrap core CSS -->
 		<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
 		<link rel="stylesheet" type="text/css" href="//cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css">
@@ -30,6 +28,8 @@
 		
 		<script src="https://kit.fontawesome.com/82e885f270.js" crossorigin="anonymous"></script>
 		
+		<script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0"></script>
+		<!--  
 		<style>
 			.bd-placeholder-img {
 				font-size: 1.125rem;
@@ -43,19 +43,23 @@
 			@media ( min-width : 768px) {
 				.bd-placeholder-img-lg {
 					font-size: 3.5rem;
+					
 				}
 			}
+			
+			[role="main"] {
+			    padding-top: 48px;
+			}
 		</style>
-		<!-- Custom styles for this template -->
-		<link href="https://getbootstrap.com/docs/4.3/examples/dashboard/dashboard.css" rel="stylesheet">
+		-->
 	</head>
 	<body>
-		<nav class="navbar navbar-dark fixed-top bg-dark navbar-expand-md flex-md-nowrap p-0 shadow">
+		<nav class="navbar navbar-dark sticky-top bg-dark navbar-expand-md flex-md-nowrap p-0 shadow">
 			<a class="navbar-brand col-md-2 mr-0 px-3" href="/Volytica">Volytica</a>
-			<button class="navbar-toggler position-absolute d-md-none collapsed" type="button" data-toggle="collapse" data-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
-			    <span class="navbar-toggler-icon"></span>
+			<button class="navbar-toggler position-absolute d-md-none  ml-auto" type="button" data-toggle="collapse" data-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
 			</button>
-			<div class="collapse navbar-collapse">
+			<div class="collapse navbar-collapse" id="menu">
 				<ul class="navbar-nav mr-auto">
 					<sec:authorize access="hasRole('ROLE_ACTIVITY_READ')">
 						<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Activity </a>
@@ -84,7 +88,7 @@
 						<span class="nav-link">Department:</span>
 					</li>
 					<li class="nav-item mt-1 mr-2">
-						<select class="form-control form-control-sm">
+						<select class="form-control-sm">
 							<option>Clarks Summit Fire Co.</option>
 						</select>
 					</li>
@@ -92,7 +96,7 @@
 						<span class="nav-link">Station:</span>
 					</li>
 					<li class="nav-item mt-1 mr-2">
-						<select class="form-control form-control-sm">
+						<select class="form-control-sm">
 							<option>Headquarters</option>
 						</select>
 					</li>
@@ -106,7 +110,7 @@
 		</nav>
 		<div class="container-fluid">
 			<div class="row">
-				<nav class="col-md-2 d-none d-md-block bg-light sidebar">
+				<nav id="sidebarMenu" class="col-md-2 d-md-block bg-light sidebar collapse">
 					<div class="sidebar-sticky">
 						<ul class="nav flex-column">
 							<jsp:include page="leftnav.jsp" />
@@ -119,7 +123,9 @@
 			<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
 				<h1 class="h2"><jsp:invoke fragment="title"/></h1>
 				<div class="btn-toolbar mb-2 mb-md-0">
-					<div class="btn-group mr-2"></div>
+					<div class="btn-group mr-2">
+						<jsp:invoke fragment="buttonGroup"/>
+					</div>
 				</div>
 			</div>
 			<jsp:invoke fragment="content"/>

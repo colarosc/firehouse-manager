@@ -55,7 +55,7 @@
 												<option value=""></option>
 												<!-- <option value="-1" selected></option> -->
 												<c:forEach items="${incidentType}" var="type">
-													<option value="${type.listValue}">${type.listValue}</option>
+													<option value="${type.lookupListId}">${type.listValue}</option>
 												</c:forEach>
 											</select>
 										</div>

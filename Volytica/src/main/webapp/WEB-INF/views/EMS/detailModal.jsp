@@ -173,20 +173,7 @@
 										</div>
 										<div class="form-group col-3 pl-3">
 											<label for="incidentPcrBillable">Billable</label>
-											<div>
-												<div class="form-check form-check-inline">
-													<input class="form-check-input" type="radio"
-														name="incidentPcrBillable" id="incidentPcrBillable1" value="1" /> <label
-														class="form-check-label" for="incidentPcrBillable1">Yes
-													</label>
-												</div>
-												<div class="form-check form-check-inline">
-													<input class="form-check-input" type="radio"
-														name="incidentPcrBillable" id="incidentPcrBillable0" value="0" /> <label
-														class="form-check-label" for="incidentPcrBillable0">No
-													</label>
-												</div>
-											</div>
+											<input type="text" id="incidentPcrBillable" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 									<div class="form-row">
@@ -204,20 +191,7 @@
 										</div>
 										<div class="form-group col-3 pl-3">
 											<label for="incidentPcrBillable">PCR Required</label>
-											<div>
-												<div class="form-check form-check-inline">
-													<input class="form-check-input" type="radio"
-														name="incidentPcrBRequired" id="incidentPcrRequired1" value="1" disabled /> <label
-														class="form-check-label" for="incidentPcrRequired1">Yes
-													</label>
-												</div>
-												<div class="form-check form-check-inline">
-													<input class="form-check-input" type="radio"
-														name="incidentPcrBRequired" id="incidentPcrBillable0" value="0" disabled /> <label
-														class="form-check-label" for="incidentPcrRequired0">No
-													</label>
-												</div>
-											</div>
+											<input type="text" id="incidentPcrBRequired" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 									<div class="form-row">
@@ -567,6 +541,8 @@
 	            	$('input[id="incidentAls"]').val(response[0].als);
 	            	$('input[id="incidentDestination"]').val(response[0].destination);
 	            	$('input[id="incidentOutcome"]').val(response[0].outcome);
+	            	$('input[id="incidentPcrBRequired"]').val(response[0].pcrRequired == "1" ? "Yes" : "No");
+	            	$('input[id="incidentPcrBillable"]').val(response[0].pcrBillable == "1" ? "Yes" : "No");
 	            	$('input[id="incidentOfficer"]').val(response[0].officer);
 	            	$('input[id="incidentDriver"]').val(response[0].driver);
 	            	$('input[id="incidentExternalActivitySourceSystem"]').val(response[0].externalSourceSystem);
@@ -608,6 +584,7 @@
 		
 		// Display modal
 		$("#pcrBillingModal").modal("show");
+
 	});
 
 </script>

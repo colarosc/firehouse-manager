@@ -1,34 +1,38 @@
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 
-<%@ include file="../Template/header.html" %>
-<%@ include file="../Template/leftnav.jsp" %>
-	 <main role="main" class="col-lg-9 ml-sm-auto col-lg-10 px-4">
-		<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-			<h1 class="h2">Intercept Fees</h1>
-			<div class="btn-toolbar mb-2 mb-md-0">
-				<div class="btn-group mr-2">
-					<form id="uploadInterceptInvoice" method="POST" action="UploadInterceptFile" enctype="multipart/form-data" >
-						<div class="form-row align-items-center">
-							<div class="col-auto">
-							<select id="uploadAlsProvider" name="interceptImportSettingsId" class="form-control form-control-sm">
-								<option></option>
-								<c:forEach items="${interceptProviders}" var="provider">
-									<option value="${provider.interceptImportSettingsId}">${provider.alsProvider}</option>
-								</c:forEach>
-							</select>
-							</div>
-							<div class="col-auto">
-								<input type="file" id="interceptInvoiceFile" name="interceptInvoiceFile" class="form-control-file" style="border: 1px;"/>
-							</div>
-							<div class="col-auto">
-								<input type="submit" id="upload" value="upload"/>
-							</div>
-						</div>
-					</form>
+<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
+<%@taglib uri="http://www.springframework.org/security/tags" prefix="sec"%>
+
+<t:default>
+
+	<jsp:attribute name="title">
+		Intercept Fees
+	</jsp:attribute>
+	
+	<jsp:attribute name="buttonGroup">
+		<form id="uploadInterceptInvoice" method="POST" action="UploadInterceptFile" enctype="multipart/form-data" >
+			<div class="form-row align-items-center">
+				<div class="col-auto">
+				<select id="uploadAlsProvider" name="interceptImportSettingsId" class="form-control form-control-sm">
+					<option></option>
+					<c:forEach items="${interceptProviders}" var="provider">
+						<option value="${provider.interceptImportSettingsId}">${provider.alsProvider}</option>
+					</c:forEach>
+				</select>
+				</div>
+				<div class="col-auto">
+					<input type="file" id="interceptInvoiceFile" name="interceptInvoiceFile" class="form-control-file" style="border: 1px;"/>
+				</div>
+				<div class="col-auto">
+					<input type="submit" id="upload" value="upload"/>
 				</div>
 			</div>
-		</div>
+		</form>
+	</jsp:attribute>	
+
+	<jsp:attribute name="content">
       		<div class="row">
 				<div class="col-lg-6">
 					<div class="card">
@@ -325,11 +329,8 @@
 				</div>
 			</div>
 		</div>
-		
-    </main>
-
-
-<%@ include file="../Template/footer.html" %>
+	</jsp:attribute>
+</t:default>
 
 <script>
 	$(document).ready(function(){

@@ -44,6 +44,13 @@ public class ActivityDAOImpl implements ActivityDAO {
 		query.setParameter("EndDate", activity.getEndDate());
 		query.setParameter("StationID", activity.getDefaultStationId());
 		
+		log.debug("Activity ID: " + activity.getActivityId() );
+		log.debug("Incident Number: " + activity.getIncidentNumber());
+		log.debug("Locked: " + activity.getLocked());
+		log.debug("ActivityType: " + activity.getActivityType());
+		log.debug("StartDate: " + activity.getStartDate());
+		log.debug("EndDate: " + activity.getEndDate());
+		log.debug("Station ID: " + activity.getDefaultStationId());
 		
 		List<ActivityGetActivities> result = query.getResultList();
 		
