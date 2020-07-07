@@ -10,6 +10,7 @@ import com.volytica.ems.dao.InterceptDAO;
 import com.volytica.model.storedprocedure.IntercepDeleteIntercept;
 import com.volytica.model.storedprocedure.InterceptAssignPCRtoIntercept;
 import com.volytica.model.storedprocedure.InterceptAutoApproveInterceptPayment;
+import com.volytica.model.storedprocedure.InterceptDeleteInterceptImportSettings;
 import com.volytica.model.storedprocedure.InterceptGetActivityByDate;
 import com.volytica.model.storedprocedure.InterceptGetInterceptImportProviders;
 import com.volytica.model.storedprocedure.InterceptGetInterceptInvoices;
@@ -17,6 +18,7 @@ import com.volytica.model.storedprocedure.InterceptGetInterceptPayments;
 import com.volytica.model.storedprocedure.InterceptGetIntercepts;
 import com.volytica.model.storedprocedure.InterceptGetListByStatus;
 import com.volytica.model.storedprocedure.InterceptProcessApproved;
+import com.volytica.model.storedprocedure.InterceptSaveInterceptImportSettings;
 import com.volytica.model.storedprocedure.InterceptSaveInterceptInvoice;
 import com.volytica.model.storedprocedure.InterceptUnassignPCRFromIntercept;
 
@@ -129,5 +131,19 @@ public class InterceptServiceImpl implements InterceptService {
 	public List<InterceptGetInterceptImportProviders> getInterceptImportProviders(int stationId) {
 
 		return interceptDAO.getInterceptImportProviders(stationId);
+	}
+
+	@Override
+	@Transactional
+	public InterceptSaveInterceptImportSettings saveInterceptImportSettings(InterceptSaveInterceptImportSettings settings) {
+		
+		return interceptDAO.saveInterceptImportSettings(settings);
+	}
+
+	@Override
+	@Transactional
+	public InterceptDeleteInterceptImportSettings deleteInterceptImportSettings(int interceptImportSettingsId, int stationId) {
+		
+		return interceptDAO.deleteInterceptImportSettings(interceptImportSettingsId, stationId);
 	}
 }

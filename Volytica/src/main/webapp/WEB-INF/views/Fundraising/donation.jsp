@@ -139,7 +139,7 @@
 <div class="row">
 	<div class="col-12">
 		<table class="table table-striped table-sm table-hover"
-			id="donationList">
+			id="donationList"  style="width: 100%;">
 			<thead>
 				<tr>
 					<th>Campaign Year</th>

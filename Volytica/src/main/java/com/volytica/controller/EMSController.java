@@ -24,22 +24,28 @@ import com.volytica.ems.service.InterceptService;
 import com.volytica.ems.service.PCRService;
 import com.volytica.model.storedprocedure.EMSGetActivity;
 import com.volytica.model.storedprocedure.EMSGetClaims;
+import com.volytica.model.storedprocedure.EMSGetClaimsTransactions;
 import com.volytica.model.storedprocedure.EMSGetDashboardTotals;
 import com.volytica.model.storedprocedure.EMSGetPCRStatusList;
 import com.volytica.model.storedprocedure.EMSGetPCRs;
 import com.volytica.model.storedprocedure.IntercepDeleteIntercept;
 import com.volytica.model.storedprocedure.InterceptAssignPCRtoIntercept;
 import com.volytica.model.storedprocedure.InterceptAutoApproveInterceptPayment;
+import com.volytica.model.storedprocedure.InterceptDeleteInterceptImportSettings;
 import com.volytica.model.storedprocedure.InterceptGetActivityByDate;
 import com.volytica.model.storedprocedure.InterceptGetInterceptImportProviders;
+import com.volytica.model.storedprocedure.InterceptGetInterceptImportSettings;
 import com.volytica.model.storedprocedure.InterceptGetInterceptInvoices;
 import com.volytica.model.storedprocedure.InterceptGetInterceptPayments;
 import com.volytica.model.storedprocedure.InterceptGetIntercepts;
 import com.volytica.model.storedprocedure.InterceptGetListByStatus;
 import com.volytica.model.storedprocedure.InterceptProcessApproved;
+import com.volytica.model.storedprocedure.InterceptSaveInterceptImportSettings;
 import com.volytica.model.storedprocedure.InterceptSaveInterceptInvoice;
 import com.volytica.model.storedprocedure.InterceptUnassignPCRFromIntercept;
+import com.volytica.model.storedprocedure.LookupList;
 import com.volytica.util.service.FileUploadService;
+import com.volytica.util.service.LookupListService;
 
 @Controller
 @RequestMapping("/EMS")
@@ -64,12 +70,13 @@ public class EMSController {
 	private FileUploadService fileUploadService;
 	
 	@Autowired
+	private LookupListService lookupList;
+	
+	@Autowired
 	private HttpSession session;
 
 	@GetMapping("")
 	public ModelAndView getMain(ModelAndView theModel) {
-		
-		log.debug("!!! LOADING EMS HOME PAGE !!!");
 		
 		EMSGetDashboardTotals dashboardTotals = emsService.getDashboardTotals();
 		
@@ -98,6 +105,13 @@ public class EMSController {
 	public List<EMSGetClaims> getClaims(Integer emsClaimsId, String externalPcrId, String emsIncidentNumber, String externalSourceId, String startDate, String endDate, String firstName, String lastName) {
 		
 		return claimsService.getClaims(emsClaimsId, externalPcrId, emsIncidentNumber, externalSourceId, startDate, endDate, firstName, lastName);
+	}
+	
+	@RequestMapping("/GetClaimsTransactions")
+	@ResponseBody
+	public List<EMSGetClaimsTransactions> getClaimsTransactions(Integer pcrId) {
+		
+		return claimsService.getClaimsTransactions(pcrId, (Integer) session.getAttribute("defaultStation"));
 	}
 
 	@RequestMapping("/GetPCRStatusList")
@@ -257,5 +271,54 @@ public class EMSController {
 			return "redirect:/EMS/Intercepts#ImportError";
 		}
 		
+	}
+	
+	@RequestMapping("/Settings")
+	public ModelAndView fileUploadSettings(ModelAndView theModel) {
+		
+		List<InterceptGetInterceptImportProviders> interceptTemplates = interceptService.getInterceptImportProviders((Integer)session.getAttribute("defaultStation"));
+		List<LookupList> alsProviders = lookupList.getLookupList("Activity", "ALS");
+		
+		theModel.addObject("alsProviders",alsProviders);
+		theModel.addObject("interceptTemplates", interceptTemplates);
+		theModel.setViewName("EMS/settings");
+		
+		return theModel;
+	}
+	
+	@RequestMapping("/InterceptImportSettings")
+	@ResponseBody
+	public InterceptGetInterceptImportSettings getInterceptImportSettings(int interceptImportSettingsId) {
+		
+		InterceptGetInterceptImportSettings settings = fileUploadService.getAlsInterceptImportSettings(interceptImportSettingsId, (Integer)session.getAttribute("defaultStation"));
+		
+		return settings;
+	}
+	
+	@RequestMapping("/SaveInterceptImportSettings")
+	@ResponseBody
+	public InterceptSaveInterceptImportSettings saveInterceptImportSettings(InterceptSaveInterceptImportSettings settings) {
+		
+		settings.setStationId((Integer)session.getAttribute("defaultStation"));
+		
+		return interceptService.saveInterceptImportSettings(settings);
+	}
+	
+	@RequestMapping("/DeleteInterceptImportSettings")
+	@ResponseBody
+	public InterceptDeleteInterceptImportSettings deleteInterceptImportSettings(int interceptImportSettingsId) {
+		
+		int stationId = (Integer)session.getAttribute("defaultStation");
+		
+		return interceptService.deleteInterceptImportSettings(interceptImportSettingsId, stationId);
+	}
+	
+	@RequestMapping("/GetInterceptImportProviders")
+	@ResponseBody
+	public List<InterceptGetInterceptImportProviders> getInterceptImportProviders() {
+		
+		int stationId = (Integer)session.getAttribute("defaultStation");
+		
+		return interceptService.getInterceptImportProviders(stationId);
 	}
 }

@@ -88,7 +88,7 @@
 						<span class="nav-link">Department:</span>
 					</li>
 					<li class="nav-item mt-1 mr-2">
-						<select class="form-control-sm">
+						<select class="form-control-sm" disabled>
 							<option>Clarks Summit Fire Co.</option>
 						</select>
 					</li>
@@ -96,7 +96,7 @@
 						<span class="nav-link">Station:</span>
 					</li>
 					<li class="nav-item mt-1 mr-2">
-						<select class="form-control-sm">
+						<select class="form-control-sm" disabled>
 							<option>Headquarters</option>
 						</select>
 					</li>

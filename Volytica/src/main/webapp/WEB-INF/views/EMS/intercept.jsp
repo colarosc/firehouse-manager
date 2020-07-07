@@ -18,7 +18,7 @@
 				<select id="uploadAlsProvider" name="interceptImportSettingsId" class="form-control form-control-sm">
 					<option></option>
 					<c:forEach items="${interceptProviders}" var="provider">
-						<option value="${provider.interceptImportSettingsId}">${provider.alsProvider}</option>
+						<option value="${provider.interceptImportSettingsId}">${provider.alsProvider} - ${provider.externalSourceSystem}</option>
 					</c:forEach>
 				</select>
 				</div>

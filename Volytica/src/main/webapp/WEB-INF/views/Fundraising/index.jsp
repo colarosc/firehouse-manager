@@ -27,7 +27,7 @@
 		<div class="card">
 			<div class="card-header">Campaign History</div>
 			<div class="card-body">
-				<table id="campaignHistory" class="table table-striped table-sm">
+				<table id="campaignHistory" class="table table-striped table-sm" style="width: 100%;">
 					<thead>
 						<tr>
 							<th>Year</th>

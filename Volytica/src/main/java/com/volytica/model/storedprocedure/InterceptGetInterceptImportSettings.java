@@ -36,6 +36,9 @@ public class InterceptGetInterceptImportSettings {
 	
 	@Column(name = "ExternalSourceIDIndex")
 	private Integer externalSourceIdIndex;
+	
+	@Column(name = "ExternalSourceSystem")
+	private String externalSourceSystem;
 
 	public InterceptGetInterceptImportSettings() {
 
@@ -110,6 +113,18 @@ public class InterceptGetInterceptImportSettings {
 	}
 
 	public void setExternalSourceIDIndex(Integer externalSourceIdIndex) {
+		this.externalSourceIdIndex = externalSourceIdIndex;
+	}
+
+	public String getExternalSourceSystem() {
+		return externalSourceSystem;
+	}
+
+	public void setExternalSourceSystem(String externalSourceSystem) {
+		this.externalSourceSystem = externalSourceSystem;
+	}
+
+	public void setExternalSourceIdIndex(Integer externalSourceIdIndex) {
 		this.externalSourceIdIndex = externalSourceIdIndex;
 	}	
 }

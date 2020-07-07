@@ -462,7 +462,7 @@
 					orderable: false
 				},
 				{ data: "emsIncidentNumber" }, 
-				{ data: "activityDate" }, 
+				{ data: "activityDate", type: "date"}, 
 				{ data : "incidentLocation"	},
 				{ data: "outcome" }
 			]
@@ -491,7 +491,7 @@
 				},
 				{ data: "emsIncidentNumber" }, 
 				{ data: "externalSourceId" }, 
-				{ data: "activityDate" }, 
+				{ data: "activityDate", type: "date"}, 
 				{ data : "incidentLocation" },
 				{ data: "outcome" },
 				{ data: "pcrStatus" }
@@ -522,7 +522,7 @@
 				},
 				{ data: "emsIncidentNumber" }, 
 				{ data: "externalSourceId" }, 
-				{ data: "activityDate" }, 
+				{ data: "activityDate", type: "date" }, 
 				{ data: "incidentLocation" },
 				{ data: "outcome" },
 				{ data: "claimsStatus" }
@@ -553,7 +553,7 @@
 				},
 				{ data : "emsIncidentNumber" }, 
 				{ data : "externalSourceId" }, 
-				{ data : "activityDate" }, 
+				{ data : "activityDate", type: "date" }, 
 				{ data : "incidentLocation" }, 
 				{ data : "outcome" }, 
 				{ data : "pcrStatus" } 
@@ -593,7 +593,7 @@
 				{ data: "emsIncidentNumber"},
 				{ data: "externalSourceId"},
 	            { data: "externalSourceSystem"},
-	            { data: "incidentDate"},
+	            { data: "incidentDate", type: "date"},
 	            { data: "patientName"},
 	            { data: "outcome"},
 	            { data: "pcrStatus"}
@@ -631,7 +631,7 @@
 				{ data: "emsIncidentNumber", "orderable": true},
 				{ data: "externalPcrId", "orderable": true},
 	            { data: "externalSourceId", "orderable": true},
-	            { data: "incidentDate", "orderable": true},
+	            { data: "incidentDate", "orderable": true, type: "date"},
 	            { data: "patientName", "orderable": true},
 	            { data: "grossCharge", "orderable": true},
 	            { data: "balance", "orderable": true},
@@ -671,7 +671,7 @@
 				{ data: "emsIncidentNumber"},
 				{ data: "externalPcrId"},
 	            { data: "externalSourceID"},
-	            { data: "interceptDate"},
+	            { data: "interceptDate", type: "date"},
 	            { data: "patientName"},
 	            { data: "charge"}
 	          ]

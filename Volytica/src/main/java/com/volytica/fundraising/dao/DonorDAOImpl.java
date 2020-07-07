@@ -20,8 +20,6 @@ public class DonorDAOImpl implements DonorDAO {
 	@Autowired
 	private SessionFactory sessionFactory;
 	
-	//private String username = SecurityContextHolder.getContext().getAuthentication().getPrincipal().toString();
-	
 	@Override
 	public List<Donor> getDonors(Donor donor) {
 		

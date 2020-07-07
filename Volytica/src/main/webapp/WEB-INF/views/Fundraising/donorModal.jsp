@@ -246,7 +246,7 @@
 								<br />
 								<table
 									class="table table-striped table-sm table-hover"
-									id="donationHistory">
+									id="donationHistory" style="width: 100%;">
 									<thead>
 										<tr>
 											<th>Campaign Year</th>
@@ -281,7 +281,7 @@
 									<br />
 									<table
 										class="table table-striped table-sm table-hover"
-										id="donorComments">
+										id="donorComments" style="width: 100%;">
 										<thead>
 											<th>Date</th>
 											<th>Comment</th>

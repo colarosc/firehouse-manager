@@ -22,7 +22,7 @@
 			<br />
 			<div class="row">
 				<div class="col-xl">
-				<table id="campaignList" class="table table-striped table-sm">
+				<table id="campaignList" class="table table-striped table-sm" style="width: 100%;">
 					<thead>
 						<tr>
 							<th>Campaign Year</th>

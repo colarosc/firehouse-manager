@@ -15,6 +15,9 @@ public class InterceptGetInterceptImportProviders {
 	
 	@Column(name = "ALSProvider")
 	private String alsProvider;
+	
+	@Column(name = "ExternalSourceSystem")
+	private String externalSourceSystem;
 
 	public int getInterceptImportSettingsId() {
 		return interceptImportSettingsId;
@@ -30,5 +33,13 @@ public class InterceptGetInterceptImportProviders {
 
 	public void setAlsProvider(String alsProvider) {
 		this.alsProvider = alsProvider;
+	}
+
+	public String getExternalSourceSystem() {
+		return externalSourceSystem;
+	}
+
+	public void setExternalSourceSystem(String externalSourceSystem) {
+		this.externalSourceSystem = externalSourceSystem;
 	}
 }

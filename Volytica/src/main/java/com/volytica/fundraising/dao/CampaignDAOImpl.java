@@ -51,8 +51,11 @@ public class CampaignDAOImpl implements CampaignDAO {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<CampaignGetCampaigns> query = currentSession.createNativeQuery("EXEC usp_Campaign_DeleteCampaign :campaignId", CampaignGetCampaigns.class);
-		query.setParameter("campaignId", campaign.getCampaignId()).executeUpdate();
+		Query<CampaignGetCampaigns> query = currentSession.createNativeQuery("EXEC usp_Campaign_DeleteCampaign :campaignId, :Username", CampaignGetCampaigns.class);
+		query.setParameter("campaignId", campaign.getCampaignId());
+		query.setParameter("Username", SecurityContextHolder.getContext().getAuthentication().getName());
+		
+		query.executeUpdate();
 	}
 
 }

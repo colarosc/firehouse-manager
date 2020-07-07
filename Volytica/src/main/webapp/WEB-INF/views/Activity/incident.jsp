@@ -150,6 +150,16 @@
 <script>
 	$(document).ready(function() {
 		
+		// Set tab on p[age load
+		var url = document.location.toString();
+		if (url.match('#')) {
+			$('.nav-tabs a[href="#' + url.split('#')[1] + '"]').tab('show');
+		} 	
+				
+		$('.nav-tabs a').on('shown.bs.tab', function (e) {
+			window.location.hash = e.target.hash;
+		})
+		
 		// Enable date picker
 		$(".datepicker").datepicker({
 			format: 'mm/dd/yyyy',
@@ -225,12 +235,15 @@
 					render: function(data,type,full){return "<a href='Activity/IncidentDetail?activityId=" + full["activityId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
 					orderable: false
 				},
-				{data : "activityType"}, 
-				{data : "activityDate"}, 
-				{data : "incidentLocation"},
-				{data : "city"},
-				{data : "fireIncidentNumber"},
-				{data : "emsIncidentNumber"}
+				{data: "activityType"}, 
+				{data: "activityDate", type: "date"}, 
+				{data: "incidentLocation"},
+				{data: "city"},
+				{data: "fireIncidentNumber"},
+				{data: "emsIncidentNumber"}
+			],
+			columnDefs: [
+				{ type: 'date', 'targets': [2] }
 			]
 		});
 		

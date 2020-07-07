@@ -365,12 +365,10 @@
 										</div>
 									</div>
 									<br />
-									<table class="table table-striped table-sm table-hover" id="emsClaimsTransaction">
+									<table class="table table-striped table-sm table-hover" style="width: 100%" id="emsClaimsTransaction">
 										<thead>
 											<tr>
-												<th>Payor</th>
 												<th>Post Date</th>
-												<th>Deposit Date</th>
 												<th>Amount</th>
 											</tr>
 										</thead>
@@ -582,9 +580,37 @@
 	        });
 		}
 		
+		$('#emsClaimsTransaction').DataTable().clear().destroy();
+		
+		// Initialize claims transaction table
+		var claimsTransactions = 
+		$("#emsClaimsTransaction").DataTable({
+			ajax: {
+				url: 'EMS/GetClaimsTransactions',
+				type: 'POST',
+				data: function(d){
+						d.pcrId = pcrId;
+				},
+				dataSrc: ''
+			},
+			order: [[0,"asc"]],
+	 		responsive: true,
+	 		processing: true,
+	 		searching: false,
+	 		lengthChange: false,
+	        language: {
+
+	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
+			async: true,
+			columns: [
+				{ data: "postedDate", "orderable": true},
+				{ data: "payment", "orderable": true}
+	          ]
+		});
+		
 		// Display modal
 		$("#pcrBillingModal").modal("show");
-
 	});
 
 </script>
