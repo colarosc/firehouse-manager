@@ -196,7 +196,7 @@
 		});
 		
 		$(".datepicker").datepicker({
-			format: 'yyyy-mm-dd',
+			format: 'mm/dd/yyyy',
 			autoclose: true,
 			todayHighlight: true
 		});
@@ -243,7 +243,7 @@
                 { "data": "donorId", "orderable": true},
                 { "data": "displayName", "orderable": true},
                 { "data": "amount", "orderable": true},
-                { "data": "created", "orderable": true}
+                { "data": "created", "type": "date", "orderable": true}
               ]
 		});
 		
@@ -408,7 +408,7 @@
 		                { "data": "paymentType", "orderable": false},
 		                { "data": "amount", "orderable": false},
 		                { "data": "createdBy", "orderable": false},
-		                { "data": "created", "orderable": false}
+		                { "data": "created", "type": "date", "orderable": false}
 		              ]
 				});
 			}
@@ -437,7 +437,7 @@
 			            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
 			        },
 					columns: [
-		                { "data": "created", "orderable": false},
+		                { "data": "created", "type": "date", "orderable": false},
 		                { "data": "comment", "orderable": false},
 		                { "data": "donorCommentId",
 		                	"fnCreatedCell": 
