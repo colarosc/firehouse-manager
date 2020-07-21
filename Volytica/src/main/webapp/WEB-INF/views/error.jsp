@@ -1,32 +1,25 @@
-<%@ include file="Template/header.html" %>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 
-<main role="main">
+<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
+<%@taglib uri="http://www.springframework.org/security/tags" prefix="sec"%>
 
-<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 m-5">
-  <h1 class="h2"></h1>
-  <div class="btn-toolbar mb-2 mb-md-0">
-    <div class="btn-group mr-2">
+<t:default>
 
-    </div>    
-  </div>
-</div>
+	<jsp:attribute name="content">
+	
+		<div class="row mt-5">
+			<div class="col-12 text-center">
+				<h1><i class="fas fa-exclamation-triangle text-danger"></i> ${errorCode}</h1>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-12 text-center">
+				<h3>${errorMessage}</h3>
+			</div>
+		</div>
 
-<div class="row m-100">
-	<div class="col-12 text-center">
-		<h1><i class="fas fa-exclamation-triangle text-danger"></i> ${errorCode}</h1>
-	</div>
-</div>
-<div class="row">
-	<div class="col-12 text-center">
-		<h3>${errorMessage}</h3>
-	</div>
-</div>
-<div class="row">
-	<div class="col-12 text-center">
-		<p>${errorDetail}</p>
-	</div>
-</div>
-
-</main>
-
-<%@ include file="Template/footer.html" %>
+	</jsp:attribute>
+	
+</t:default>
