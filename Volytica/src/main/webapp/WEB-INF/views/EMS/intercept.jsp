@@ -638,19 +638,7 @@
 	            dataType: "json",
 	            async: false,
 	            success: function (response) {
-	            	// Enable buttons
-	            	$("#assignIntercept, #unassignIntercept, #deleteIntercept, #approvePayment, #clearIntercept").removeAttr("hidden");
-	            	$("#deleteIntercept").removeAttr("disabled");
-
-	            	if(!!response[0].pcrId) {
-	            		$("#unassignIntercept, #approvePayment").removeAttr("disabled");
-	            	} else {
-	            		$("#unassignIntercept, #approvePayment").attr("disabled","");
-	            	}
 	            	
-	            	if(response[0].isPaid == 1) {
-	            		$("#unassignIntercept, #approvePayment").attr("disabled","");
-	            	}
 	            			            	
 	            	// Value form fields
 	            	$('select[id="alsProvider"]').val(response[0].alsProvider);
@@ -664,6 +652,23 @@
 	            	$('input[id="claimsPayment"]').val(response[0].claimsPayment);
 	            	$('input[id="interceptId"]').val(response[0].interceptId);
 	            	$('input[id="pcrId"]').val(response[0].pcrId);
+	            	
+	            	// Enable buttons
+	            	$("#assignIntercept, #unassignIntercept, #deleteIntercept, #approvePayment, #clearIntercept").removeAttr("hidden");
+	            	$("#deleteIntercept").removeAttr("disabled");
+
+	            	if(!!response[0].pcrId) {
+	            		$("#unassignIntercept, #approvePayment").removeAttr("disabled");
+	            	} else {
+	            		//disable buttons
+	            		$("#unassignIntercept, #approvePayment").attr("disabled","");
+	            		// Open search modal
+	            		$("#matchSuggestion").click();
+	            	}
+	            	
+	            	if(response[0].isPaid == 1) {
+	            		$("#unassignIntercept, #approvePayment").attr("disabled","");
+	            	}
 	            },
 	            error:function(data,status,er) {
 	                alert("Unable to load intercept details.");
