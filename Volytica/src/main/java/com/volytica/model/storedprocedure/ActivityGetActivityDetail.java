@@ -1,0 +1,178 @@
+package com.volytica.model.storedprocedure;
+
+import java.util.Date;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+
+import com.volytica.util.service.FormatValue;
+
+@Entity
+@Table(name = "ActivityGetActivityDetail")
+public class ActivityGetActivityDetail {
+
+	@Id
+	@Column(name = "ActivityID")
+	private int activityId;
+	
+	@Column(name = "ActivityDate")
+	private Date activityDate;
+
+	@Column(name = "ActivityTypeID")
+	private Integer activityTypeId;
+
+	@Column(name = "FireIncidentNumber")
+	private String fireIncidentNumber;
+	
+	@Column(name = "EMSIncidentNumber")
+	private String emsIncidentNumber;
+
+	@Column(name = "IncidentLocation")
+	private String incidentLocation;
+
+	@Column(name = "City")
+	private String city;
+
+	@Column(name = "Outcome")
+	private String outcome;
+
+	@Column(name = "Destination")
+	private String destination;
+
+	@Column(name = "ALS")
+	private String als;
+
+	@Column(name = "Locked")
+	private String locked;
+
+	@Column(name = "Created")
+	private Date created;
+
+	@Column(name = "Updated")
+	private Date updated;
+
+	@Column(name = "CommentID")
+	private String comment;
+	
+	public ActivityGetActivityDetail() {
+		
+	}
+
+	public int getActivityId() {
+		return activityId;
+	}
+
+	public void setActivityId(int activityId) {
+		this.activityId = activityId;
+	}
+
+	public String getActivityDate() {
+		return FormatValue.formatDate(activityDate, 1);
+	}
+
+	public void setActivityDate(Date activityDate) {
+		this.activityDate = activityDate;
+	}
+
+	public Integer getActivityTypeId() {
+		return activityTypeId;
+	}
+
+	public void setActivityTypeId(Integer activityTypeId) {
+		this.activityTypeId = activityTypeId;
+	}
+
+	public String getFireIncidentNumber() {
+		return fireIncidentNumber;
+	}
+
+	public void setFireIncidentNumber(String fireIncidentNumber) {
+		this.fireIncidentNumber = fireIncidentNumber;
+	}
+
+	public String getEmsIncidentNumber() {
+		return emsIncidentNumber;
+	}
+
+	public void setEmsIncidentNumber(String emsIncidentNumber) {
+		this.emsIncidentNumber = emsIncidentNumber;
+	}
+
+	public String getIncidentLocation() {
+		return incidentLocation;
+	}
+
+	public void setIncidentLocation(String incidentLocation) {
+		this.incidentLocation = incidentLocation;
+	}
+
+	public String getCity() {
+		return city;
+	}
+
+	public void setCity(String city) {
+		this.city = city;
+	}
+
+	public String getOutcome() {
+		return outcome;
+	}
+
+	public void setOutcome(String outcome) {
+		this.outcome = outcome;
+	}
+
+	public String getDestination() {
+		return destination;
+	}
+
+	public void setDestination(String destination) {
+		this.destination = destination;
+	}
+
+	public String getAls() {
+		return als;
+	}
+
+	public void setAls(String als) {
+		this.als = als;
+	}
+
+	public String getLocked() {
+		return locked;
+	}
+
+	public void setLocked(String locked) {
+		this.locked = locked;
+	}
+
+	public Date getCreated() {
+		return created;
+	}
+
+	public void setCreated(Date created) {
+		this.created = created;
+	}
+
+	public Date getUpdated() {
+		return updated;
+	}
+
+	public void setUpdated(Date updated) {
+		this.updated = updated;
+	}
+
+	public String getComment() {
+		return comment;
+	}
+
+	public void setComment(String comment) {
+		this.comment = comment;
+	}
+	
+	public String getActivityTime() {
+		return FormatValue.formatDate(activityDate, 3);
+	}
+}

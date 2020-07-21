@@ -38,7 +38,7 @@
 		<property name="driverClassName"
 			value="com.microsoft.sqlserver.jdbc.SQLServerDriver" />
 		<property name="url"
-			value="jdbc:sqlserver://192.168.1.181;databaseName=Fundraising" />
+			value="jdbc:sqlserver://192.168.1.181;databaseName=Volytica" />
 		<property name="username" value="sa" />
 		<property name="password" value="Ckingdom2000" />
 	</bean>
@@ -71,7 +71,7 @@
 	</bean>
 	
 	<bean class="org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping">
-	    <property name="useTrailingSlashMatch" value="true"></property>
+	    <property name="useTrailingSlashMatch" value="false"></property>
 	</bean>
 
 	<tx:annotation-driven transaction-manager="myTransactionManager" />

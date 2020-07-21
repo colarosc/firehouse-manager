@@ -1,6 +1,8 @@
 package com.volytica.model.storedprocedure;
 
 import java.text.NumberFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Locale;
 
 import javax.persistence.Column;
@@ -14,43 +16,46 @@ public class DonationGetDonations {
 
 	@Id
 	@Column(name = "DonationID")
-	public int donationId;
+	private int donationId;
 	
 	@Column(name = "CampaignYear")
-	public int campaignYear;
+	private int campaignYear;
 
 	@Column(name = "DonorID")
-	public int donorId;
+	private int donorId;
 	
+	@Column(name = "DisplayName")
+	private String displayName;
+
 	@Column(name = "CampaignID")
-	public int campaignId;
+	private int campaignId;
 
 	@Column(name = "PaymentType")
-	public String paymentType;
+	private String paymentType;
 
 	@Column(name = "CheckNumber")
-	public String checkNumber;
+	private String checkNumber;
 
 	@Column(name = "Amount")
-	public Double amount;
+	private Double amount;
 	
 	@Column(name = "StartDate")
-	public String startDate;
+	private String startDate;
 	
-	@Column(name = "EndDate")
-	public String endDate;
+	@Column(name = "endDate")
+	private String endDate;
 
 	@Column(name = "CreatedBy")
-	public String createdBy;
+	private String createdBy;
 
 	@Column(name = "Created")
-	public String created;
+	private Date created;
 
 	@Column(name = "UpdatedBy")
-	public String updatedBy;
+	private String updatedBy;
 
 	@Column(name = "Updated")
-	public String updated;
+	private Date updated;
 
 	public int getDonationId() {
 		return donationId;
@@ -74,6 +79,14 @@ public class DonationGetDonations {
 
 	public void setDonorId(int donorId) {
 		this.donorId = donorId;
+	}
+
+	public String getDisplayName() {
+		return displayName;
+	}
+
+	public void setDisplayName(String displayName) {
+		this.displayName = displayName;
 	}
 
 	public int getCampaignId() {
@@ -101,10 +114,15 @@ public class DonationGetDonations {
 	}
 
 	public String getAmount() {
-		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
-		String donationAmount = nf.format(amount);
 		
-		return donationAmount;
+		try {
+			NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+			String donationAmount = nf.format(amount);
+			
+			return donationAmount;
+		} catch (Exception e) {
+			return null;
+		}
 	}
 
 	public void setAmount(Double amount) {
@@ -136,10 +154,18 @@ public class DonationGetDonations {
 	}
 
 	public String getCreated() {
-		return created;
+		
+		try {
+			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+			String date = simpleDateFormat.format(created);
+			
+			return date;
+		} catch(Exception e) {
+			return null;
+		}
 	}
 
-	public void setCreated(String created) {
+	public void setCreated(Date created) {
 		this.created = created;
 	}
 
@@ -152,10 +178,18 @@ public class DonationGetDonations {
 	}
 
 	public String getUpdated() {
-		return updated;
+		
+		try {
+			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+			String date = simpleDateFormat.format(updated);
+			
+			return date;
+		} catch(Exception e) {
+			return null;
+		}
 	}
 
-	public void setUpdated(String updated) {
+	public void setUpdated(Date updated) {
 		this.updated = updated;
 	}
 }

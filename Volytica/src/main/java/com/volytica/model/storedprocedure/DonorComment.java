@@ -82,7 +82,7 @@ public class DonorComment {
 	}
 
 	public String getCreated() {
-		SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+		SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm");
 		return sdf.format(created);
 	}
 
@@ -99,7 +99,7 @@ public class DonorComment {
 	}
 
 	public String getUpdated() {
-		SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+		SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm");
 		return sdf.format(updated);
 	}
 

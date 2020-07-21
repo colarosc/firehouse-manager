@@ -1,8 +1,11 @@
+<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
+<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no">
     <meta name="description" content="">
     <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
     <meta name="generator" content="Jekyll v3.8.5">
@@ -18,6 +21,9 @@
 	
 	<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.css" />
+	<link rel="stylesheet" href="/Volytica/resources/css/override.css" />
+	
+	<script src="https://kit.fontawesome.com/82e885f270.js" crossorigin="anonymous"></script>
 	
     <style>
       .bd-placeholder-img {
@@ -43,16 +49,50 @@
 	  <a class="navbar-brand col-sm-3 col-md-2 mr-0" href="/Volytica">Volytica</a>
 <div class="collapse navbar-collapse">
 	  <ul class="navbar-nav mr-auto">
-		<li class="nav-item">
-	      <a class="nav-link" href="/Volytica/EMS">EMS</a>
+	    <sec:authorize access="hasRole('ROLE_ACTIVITY_READ')">
+	    <li class="nav-item dropdown">
+	        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+	          Activity
+	        </a>
+	        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+	          <a class="dropdown-item" href="/Volytica/Activity">Incidents</a>
+	        </div>
 	    </li>
-	    <li class="nav-item">
-	      <a class="nav-link" href="/Volytica/Fundraising">Fundraising</a>
+	    </sec:authorize>
+	    <sec:authorize access="hasRole('ROLE_EMS_READ')">
+	    <li class="nav-item dropdown">
+	        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+	          EMS
+	        </a>
+	        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+	          <a class="dropdown-item" href="/Volytica/EMS">Home</a>
+	          <a class="dropdown-item" href="/Volytica/EMS/Intercepts">Intercept Fees</a>
+	          <a class="dropdown-item" href="/Volytica/EMS/InterceptInvoices">Intercept Invoices</a>
+	        </div>
 	    </li>
+	    </sec:authorize>
+	    <sec:authorize access="hasRole('ROLE_FUNDRAISING_READ')">
+	    <li class="nav-item dropdown">
+	        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+	          Fundraising
+	        </a>
+	        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+	          <a class="dropdown-item" href="/Volytica/Fundraising/Campaigns">Campaigns</a>
+	          <a class="dropdown-item" href="/Volytica/Fundraising/Donation">Donations</a>
+	          <a class="dropdown-item" href="/Volytica/Fundraising/Donor">Donors</a>
+	          <a class="dropdown-item" href="/Volytica/Fundraising/Mailing">Mailings</a>
+	        </div>
+	    </li>
+	    </sec:authorize>
+	    <sec:authorize access="hasRole('ROLE_STATION_ADMIN')">
+	    <li class="nav-item"><a href="/Volytica/Settings" class="nav-link">Settings</a></li>
+	    </sec:authorize>
 	  </ul>
 	  <ul class="navbar-nav mr-3">
 	    <li class="nav-item">
-	      <a class="nav-link" href="#">Sign Out</a>
+	    	<form:form id="logout" action="/Volytica/logout" method="POST">
+	      		<a href="#" onclick="document.getElementById('logout').submit();" class="nav-link">Sign Out</a>
+	      	</form:form>
 	    </li>
 	  </ul>
 </div>

@@ -2,7 +2,6 @@ package com.volytica.ems.dao;
 
 import java.util.List;
 
-
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.Query;
@@ -10,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.volytica.model.storedprocedure.EMSGetClaims;
+import com.volytica.model.storedprocedure.EMSGetClaimsTransactions;
 
 @Repository
 public class ClaimsDAOImpl implements ClaimsDAO {
@@ -32,8 +32,22 @@ public class ClaimsDAOImpl implements ClaimsDAO {
 		query.setParameter("FirstName", firstName);
 		query.setParameter("LastName", lastName);
 		
-		List<EMSGetClaims> claimsList = query.getResultList();
+		List<EMSGetClaims> result = query.getResultList();
 		
-		return claimsList;
+		return result;
+	}
+	
+	@Override
+	public List<EMSGetClaimsTransactions> getClaimsTransactions(Integer pcrId, Integer stationId) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<EMSGetClaimsTransactions> query = currentSession.createNativeQuery("EXEC usp_EMS_GetClaimsTransactions :PCRID, :StationID", EMSGetClaimsTransactions.class);
+		query.setParameter("PCRID", pcrId);
+		query.setParameter("StationID", stationId);
+		
+		List<EMSGetClaimsTransactions> result = query.getResultList();
+		
+		return result;
 	}
 }

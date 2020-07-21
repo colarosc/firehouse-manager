@@ -17,9 +17,9 @@ public class CampaignServiceImpl implements CampaignService {
 	
 	@Override
 	@Transactional
-	public List<CampaignGetCampaigns> getCampaigns(Integer campaignId) {
+	public List<CampaignGetCampaigns> getCampaigns(Integer campaignId, String campaignStatus) {
 		
-		return campaignDAO.getCampaigns(campaignId);
+		return campaignDAO.getCampaigns(campaignId, campaignStatus);
 		
 	}
 

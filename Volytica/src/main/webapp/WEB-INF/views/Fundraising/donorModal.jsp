@@ -79,8 +79,6 @@
 														class="form-control form-control-sm" type="text"
 														name="donorIdDisplay" id="donorId" disabled />
 												</div>
-											</div>
-											<div class="form-row">
 												<div class="form-group col-2">
 													<label for="donorPrefix">Prefix</label> <select
 														class="form-control form-control-sm" id="prefix"
@@ -125,8 +123,6 @@
 														<option value="X">X</option>
 													</select>
 												</div>
-											</div>
-											<div class="form-row">
 												<div class="form-group col-3">
 													<label for="phoneNumber">Phone Number</label> <input
 														type="text" id="phoneNumber" name="phoneNumber"
@@ -158,8 +154,6 @@
 														</label>
 													</div>
 												</div>
-											</div>
-											<div class="form-row">
 												<div class="form-group col-2">
 													<label for="otherDonorPrefix">Other Prefix</label> <select
 														class="form-control form-control-sm" id="otherPrefix"
@@ -205,22 +199,16 @@
 														<option value="X">X</option>
 													</select>
 												</div>
-											</div>
-											<div class="form-row">
 												<div class="form-group col-12">
 													<label for="address1">Address 1</label> <input type="text"
 														id="address1" name="address1"
 														class="form-control form-control-sm" />
 												</div>
-											</div>
-											<div class="form-row">
 												<div class="form-group col-12">
 													<label for="address2">Address 2</label> <input type="text"
 														id="address2" name="address2"
 														class="form-control form-control-sm" />
 												</div>
-											</div>
-											<div class="form-row">
 												<div class="form-group col-4">
 													<label for="city">City</label> <input type="text" id="city"
 														name="city" class="form-control form-control-sm" />
@@ -243,9 +231,9 @@
 											</div>
 											<div class="text-right">
 												<button id="deleteDonor" type="button"
-													class="btn btn-danger btn-sm">Delete</button>
+													class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i> Delete</button>
 												<button id="saveDonor" type="button"
-													class="btn btn-primary btn-sm">Save</button>
+													class="btn btn-primary btn-sm"><i class="far fa-save"></i> Save</button>
 											</div>
 										</div>
 
@@ -258,7 +246,7 @@
 								<br />
 								<table
 									class="table table-striped table-sm table-hover"
-									id="donationHistory">
+									id="donationHistory" style="width: 100%;">
 									<thead>
 										<tr>
 											<th>Campaign Year</th>
@@ -287,13 +275,13 @@
 									<div class="row">
 										<div class="col-12 text-right">
 											<button id="saveDonorComment" type="button"
-												class="btn btn-primary btn-sm">Save</button>
+												class="btn btn-primary btn-sm"><i class="far fa-save"></i> Save</button>
 										</div>
 									</div>
 									<br />
 									<table
 										class="table table-striped table-sm table-hover"
-										id="donorComments">
+										id="donorComments" style="width: 100%;">
 										<thead>
 											<th>Date</th>
 											<th>Comment</th>
@@ -312,7 +300,7 @@
 			</div>
 			<div class="modal-footer">
 				<button type="button" class="btn btn-secondary btn-sm"
-					data-dismiss="modal">Close</button>
+					data-dismiss="modal"><i class="fas fa-times"></i> Close</button>
 			</div>
 		</div>
 	</div>
@@ -336,7 +324,7 @@
 				</div>
 			</div>
 			<div class="modal-footer">
-				<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+				<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal"><i class="fas fa-times"></i> Close</button>
 				<button id="deleteDonorConfirm" type="button" class="btn btn-danger btn-sm">Delete</button>
 			</div>
 		</div>

@@ -12,7 +12,7 @@ import javax.persistence.Table;
 
 @Entity
 @Table(name = "EMSGetIntercepts")
-public class EMSGetIntercepts {
+public class InterceptGetIntercepts {
 
 	@Id
 	@Column(name = "InterceptID")
@@ -39,8 +39,8 @@ public class EMSGetIntercepts {
 	@Column(name = "Charge")
 	private Double charge;
 
-	@Column(name = "Balance")
-	private Double balance;
+	@Column(name = "PaymentOverride")
+	private Integer paymentOverride;
 
 	@Column(name = "ExternalSourceSystem")
 	private String externalSourceSystem;
@@ -53,6 +53,21 @@ public class EMSGetIntercepts {
 	
 	@Column(name = "ExternalPCRID")
 	private String externalPcrId;
+	
+	@Column(name = "ClaimsPayment")
+	private Double claimsPayment;
+	
+	@Column(name = "IsPaid")
+	private Integer isPaid;
+	
+	@Column(name = "InvoiceNumber")
+	private String invoiceNumber;
+	
+	@Column(name = "PaidDate")
+	private Date paidDate;
+	
+	@Column(name = "Payment")
+	private Double payment;
 
 	public Integer getInterceptId() {
 		return interceptId;
@@ -95,10 +110,14 @@ public class EMSGetIntercepts {
 	}
 
 	public String getInterceptDate() {
-		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-		String date = simpleDateFormat.format(interceptDate);
-		
-		return date;
+		try {
+			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM-dd-yyyy");
+			String date = simpleDateFormat.format(interceptDate);
+			
+			return date;
+		} catch (Exception e) {
+			return "";
+		}
 	}
 
 	public void setInterceptDate(Date interceptDate) {
@@ -114,25 +133,26 @@ public class EMSGetIntercepts {
 	}
 
 	public String getCharge() {
-		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
-		String formatted = nf.format(charge);
-		
-		return formatted;
+		try {
+			NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+			String formatted = nf.format(charge);
+			
+			return formatted;
+		} catch (Exception e) {
+			return "";
+		}
 	}
 
 	public void setCharge(Double charge) {
 		this.charge = charge;
 	}
 
-	public String getBalance() {
-		NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
-		String formatted = nf.format(balance);
-		
-		return formatted;
+	public Integer getPaymentOverride() {
+		return paymentOverride;
 	}
 
-	public void setBalance(Double balance) {
-		this.balance = balance;
+	public void setPaymentOverride(Integer paymentOverride) {
+		this.paymentOverride = paymentOverride;
 	}
 
 	public String getExternalSourceSystem() {
@@ -165,5 +185,67 @@ public class EMSGetIntercepts {
 
 	public void setExternalPcrId(String externalPcrId) {
 		this.externalPcrId = externalPcrId;
+	}
+
+	public String getClaimsPayment() {
+		try {
+			NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+			String formatted = nf.format(claimsPayment);
+		
+			return formatted;
+		} catch (Exception e) {
+			return "";
+		}
+	}
+
+	public void setClaimsPayment(Double claimsPayment) {
+		this.claimsPayment = claimsPayment;
+	}
+	
+	public void setIsPaid(Integer isPaid) {
+		this.isPaid = isPaid;
+	}
+
+	public Integer getIsPaid() {
+		return isPaid;
+	}
+
+	public String getInvoiceNumber() {
+		return invoiceNumber;
+	}
+
+	public void setInvoiceNumber(String invoiceNumber) {
+		this.invoiceNumber = invoiceNumber;
+	}
+
+	public String getPaidDate() {
+		try {
+			SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM-dd-yyyy");
+			String date = simpleDateFormat.format(paidDate);
+			
+			return date;
+		
+		} catch(Exception e) {
+			return "";
+		}
+	}
+
+	public void setPaidDate(Date paidDate) {
+		this.paidDate = paidDate;
+	}
+
+	public String getPayment() {
+		try {
+			NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+			String formatted = nf.format(payment);
+			
+			return formatted;
+		} catch (Exception e) {
+			return "";
+		}
+	}
+
+	public void setPayment(Double payment) {
+		this.payment = payment;
 	}
 }

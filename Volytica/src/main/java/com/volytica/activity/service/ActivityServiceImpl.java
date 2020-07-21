@@ -1,0 +1,94 @@
+package com.volytica.activity.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.volytica.activity.dao.ActivityDAO;
+import com.volytica.model.storedprocedure.ActivityGetActivities;
+import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
+import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
+import com.volytica.model.storedprocedure.ActivityGetAssignedStaff;
+import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
+import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
+import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
+import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
+
+@Service
+public class ActivityServiceImpl implements ActivityService {
+
+	@Autowired
+	private ActivityDAO activityDAO;
+	
+	@Override
+	@Transactional
+	public List<ActivityGetActivities> getActivityList(ActivityGetActivities activity) {
+		
+		return activityDAO.getActivityList(activity);
+	}
+	
+	@Override
+	@Transactional
+	public ActivityGetActivityDetail getActivityDetail(int activityId, int stationId) {
+		
+		return activityDAO.getActivityDetail(activityId, stationId);
+	}
+
+	@Override
+	public void createActivity() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void lockActivity() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	@Transactional
+	public List<ActivityGetIncidentApparatus> getIncidentApparatus(int activityId) {
+		
+		return activityDAO.getIncidentApparatus(activityId);
+	}
+	
+	@Override
+	@Transactional
+	public List<ActivityGetIncidentPositions> getIncidentPositions(int activityId) {
+		
+		return activityDAO.getIncidentPositions(activityId);
+	}
+	
+	@Override
+	@Transactional
+	public List<ActivityGetIncidentStaff> getIncidentStaff(int activityId) {
+		
+		return activityDAO.getIncidentStaff(activityId);
+	}
+
+	@Override
+	@Transactional
+	public List<ActivityGetAssignedStaff> getAssignedStaff(int activityId, int stationId) {
+		return activityDAO.getAssignedStaff(activityId, stationId);
+		
+	}
+
+	@Override
+	@Transactional
+	public List<ActivityGetIncidentRoles> getIncidentRoles(int activityId, int stationId) {
+		
+		return activityDAO.getIncidentRoles(activityId, stationId);
+	}
+
+	@Override
+	@Transactional
+	public List<ActivityGetActivityTypes> getIncidentTypes(int activityId, int stationId) {
+		
+		int isIncident = 1;
+		
+		return activityDAO.getActivityTypes(activityId, stationId, isIncident);
+	}
+}

@@ -4,19 +4,13 @@
 <%@ include file="../Template/header.html"%>
 <%@ include file="../Template/leftnav.jsp"%>
 
-<main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
+<main role="main" class="col-md-10 ml-sm-auto px-4">
 <div
 	class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
 	<h1 class="h2">Donations</h1>
 	<div class="btn-toolbar mb-2 mb-md-0">
 		<div class="btn-group mr-2">
-			<!-- <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary">Export</button> -->
-            <select id="selectCampaign" class="form-control form-control-sm">
-			<c:forEach items="${campaignList}" var="campaign">
-				<option value="${campaign.campaignId}">${campaign.campaignYear}
-					- ${campaign.campaignDescription}</option>
-			</c:forEach>
+
 		</select>
 		</div>
 	</div>
@@ -25,51 +19,45 @@
 	<div class="col-md-3">
 		<form id="donationSearchForm">
 			<div class="form-row">
-				<div class="form-group col-12">
+				<div class="form-group col-6 col-md-12">
 					<label for="startDate">Start Date</label>
 					<div class="input-group input-group-sm">
 						<div class="input-group-prepend">
 							<span class="input-group-text" id="inputGroupPrepend2"><span
 								class="oi oi-calendar"></span></span>
 						</div>
-						<input type="text" id="startDate"
-							class="form-control form-control-sm" name="startDate" />
+						<input type="text" id="startDate" readonly="readonly"
+							class="form-control form-control-sm datepicker" name="startDate" />
 					</div>
 				</div>
-			</div>
-			<div class="form-row">
-				<div class="form-group col-12">
+				<div class="form-group col-6 col-md-12">
 					<label for="endDate">End Date</label>
 					<div class="input-group input-group-sm">
 						<div class="input-group-prepend">
 							<span class="input-group-text" id="inputGroupPrepend2"><span
 								class="oi oi-calendar"></span></span>
 						</div>
-						<input type="text" id="endDate" class="form-control form-control-sm"
+						<input type="text" id="endDate" readonly="readonly" class="form-control form-control-sm datepicker"
 							name="endDate" />
 					</div>
 				</div>
-			</div>
-			<div class="form-row">
 				<div class="form-group col-12">
 					<label for="campaignStatus">Campaign</label> <select
 						class="form-control form-control-sm" id="campaignId"
 						name="campaignId">
 						<option value="0"></option>
-						<option value="-1">(Option value removed on page load)</option>
+						<option value="-1"></option>
 						<c:forEach items="${campaignList}" var="campaign">
 							<option value="${campaign.campaignId}">${campaign.campaignYear}
 								- ${campaign.campaignDescription}</option>
 						</c:forEach>
 					</select>
 				</div>
-			</div>
-			<div class="form-row">
-				<div class="form-group col-6">
-					<button type="button" id="searchDonations" name="searchDonations" class="btn btn-sm btn-primary btn-block">Search</button>
+				<div class="form-group col-lg-6">
+					<button type="button" id="searchDonations" name="searchDonations" class="btn btn-sm btn-primary btn-block"><i class="fas fa-search"></i> Search</button>
 				</div>
-				<div class="form-group col-6">
-					<button type="button" id="clearSearch" name="clearSearch" class="btn btn-sm btn-secondary btn-block">Clear Search</button>
+				<div class="form-group col-lg-6">
+					<button type="button" id="clearSearch" name="clearSearch" class="btn btn-sm btn-secondary btn-block"><i class="fas fa-ban"></i> Clear</button>
 				</div>
 			</div>
 		</form>
@@ -80,18 +68,25 @@
 	<div class="col-md-8">
 		<form id="recordDonationForm">
 			<div class="form-row">
-				<div class="form-group col-2">
+				<div class="form-group col-6 col-lg-3 col-xl-2">
 					<label for="donorId">Donor ID</label>
 					<input type="text" id="donorId" name="donorId" class="form-control form-control-sm" />
 				</div>
-				<div class="form-group col-2" style="padding-top: 30px">
-					<button type="button" id="donorSearch" name="donorSearch" class="btn btn-sm btn-primary btn-block">Find</button>
+				<div class="form-group col-6 col-lg-3 col-xl-2" style="padding-top: 30px">
+					<button type="button" id="donorSearch" name="donorSearch" class="btn btn-sm btn-primary btn-block"> Find</button>
 				</div>
-				<div class="form-group col-1">
-				
+				<div class="form-group col-6 col-lg-3 col-xl-2">
+					<label for="campaignId">Campaign</label> 
+					<select id="donationCampaignId" class="form-control form-control-sm">
+						<option value=""></option>
+						<c:forEach items="${activeCampaigns}" var="ac">
+							<option value="${ac.campaignId}">${ac.campaignYear}
+								- ${ac.campaignDescription}</option>
+						</c:forEach>
+					</select>
 				</div>
-				<div class="form-group col-3">
-					<label for="campaignStatus">Paid By</label> <select
+				<div class="form-group col-6 col-lg-3 col-xl-2">
+					<label for="paidBy">Paid By</label> <select
 							class="form-control form-control-sm" id="paidBy"
 							name="paidBy">
 							<option value="1">Cash</option>
@@ -100,12 +95,12 @@
 							<option value="4">Paypal</option>
 						</select>
 				</div>
-				<div class="form-group col-2">
+				<div class="form-group col-6 col-lg-3 col-xl-2">
 					<label for="amount">Amount</label>
 					<input type="text" id="amount" name="amount" class="form-control form-control-sm" />
 				</div>
-				<div class="form-group col-2" style="padding-top: 30px">
-					<button type="button" id="saveDonation" name="saveDonation" class="btn btn-sm btn-success btn-block" >Save</button>
+				<div class="form-group col-12 col-lg-3 col-xl-2" style="padding-top: 30px">
+					<button type="button" id="saveDonation" name="saveDonation" class="btn btn-sm btn-success btn-block" ><i class="far fa-save"></i> Save</button>
 				</div>
 			</div>
 			<div class="form-row">
@@ -114,7 +109,7 @@
 					<input type="text" id="searchDisplayName" name="searchDisplayName" class="form-control form-control-sm" disabled />
 				</div>
 				<div class="form-group col-2" style="padding-top: 30px">
-					<button type="button" id="editDonor" name="editDonor" class="btn btn-sm btn-warning btn-block" disabled>Edit</button>
+					<button type="button" id="editDonor" name="editDonor" class="btn btn-sm btn-warning btn-block" disabled><i class="fas fa-edit"></i> Edit</button>
 				</div>
 			</div>
 			<div class="form-row">
@@ -144,14 +139,13 @@
 <div class="row">
 	<div class="col-12">
 		<table class="table table-striped table-sm table-hover"
-			id="donationList">
+			id="donationList"  style="width: 100%;">
 			<thead>
 				<tr>
 					<th>Campaign Year</th>
 					<th>Donor ID</th>
-					<th>Payment Type</th>
+					<th>Donor</th>
 					<th>Amount</th>
-					<th>Entered By</th>
 					<th>Date</th>
 				</tr>
 			</thead>
@@ -177,14 +171,11 @@
 <script>
 	// Set menu link as active
 	$("#donationsMenu").addClass("active");
-	
-	// Global variables
-	var currentCampaign = "${currentCampaign}";
 
 	$(document).ready(function() {
 		
 		// Submit donor search
-		$("#recordDonationForm").keyup(function(){
+		$("#donorId").keyup(function(){
 			if(event.keyCode === 13){
 				$("#donorSearch").click();
 			}
@@ -204,12 +195,10 @@
 			}
 		});
 		
-		// Set campaign drop down to current campaign
-		$("#selectCampaign").val(currentCampaign);
-		
-		$("#startDate,#endDate").datepicker({
-			format: 'yyyy-mm-dd',
-			autoclose: true
+		$(".datepicker").datepicker({
+			format: 'mm/dd/yyyy',
+			autoclose: true,
+			todayHighlight: true
 		});
 
 		// Clear search form
@@ -217,7 +206,7 @@
 			$("#donationSearchForm")[0].reset();
 		});
 		
-		// Diable form fields on page load
+		// Disable form fields on page load
 		$("#paidBy, #amount, #saveDonation").prop("disabled", true);
 		
 		// Set campaignId = -1 for table initialization
@@ -234,21 +223,31 @@
 					},
 	                dataSrc: ""
 	 			},
-	 		order: [[0,"desc"]],
+	 		order: [[4,"desc"]],
 	 		responsive: true,
-	 		searching: false,
-	 		lengthChange: false,
+	 		searching: true,
+	 		lengthChange: true,
+	 		processing: true,
+	        language: {
+
+	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
+	 		columnDefs: [
+	 				{width: "15%", targets: 0},
+	 				{width: "15%", targets: 1},
+	 				{width: "15%", targets: 3},
+	 				{width: "15%", targets: 4}
+	 			],
 			columns: [
                 { "data": "campaignYear", "orderable": true},
                 { "data": "donorId", "orderable": true},
-                { "data": "paymentType", "orderable": true},
+                { "data": "displayName", "orderable": true},
                 { "data": "amount", "orderable": true},
-                { "data": "createdBy", "orderable": true},
-                { "data": "created", "orderable": true}
+                { "data": "created", "type": "date", "orderable": true}
               ]
 		});
 		
-		// Remove campaignId -1 option after initialization
+		// Remove -1 option from select list
 		$("#campaignId option[value='-1']").remove();
 		
 		// Populate donation search
@@ -277,7 +276,7 @@
 		$("#saveDonation").click(function(){
 			var isValid;
 			var donorId = $("#donorId").val();
-			var campaignId = $("#selectCampaign").val();
+			var campaignId = $("#donationCampaignId").val();
 			var paymentType = $("#paidBy").val();
 			var amount = $("#amount").val();
 
@@ -297,7 +296,7 @@
 					},
 					function(result){
 						$("#paidBy, #amount, #editDonor").prop("disabled", true);
-						$("#recordDonationForm")[0].reset();
+						$("#recordDonationForm input:text").val("");
 						$("#donorId").focus();
 					}
 				);
@@ -399,12 +398,17 @@
 			 		responsive: true,
 			 		searching: false,
 			 		lengthChange: false,
+			 		processing: true,
+			        language: {
+
+			            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+			        },
 					columns: [
 		                { "data": "campaignYear", "orderable": false},
 		                { "data": "paymentType", "orderable": false},
 		                { "data": "amount", "orderable": false},
 		                { "data": "createdBy", "orderable": false},
-		                { "data": "created", "orderable": false}
+		                { "data": "created", "type": "date", "orderable": false}
 		              ]
 				});
 			}
@@ -427,8 +431,13 @@
 			 		responsive: true,
 			 		searching: false,
 			 		lengthChange: false,
+			 		processing: true,
+			        language: {
+
+			            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+			        },
 					columns: [
-		                { "data": "created", "orderable": false},
+		                { "data": "created", "type": "date", "orderable": false},
 		                { "data": "comment", "orderable": false},
 		                { "data": "donorCommentId",
 		                	"fnCreatedCell": 
@@ -539,19 +548,6 @@
 			});
 		});
 		
-		// Change current campaign
-		$("#selectCampaign").change(function(){
-			var campaignId = $("#selectCampaign").val();
-			
-			setCurrentCampaign(campaignId);
-		});
-		
-		// Set current campaign
-		function setCurrentCampaign(campaignId) {
-			$.post("SetCurrentCampaign", { "campaignId": campaignId });
-			currentCampaign = campaignId;
-		}
-		
 		// Validate donor search
 		function validateDonorSearch(){
 			var validated = 1;
@@ -572,6 +568,7 @@
 			var validated = 1;
 			var amount = $("#amount").val();
 			var donorId = $("#donorId").val();
+			var campaignId = $("#donationCampaignId").val();
 			
 			if(amount.trim() == "") {
 				$("#amount").addClass("is-invalid");
@@ -585,6 +582,13 @@
 				validated = 0;
 			} else {
 				$("#donorId").removeClass("is-invalid");
+			}
+			
+			if(campaignId == "") {
+				$("#donationCampaignId").addClass("is-invalid");
+				validated = 0;
+			} else {
+				$("#donationCampaignId").removeClass("is-invalid");
 			}
 
 			return validated;

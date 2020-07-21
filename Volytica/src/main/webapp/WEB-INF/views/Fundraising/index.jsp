@@ -23,11 +23,11 @@
 </div>
 
 <div class="row">
-	<div class="col-sm">
+	<div class="col-lg-6">
 		<div class="card">
 			<div class="card-header">Campaign History</div>
 			<div class="card-body">
-				<table id="campaignHistory" class="table table-striped table-sm">
+				<table id="campaignHistory" class="table table-striped table-sm" style="width: 100%;">
 					<thead>
 						<tr>
 							<th>Year</th>
@@ -42,7 +42,8 @@
 			</div>
 		</div>
 	</div>
-	<div class="col-sm">
+
+	<div class="col-lg-6">
 		<div class="card">
 			<div class="card-header">Current Campaign</div>
 			<div class="card-body">

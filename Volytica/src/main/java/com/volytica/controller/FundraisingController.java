@@ -1,8 +1,16 @@
 package com.volytica.controller;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 
+import javax.servlet.http.HttpServletResponse;
+
+import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,6 +22,9 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.web.servlet.ModelAndView;
 
+import com.opencsv.CSVWriter;
+import com.opencsv.bean.StatefulBeanToCsv;
+import com.opencsv.bean.StatefulBeanToCsvBuilder;
 import com.volytica.fundraising.service.CampaignService;
 import com.volytica.fundraising.service.DonationService;
 import com.volytica.fundraising.service.DonorService;
@@ -24,14 +35,17 @@ import com.volytica.model.storedprocedure.DonationSaveDonation;
 import com.volytica.model.storedprocedure.Donor;
 import com.volytica.model.storedprocedure.DonorComment;
 import com.volytica.model.storedprocedure.LookupList;
-import com.volytica.model.storedprocedure.MailingCreateMailingList;
+import com.volytica.model.storedprocedure.MailingGetMailingList;
 import com.volytica.util.service.LookupListService;
 
 @Controller
 @SessionAttributes("currentCampaign")
 @RequestMapping("/Fundraising")
+@Secured({"ROLE_FUNDRAISING_READ"})
 public class FundraisingController {
 
+	static Logger log = Logger.getLogger(FundraisingController.class);
+	
 	@Autowired
 	private DonorService donorService;
 	
@@ -43,20 +57,15 @@ public class FundraisingController {
 	
 	@Autowired
 	private LookupListService lookupListService;
-	/*
+	
 	@Autowired
 	private MailingService mailingService;
-	*/
+
 	// Fundraising home
 	@RequestMapping("")
-	public ModelAndView getDashboard(ModelAndView theModel) {
+	public String defaultView() {
 		
-		List<CampaignGetCampaigns> campaignHistory = campaignService.getCampaigns(null);
-		
-		theModel.setViewName("Fundraising/index"); 
-		theModel.addObject("campaignHistory", campaignHistory);
-		
-		return theModel;
+		return "redirect:/Fundraising/Campaigns";
 	}
 	
 	// Donor mappings
@@ -90,7 +99,7 @@ public class FundraisingController {
 	@PostMapping("/SaveDonor")
 	@ResponseBody
 	public void saveDonor(@ModelAttribute("donorDemographicsForm") Donor donor) {
-		
+
 		donorService.saveDonor(donor);
 	}
 	
@@ -127,7 +136,7 @@ public class FundraisingController {
 	@GetMapping("/Campaigns")
 	public ModelAndView campaignList(ModelAndView theModel) {
 		
-		List<CampaignGetCampaigns> campaigns = campaignService.getCampaigns(null);
+		List<CampaignGetCampaigns> campaigns = campaignService.getCampaigns(null, null);
 		
 		theModel.setViewName("Fundraising/campaign");
 		theModel.addObject("campaigns", campaigns);
@@ -137,9 +146,9 @@ public class FundraisingController {
 	
 	@GetMapping("/GetCampaigns")
 	@ResponseBody
-	public List<CampaignGetCampaigns> campaignDetails(@RequestParam(value = "campaignId", required = false) Integer campaignId) {
+	public List<CampaignGetCampaigns> campaignDetails(Integer campaignId, String campaignStatus) {
 
-		return campaignService.getCampaigns(campaignId);
+		return campaignService.getCampaigns(campaignId, campaignStatus);
 	}
 	
 	@PostMapping("/SaveCampaign")
@@ -162,26 +171,19 @@ public class FundraisingController {
 		
 		modelMap.put("currentCampaign", campaignId);
 	}
-	
-	@RequestMapping("/ClearSessionVariables")
-	@ResponseBody
-	public String clearCurrentCampaign(ModelMap modelMap) {
-		
-		modelMap.put("currentCampaign", "");
-		
-		return "Session variables cleared...";
-	}
 
 	// Donation mappings
 	@GetMapping("/Donation")
 	public ModelAndView donation(ModelAndView theModel) {
 		
-		List<CampaignGetCampaigns> campaignList = campaignService.getCampaigns(null);
+		List<CampaignGetCampaigns> campaignList = campaignService.getCampaigns(null, null);
+		List<CampaignGetCampaigns> activeCampaigns = campaignService.getCampaigns(null, "Active");
 		
 		List<LookupList> stateList = lookupListService.getLookupList("All", "States");
 		List<LookupList> namePrefix = lookupListService.getLookupList("Fundraising", "NamePrefix");
 		
 		theModel.addObject("campaignList", campaignList);
+		theModel.addObject("activeCampaigns", activeCampaigns);
 		theModel.addObject("stateList", stateList);
 		theModel.addObject("namePrefix", namePrefix);
 		theModel.setViewName("Fundraising/donation");
@@ -189,7 +191,7 @@ public class FundraisingController {
 		return theModel;
 	}
 
-	@GetMapping("/GetDonations")
+	@RequestMapping("/GetDonations")
 	@ResponseBody
 	public List<DonationGetDonations> getDonations(DonationGetDonations donations) {
 		
@@ -202,12 +204,12 @@ public class FundraisingController {
 		
 		donationService.saveDonation(donation);
 	}
-	/*
+	
 	// Mailing mappings
 	@RequestMapping("/Mailing")
 	public ModelAndView mailing(ModelAndView theModel) {
 		
-		List<CampaignGetCampaigns> campaignList = campaignService.getCampaigns(null);
+		List<CampaignGetCampaigns> campaignList = campaignService.getCampaigns(null, "Active");
 		
 		theModel.setViewName("Fundraising/mailing");
 		theModel.addObject("campaignList", campaignList);
@@ -215,9 +217,27 @@ public class FundraisingController {
 		return theModel;
 	}
 	
-	@PostMapping("/DownloadMailingList")
-	public void downloadMailingList(String mailingType, int campaignId) {
+	@GetMapping("/Mailing/CreateMailingFile")
+	public void createMailingFile(HttpServletResponse response, String mailingType, Integer campaignId) throws Exception{
 		
-		List<MailingCreateMailingList> mailingList = mailingService.createMailingListCSV(mailingType, campaignId);
-	}*/
+		Date date = new Date();
+		
+		DateFormat dateFormat = new SimpleDateFormat("yyyymmddhhmmss");
+		
+		String dateString = dateFormat.format(date);
+		
+		String fileName = mailingType + "_MailingList_" + dateString + ".csv";
+		
+		response.setContentType("text/csv");
+		response.setHeader(HttpHeaders.CONTENT_DISPOSITION,"attachment; filename=\"" + fileName + "\"");
+		
+		StatefulBeanToCsv<MailingGetMailingList> writer = new StatefulBeanToCsvBuilder<MailingGetMailingList>(response.getWriter())
+                .withQuotechar('\"')
+                .withSeparator(CSVWriter.DEFAULT_SEPARATOR)
+                .withOrderedResults(true)
+                .build();
+
+        writer.write(mailingService.createMailingListCSV(mailingType, campaignId));
+		
+	}
 }

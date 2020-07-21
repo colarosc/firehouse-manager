@@ -236,8 +236,13 @@ public class Donor {
 	}
 
 	public String getCreated() {
-		SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+		
+		if (created != null) {
+		SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm");
 		return sdf.format(created);
+		} else {
+			return null;
+		}
 	}
 
 	public void setCreated(Date created) {
@@ -253,8 +258,13 @@ public class Donor {
 	}
 
 	public String getUpdated() {
-		SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+		
+		if (created != null) {
+			SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm");
 		return sdf.format(updated);
+		} else {
+			return null;
+		}
 	}
 
 	public void setUpdated(Date updated) {

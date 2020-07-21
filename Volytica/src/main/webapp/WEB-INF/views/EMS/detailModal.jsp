@@ -1,3 +1,5 @@
+<%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
+
 <div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="pcrBillingModal">
 	<div class="modal-dialog  modal-lg">
 		<div class="modal-content">
@@ -9,7 +11,7 @@
 				</button>
 			</div>
 			<div class="modal-body">
-				<form>
+				<form:form>
 				<div class="form-row">
 					<div class="col-md-12">
 						<ul class="nav nav-tabs">
@@ -134,10 +136,6 @@
 											<label for="summaryInterceptFee">Fee</label> <input type="text"
 												id="summaryInterceptFee" class="form-control form-control-sm" disabled />
 										</div>
-										<div class="form-group col-3">
-											<label for="summaryInterceptBalance">Balance</label> <input type="text"
-												id="summaryInterceptBalance" class="form-control form-control-sm" disabled />
-										</div>
 									</div>
 								</div>
 							</div>
@@ -175,20 +173,7 @@
 										</div>
 										<div class="form-group col-3 pl-3">
 											<label for="incidentPcrBillable">Billable</label>
-											<div>
-												<div class="form-check form-check-inline">
-													<input class="form-check-input" type="radio"
-														name="incidentPcrBillable" id="incidentPcrBillable1" value="1" /> <label
-														class="form-check-label" for="incidentPcrBillable1">Yes
-													</label>
-												</div>
-												<div class="form-check form-check-inline">
-													<input class="form-check-input" type="radio"
-														name="incidentPcrBillable" id="incidentPcrBillable0" value="0" /> <label
-														class="form-check-label" for="incidentPcrBillable0">No
-													</label>
-												</div>
-											</div>
+											<input type="text" id="incidentPcrBillable" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 									<div class="form-row">
@@ -206,20 +191,7 @@
 										</div>
 										<div class="form-group col-3 pl-3">
 											<label for="incidentPcrBillable">PCR Required</label>
-											<div>
-												<div class="form-check form-check-inline">
-													<input class="form-check-input" type="radio"
-														name="incidentPcrBRequired" id="incidentPcrRequired1" value="1" disabled /> <label
-														class="form-check-label" for="incidentPcrRequired1">Yes
-													</label>
-												</div>
-												<div class="form-check form-check-inline">
-													<input class="form-check-input" type="radio"
-														name="incidentPcrBRequired" id="incidentPcrBillable0" value="0" disabled /> <label
-														class="form-check-label" for="incidentPcrRequired0">No
-													</label>
-												</div>
-											</div>
+											<input type="text" id="incidentPcrBRequired" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
 									<div class="form-row">
@@ -393,12 +365,10 @@
 										</div>
 									</div>
 									<br />
-									<table class="table table-striped table-sm table-hover" id="emsClaimsTransaction">
+									<table class="table table-striped table-sm table-hover" style="width: 100%" id="emsClaimsTransaction">
 										<thead>
 											<tr>
-												<th>Payor</th>
 												<th>Post Date</th>
-												<th>Deposit Date</th>
 												<th>Amount</th>
 											</tr>
 										</thead>
@@ -427,13 +397,27 @@
 												id="interceptAlsProvider" class="form-control form-control-sm" disabled />
 										</div>
 									</div>
+									<div class="form-row">
+										<div class="form-group col-3">
+											<label for="interceptInvoiceNumber">Invoice #</label> <input type="text"
+												id="interceptInvoiceNumber" class="form-control form-control-sm" disabled />
+										</div>
+										<div class="form-group col-3">
+											<label for="interceptPaidDate">Paid Date</label> <input type="text"
+												id="interceptPaidDate" class="form-control form-control-sm" disabled />
+										</div>
+										<div class="form-group col-3">
+											<label for="interceptPayment">Payment</label> <input type="text"
+												id="interceptPayment" class="form-control form-control-sm" disabled />
+										</div>
+									</div>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
 				</div>
-				</form>
+				</form:form>
 			</div>
 			<div class="modal-footer">
 				<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
@@ -441,3 +425,192 @@
 		</div>
 	</div>
 </div>
+
+<script>
+
+	//Load detail modal
+	$(document).on('click','#openEmsDetail', function(){
+		var activityId = $(this).attr("activityid");
+		var emsClaimsId = $(this).attr("emsclaimsid");
+		var pcrId = $(this).attr("pcrid");
+		var interceptId = $(this).attr("interceptid");
+	
+		if(activityId == "null") { activityId = -1}
+		if(emsClaimsId == "null") { emsClaimsId = -1}
+		if(pcrId == "null") { pcrId = -1}
+		if(interceptId == "null") { interceptId = -1}
+		
+		if(pcrId != -1) {
+			$.ajax({
+	            url:'EMS/GetPCRs',
+	            data: { "pcrId": pcrId },
+	            method: 'GET',
+	            dataType: "json",
+	            async: true,
+	            success: function (response) {
+	            	// Summary tab
+	            	$('input[id="summaryExternalPcrId"]').val(response[0].externalSourceId);
+	            	$('input[id="summaryPcrStatus"]').val(response[0].pcrStatus);
+	            	$('input[id="summaryPatientName"]').val(response[0].firstName + " " + response[0].lastName);
+	            	
+	            	// PCR tab
+	            	$('input[id="pcrExternalPcrId"]').val(response[0].externalSourceId);
+	            	$('input[id="pcrExternalPcrSourceSystem"]').val(response[0].externalSourceSystem);
+	            	$('input[id="pcrCompleteDate"]').val(response[0].completeDate);
+	            	$('input[id="pcrOutcome"]').val(response[0].outcome);
+	            	$('input[id="pcrEmsIncidentNumber"]').val(response[0].emsIncidentNumber);
+	            	$('input[id="pcrIncidentDate"]').val(response[0].incidentDate);
+	            	$('input[id="pcrPcrStatus"]').val(response[0].pcrStatus);
+	            	$('input[id="pcrMileage"]').val(response[0].mileage);
+	            	$('input[id="pcrFirstName"]').val(response[0].firstName);
+	            	$('input[id="pcrLastName"]').val(response[0].lastName);
+	            	$('input[id="pcrDateOfBirth"]').val(response[0].dateOfBirth);
+	            },
+	            error:function(data,status,er) {
+	                showErrorModal("Unable to Load PCR Data", "ERROR: Unable to load requested PCR details.");
+	            }
+	        });
+		}
+		
+		if(emsClaimsId != -1) {
+			$.ajax({
+	            url:'EMS/GetClaims',
+	            data: { "emsClaimsId": emsClaimsId },
+	            method: 'GET',
+	            dataType: "json",
+	            async: true,
+	            success: function (response) {
+	            	
+	            	// Summary tab
+	            	$('input[id="summaryExternalClaimsId"]').val(response[0].externalSourceId);
+	            	$('input[id="summaryGrossCharge"]').val(response[0].grossCharge);
+	            	$('input[id="summaryPayment"]').val(response[0].payment);
+	            	$('input[id="summaryBalance"]').val(response[0].balance);
+	            	
+	            	// Claims tab
+	            	$('input[id="claimsExternalPcrId"]').val(response[0].externalPcrId);
+	            	$('input[id="claimsExternalClaimsSourceSystem"]').val(response[0].externalSourceSystem);
+	            	$('input[id="claimsExternalClaimsId"]').val(response[0].externalSourceId);
+	            	$('input[id="claimsNetRevenue"]').val(null);
+	            	$('input[id="claimsInsurance"]').val(response[0].insurance);
+	            	$('input[id="claimsPayor"]').val(response[0].payor);
+	            	$('input[id="claimsClaimsStatus"]').val(response[0].claimsStatus);
+	            	$('input[id="claimsBillingLevel"]').val(response[0].billingLevel);
+	            	$('input[id="claimsGrossCharge"]').val(response[0].grossCharge);
+	            	$('input[id="claimsContractualAllowance"]').val(response[0].contractualAllowance);
+	            	$('input[id="claimsNetCharge"]').val(response[0].netCharge);
+	            	$('input[id="claimsRevenueAdjustment"]').val(response[0].revenueAdjustment);
+	            	$('input[id="claimsPayment"]').val(response[0].payment);
+	            	$('input[id="claimsWriteOff"]').val(response[0].writeOff);
+	            	$('input[id="claimsRefund"]').val(response[0].refund);
+	            	$('input[id="claimsBalance"]').val(response[0].balance);
+	            	$('input[id="claimsBillingFee"]').val(response[0].billingFee);
+	            },
+	            error:function(data,status,er) {
+	                showErrorModal("Unable to Load Claims Data", "ERROR: Unable to load requested claims details.");
+	            }
+	        });
+		}
+		
+		if(activityId != -1) {
+			$.ajax({
+	            url:'EMS/GetActivity',
+	            data: { "activityId": activityId },
+	            method: 'GET',
+	            dataType: "json",
+	            async: true,
+	            success: function (response) {
+	            	// Summary tab
+	            	$('input[id="summaryActivityDate"]').val(response[0].activityDate);
+	            	$('input[id="summaryActivityType"]').val(response[0].activityType);
+	            	$('input[id="summaryEmsIncidentNumber"]').val(response[0].emsIncidentNumber);
+	            	$('input[id="summaryOutcome"]').val(response[0].outcome);
+	            	$('input[id="summaryIncidentLocation"]').val(response[0].incidentLocation);
+	            	$('input[id="summaryCity"]').val(response[0].city);
+	            	$('input[id="summaryAls"]').val(response[0].als);
+	            	
+	            	// Incident tab
+	            	$('input[id="incidentActivityDate"]').val(response[0].activityDate);
+	            	$('input[id="incidentEmsIncidentNumber"]').val(response[0].emsIncidentNumber);
+	            	$('input[id="incidentFireIncidentNumber"]').val(response[0].fireIncidentNumber);
+	            	$('input[id="incidentActivityType"]').val(response[0].activityType);
+	            	$('input[id="incidentIncidentLocation"]').val(response[0].incidentLocation);
+	            	$('input[id="incidentCity"]').val(response[0].city);
+	            	$('input[id="incidentAls"]').val(response[0].als);
+	            	$('input[id="incidentDestination"]').val(response[0].destination);
+	            	$('input[id="incidentOutcome"]').val(response[0].outcome);
+	            	$('input[id="incidentPcrBRequired"]').val(response[0].pcrRequired == "1" ? "Yes" : "No");
+	            	$('input[id="incidentPcrBillable"]').val(response[0].pcrBillable == "1" ? "Yes" : "No");
+	            	$('input[id="incidentOfficer"]').val(response[0].officer);
+	            	$('input[id="incidentDriver"]').val(response[0].driver);
+	            	$('input[id="incidentExternalActivitySourceSystem"]').val(response[0].externalSourceSystem);
+	            	$('input[id="incidentExternalActivityId"]').val(response[0].externalSourceId);
+	            	$('input[id="incidentCreated"]').val(response[0].created);
+	            	$('input[id="incidentUpdated"]').val(response[0].updated);
+	            },
+	            error:function(data,status,er) {
+	                showErrorModal("Unable to Load Incident Data", "ERROR: Unable to load requested incident details.");
+	            }
+	        });
+		}
+		
+		if(interceptId != -1) {
+			$.ajax({
+	            url:'EMS/GetIntercepts',
+	            data: { "interceptId": interceptId },
+	            method: 'GET',
+	            dataType: "json",
+	            async: true,
+	            success: function (response) {
+	            	// Summary tab
+	            	$('input[id="summaryAlsProvider"]').val(response[0].alsProvider);
+	            	$('input[id="summaryInterceptFee"]').val(response[0].charge);
+	            	
+	            	// Intercept tab
+	            	$('input[id="interceptExternalInterceptId"]').val(response[0].externalSourceID);
+	            	$('input[id="interceptExternalInterceptSystem"]').val(response[0].externalSourceSystem);
+	            	$('input[id="interceptAlsProvider"]').val(response[0].alsProvider);
+	            	$('input[id="interceptInvoiceNumber"]').val(response[0].invoiceNumber);
+	            	$('input[id="interceptPaidDate"]').val(response[0].paidDate);
+	            	$('input[id="interceptPayment"]').val(response[0].payment);
+	            },
+	            error:function(data,status,er) {
+	                showErrorModal("Unable to Load Intercept Data", "ERROR: Unable to load requested intercept details.");
+	            }
+	        });
+		}
+		
+		$('#emsClaimsTransaction').DataTable().clear().destroy();
+		
+		// Initialize claims transaction table
+		var claimsTransactions = 
+		$("#emsClaimsTransaction").DataTable({
+			ajax: {
+				url: 'EMS/GetClaimsTransactions',
+				type: 'POST',
+				data: function(d){
+						d.pcrId = pcrId;
+				},
+				dataSrc: ''
+			},
+			order: [[0,"asc"]],
+	 		responsive: true,
+	 		processing: true,
+	 		searching: false,
+	 		lengthChange: false,
+	        language: {
+
+	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
+			async: true,
+			columns: [
+				{ data: "postedDate", "orderable": true},
+				{ data: "payment", "orderable": true}
+	          ]
+		});
+		
+		// Display modal
+		$("#pcrBillingModal").modal("show");
+	});
+
+</script>

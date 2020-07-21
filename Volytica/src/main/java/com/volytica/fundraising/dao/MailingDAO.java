@@ -1,12 +1,12 @@
 package com.volytica.fundraising.dao;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
-import com.volytica.model.storedprocedure.MailingCreateMailingList;
+import com.volytica.model.storedprocedure.MailingGetMailingList;
 
 @Service
 public interface MailingDAO {
-
-	
+	public List<MailingGetMailingList> getMailingList(String mailingType, Integer campaignId);
 }
