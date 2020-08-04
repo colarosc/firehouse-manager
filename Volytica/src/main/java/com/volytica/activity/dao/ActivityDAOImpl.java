@@ -17,6 +17,7 @@ import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
+import com.volytica.model.storedprocedure.ActivitySaveActivity;
 import com.volytica.security.SecurityConfig;
 
 @Repository
@@ -147,5 +148,85 @@ public class ActivityDAOImpl implements ActivityDAO {
 		List<ActivityGetActivityTypes> result = query.getResultList();
 		
 		return result;
+	}
+/*	
+	public ActivityLockActivity lockActivity(int activityId, int stationId) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivityLockActivity> query = currentSession.createNativeQuery("EXEC usp_Activity_LockActivity :ActivityID, :StationID, :Username", ActivityLockActivity.class);
+		query.setParameter("ActivityID", activityId);
+		query.setParameter("StationID", stationId);
+		query.setParameter("Username", "");
+		
+		try {
+			ActivityLockActivity result = query.getSingleResult();
+			
+			return result;
+		} catch (Exception e) {
+			ActivityLockActivity unknownError = new ActivityLockActivity();
+			unknownError.setActivityId(activityId);
+			unknownError.setReturnCode(1);
+			unknownError.setReturnMessage("Error locking record.");
+			
+			return unknownError;
+		}
+	}
+	
+	public ActivityUnlockActivity unlockActivity(int activityId, int stationId) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivityUnlockActivity> query = currentSession.createNativeQuery("EXEC usp_Activity_UnlockActivity :ActivityID, :StationID, :Username", ActivityUnlockActivity.class);
+		query.setParameter("ActivityID", activityId);
+		query.setParameter("StationID", stationId);
+		query.setParameter("Username", "");
+		
+		try {
+			ActivityUnlockActivity result = query.getSingleResult();
+			
+			return result;
+		} catch (Exception e) {
+			ActivityUnlockActivity unknownError = new ActivityUnlockActivity();
+			unknownError.setActivityId(activityId);
+			unknownError.setReturnCode(1);
+			unknownError.setReturnMessage("Error locking record.");
+			
+			return unknownError;
+		}
+	}
+*/	
+	public ActivitySaveActivity saveActivity(ActivitySaveActivity activity) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivitySaveActivity> query = currentSession.createNativeQuery("EXEC usp_Activity_SaveActivity :ActivityID, :ActivityDate, :ActivityTypeID, :FireIncidentNumber, :EMSIncidentNumber, :IncidentLocation, :City, :Outcome, :Destination, :ALS, :Locked, :IsDeleted, :Username, :StationID", ActivitySaveActivity.class);
+		query.setParameter("ActivityID", activity.getActivityId());
+		query.setParameter("ActivityDate", activity.getActivityDate());
+		query.setParameter("ActivityTypeID", activity.getActivityTypeId());
+		query.setParameter("FireIncidentNumber", activity.getFireIncidentNumber());
+		query.setParameter("EMSIncidentNumber", activity.getFireIncidentNumber());
+		query.setParameter("IncidentLocation", activity.getIncidentLocation());
+		query.setParameter("City", activity.getCity());
+		query.setParameter("Outcome", activity.getOutcome());
+		query.setParameter("Destination", activity.getDestination());
+		query.setParameter("ALS", activity.getAls());
+		query.setParameter("Locked", activity.getLocked());
+		query.setParameter("IsDeleted", activity.getIsDeleted());
+		query.setParameter("Username", activity.getUsername());
+		query.setParameter("StationID", activity.getStationId());
+		
+		try {
+			ActivitySaveActivity result = query.getSingleResult();
+			
+			return result;
+		} catch (Exception e) {
+			ActivitySaveActivity unknownError = new ActivitySaveActivity();
+			unknownError.setActivityId(activity.getActivityId());
+			unknownError.setReturnCode(1);
+			unknownError.setReturnMessage("Error locking record.");
+			
+			return unknownError;
+		}
 	}
 }

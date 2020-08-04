@@ -62,25 +62,13 @@
 			<div class="collapse navbar-collapse" id="menu">
 				<ul class="navbar-nav mr-auto">
 					<sec:authorize access="hasRole('ROLE_ACTIVITY_READ')">
-						<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Activity </a>
-							<div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-								<a class="dropdown-item" href="/Volytica/Activity">Incidents</a>
-							</div></li>
+						<li class="nav-item"><a href="${pageContext.request.contextPath}/Activity" class="nav-link">Activity</a></li>
 					</sec:authorize>
 					<sec:authorize access="hasRole('ROLE_EMS_READ')">
-						<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> EMS </a>
-							<div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-								<a class="dropdown-item" href="/Volytica/EMS">Home</a> <a class="dropdown-item" href="/Volytica/EMS/Intercepts">Intercept Fees</a> <a class="dropdown-item" href="/Volytica/EMS/InterceptInvoices">Intercept Invoices</a>
-							</div></li>
+						<li class="nav-item"><a href="${pageContext.request.contextPath}/EMS" class="nav-link">EMS</a></li>
 					</sec:authorize>
 					<sec:authorize access="hasRole('ROLE_FUNDRAISING_READ')">
-						<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Fundraising </a>
-							<div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-								<a class="dropdown-item" href="/Volytica/Fundraising/Campaigns">Campaigns</a> <a class="dropdown-item" href="/Volytica/Fundraising/Donation">Donations</a> <a class="dropdown-item" href="/Volytica/Fundraising/Donor">Donors</a> <a class="dropdown-item" href="/Volytica/Fundraising/Mailing">Mailings</a>
-							</div></li>
-					</sec:authorize>
-					<sec:authorize access="hasRole('ROLE_STATION_ADMIN')">
-						<li class="nav-item"><a href="/Volytica/Settings" class="nav-link">Settings</a></li>
+						<li class="nav-item"><a href="${pageContext.request.contextPath}/Fundraising" class="nav-link">Fundraising</a></li>
 					</sec:authorize>
 				</ul>
 				<ul class="navbar-nav mr-2">

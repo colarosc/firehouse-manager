@@ -218,7 +218,7 @@
 				data: function(d){
 					d.activityType = $("#activityType").val();
 					d.startDate = $("#startDate").val();
-					d.endDate = $("#endDate").val();
+					d.endDate = $("#endDate").val() + " 23:59:59";
 				},
                 dataSrc: ""
  			},

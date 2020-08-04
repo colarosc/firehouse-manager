@@ -10,16 +10,21 @@ import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
+import com.volytica.model.storedprocedure.ActivitySaveActivity;
 
 public interface ActivityService {
 	public List<ActivityGetActivities> getActivityList(ActivityGetActivities activity);
 	public ActivityGetActivityDetail getActivityDetail(int activityId, int stationId);
 	public void createActivity();
-	public void lockActivity();
+	/*
+	public ActivityLockActivity lockActivity(int activityId, int stationId);
+	public ActivityUnlockActivity unlockActivity(int activityId, int stationId);
+	*/
 	public List<ActivityGetIncidentApparatus> getIncidentApparatus(int activityId);
 	public List<ActivityGetIncidentPositions> getIncidentPositions(int activityId);
 	public List<ActivityGetIncidentStaff> getIncidentStaff(int activityId);
 	public List<ActivityGetAssignedStaff> getAssignedStaff(int activityId, int stationId);
 	public List<ActivityGetIncidentRoles> getIncidentRoles(int activityId, int stationId);
 	public List<ActivityGetActivityTypes> getIncidentTypes(int activityId, int stationId);
+	public ActivitySaveActivity saveActivity(ActivitySaveActivity activity);
 }
