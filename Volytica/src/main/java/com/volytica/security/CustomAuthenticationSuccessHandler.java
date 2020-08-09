@@ -44,6 +44,7 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
 		session.setAttribute("username", user.getUsername());
 		session.setAttribute("userId", user.getUserId());
 		session.setAttribute("defaultStation", user.getDefaultStation());
+		session.setAttribute("currentStation", user.getDefaultStation());
 		
 		// Redirect home
 		response.sendRedirect(request.getContextPath());

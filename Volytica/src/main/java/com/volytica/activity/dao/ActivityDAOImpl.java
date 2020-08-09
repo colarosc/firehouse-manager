@@ -17,7 +17,9 @@ import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
+import com.volytica.model.storedprocedure.ActivityLockActivity;
 import com.volytica.model.storedprocedure.ActivitySaveActivity;
+import com.volytica.model.storedprocedure.ActivityUnlockActivity;
 import com.volytica.security.SecurityConfig;
 
 @Repository
@@ -149,7 +151,7 @@ public class ActivityDAOImpl implements ActivityDAO {
 		
 		return result;
 	}
-/*	
+	
 	public ActivityLockActivity lockActivity(int activityId, int stationId) {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
@@ -195,7 +197,7 @@ public class ActivityDAOImpl implements ActivityDAO {
 			return unknownError;
 		}
 	}
-*/	
+	
 	public ActivitySaveActivity saveActivity(ActivitySaveActivity activity) {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
