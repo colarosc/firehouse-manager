@@ -15,6 +15,9 @@ import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
+import com.volytica.model.storedprocedure.ActivityLockActivity;
+import com.volytica.model.storedprocedure.ActivitySaveActivity;
+import com.volytica.model.storedprocedure.ActivityUnlockActivity;
 
 @Service
 public class ActivityServiceImpl implements ActivityService {
@@ -41,11 +44,18 @@ public class ActivityServiceImpl implements ActivityService {
 		// TODO Auto-generated method stub
 		
 	}
-
 	@Override
-	public void lockActivity() {
-		// TODO Auto-generated method stub
+	@Transactional
+	public ActivityLockActivity lockActivity(int activityId, int stationId) {
 		
+		return activityDAO.lockActivity(activityId, stationId);
+	}
+	
+	@Override
+	@Transactional
+	public ActivityUnlockActivity unlockActivity(int activityId, int stationId) {
+		
+		return activityDAO.unlockActivity(activityId, stationId);
 	}
 
 	@Override
@@ -90,5 +100,12 @@ public class ActivityServiceImpl implements ActivityService {
 		int isIncident = 1;
 		
 		return activityDAO.getActivityTypes(activityId, stationId, isIncident);
+	}
+	
+	@Override
+	@Transactional
+	public ActivitySaveActivity saveActivity(ActivitySaveActivity activity) {
+		
+		return activityDAO.saveActivity(activity);
 	}
 }

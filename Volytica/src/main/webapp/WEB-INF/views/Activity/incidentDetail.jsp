@@ -13,8 +13,8 @@
 	<jsp:attribute name="buttonGroup">
 		<div class="">
 			<button type="button" class="btn btn-success btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>>Save</button>
-			<button type="button" class="btn btn-primary btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>>Lock</button>
-			<button type="button" class="btn btn-warning btn-sm" <c:if test="${activityDetail.locked == 0}">disabled</c:if>>Unlock</button>
+			<button id="lockActivity"  type="button" class="btn btn-primary btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>>Lock</button>
+			<button id="unlockActivity" type="button" class="btn btn-warning btn-sm" <c:if test="${activityDetail.locked == 0}">disabled</c:if>>Unlock</button>
 			<button type="button" class="btn btn-secondary btn-sm">Print</button>
 			<button type="button" class="btn btn-danger btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>>Delete</button>
 		</div>
@@ -38,16 +38,16 @@
 						<input type="text" id="activityDate" class="form-control form-control-sm datepicker" value="${activityDetail.activityDate}" />
 					</div>
 					<div class="form-group col-xl-1 col-lg-2 col-md-3 col-6">
-						<label for="activityTime">Time</label> <input type="text"
-							id="activityTime" class="form-control form-control-sm" value="${activityDetail.activityTime}" />
+						<label for="activityTime">Time</label> 
+						<input type="text" id="activityTime" class="form-control form-control-sm" value="${activityDetail.activityTime}" />
 					</div>
 					<div class="form-group col-lg-2 col-md-3">
-						<label for="fireIncidentNumber">Fire Inc. #</label> <input type="text"
-							id="fireIncidentNumber" class="form-control form-control-sm" value="${activityDetail.fireIncidentNumber}" />
+						<label for="fireIncidentNumber">Fire Inc. #</label> 
+						<input type="text" id="fireIncidentNumber" incNumType="fire" class="form-control form-control-sm" value="${activityDetail.fireIncidentNumber}" readonly />
 					</div>
 					<div class="form-group col-lg-2 col-md-3">
 						<label for="emsIncidentNumber">EMS Inc. #</label> <input type="text"
-							id="emsIncidentNumber" class="form-control form-control-sm" value="${activityDetail.emsIncidentNumber}" />
+							id="emsIncidentNumber" incNumType="ems" class="form-control form-control-sm" value="${activityDetail.emsIncidentNumber}" readonly />
 					</div>
 					<div class="form-group col-lg-6 col-md-9">
 						<label for="incidentLocation">Location</label> <input type="text"
@@ -103,8 +103,8 @@
 										<c:if test="${app.assignmentId == pos.assignmentId}">
 											<div class="form-group form-inline">
 												<label for="position${pos.assignmentPositionId}" class="col-2 position-name" data-toggle="tooltip" data-placement="top" data-delay='{"show":"1000", "hide":"100"}' title="${pos.positionName}" style="padding: 0px;">${pos.positionAbbreviation}</label>
-												<select id="position${pos.assignmentPositionId}" class="form-control form-control-sm col-10" >
-													<option value="">${pos.staffId}</option>
+												<select id="position${pos.assignmentPositionId}" staffid="${pos.staffId}" class="form-control form-control-sm col-10" >
+													<option value=""></option>
 													<c:forEach items="${staff}" var="s">
 														<option value="${s.staffId}" <c:if test="${pos.staffId eq s.staffId}">selected</c:if>>${s.displayName}</option>
 													</c:forEach>
@@ -176,8 +176,38 @@
 					</div>
 				</div>
 			</fieldset>
-			<input type="hidden" id="activityId" value="${activityDetail.activityId}">
+			<input type="hidden" id="activityId" value="${activityDetail.activityId}">  
 		</form:form>
+		
+		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="incidentNumberModal">
+			<div class="modal-dialog  modal-sm">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Incident Number</h5>
+						<button type="button" class="close" data-dismiss="modal"
+							aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						<div class="form-row">
+							<div class="form-group col-4">
+								<label for="incidentNumberYear">YYYY</label> 
+								<input type="text" id="incidentNumberYear" class="form-control form-control-sm" value="" maxlength="4" />
+							</div>
+							<div class="form-group col-8">
+								<label for="incidentNumber">######</label> 
+								<input type="text" id="incidentNumber" class="form-control form-control-sm" value="" maxlength="6" />
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+						<button id="applyIncidentNumber" incNumType="" type="button" class="btn btn-success btn-sm">Apply</button>
+					</div>
+				</div>
+			</div>
+		</div>
 	</jsp:attribute>
 	
 </t:default>
@@ -194,6 +224,55 @@
 		
 		// Show full position name
 		$('.position-name').tooltip('enable');
+		
+		// Lock activity
+		$("#lockActivity").click(function(){
+			lockActivity();		
+		});
+		
+		// Lock activity
+		$("#unlockActivity").click(function(){
+			unlockActivity();		
+		});
+		
+		// Open incident number modal
+		$("#fireIncidentNumber, #emsIncidentNumber").click(function(){
+			var incYear = $(this).val().substring(0,4);
+			var incNum = $(this).val().substring(5,11);
+			var incNumType = $(this).attr("incNumType");
+			
+			$("#applyIncidentNumber").attr("incNumType",incNumType);
+			
+			$("#incidentNumberYear, #incidentNumber").removeClass("is-invalid");
+			
+			incNum = incNum.replace(/0/g," ").trimStart().replace(/\s/g,"0");
+			
+			$("#incidentNumberYear").val(incYear);
+			$("#incidentNumber").val(incNum);
+			
+			$("#incidentNumberModal").modal("show");
+		});
+		
+		// Apply formatted incident number to form field
+		$("#applyIncidentNumber").click(function(){
+			var incNum = $("#incidentNumberYear").val() + "-" + $("#incidentNumber").val().padStart(6,"0");
+			var incNumType = $("#applyIncidentNumber").attr("incNumType");
+			
+			if(incNum.trim() != "-000000"){
+				if(!incNum.match(/^[0-9]{4}-[0-9]{6}/)){
+					$("#incidentNumberYear, #incidentNumber").addClass("is-invalid");
+
+				} else {
+					$("#" + incNumType + "IncidentNumber").val(incNum);
+					$("#incidentNumberYear, #incidentNumber").removeClass("is-invalid");
+					$("#incidentNumberModal").modal("hide");
+				}
+			} else {
+				$("#" + incNumType + "IncidentNumber").val("");
+				$("#incidentNumberYear, #incidentNumber").removeClass("is-invalid");
+				$("#incidentNumberModal").modal("hide");
+			}
+		});
 		
 		// Load assigned staff
 		$("#assignedStaff").dataTable({
@@ -226,5 +305,128 @@
 			]
 		});
 		
+		function lockActivity(){
+			$.ajax({
+				url: "LockActivity",
+				method: "POST",
+				data: {
+					activityId: $("#activityId").val(),
+					activityDate: $("#activityDate").val() + " " + $("#activityTime").val(),
+					activityTypeId: $("#activityType").val(),
+					fireIncidentNumber: $("#fireIncidentNumber").val(),
+					emsIncidentNumber: $("#emsIncidentNumber").val(),
+					incidentLocation: $("#incidentLocation").val(),
+					city: $("#city").val(),
+					outcome: $("#outcome").val(),
+					destination: $("#destination").val(),
+					als: $("#als").val()
+				},
+				success: function(data){
+					if(data.returnCode == 0){
+						location.reload();
+					}
+				},
+				error: function(data){
+					alert("Error locking activity.");
+				}
+			});
+		}
+		
+		function unlockActivity(){
+			$.ajax({
+				url: "UnlockActivity",
+				method: "POST",
+				data: {
+					activityId: $("#activityId").val(),
+					activityDate: $("#activityDate").val() + " " + $("#activityTime").val(),
+					activityTypeId: $("#activityType").val(),
+					fireIncidentNumber: $("#fireIncidentNumber").val(),
+					emsIncidentNumber: $("#emsIncidentNumber").val(),
+					incidentLocation: $("#incidentLocation").val(),
+					city: $("#city").val(),
+					outcome: $("#outcome").val(),
+					destination: $("#destination").val(),
+					als: $("#als").val()
+				},
+				success: function(data){
+					if(data.returnCode == 0){
+						location.reload();
+					}
+				},
+				error: function(data){
+					alert("Error unlocking activity.");
+				}
+			});
+		}
+		
+		// Assign staff to position
+		$("#activityForm select").change(function(){
+			var prevStaffId = $(this).attr("staffid");
+			var newStaffId = $(this).val();
+			var position = $(this).attr("id");
+			
+			assignStaff(prevStaffId, newStaffId, position);
+			
+			$(this).attr("staffid",newStaffId);
+			$(this).addClass("is-valid");$(this).toggleClass("is-valid",true,1000);
+			$(this).toggleClass("is-valid",false,1000);
+		});
+		
+		function assignStaff(prevStaffId, newStaffId, position){
+			
+			var error = 0;
+			var positionId = position.replace("position","");
+			
+			//check if already assigned
+			//if already assigned, alert (do not save)
+			//remove existing record with previous staff id, insert new staff id (previous is not empty)
+
+			$("#activityForm select").each(function(){
+				if(newStaffId != "" && $(this).val() == newStaffId && position != $(this).attr("id")){
+					error = 1;
+					//alert("Staff already assigned");
+					$(this).val("");
+					
+					return false;
+				}
+			});
+			/*
+			if(error == 0){
+				alert(position.replace("position",""));
+			}*/
+			
+			alert(prevStaffId);
+			alert(newStaffId);
+			alert(position);
+			
+			return newStaffId;
+		};
+		
+		function saveActivity(){
+			$.ajax({
+				url: "UnlockActivity",
+				method: "POST",
+				data: {
+					activityId: $("#activityId").val(),
+					activityDate: $("#activityDate").val() + " " + $("#activityTime").val(),
+					activityTypeId: $("#activityType").val(),
+					fireIncidentNumber: $("#fireIncidentNumber").val(),
+					emsIncidentNumber: $("#emsIncidentNumber").val(),
+					incidentLocation: $("#incidentLocation").val(),
+					city: $("#city").val(),
+					outcome: $("#outcome").val(),
+					destination: $("#destination").val(),
+					als: $("#als").val()
+				},
+				success: function(data){
+					if(data.returnCode == 0){
+						location.reload();
+					}
+				},
+				error: function(data){
+					alert("Error saving activity.");
+				}
+			});
+		}
 	});
 </script>

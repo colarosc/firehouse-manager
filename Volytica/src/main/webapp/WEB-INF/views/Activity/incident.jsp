@@ -61,11 +61,11 @@
 										</div>
 										<div class="form-group col-md-3 col-xl-2">
 											<label for="startDate">Start Date</label>
-											<input type="text" id="startDate" readonly="readonly" class="form-control form-control-sm datepicker" />
+											<input type="text" id="startDate" class="form-control form-control-sm datepicker" />
 										</div>
 										<div class="form-group col-md-3 col-xl-2">
 											<label for="endDate">End Date</label>
-											<input type="text" id="endDate" readonly="readonly" class="form-control form-control-sm datepicker" />
+											<input type="text" id="endDate" class="form-control form-control-sm datepicker" />
 										</div>
 										<div class="form-group col-md-2 col-xl-1">
 											<label for="clearSearch" style="color: #FFFFFF;">. </label>
@@ -150,7 +150,7 @@
 <script>
 	$(document).ready(function() {
 		
-		// Set tab on p[age load
+		// Set tab on page load
 		var url = document.location.toString();
 		if (url.match('#')) {
 			$('.nav-tabs a[href="#' + url.split('#')[1] + '"]').tab('show');
@@ -159,6 +159,11 @@
 		$('.nav-tabs a').on('shown.bs.tab', function (e) {
 			window.location.hash = e.target.hash;
 		})
+		
+		// Clear search form
+		$("#clearSearch").click(function(){
+			$("#activitySearchForm")[0].reset();
+		});
 		
 		// Enable date picker
 		$(".datepicker").datepicker({
@@ -218,7 +223,7 @@
 				data: function(d){
 					d.activityType = $("#activityType").val();
 					d.startDate = $("#startDate").val();
-					d.endDate = $("#endDate").val();
+					d.endDate = $("#endDate").val() + " 23:59:59";
 				},
                 dataSrc: ""
  			},

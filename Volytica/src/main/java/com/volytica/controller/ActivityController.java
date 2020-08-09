@@ -7,6 +7,7 @@ import javax.servlet.http.HttpSession;
 import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.annotation.Secured;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,6 +26,7 @@ import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
+import com.volytica.model.storedprocedure.ActivitySaveActivity;
 import com.volytica.model.storedprocedure.LookupList;
 import com.volytica.util.service.LookupListService;
 
@@ -90,14 +92,24 @@ public class ActivityController {
 	
 	@PostMapping("/LockActivity")
 	@ResponseBody
-	public void lockActivity(Integer activityId) {
+	public ActivitySaveActivity lockActivity(ActivitySaveActivity activity) {
 		
+		activity.setUsername(SecurityContextHolder.getContext().getAuthentication().getName());
+		activity.setStationId((Integer) session.getAttribute("defaultStation"));
+		activity.setLocked(1);
+		
+		return activityService.saveActivity(activity);
 	}
 	
 	@PostMapping("/UnlockActivity")
 	@ResponseBody
-	public void unlockActivity(Integer activityId) {
+	public ActivitySaveActivity unlockActivity(ActivitySaveActivity activity) {
 		
+		activity.setUsername(SecurityContextHolder.getContext().getAuthentication().getName());
+		activity.setStationId((Integer) session.getAttribute("defaultStation"));
+		activity.setLocked(0);
+		
+		return activityService.saveActivity(activity);
 	}
 	
 	@PostMapping("/DeleteActivity")
@@ -143,4 +155,6 @@ public class ActivityController {
 		
 		return activityService.getAssignedStaff(activityId, (Integer) session.getAttribute("defaultStation"));
 	}
+	
+	
 }
