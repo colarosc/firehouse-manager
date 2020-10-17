@@ -93,29 +93,31 @@
 					</div>
 				</div>
 				<hr>
-				<div class="row">
-					<c:forEach items="${apparatus}" var="app">
-						<c:if test="${app.isApparatus == 1}">
-							<div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
-								<h5>${app.assignmentName}</h5>
-								<form:form id="apparatus${app.assignmentId}" apparatusId="${app.assignmentId}">
-									<c:forEach items="${positions}" var="pos">
-										<c:if test="${app.assignmentId == pos.assignmentId}">
-											<div class="form-group form-inline">
-												<label for="position${pos.assignmentPositionId}" class="col-2 position-name" data-toggle="tooltip" data-placement="top" data-delay='{"show":"1000", "hide":"100"}' title="${pos.positionName}" style="padding: 0px;">${pos.positionAbbreviation}</label>
-												<select id="position${pos.assignmentPositionId}" staffid="${pos.staffId}" class="form-control form-control-sm col-10" >
-													<option value=""></option>
-													<c:forEach items="${staff}" var="s">
-														<option value="${s.staffId}" <c:if test="${pos.staffId eq s.staffId}">selected</c:if>>${s.displayName}</option>
-													</c:forEach>
-												</select>
-											</div>
-										</c:if>
-									</c:forEach>
-								</form:form>
-							</div>
-						</c:if>
-					</c:forEach>
+				<div id="vehicleAssignmentForm">
+					<div class="row">
+						<c:forEach items="${apparatus}" var="app">
+							<c:if test="${app.isApparatus == 1}">
+								<div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+									<h5>${app.assignmentName}</h5>
+									<form:form id="apparatus${app.assignmentId}" apparatusId="${app.assignmentId}">
+										<c:forEach items="${positions}" var="pos">
+											<c:if test="${app.assignmentId == pos.assignmentId}">
+												<div class="form-group form-inline">
+													<label for="position${pos.assignmentPositionId}" class="col-2 position-name" data-toggle="tooltip" data-placement="top" data-delay='{"show":"1000", "hide":"100"}' title="${pos.positionName}" style="padding: 0px;">${pos.positionAbbreviation}</label>
+													<select id="position${pos.assignmentPositionId}" staffid="${pos.staffId}" class="form-control form-control-sm col-10" >
+														<option value=""></option>
+														<c:forEach items="${staff}" var="s">
+															<option value="${s.staffId}" <c:if test="${pos.staffId eq s.staffId}">selected</c:if>>${s.displayName}</option>
+														</c:forEach> 
+													</select>
+												</div>
+											</c:if>
+										</c:forEach>
+									</form:form>
+								</div>
+							</c:if>
+						</c:forEach>
+					</div>
 				</div>
 				<hr>
 				<div class="row">
@@ -123,7 +125,7 @@
 						<div class="form-row">
 							<div class="form-group col-6 col-md-5 col-lg-4 col-xl-3">
 								<label for=""><h5>Staff</h5></label> 
-								<select id="" class="form-control form-control-sm">
+								<select id="nonVehicleStaff" class="form-control form-control-sm">
 									<option></option>
 									<c:forEach items="${staff}" var="s">
 										<option value="${s.staffId}" <c:if test="${pos.staffId == s.staffId}">selected</c:if>>${s.displayName}</option>
@@ -132,19 +134,23 @@
 							</div>
 							<div class="form-group col-6 col-md-5 col-lg-4 col-xl-3">
 								<label for=""><h5>Assignment</h5></label>
-								<select id="" class="form-control form-control-sm">
+								<select id="nonVehicleAssignment" class="form-control form-control-sm">
 									<c:forEach items="${apparatus}" var="app">
 										<c:if test="${app.isApparatus == 0}">
-											<option value="${app.assignmentName}">${app.assignmentName}</option>
+											<c:forEach items="${positions}" var="pos">
+												<c:if test="${app.assignmentId == pos.assignmentId}">
+													<option value="${pos.assignmentPositionId}">${pos.positionName}</option>
+												</c:if>
+											</c:forEach>
 										</c:if>
 									</c:forEach>
 								</select>
 							</div>
 							<div class="form-group col-md-10 col-lg-2">
-								<button type="button" class="btn btn-success btn-sm btn-block" style="margin-top: 40px;">Add</button>
+								<button id="addNonVehicleStaff" type="button" class="btn btn-success btn-sm btn-block" style="margin-top: 40px;">Add</button>
 							</div>
-							<div class="col-10 col-xl-8">
-								<table id="assignedStaff" class="table table-striped table-sm table-hover">
+							<div class="col-md-10">
+								<table id="assignedStaff" class="table table-striped table-sm table-hover" syle="width: 100%">
 									<thead>
 										<tr>
 											<th>Name</th>
@@ -204,6 +210,26 @@
 					<div class="modal-footer">
 						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
 						<button id="applyIncidentNumber" incNumType="" type="button" class="btn btn-success btn-sm">Apply</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="alreadyAssignedModal">
+			<div class="modal-dialog  modal-sm">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Already Assigned</h5>
+						<button type="button" class="close" data-dismiss="modal"
+							aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						<p id="alreadyAssignedMessage"></p>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
 					</div>
 				</div>
 			</div>
@@ -299,31 +325,122 @@
 				{data : "displayName"},
 				{data : "positionName"},
 				{
-					render: function(data,type,full){return "<button type='button'><span class='text-danger'><b>X</b><span></button>"},
+					render: function(data,type,full){return "<button id='removeStaff' staffId='" + full["staffId"] + "' class='btn btn-danger btn-sm' type='button' style='font-size: 0.5rem'><span class='oi oi-trash'></span></button>"},
 					orderable: false
 				},
 			]
 		});
+		
+		// Assign staff to vehicle position
+		$("#vehicleAssignmentForm select").change(function(){
+			
+			var prevStaffId = $(this).attr("staffid");
+			var staffId = $(this).val();
+			var assignmentPositionId = $(this).attr("id").replace("position","");
+			
+			staffId = saveStaffAssignment(prevStaffId, staffId, assignmentPositionId, 0);
+			
+			$(this).attr("staffid",staffId);
+			
+			if(staffId == prevStaffId) {
+				$(this).val(staffId);
+			}
+			
+		});
+		
+		// Assign staff to non-vehicle assignment
+		$("#addNonVehicleStaff").click(function(){
+			var prevStaffId = 0;
+			var staffId = $("#nonVehicleStaff").val();
+			var assignmentPositionId = $("#nonVehicleAssignment").val();
+			
+			saveStaffAssignment(prevStaffId, staffId, assignmentPositionId, 0);
+			
+			$("#assignedStaff").DataTable().ajax.reload();
+		});
+		
+		// Remove staff from non-vehicle assignment
+		$(document).on("click", "#removeStaff", function(){
+			removeStaffAssignment($(this).attr("staffid"));
+			
+			$("#assignedStaff").DataTable().ajax.reload();
+		});
+	
+		function saveStaffAssignment(prevStaffId, staffId, assignmentPositionId, override){
+			
+			var x;
+			
+			$.ajax({
+				url: "AssignStaffToActivity",
+				method: "POST",
+				data: {
+					activityId: $("#activityId").val(),
+					assignmentPositionId: assignmentPositionId,
+					staffId: staffId,
+					override: override
+				},
+				async: false,
+				success: function(data){
+					if(data.returnCode == 1){
+						// Set staff ID to previous staff ID to restor drop down value
+						x = prevStaffId;
+						
+						alert(data.returnMessage);
+					} else if(data.returnCode == 2){
+						// Set staff ID to previous staff ID to restor drop down value
+						x = prevStaffId;
+						
+						// Display alert modal
+						$("#alreadyAssignedMessage").text(data.returnMessage);
+						$("#alreadyAssignedModal").modal("show");
+					} else {
+						x = staffId;	
+					}
+				},
+				error: function(data){
+					// Set staff ID to previous staff ID to restor drop down value
+					x = prevStaffId;
+					
+					alert("Error assigning staff to activity.");
+				}
+			});
+			
+			return x;
+		}
+		
+		function removeStaffAssignment(staffId){
+			
+			$.ajax({
+				url: "UnassignStaffFromActivity",
+				method: "POST",
+				data: {
+					activityId: $("#activityId").val(),
+					staffId: staffId
+				},
+				async: false,
+				success: function(data){
+					if(data.returnCode == 1){
+						alert(data.returnMessage);
+					}
+				},
+				error: function(data){
+					alert("Error removing staff from activity.");
+				}
+			});
+		}
 		
 		function lockActivity(){
 			$.ajax({
 				url: "LockActivity",
 				method: "POST",
 				data: {
-					activityId: $("#activityId").val(),
-					activityDate: $("#activityDate").val() + " " + $("#activityTime").val(),
-					activityTypeId: $("#activityType").val(),
-					fireIncidentNumber: $("#fireIncidentNumber").val(),
-					emsIncidentNumber: $("#emsIncidentNumber").val(),
-					incidentLocation: $("#incidentLocation").val(),
-					city: $("#city").val(),
-					outcome: $("#outcome").val(),
-					destination: $("#destination").val(),
-					als: $("#als").val()
+					activityId: $("#activityId").val()
 				},
 				success: function(data){
 					if(data.returnCode == 0){
 						location.reload();
+					} else {
+						alert(data.returnMessage);	
 					}
 				},
 				error: function(data){
@@ -337,20 +454,13 @@
 				url: "UnlockActivity",
 				method: "POST",
 				data: {
-					activityId: $("#activityId").val(),
-					activityDate: $("#activityDate").val() + " " + $("#activityTime").val(),
-					activityTypeId: $("#activityType").val(),
-					fireIncidentNumber: $("#fireIncidentNumber").val(),
-					emsIncidentNumber: $("#emsIncidentNumber").val(),
-					incidentLocation: $("#incidentLocation").val(),
-					city: $("#city").val(),
-					outcome: $("#outcome").val(),
-					destination: $("#destination").val(),
-					als: $("#als").val()
+					activityId: $("#activityId").val()
 				},
 				success: function(data){
 					if(data.returnCode == 0){
 						location.reload();
+					} else {
+						alert(data.returnMessage);	
 					}
 				},
 				error: function(data){
@@ -358,49 +468,6 @@
 				}
 			});
 		}
-		
-		// Assign staff to position
-		$("#activityForm select").change(function(){
-			var prevStaffId = $(this).attr("staffid");
-			var newStaffId = $(this).val();
-			var position = $(this).attr("id");
-			
-			assignStaff(prevStaffId, newStaffId, position);
-			
-			$(this).attr("staffid",newStaffId);
-			$(this).addClass("is-valid");$(this).toggleClass("is-valid",true,1000);
-			$(this).toggleClass("is-valid",false,1000);
-		});
-		
-		function assignStaff(prevStaffId, newStaffId, position){
-			
-			var error = 0;
-			var positionId = position.replace("position","");
-			
-			//check if already assigned
-			//if already assigned, alert (do not save)
-			//remove existing record with previous staff id, insert new staff id (previous is not empty)
-
-			$("#activityForm select").each(function(){
-				if(newStaffId != "" && $(this).val() == newStaffId && position != $(this).attr("id")){
-					error = 1;
-					//alert("Staff already assigned");
-					$(this).val("");
-					
-					return false;
-				}
-			});
-			/*
-			if(error == 0){
-				alert(position.replace("position",""));
-			}*/
-			
-			alert(prevStaffId);
-			alert(newStaffId);
-			alert(position);
-			
-			return newStaffId;
-		};
 		
 		function saveActivity(){
 			$.ajax({
@@ -421,6 +488,8 @@
 				success: function(data){
 					if(data.returnCode == 0){
 						location.reload();
+					} else {
+						alert(data.returnMessage);	
 					}
 				},
 				error: function(data){

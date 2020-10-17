@@ -1,170 +1,164 @@
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
-<%@ taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 
-<%@ include file="../Template/header.html"%>
-<%@ include file="../Template/leftnav.jsp"%>
+<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
+<%@taglib uri="http://www.springframework.org/security/tags" prefix="sec"%>
 
-<main role="main" class="col-md-10 ml-sm-auto px-4">
-<div
-	class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-	<h1 class="h2">Donations</h1>
-	<div class="btn-toolbar mb-2 mb-md-0">
-		<div class="btn-group mr-2">
 
-		</select>
+<t:default>
+	<jsp:attribute name="title">
+		Donations
+	</jsp:attribute>
+
+	<jsp:attribute name="content">
+		<div class="row">
+			<div class="col-md-3">
+				<form id="donationSearchForm">
+					<div class="form-row">
+						<div class="form-group col-6 col-md-12">
+							<label for="startDate">Start Date</label>
+							<div class="input-group input-group-sm">
+								<div class="input-group-prepend">
+									<span class="input-group-text" id="inputGroupPrepend2"><span
+										class="oi oi-calendar"></span></span>
+								</div>
+								<input type="text" id="startDate" readonly="readonly"
+									class="form-control form-control-sm datepicker" name="startDate" />
+							</div>
+						</div>
+						<div class="form-group col-6 col-md-12">
+							<label for="endDate">End Date</label>
+							<div class="input-group input-group-sm">
+								<div class="input-group-prepend">
+									<span class="input-group-text" id="inputGroupPrepend2"><span
+										class="oi oi-calendar"></span></span>
+								</div>
+								<input type="text" id="endDate" readonly="readonly" class="form-control form-control-sm datepicker"
+									name="endDate" />
+							</div>
+						</div>
+						<div class="form-group col-12">
+							<label for="campaignStatus">Campaign</label> <select
+								class="form-control form-control-sm" id="campaignId"
+								name="campaignId">
+								<option value="0"></option>
+								<option value="-1"></option>
+								<c:forEach items="${campaignList}" var="campaign">
+									<option value="${campaign.campaignId}">${campaign.campaignYear}
+										- ${campaign.campaignDescription}</option>
+								</c:forEach>
+							</select>
+						</div>
+						<div class="form-group col-lg-6">
+							<button type="button" id="searchDonations" name="searchDonations" class="btn btn-sm btn-primary btn-block"><i class="fas fa-search"></i> Search</button>
+						</div>
+						<div class="form-group col-lg-6">
+							<button type="button" id="clearSearch" name="clearSearch" class="btn btn-sm btn-secondary btn-block"><i class="fas fa-ban"></i> Clear</button>
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="col-md-1">
+			
+			</div>
+			<div class="col-md-8">
+				<form id="recordDonationForm">
+					<div class="form-row">
+						<div class="form-group col-6 col-lg-3 col-xl-2">
+							<label for="donorId">Donor ID</label>
+							<input type="text" id="donorId" name="donorId" class="form-control form-control-sm" />
+						</div>
+						<div class="form-group col-6 col-lg-3 col-xl-2" style="padding-top: 30px">
+							<button type="button" id="donorSearch" name="donorSearch" class="btn btn-sm btn-primary btn-block"> Find</button>
+						</div>
+						<div class="form-group col-6 col-lg-3 col-xl-2">
+							<label for="campaignId">Campaign</label> 
+							<select id="donationCampaignId" class="form-control form-control-sm">
+								<option value=""></option>
+								<c:forEach items="${activeCampaigns}" var="ac">
+									<option value="${ac.campaignId}">${ac.campaignYear}
+										- ${ac.campaignDescription}</option>
+								</c:forEach>
+							</select>
+						</div>
+						<div class="form-group col-6 col-lg-3 col-xl-2">
+							<label for="paidBy">Paid By</label> <select
+									class="form-control form-control-sm" id="paidBy"
+									name="paidBy">
+									<option value="1">Cash</option>
+									<option value="2">Check</option>
+									<option value="3">Credit Card</option>
+									<option value="4">Paypal</option>
+								</select>
+						</div>
+						<div class="form-group col-6 col-lg-3 col-xl-2">
+							<label for="amount">Amount</label>
+							<input type="text" id="amount" name="amount" class="form-control form-control-sm" />
+						</div>
+						<div class="form-group col-12 col-lg-3 col-xl-2" style="padding-top: 30px">
+							<button type="button" id="saveDonation" name="saveDonation" class="btn btn-sm btn-success btn-block" ><i class="far fa-save"></i> Save</button>
+						</div>
+					</div>
+					<div class="form-row">
+						<div class="form-group col-10">
+							<label for="searchDisplayName">Name</label>
+							<input type="text" id="searchDisplayName" name="searchDisplayName" class="form-control form-control-sm" disabled />
+						</div>
+						<div class="form-group col-2" style="padding-top: 30px">
+							<button type="button" id="editDonor" name="editDonor" class="btn btn-sm btn-warning btn-block" disabled><i class="fas fa-edit"></i> Edit</button>
+						</div>
+					</div>
+					<div class="form-row">
+						<div class="form-group col-12">
+							<label for="searchAddress1">Address</label>
+							<input type="text" id="searchAddress1" name="searchAddress1" class="form-control form-control-sm" disabled />
+						</div>
+					</div>
+					<div class="form-row">
+						<div class="form-group col-5">
+							<label for="searchCity">City</label>
+							<input type="text" id="searchCity" name="searchCity" class="form-control form-control-sm" disabled />
+						</div>
+						<div class="form-group col-4">
+							<label for="searchState">State</label>
+							<input type="text" id="searchState" name="searchState" class="form-control form-control-sm" disabled />
+						</div>
+						<div class="form-group col-3">
+							<label for="searchZipCode">Zip Code</label>
+							<input type="text" id="searchZipCode" name="searchZipCode" class="form-control form-control-sm" disabled />
+						</div>
+					</div>
+				</form>
+			</div>
 		</div>
-	</div>
-</div>
-<div class="row">
-	<div class="col-md-3">
-		<form id="donationSearchForm">
-			<div class="form-row">
-				<div class="form-group col-6 col-md-12">
-					<label for="startDate">Start Date</label>
-					<div class="input-group input-group-sm">
-						<div class="input-group-prepend">
-							<span class="input-group-text" id="inputGroupPrepend2"><span
-								class="oi oi-calendar"></span></span>
-						</div>
-						<input type="text" id="startDate" readonly="readonly"
-							class="form-control form-control-sm datepicker" name="startDate" />
-					</div>
-				</div>
-				<div class="form-group col-6 col-md-12">
-					<label for="endDate">End Date</label>
-					<div class="input-group input-group-sm">
-						<div class="input-group-prepend">
-							<span class="input-group-text" id="inputGroupPrepend2"><span
-								class="oi oi-calendar"></span></span>
-						</div>
-						<input type="text" id="endDate" readonly="readonly" class="form-control form-control-sm datepicker"
-							name="endDate" />
-					</div>
-				</div>
-				<div class="form-group col-12">
-					<label for="campaignStatus">Campaign</label> <select
-						class="form-control form-control-sm" id="campaignId"
-						name="campaignId">
-						<option value="0"></option>
-						<option value="-1"></option>
-						<c:forEach items="${campaignList}" var="campaign">
-							<option value="${campaign.campaignId}">${campaign.campaignYear}
-								- ${campaign.campaignDescription}</option>
-						</c:forEach>
-					</select>
-				</div>
-				<div class="form-group col-lg-6">
-					<button type="button" id="searchDonations" name="searchDonations" class="btn btn-sm btn-primary btn-block"><i class="fas fa-search"></i> Search</button>
-				</div>
-				<div class="form-group col-lg-6">
-					<button type="button" id="clearSearch" name="clearSearch" class="btn btn-sm btn-secondary btn-block"><i class="fas fa-ban"></i> Clear</button>
-				</div>
+		<br />
+		<div class="row">
+			<div class="col-12">
+				<table class="table table-striped table-sm table-hover"
+					id="donationList"  style="width: 100%;">
+					<thead>
+						<tr>
+							<th>Campaign Year</th>
+							<th>Donor ID</th>
+							<th>Donor</th>
+							<th>Amount</th>
+							<th>Date</th>
+						</tr>
+					</thead>
+					<tbody>
+		
+					</tbody>
+				</table>
 			</div>
-		</form>
-	</div>
-	<div class="col-md-1">
-	
-	</div>
-	<div class="col-md-8">
-		<form id="recordDonationForm">
-			<div class="form-row">
-				<div class="form-group col-6 col-lg-3 col-xl-2">
-					<label for="donorId">Donor ID</label>
-					<input type="text" id="donorId" name="donorId" class="form-control form-control-sm" />
-				</div>
-				<div class="form-group col-6 col-lg-3 col-xl-2" style="padding-top: 30px">
-					<button type="button" id="donorSearch" name="donorSearch" class="btn btn-sm btn-primary btn-block"> Find</button>
-				</div>
-				<div class="form-group col-6 col-lg-3 col-xl-2">
-					<label for="campaignId">Campaign</label> 
-					<select id="donationCampaignId" class="form-control form-control-sm">
-						<option value=""></option>
-						<c:forEach items="${activeCampaigns}" var="ac">
-							<option value="${ac.campaignId}">${ac.campaignYear}
-								- ${ac.campaignDescription}</option>
-						</c:forEach>
-					</select>
-				</div>
-				<div class="form-group col-6 col-lg-3 col-xl-2">
-					<label for="paidBy">Paid By</label> <select
-							class="form-control form-control-sm" id="paidBy"
-							name="paidBy">
-							<option value="1">Cash</option>
-							<option value="2">Check</option>
-							<option value="3">Credit Card</option>
-							<option value="4">Paypal</option>
-						</select>
-				</div>
-				<div class="form-group col-6 col-lg-3 col-xl-2">
-					<label for="amount">Amount</label>
-					<input type="text" id="amount" name="amount" class="form-control form-control-sm" />
-				</div>
-				<div class="form-group col-12 col-lg-3 col-xl-2" style="padding-top: 30px">
-					<button type="button" id="saveDonation" name="saveDonation" class="btn btn-sm btn-success btn-block" ><i class="far fa-save"></i> Save</button>
-				</div>
-			</div>
-			<div class="form-row">
-				<div class="form-group col-10">
-					<label for="searchDisplayName">Name</label>
-					<input type="text" id="searchDisplayName" name="searchDisplayName" class="form-control form-control-sm" disabled />
-				</div>
-				<div class="form-group col-2" style="padding-top: 30px">
-					<button type="button" id="editDonor" name="editDonor" class="btn btn-sm btn-warning btn-block" disabled><i class="fas fa-edit"></i> Edit</button>
-				</div>
-			</div>
-			<div class="form-row">
-				<div class="form-group col-12">
-					<label for="searchAddress1">Address</label>
-					<input type="text" id="searchAddress1" name="searchAddress1" class="form-control form-control-sm" disabled />
-				</div>
-			</div>
-			<div class="form-row">
-				<div class="form-group col-5">
-					<label for="searchCity">City</label>
-					<input type="text" id="searchCity" name="searchCity" class="form-control form-control-sm" disabled />
-				</div>
-				<div class="form-group col-4">
-					<label for="searchState">State</label>
-					<input type="text" id="searchState" name="searchState" class="form-control form-control-sm" disabled />
-				</div>
-				<div class="form-group col-3">
-					<label for="searchZipCode">Zip Code</label>
-					<input type="text" id="searchZipCode" name="searchZipCode" class="form-control form-control-sm" disabled />
-				</div>
-			</div>
-		</form>
-	</div>
-</div>
-<br />
-<div class="row">
-	<div class="col-12">
-		<table class="table table-striped table-sm table-hover"
-			id="donationList"  style="width: 100%;">
-			<thead>
-				<tr>
-					<th>Campaign Year</th>
-					<th>Donor ID</th>
-					<th>Donor</th>
-					<th>Amount</th>
-					<th>Date</th>
-				</tr>
-			</thead>
-			<tbody>
+		</div>
 
-			</tbody>
-		</table>
-	</div>
-</div>
+		<%@ include file="errorModal.jsp"%>
+		
+		<%@ include file="donorModal.jsp"%>
 
-</main>
-</div>
-</div>
-
-<%@ include file="errorModal.jsp"%>
-
-<%@ include file="donorModal.jsp"%>
-
-<%@ include file="../Template/footer.html"%>
+	</jsp:attribute>
+</t:default>
 
 <script src="${pageContext.request.contextPath}/js/donor.js"></script>
 

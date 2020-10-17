@@ -24,7 +24,7 @@
 		
 		<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.css" />
-		<link rel="stylesheet" href="/Volytica/resources/css/override.css" />
+		<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/override.css" />
 		
 		<script src="https://kit.fontawesome.com/82e885f270.js" crossorigin="anonymous"></script>
 		
@@ -55,21 +55,21 @@
 	</head>
 	<body>
 		<nav class="navbar navbar-dark sticky-top bg-dark navbar-expand-md flex-md-nowrap p-0 shadow">
-			<a class="navbar-brand col-md-2 mr-0 px-3" href="/Volytica">Volytica</a>
+			<a class="navbar-brand col-md-2 mr-0 px-3" href="${pageContext.request.contextPath}">Volytica</a>
 			<button class="navbar-toggler position-absolute d-md-none  ml-auto" type="button" data-toggle="collapse" data-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
 				<span class="navbar-toggler-icon"></span>
 			</button>
 			<div class="collapse navbar-collapse" id="menu">
 				<ul class="navbar-nav mr-auto">
-					<sec:authorize access="hasRole('ROLE_ACTIVITY_READ')">
-						<li class="nav-item"><a href="${pageContext.request.contextPath}/Activity" class="nav-link">Activity</a></li>
-					</sec:authorize>
-					<sec:authorize access="hasRole('ROLE_EMS_READ')">
-						<li class="nav-item"><a href="${pageContext.request.contextPath}/EMS" class="nav-link">EMS</a></li>
-					</sec:authorize>
-					<sec:authorize access="hasRole('ROLE_FUNDRAISING_READ')">
-						<li class="nav-item"><a href="${pageContext.request.contextPath}/Fundraising" class="nav-link">Fundraising</a></li>
-					</sec:authorize>
+						<sec:authorize access="hasRole('ROLE_ACTIVITY_READ')">
+							<li class="nav-item d-none d-xl-block"><a href="${pageContext.request.contextPath}/Activity" class="nav-link">Activity</a></li>
+						</sec:authorize>
+						<sec:authorize access="hasRole('ROLE_EMS_READ')">
+							<li class="nav-item d-none d-xl-block"><a href="${pageContext.request.contextPath}/EMS" class="nav-link">EMS</a></li>
+						</sec:authorize>
+						<sec:authorize access="hasRole('ROLE_FUNDRAISING_READ')">
+							<li class="nav-item d-none d-xl-block"><a href="${pageContext.request.contextPath}/Fundraising" class="nav-link">Fundraising</a></li>
+						</sec:authorize>
 				</ul>
 				<ul class="navbar-nav mr-2">
 					<li class="nav-item">
@@ -89,7 +89,7 @@
 						</select>
 					</li>
 					<li class="nav-item">
-						<form:form id="logout" action="/Volytica/logout" method="POST">
+						<form:form id="logout" action="${pageContext.request.contextPath}/logout" method="POST">
 							<a href="#" onclick="document.getElementById('logout').submit();" class="nav-link">Sign Out</a>
 						</form:form>
 					</li>
@@ -101,7 +101,30 @@
 				<nav id="sidebarMenu" class="col-md-2 d-md-block bg-light sidebar collapse">
 					<div class="sidebar-sticky">
 						<ul class="nav flex-column">
+							
 							<jsp:include page="leftnav.jsp" />
+							
+							<li class="nav-item mt-3 d-md-none">
+								<span class="nav-link">Department:</span>
+							</li>
+							<li class="nav-item  ml-3 d-md-none">
+								<select class="form-control-sm" disabled>
+									<option>Clarks Summit Fire Co.</option>
+								</select>
+							</li>
+							<li class="nav-item d-md-none">
+								<span class="nav-link">Station:</span>
+							</li>
+							<li class="nav-item ml-3 d-md-none">
+								<select class="form-control-sm" disabled>
+									<option>Headquarters</option>
+								</select>
+							</li>
+							<li class="nav-item d-md-none">
+								<form:form id="logout" action="${pageContext.request.contextPath}/logout" method="POST">
+									<a href="#" onclick="document.getElementById('signOutModal').submit();" class="nav-link">Sign Out</a>
+								</form:form>
+							</li>
 						</ul>
 					</div>
 				</nav>
@@ -116,7 +139,36 @@
 					</div>
 				</div>
 			</div>
+			
 			<jsp:invoke fragment="content"/>
+			
+			<div class="p-3"></div>
+			
+			<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="signOutModal">
+				<div class="modal-dialog  modal-sm">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title">Sign Out</h5>
+							<button type="button" class="close" data-dismiss="modal"
+								aria-label="Close">
+								<span aria-hidden="true">&times;</span>
+							</button>
+						</div>
+						<div class="modal-body">
+							<div class="form-row">
+								<div class="col text-center">
+									 Are you sure you want to sign out?
+								</div>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+							<button type="button" class="btn btn-danger btn-sm" onclick="document.getElementById('logout').submit();">Sign Out</button>
+						</div>
+					</div>
+				</div>
+			</div>
+			
 		</main>
 	
 		<script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>

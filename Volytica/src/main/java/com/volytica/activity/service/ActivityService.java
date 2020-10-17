@@ -2,6 +2,7 @@ package com.volytica.activity.service;
 
 import java.util.List;
 
+import com.volytica.model.storedprocedure.ActivityAssignStaff;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
@@ -12,14 +13,15 @@ import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
 import com.volytica.model.storedprocedure.ActivityLockActivity;
 import com.volytica.model.storedprocedure.ActivitySaveActivity;
+import com.volytica.model.storedprocedure.ActivityUnassignStaff;
 import com.volytica.model.storedprocedure.ActivityUnlockActivity;
 
 public interface ActivityService {
 	public List<ActivityGetActivities> getActivityList(ActivityGetActivities activity);
 	public ActivityGetActivityDetail getActivityDetail(int activityId, int stationId);
 	public void createActivity();
-	public ActivityLockActivity lockActivity(int activityId, int stationId);
-	public ActivityUnlockActivity unlockActivity(int activityId, int stationId);
+	public ActivityLockActivity lockActivity(int activityId, int stationId, String userName);
+	public ActivityUnlockActivity unlockActivity(int activityId, int stationId, String userName);
 	public List<ActivityGetIncidentApparatus> getIncidentApparatus(int activityId);
 	public List<ActivityGetIncidentPositions> getIncidentPositions(int activityId);
 	public List<ActivityGetIncidentStaff> getIncidentStaff(int activityId);
@@ -27,4 +29,6 @@ public interface ActivityService {
 	public List<ActivityGetIncidentRoles> getIncidentRoles(int activityId, int stationId);
 	public List<ActivityGetActivityTypes> getIncidentTypes(int activityId, int stationId);
 	public ActivitySaveActivity saveActivity(ActivitySaveActivity activity);
+	public ActivityAssignStaff assignStaffToActivity(ActivityAssignStaff assignment);
+	public ActivityUnassignStaff unassignStaffToActivity(ActivityUnassignStaff assignment);
 }

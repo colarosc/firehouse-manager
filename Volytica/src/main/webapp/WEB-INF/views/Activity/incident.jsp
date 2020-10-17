@@ -50,16 +50,6 @@
 								<form:form id="activitySearchForm">
 									<div class="form-row">
 										<div class="form-group col-md-3 col-xl-2">
-											<label for="activityTpye">Incident Type</label>
-											<select id="activityType" class="form-control form-control-sm" >
-												<option value=""></option>
-												<!-- <option value="-1" selected></option> -->
-												<c:forEach items="${incidentType}" var="type">
-													<option value="${type.lookupListId}">${type.listValue}</option>
-												</c:forEach>
-											</select>
-										</div>
-										<div class="form-group col-md-3 col-xl-2">
 											<label for="startDate">Start Date</label>
 											<input type="text" id="startDate" class="form-control form-control-sm datepicker" />
 										</div>
@@ -212,18 +202,14 @@
 			]
 		});
 		
-		// Remove -1 option from select list after table initialization
-		$("#activityType option[value='-1'][selected='selected']").add();
-		
 		// Load closed incident table
 		$("#closedActivities").dataTable({
 			ajax : {
 				url : "Activity/GetClosedActivities",
 				async: true,
 				data: function(d){
-					d.activityType = $("#activityType").val();
 					d.startDate = $("#startDate").val();
-					d.endDate = $("#endDate").val() + " 23:59:59";
+					d.endDate = $("#endDate").val();
 				},
                 dataSrc: ""
  			},
@@ -252,8 +238,6 @@
 			]
 		});
 		
-		// Remove -1 option from select list after table initialization
-		//$("#activityType option[value='-1']").remove();
 		
 		$("#searchActivity").click(function(){
 			$("#closedActivities").DataTable().ajax.reload();

@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.volytica.activity.dao.ActivityDAO;
+import com.volytica.model.storedprocedure.ActivityAssignStaff;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
@@ -17,6 +18,7 @@ import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
 import com.volytica.model.storedprocedure.ActivityLockActivity;
 import com.volytica.model.storedprocedure.ActivitySaveActivity;
+import com.volytica.model.storedprocedure.ActivityUnassignStaff;
 import com.volytica.model.storedprocedure.ActivityUnlockActivity;
 
 @Service
@@ -44,18 +46,19 @@ public class ActivityServiceImpl implements ActivityService {
 		// TODO Auto-generated method stub
 		
 	}
+	
 	@Override
 	@Transactional
-	public ActivityLockActivity lockActivity(int activityId, int stationId) {
+	public ActivityLockActivity lockActivity(int activityId, int stationId, String userName) {
 		
-		return activityDAO.lockActivity(activityId, stationId);
+		return activityDAO.lockActivity(activityId, stationId, userName);
 	}
 	
 	@Override
 	@Transactional
-	public ActivityUnlockActivity unlockActivity(int activityId, int stationId) {
+	public ActivityUnlockActivity unlockActivity(int activityId, int stationId, String userName) {
 		
-		return activityDAO.unlockActivity(activityId, stationId);
+		return activityDAO.unlockActivity(activityId, stationId, userName);
 	}
 
 	@Override
@@ -107,5 +110,19 @@ public class ActivityServiceImpl implements ActivityService {
 	public ActivitySaveActivity saveActivity(ActivitySaveActivity activity) {
 		
 		return activityDAO.saveActivity(activity);
+	}
+	
+	@Override
+	@Transactional
+	public ActivityAssignStaff assignStaffToActivity(ActivityAssignStaff assignment) {
+		
+		return activityDAO.assignStaffToActivity(assignment);
+	}
+	
+	@Override
+	@Transactional
+	public ActivityUnassignStaff unassignStaffToActivity(ActivityUnassignStaff assignment) {
+		
+		return activityDAO.unassignStaffToActivity(assignment);
 	}
 }

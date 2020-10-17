@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
 
 import com.volytica.activity.service.ActivityService;
+import com.volytica.model.storedprocedure.ActivityAssignStaff;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
@@ -26,7 +27,10 @@ import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
+import com.volytica.model.storedprocedure.ActivityLockActivity;
 import com.volytica.model.storedprocedure.ActivitySaveActivity;
+import com.volytica.model.storedprocedure.ActivityUnassignStaff;
+import com.volytica.model.storedprocedure.ActivityUnlockActivity;
 import com.volytica.model.storedprocedure.LookupList;
 import com.volytica.util.service.LookupListService;
 
@@ -48,10 +52,6 @@ public class ActivityController {
 	
 	@RequestMapping("")
 	public ModelAndView activity(ModelAndView theModel) {
-		
-		List<LookupList> incidentTypeList = lookupListService.getLookupList("Activity", "IncidentType");
-		
-		theModel.addObject("incidentType", incidentTypeList);
 		
 		theModel.setViewName("Activity/incident");
 		
@@ -92,24 +92,22 @@ public class ActivityController {
 	
 	@PostMapping("/LockActivity")
 	@ResponseBody
-	public ActivitySaveActivity lockActivity(ActivitySaveActivity activity) {
+	public ActivityLockActivity lockActivity(int activityId) {
 		
-		activity.setUsername(SecurityContextHolder.getContext().getAuthentication().getName());
-		activity.setStationId((Integer) session.getAttribute("defaultStation"));
-		activity.setLocked(1);
+		String userName = SecurityContextHolder.getContext().getAuthentication().getName();
+		Integer stationId = (Integer) session.getAttribute("defaultStation");
 		
-		return activityService.saveActivity(activity);
+		return activityService.lockActivity(activityId, stationId, userName);
 	}
 	
 	@PostMapping("/UnlockActivity")
 	@ResponseBody
-	public ActivitySaveActivity unlockActivity(ActivitySaveActivity activity) {
+	public ActivityUnlockActivity unlockActivity(int activityId) {
 		
-		activity.setUsername(SecurityContextHolder.getContext().getAuthentication().getName());
-		activity.setStationId((Integer) session.getAttribute("defaultStation"));
-		activity.setLocked(0);
+		String userName = SecurityContextHolder.getContext().getAuthentication().getName();
+		Integer stationId = (Integer) session.getAttribute("defaultStation");
 		
-		return activityService.saveActivity(activity);
+		return activityService.unlockActivity(activityId, stationId, userName);
 	}
 	
 	@PostMapping("/DeleteActivity")
@@ -125,6 +123,7 @@ public class ActivityController {
 		List<ActivityGetIncidentApparatus> apparatus = activityService.getIncidentApparatus(activityId);
 		List<ActivityGetIncidentPositions> positions = activityService.getIncidentPositions(activityId);
 		List<ActivityGetActivityTypes> incidentType = activityService.getIncidentTypes(activityId, (Integer) session.getAttribute("defaultStation"));
+		List<LookupList> city = lookupListService.getLookupList("Activity", "City");
 		List<LookupList> emsOutcome = lookupListService.getLookupList("Activity", "EMSOutcome");
 		List<LookupList> als = lookupListService.getLookupList("Activity", "ALS");
 		List<LookupList> destination = lookupListService.getLookupList("Activity", "Destination");
@@ -156,5 +155,23 @@ public class ActivityController {
 		return activityService.getAssignedStaff(activityId, (Integer) session.getAttribute("defaultStation"));
 	}
 	
+	@PostMapping("/AssignStaffToActivity")
+	@ResponseBody
+	public ActivityAssignStaff assignStaffToActivity(ActivityAssignStaff assignment) {
+		
+		assignment.setStationId((Integer) session.getAttribute("defaultStation"));
+		assignment.setUsername(SecurityContextHolder.getContext().getAuthentication().getName());
+		
+		return activityService.assignStaffToActivity(assignment);
+	}
 	
+	@PostMapping("/UnassignStaffFromActivity")
+	@ResponseBody
+	public ActivityUnassignStaff unassignStaffToActivity(ActivityUnassignStaff assignment) {
+		
+		assignment.setStationId((Integer) session.getAttribute("defaultStation"));
+		assignment.setUsername(SecurityContextHolder.getContext().getAuthentication().getName());
+		
+		return activityService.unassignStaffToActivity(assignment);
+	}
 }

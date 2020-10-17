@@ -96,7 +96,7 @@ public class ActivitySaveActivity {
 	}
 
 	public void setFireIncidentNumber(String fireIncidentNumber) {
-		this.fireIncidentNumber = fireIncidentNumber;
+		this.fireIncidentNumber = (fireIncidentNumber != "") ? fireIncidentNumber : null;
 	}
 
 	public String getEmsIncidentNumber() {
@@ -104,7 +104,7 @@ public class ActivitySaveActivity {
 	}
 
 	public void setEmsIncidentNumber(String emsIncidentNumber) {
-		this.emsIncidentNumber = emsIncidentNumber;
+		this.emsIncidentNumber = (emsIncidentNumber != "") ? emsIncidentNumber : null;
 	}
 
 	public String getIncidentLocation() {
