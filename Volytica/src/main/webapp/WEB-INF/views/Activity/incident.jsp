@@ -10,7 +10,13 @@
 	<jsp:attribute name="title">
 		Incidents
 	</jsp:attribute>
-
+	
+	<jsp:attribute name="buttonGroup">
+		<div class="">
+			<button id="addNewIncident" type="button" class="btn btn-success btn-sm"><span class="oi oi-plus"></span> New</button>
+		</div>
+	</jsp:attribute>
+	
 	<jsp:attribute name="content">
 		<div class="row">
 			<div class="col-12">
@@ -107,22 +113,13 @@
 					<div class="modal-body">
 						<form:form id="newIncidentForm">
 							<div class="form-row">
-								<div class="form-group col-md-4">
-									<label for="newActivityTpye">Incident Type</label>
-									<select id="newActivityType" class="form-control form-control-sm" >
-										<option value=""></option>
-										<c:forEach items="${incidentType}" var="type">
-											<option value="${type.listValue}">${type.listValue}</option>
-										</c:forEach>
-									</select>
-								</div>
 								<div class="form-group col-6 col-md-4">
 									<label for="newActivityDate">Incident Date</label>
-									<input type="text" id="newActivityDate" class="form-control form-control-sm" />
+									<input type="text" id="newActivityDate" class="form-control form-control-sm datepicker" placeholder="MM/DD/YYYY"/>
 								</div>
 								<div class="form-group col-6 col-md-4">
 									<label for="newActivityTime">Incident Time</label>
-									<input type="text" id="newActivityTime" class="form-control form-control-sm" />
+									<input type="text" id="newActivityTime" class="form-control form-control-sm" placeholder="HH:MM:SS"/>
 								</div>
 							</div>
 						</form:form>
@@ -134,6 +131,7 @@
 				</div>
 			</div>
 		</div>
+		
 	</jsp:attribute>
 </t:default>
 
@@ -177,7 +175,10 @@
 		// Load open incident table
 		$("#openActivities").dataTable({
 			ajax : {
-				url : "Activity/GetOpenActivities",
+				url : "${pageContext.request.contextPath}/Activity/GetOpenActivities",
+				data: function(d){
+					d.isIncident = 1	
+				},
 				dataSrc : ""
 			},
 			order : [ [ 2, "desc" ] ],
@@ -190,26 +191,28 @@
 	        },
 			columns : [ 
 				{
-					render: function(data,type,full){return "<a href='Activity/IncidentDetail?activityId=" + full["activityId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
-					orderable: false
+					render: function(data,type,full){return "<a href='${pageContext.request.contextPath}/Activity/IncidentDetail?activityId=" + full["activityId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+					orderable: false,
+					respoonsivePriority: 1
 				},
-				{data : "activityType"}, 
-				{data : "activityDate"}, 
-				{data : "incidentLocation"},
-				{data : "city"},
-				{data : "fireIncidentNumber"},
-				{data : "emsIncidentNumber"}
+				{data : "activityType", responsivePriority: 1}, 
+				{data : "activityDate", responsivePriority: 2}, 
+				{data : "incidentLocation", responsivePriority: 3},
+				{data : "city", responsivePriority: 4},
+				{data : "fireIncidentNumber", responsivePriority: 5},
+				{data : "emsIncidentNumber", responsivePriority: 6}
 			]
 		});
 		
 		// Load closed incident table
 		$("#closedActivities").dataTable({
 			ajax : {
-				url : "Activity/GetClosedActivities",
+				url : "${pageContext.request.contextPath}/Activity/GetClosedActivities",
 				async: true,
 				data: function(d){
 					d.startDate = $("#startDate").val();
 					d.endDate = $("#endDate").val();
+					d.isIncident = 1;
 				},
                 dataSrc: ""
  			},
@@ -223,7 +226,7 @@
 	        },
 			columns : [ 
 				{
-					render: function(data,type,full){return "<a href='Activity/IncidentDetail?activityId=" + full["activityId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+					render: function(data,type,full){return "<a href='{pageContext.request.contextPath}/Activity/IncidentDetail?activityId=" + full["activityId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
 					orderable: false
 				},
 				{data: "activityType"}, 
@@ -242,5 +245,47 @@
 		$("#searchActivity").click(function(){
 			$("#closedActivities").DataTable().ajax.reload();
 		});
+		
+		$("#saveNewIncident").click(function(){
+			var isValid = 1;
+			var activityDate = $("#newActivityDate").val().trim();
+			var activityTime = $("#newActivityTime").val().trim();
+			
+			if(activityDate == ''){
+				isValid = 0;
+				$("#newActivityDate").addClass("is-invalid");
+			} else {
+				$("#newActivityDate").removeClass("is-invalid");
+			}
+			
+			if(activityTime == ''){
+				isValid = 0;
+				$("#newActivityTime").addClass("is-invalid");
+			} else {
+				$("#newActivityTime").removeClass("is-invalid");
+			}
+			
+			addNewIncident(activityDate + ' ' + activityTime);
+		});
+		
+		function addNewIncident(activityDateTime){
+			$.ajax({
+				url: "${pageContext.request.contextPath}/Activity/CreateNewActivity",
+				method: "POST",
+				data: {
+					activityDate: activityDateTime
+				},
+				success: function(data){
+					if(data.returnCode == 0){
+						location.reload();
+					} else {
+						alert(data.returnMessage);	
+					}
+				},
+				error: function(data){
+					alert("Error creating new incident.");
+				}
+			});
+		}
 	});
 </script>

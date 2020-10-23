@@ -2,7 +2,9 @@ package com.volytica.activity.service;
 
 import java.util.List;
 
+import com.volytica.model.storedprocedure.ActivityAssignRole;
 import com.volytica.model.storedprocedure.ActivityAssignStaff;
+import com.volytica.model.storedprocedure.ActivityDeleteActivity;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
@@ -19,7 +21,6 @@ import com.volytica.model.storedprocedure.ActivityUnlockActivity;
 public interface ActivityService {
 	public List<ActivityGetActivities> getActivityList(ActivityGetActivities activity);
 	public ActivityGetActivityDetail getActivityDetail(int activityId, int stationId);
-	public void createActivity();
 	public ActivityLockActivity lockActivity(int activityId, int stationId, String userName);
 	public ActivityUnlockActivity unlockActivity(int activityId, int stationId, String userName);
 	public List<ActivityGetIncidentApparatus> getIncidentApparatus(int activityId);
@@ -28,7 +29,10 @@ public interface ActivityService {
 	public List<ActivityGetAssignedStaff> getAssignedStaff(int activityId, int stationId);
 	public List<ActivityGetIncidentRoles> getIncidentRoles(int activityId, int stationId);
 	public List<ActivityGetActivityTypes> getIncidentTypes(int activityId, int stationId);
+	public List<ActivityGetActivityTypes> getNonIncidentTypes(int activityId, int stationId);
 	public ActivitySaveActivity saveActivity(ActivitySaveActivity activity);
 	public ActivityAssignStaff assignStaffToActivity(ActivityAssignStaff assignment);
 	public ActivityUnassignStaff unassignStaffToActivity(ActivityUnassignStaff assignment);
+	public ActivityAssignRole assignStaffToRole(ActivityAssignRole role);
+	public ActivityDeleteActivity deleteActivity(int activityId, int stationId, String userName);
 }

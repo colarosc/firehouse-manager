@@ -11,6 +11,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -18,7 +19,9 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
 
 import com.volytica.activity.service.ActivityService;
+import com.volytica.model.storedprocedure.ActivityAssignRole;
 import com.volytica.model.storedprocedure.ActivityAssignStaff;
+import com.volytica.model.storedprocedure.ActivityDeleteActivity;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
@@ -51,13 +54,27 @@ public class ActivityController {
 	private LookupListService lookupListService;
 	
 	@RequestMapping("")
-	public ModelAndView activity(ModelAndView theModel) {
+	public String redirect() {
+
+		return "redirect:/Activity/Incidents";
+	}
+	
+	@RequestMapping("/Incidents")
+	public ModelAndView incident(ModelAndView theModel) {
 		
 		theModel.setViewName("Activity/incident");
 		
 		return theModel;
 	}
 	
+	@RequestMapping("/NonIncidents")
+	public ModelAndView nonIncident(ModelAndView theModel) {
+		
+		theModel.setViewName("Activity/nonIncident");
+		
+		return theModel;
+	}
+
 	@RequestMapping("/GetOpenActivities")
 	@ResponseBody
 	public List<ActivityGetActivities> getOpenActivities(ActivityGetActivities activity) {
@@ -80,8 +97,12 @@ public class ActivityController {
 	
 	@PostMapping("/SaveActivity")
 	@ResponseBody
-	public void saveActivity(Integer activityId) {
+	public ActivitySaveActivity saveActivity(ActivitySaveActivity activity) {
 		
+		activity.setStationId((Integer) session.getAttribute("defaultStation"));
+		activity.setUsername(SecurityContextHolder.getContext().getAuthentication().getName());
+		
+		return activityService.saveActivity(activity);
 	}
 	
 	@PostMapping("/CreateActivity")
@@ -108,12 +129,6 @@ public class ActivityController {
 		Integer stationId = (Integer) session.getAttribute("defaultStation");
 		
 		return activityService.unlockActivity(activityId, stationId, userName);
-	}
-	
-	@PostMapping("/DeleteActivity")
-	@ResponseBody
-	public void deleteActivity(Integer activityId) {
-		
 	}
 	
 	@GetMapping("/IncidentDetail")
@@ -173,5 +188,49 @@ public class ActivityController {
 		assignment.setUsername(SecurityContextHolder.getContext().getAuthentication().getName());
 		
 		return activityService.unassignStaffToActivity(assignment);
+	}
+	
+	@PostMapping("/AssignStaffToRole")
+	@ResponseBody
+	public ActivityAssignRole assignStaffToRole(ActivityAssignRole role) {
+		
+		role.setStationId((Integer) session.getAttribute("defaultStation"));
+		role.setUsername(SecurityContextHolder.getContext().getAuthentication().getName());
+		
+		return activityService.assignStaffToRole(role);
+	}
+	
+	@PostMapping("/CreateNewActivity")
+	@ResponseBody
+	public ActivitySaveActivity createNewActivity(ActivitySaveActivity activity) {
+		
+		activity.setStationId((Integer) session.getAttribute("defaultStation"));
+		activity.setUsername(SecurityContextHolder.getContext().getAuthentication().getName());
+		
+		return activityService.saveActivity(activity);
+	}
+	
+	@GetMapping("/NonIncidentDetail")
+	public ModelAndView getNonIncidentDetail(ModelAndView theModel, @RequestParam("activityId") int activityId) {
+		
+		ActivityGetActivityDetail activityDetail = activityService.getActivityDetail(activityId, (Integer) session.getAttribute("defaultStation"));
+		List<ActivityGetActivityTypes> activityType = activityService.getNonIncidentTypes(activityId, (Integer) session.getAttribute("defaultStation"));
+		List<ActivityGetIncidentStaff> staff = activityService.getIncidentStaff(activityId);
+		
+		theModel.addObject("activityDetail", activityDetail);
+		theModel.addObject("activityType", activityType);
+		theModel.addObject("staff", staff);
+		theModel.setViewName("Activity/nonIncidentDetail");
+		
+		return theModel;
+	}
+	
+	@PostMapping("/DeleteActivity")
+	public ActivityDeleteActivity deleteActivity(int activityId) {
+		
+		int stationId = (Integer) session.getAttribute("defaultStation");
+		String userName = SecurityContextHolder.getContext().getAuthentication().getName();
+		
+		return activityService.deleteActivity(activityId, stationId, userName);
 	}
 }

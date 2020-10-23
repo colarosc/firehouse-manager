@@ -2,7 +2,9 @@ package com.volytica.activity.dao;
 
 import java.util.List;
 
+import com.volytica.model.storedprocedure.ActivityAssignRole;
 import com.volytica.model.storedprocedure.ActivityAssignStaff;
+import com.volytica.model.storedprocedure.ActivityDeleteActivity;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
@@ -30,4 +32,6 @@ public interface ActivityDAO {
 	public ActivitySaveActivity saveActivity(ActivitySaveActivity activity);
 	public ActivityAssignStaff assignStaffToActivity(ActivityAssignStaff assignment);
 	public ActivityUnassignStaff unassignStaffToActivity(ActivityUnassignStaff assignment);
+	public ActivityAssignRole assignStaffToRole(ActivityAssignRole role);
+	public ActivityDeleteActivity deleteActivity(int activityId, int stationId, String username);
 }

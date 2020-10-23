@@ -12,11 +12,11 @@
 	</jsp:attribute>
 	<jsp:attribute name="buttonGroup">
 		<div class="">
-			<button type="button" class="btn btn-success btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>>Save</button>
-			<button id="lockActivity"  type="button" class="btn btn-primary btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>>Lock</button>
-			<button id="unlockActivity" type="button" class="btn btn-warning btn-sm" <c:if test="${activityDetail.locked == 0}">disabled</c:if>>Unlock</button>
-			<button type="button" class="btn btn-secondary btn-sm">Print</button>
-			<button type="button" class="btn btn-danger btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>>Delete</button>
+			<button id="saveActivity" type="button" class="btn btn-success btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>><i class="far fa-save" aria-hidden="true"></i> Save</button>
+			<c:if test="${activityDetail.locked == 0}"><button id="lockActivity"  type="button" class="btn btn-primary btn-sm"><span class="oi oi-lock-locked"></span> Lock</button></c:if>
+			<c:if test="${activityDetail.locked == 1}"><button id="unlockActivity" type="button" class="btn btn-warning btn-sm"><span class="oi oi-lock-unlocked"></span> Unlock</button></c:if>
+			<button type="button" class="btn btn-secondary btn-sm"><span class="oi oi-print"></span> Print</button>
+			<button id="deleteActivity" type="button" class="btn btn-danger btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>><span class="oi oi-trash"></span> Delete</button>
 		</div>
 	</jsp:attribute>
 
@@ -165,7 +165,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-md-4">
+					<div id="roles" class="col-md-4">
 						<div class="form-row">
 							<div class="form-group col-12 pb-3">
 								<c:forEach items="${roles}" var="role">
@@ -259,6 +259,16 @@
 		// Lock activity
 		$("#unlockActivity").click(function(){
 			unlockActivity();		
+		});
+		
+		// Save activity
+		$("#saveActivity").click(function(){
+			saveActivity();
+		});
+		
+		// Delete activity
+		$("#deleteActivity").click(function(){
+			deleteActivity();
 		});
 		
 		// Open incident number modal
@@ -365,6 +375,14 @@
 			
 			$("#assignedStaff").DataTable().ajax.reload();
 		});
+		
+		// Assign staff to role
+		$("#roles select").change(function(){
+			staffId = $(this).val();
+			roleId = $(this).attr("roleId");
+			
+			assignStaffToRole(staffId, roleId);
+		});
 	
 		function saveStaffAssignment(prevStaffId, staffId, assignmentPositionId, override){
 			
@@ -429,6 +447,27 @@
 			});
 		}
 		
+		function assignStaffToRole(staffId, roleId){
+						
+			$.ajax({
+				url: "AssignStaffToRole",
+				method: "POST",
+				data: {
+					activityId: $("#activityId").val(),
+					roleId: roleId,
+					staffId: staffId
+				},
+				success: function(data){
+					if(data.returnCode == 1){
+						alert(data.returnMessage);
+					}
+				},
+				error: function(data){
+					alert("Error updating role.");
+				}
+			});
+		}
+		
 		function lockActivity(){
 			$.ajax({
 				url: "LockActivity",
@@ -471,7 +510,7 @@
 		
 		function saveActivity(){
 			$.ajax({
-				url: "UnlockActivity",
+				url: "SaveActivity",
 				method: "POST",
 				data: {
 					activityId: $("#activityId").val(),
@@ -483,17 +522,36 @@
 					city: $("#city").val(),
 					outcome: $("#outcome").val(),
 					destination: $("#destination").val(),
-					als: $("#als").val()
+					als: $("#als").val(),
+					comment: $("#comment").val()
 				},
 				success: function(data){
-					if(data.returnCode == 0){
-						location.reload();
-					} else {
+					if(data.returnCode != 0){
 						alert(data.returnMessage);	
 					}
 				},
 				error: function(data){
 					alert("Error saving activity.");
+				}
+			});
+		}
+		
+		function deleteActivity(){
+			$.ajax({
+				url: "DeleteActivity",
+				method: "POST",
+				data: {
+					activityId: $("#activityId").val()
+				},
+				success: function(data){
+					if(data.returnCode != 0){
+						alert(data.returnMessage);	
+					} else {
+						location.replace("${pageContext.request.contextPath}/Activity/Incidents");
+					}
+				},
+				error: function(data){
+					alert("Error deleting activity.");
 				}
 			});
 		}

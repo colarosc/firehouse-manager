@@ -61,6 +61,9 @@ public class ActivitySaveActivity {
 	@Transient 
 	private String username;
 	
+	@Transient
+	private String comment;
+	
 	@Column(name = "ReturnCode")
 	private Integer returnCode;
 	
@@ -193,6 +196,14 @@ public class ActivitySaveActivity {
 
 	public void setUsername(String username) {
 		this.username = username;
+	}
+	
+	public String getComment() {
+		return comment;
+	}
+
+	public void setComment(String comment) {
+		this.comment = comment;
 	}
 
 	public Integer getReturnCode() {

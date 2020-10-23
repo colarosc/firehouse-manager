@@ -51,6 +51,9 @@ public class ActivityGetActivities {
 	private Date updated;
 	
 	@Transient
+	private Integer isIncident;
+	
+	@Transient
 	private String incidentNumber;
 	
 	@Transient
@@ -151,6 +154,16 @@ public class ActivityGetActivities {
 		this.updated = updated;
 	}
 
+	@Transient
+	public Integer getIsIncident() {
+		return isIncident;
+	}
+
+	@Transient
+	public void setIsIncident(Integer isIncident) {
+		this.isIncident = isIncident;
+	}
+	
 	@Transient
 	public String getIncidentNumber() {
 		return incidentNumber;

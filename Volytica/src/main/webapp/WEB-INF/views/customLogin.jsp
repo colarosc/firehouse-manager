@@ -10,7 +10,7 @@
 <meta name="author"
 	content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
 <meta name="generator" content="Jekyll v3.8.5">
-<title>Volytica - Data Management</title>
+<title>Volytica - Firehouse Management</title>
 
 <link rel="canonical"
 	href="https://getbootstrap.com/docs/4.3/examples/dashboard/">
@@ -31,6 +31,8 @@
 	href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
 <link rel="stylesheet"
 	href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.css" />
+	
+	<script src="https://kit.fontawesome.com/82e885f270.js" crossorigin="anonymous"></script>
 
 <style>
 .bd-placeholder-img {
@@ -54,24 +56,14 @@
 	rel="stylesheet">
 </head>
 <body>
-	<nav
-		class="navbar navbar-dark fixed-top bg-dark flex-md-nowrap p-0 shadow">
-		<a class="navbar-brand col-sm-3 col-md-2 mr-0" href="#">Volytica</a>
-		<ul class="navbar-nav px-3">
-			<li class="nav-item text-nowrap">
-				<!-- <a class="nav-link" href="#"></a>  -->
-			</li>
-		</ul>
-	</nav>
-
-	<br />
-	<br />
-	<br />
-	<br />
 
 	<div class="container">
 		<div class="col-md-8 col-lg-6 col-xl-4 offset-md-2 offset-lg-3 offset-xl-4">
-			<div class="card">
+			<div class="col-12 text-center mt-5">
+				<h3><i class="fas fa-database" style="color: orange"></i> FHM</h3>
+				<p style="font-size: 0.85em; margin-top: -.85em; letter-spacing: .11em">Data Management</p>
+			</div>
+			<div class="card  mt-4">
 				<div class="card-header">Login</div>
 				<div class="card-body">
 					<form:form action="AuthenticateUser" method="POST">
@@ -87,13 +79,6 @@
 								<input type="password" name="password" class="form-control form-control-sm" />
 							</div>
 						</div>
-						<!-- 
-						<div class="form-group form-check form-check-inline">
-							
-							<input type="checkbox" class="form-check-input" id="remember-me" name="remember-me" />
-							<label class="form-check-label" for="remember-me">Remember Me</label>
-						</div>
-						-->
 						<div class="form-group row">
 							<div class="col-md">
 								<input type="submit" value="Login" class="btn btn-primary" />

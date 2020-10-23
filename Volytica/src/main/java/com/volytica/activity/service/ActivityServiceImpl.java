@@ -7,7 +7,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.volytica.activity.dao.ActivityDAO;
+import com.volytica.model.storedprocedure.ActivityAssignRole;
 import com.volytica.model.storedprocedure.ActivityAssignStaff;
+import com.volytica.model.storedprocedure.ActivityDeleteActivity;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
@@ -39,12 +41,6 @@ public class ActivityServiceImpl implements ActivityService {
 	public ActivityGetActivityDetail getActivityDetail(int activityId, int stationId) {
 		
 		return activityDAO.getActivityDetail(activityId, stationId);
-	}
-
-	@Override
-	public void createActivity() {
-		// TODO Auto-generated method stub
-		
 	}
 	
 	@Override
@@ -107,6 +103,15 @@ public class ActivityServiceImpl implements ActivityService {
 	
 	@Override
 	@Transactional
+	public List<ActivityGetActivityTypes> getNonIncidentTypes(int activityId, int stationId) {
+		
+		int isIncident = 0;
+		
+		return activityDAO.getActivityTypes(activityId, stationId, isIncident);
+	}
+	
+	@Override
+	@Transactional
 	public ActivitySaveActivity saveActivity(ActivitySaveActivity activity) {
 		
 		return activityDAO.saveActivity(activity);
@@ -124,5 +129,19 @@ public class ActivityServiceImpl implements ActivityService {
 	public ActivityUnassignStaff unassignStaffToActivity(ActivityUnassignStaff assignment) {
 		
 		return activityDAO.unassignStaffToActivity(assignment);
+	}
+	
+	@Override
+	@Transactional
+	public ActivityAssignRole assignStaffToRole(ActivityAssignRole role) {
+		
+		return activityDAO.assignStaffToRole(role);
+	}
+	
+	@Override
+	@Transactional
+	public ActivityDeleteActivity deleteActivity(int activityId, int stationId, String userName) {
+		
+		return activityDAO.deleteActivity(activityId, stationId, userName);
 	}
 }

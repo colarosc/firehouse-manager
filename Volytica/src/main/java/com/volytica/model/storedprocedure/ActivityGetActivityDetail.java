@@ -53,7 +53,7 @@ public class ActivityGetActivityDetail {
 	@Column(name = "Updated")
 	private Date updated;
 
-	@Column(name = "CommentID")
+	@Column(name = "Comment")
 	private String comment;
 	
 	public ActivityGetActivityDetail() {
