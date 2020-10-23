@@ -10,7 +10,7 @@
 <meta name="author"
 	content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
 <meta name="generator" content="Jekyll v3.8.5">
-<title>Volytica - Firehouse Management</title>
+<title>FHM - Firehouse Manager</title>
 
 <link rel="canonical"
 	href="https://getbootstrap.com/docs/4.3/examples/dashboard/">
@@ -60,8 +60,8 @@
 	<div class="container">
 		<div class="col-md-8 col-lg-6 col-xl-4 offset-md-2 offset-lg-3 offset-xl-4">
 			<div class="col-12 text-center mt-5">
-				<h3><i class="fas fa-database" style="color: orange"></i> FHM</h3>
-				<p style="font-size: 0.85em; margin-top: -.85em; letter-spacing: .11em">Data Management</p>
+				<h3><i class="fas fa-database" style="color: orange"></i> FHM<span style="color:#B3B3B3;">4</span></h3>
+				<p style="font-size: 0.85em; margin-top: -.85em; letter-spacing: .11em">Firehouse Manager</p>
 			</div>
 			<div class="card  mt-4">
 				<div class="card-header">Login</div>

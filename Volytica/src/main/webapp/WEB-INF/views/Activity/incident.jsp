@@ -226,7 +226,7 @@
 	        },
 			columns : [ 
 				{
-					render: function(data,type,full){return "<a href='{pageContext.request.contextPath}/Activity/IncidentDetail?activityId=" + full["activityId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+					render: function(data,type,full){return "<a href='${pageContext.request.contextPath}/Activity/IncidentDetail?activityId=" + full["activityId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
 					orderable: false
 				},
 				{data: "activityType"}, 

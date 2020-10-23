@@ -210,7 +210,25 @@ public class ActivityDAOImpl implements ActivityDAO {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<ActivitySaveActivity> query = currentSession.createNativeQuery("EXEC usp_Activity_SaveActivity :ActivityID, :ActivityDate, :ActivityTypeID, :FireIncidentNumber, :EMSIncidentNumber, :IncidentLocation, :City, :Outcome, :Destination, :ALS, :Comment, :Locked, :IsDeleted, :Username, :StationID", ActivitySaveActivity.class);
+		Query<ActivitySaveActivity> query = currentSession.createNativeQuery(""
+				+ "EXEC usp_Activity_SaveActivity "
+				+ "@ActivityID = :ActivityID,"
+				+ "@ActivityDate = :ActivityDate,"
+				+ "@ActivityTypeID = :ActivityTypeID,"
+				+ "@FireIncidentNumber = :FireIncidentNumber,"
+				+ "@EMSIncidentNumber = :EMSIncidentNumber,"
+				+ "@IncidentLocation = :IncidentLocation,"
+				+ "@City = :City,"
+				+ "@Outcome = :Outcome,"
+				+ "@Destination = :Destination,"
+				+ "@ALS = :ALS,"
+				+ "@Comment = :Comment,"
+				+ "@PointHours = :PointHours"
+				+ "@Locked = :Locked,"
+				+ "@IsDeleted = :IsDeleted,"
+				+ "@Username = :Username,"
+				+ "@StationID = :StationID",
+				ActivitySaveActivity.class);
 		query.setParameter("ActivityID", activity.getActivityId());
 		query.setParameter("ActivityDate", activity.getActivityDate());
 		query.setParameter("ActivityTypeID", activity.getActivityTypeId());
@@ -221,6 +239,7 @@ public class ActivityDAOImpl implements ActivityDAO {
 		query.setParameter("Outcome", activity.getOutcome());
 		query.setParameter("Destination", activity.getDestination());
 		query.setParameter("ALS", activity.getAls());
+		query.setParameter("PointHours", activity.getPointHours());
 		query.setParameter("Comment", activity.getComment());
 		query.setParameter("Locked", activity.getLocked());
 		query.setParameter("IsDeleted", activity.getIsDeleted());

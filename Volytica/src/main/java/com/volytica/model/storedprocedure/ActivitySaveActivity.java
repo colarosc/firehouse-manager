@@ -64,6 +64,9 @@ public class ActivitySaveActivity {
 	@Transient
 	private String comment;
 	
+	@Transient
+	private Double pointHours;
+	
 	@Column(name = "ReturnCode")
 	private Integer returnCode;
 	
@@ -204,6 +207,14 @@ public class ActivitySaveActivity {
 
 	public void setComment(String comment) {
 		this.comment = comment;
+	}
+
+	public Double getPointHours() {
+		return pointHours;
+	}
+
+	public void setPointHours(Double pointHours) {
+		this.pointHours = pointHours;
 	}
 
 	public Integer getReturnCode() {

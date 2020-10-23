@@ -16,7 +16,7 @@
 
 		<link rel="icon" href="${pageContext.request.contextPath}/resources/images/favicon.ico">
 		
-		<title>FHM - Data Management</title>
+		<title>FHM - Firehouse Manager</title>
 		
 		<!-- Bootstrap core CSS -->
 		<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
@@ -57,7 +57,7 @@
 	</head>
 	<body>
 		<nav class="navbar navbar-dark sticky-top bg-dark navbar-expand-md flex-md-nowrap p-0 shadow">
-			<a class="navbar-brand col-md-2 mr-0 px-3" href="${pageContext.request.contextPath}"><i class="fas fa-database" style="color: orange"></i> FHM</a>
+			<a class="navbar-brand col-md-2 mr-0 px-3" href="${pageContext.request.contextPath}"><i class="fas fa-database" style="color: orange"></i> FHM<span style="color:#B3B3B3;">4</span></a>
 			
 			<button class="navbar-toggler position-absolute d-md-none  ml-auto" type="button" data-toggle="collapse" data-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
 				<span class="navbar-toggler-icon"></span>

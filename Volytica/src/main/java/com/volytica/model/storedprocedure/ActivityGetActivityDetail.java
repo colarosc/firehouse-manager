@@ -56,6 +56,9 @@ public class ActivityGetActivityDetail {
 	@Column(name = "Comment")
 	private String comment;
 	
+	@Column(name = "PointHours")
+	private Double pointHours;
+	
 	public ActivityGetActivityDetail() {
 		
 	}
@@ -174,5 +177,13 @@ public class ActivityGetActivityDetail {
 	
 	public String getActivityTime() {
 		return FormatValue.formatDate(activityDate, 3);
+	}
+
+	public Double getPointHours() {
+		return pointHours;
+	}
+
+	public void setPointHours(Double pointHours) {
+		this.pointHours = pointHours;
 	}
 }
