@@ -56,7 +56,7 @@
 		-->
 	</head>
 	<body>
-		<nav class="navbar navbar-dark sticky-top bg-dark navbar-expand-md flex-md-nowrap p-0 shadow">
+		<nav class="navbar navbar-dark sticky-top bg-dark navbar-expand-md flex-md-nowrap p-0 shadow d-print-none">
 			<a class="navbar-brand col-md-2 mr-0 px-3" href="${pageContext.request.contextPath}"><i class="fas fa-database" style="color: orange"></i> FHM<span style="color:#B3B3B3;">4</span></a>
 			
 			<button class="navbar-toggler position-absolute d-md-none  ml-auto" type="button" data-toggle="collapse" data-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
@@ -92,16 +92,14 @@
 						</select>
 					</li>
 					<li class="nav-item">
-						<form:form id="logout" action="${pageContext.request.contextPath}/logout" method="POST">
-							<a href="#" onclick="document.getElementById('logout').submit();" class="nav-link">Sign Out</a>
-						</form:form>
+						<a href="#" id="signOut" class="nav-link">Sign Out</a>
 					</li>
 				</ul>
 			</div>
 		</nav>
 		<div class="container-fluid">
 			<div class="row">
-				<nav id="sidebarMenu" class="col-md-2 d-md-block bg-light sidebar collapse">
+				<nav id="sidebarMenu" class="col-md-2 d-md-block bg-light sidebar collapse d-print-none">
 					<div class="sidebar-sticky">
 						<ul class="nav flex-column">
 							
@@ -124,9 +122,7 @@
 								</select>
 							</li>
 							<li class="nav-item d-md-none">
-								<form:form id="logout" action="${pageContext.request.contextPath}/logout" method="POST">
-									<a href="#" onclick="document.getElementById('signOutModal').submit();" class="nav-link">Sign Out</a>
-								</form:form>
+								<a href="#" id="signOutLeft" class="nav-link">Sign Out</a>
 							</li>
 						</ul>
 					</div>
@@ -142,10 +138,12 @@
 					</div>
 				</div>
 			</div>
-			
+
 			<jsp:invoke fragment="content"/>
 			
 			<div class="p-3"></div>
+			
+			<div id="alertToast" style="position: fixed; top: 4.5em; right: 1em;"></div>
 			
 			<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="signOutModal">
 				<div class="modal-dialog  modal-sm">
@@ -166,11 +164,13 @@
 						</div>
 						<div class="modal-footer">
 							<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
-							<button type="button" class="btn btn-danger btn-sm" onclick="document.getElementById('logout').submit();">Sign Out</button>
+							<button type="button" class="btn btn-danger btn-sm" onclick="window.location.href='${pageContext.request.contextPath}/logout'">Sign Out</button>
 						</div>
 					</div>
 				</div>
 			</div>
+			
+			
 			
 		</main>
 	
@@ -185,6 +185,17 @@
 		<script src="https://getbootstrap.com/docs/4.3/examples/dashboard/dashboard.js"></script>
 		<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.js"></script>
+		<script type="text/javascript" src="${pageContext.request.contextPath}/resources/js/global.js"></script>
+		<script>
+			$(document).ready(function(){
+				$("#signOut, #signOutLeft").click(function(){
+					showModal("#signOutModal");
+				});
+				
+				
+			});
+			
+		</script>
 	
 	</body>
 </html>

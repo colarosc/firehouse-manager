@@ -17,6 +17,7 @@ import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
 import com.volytica.model.storedprocedure.ActivityGetAssignedStaff;
 import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
+import com.volytica.model.storedprocedure.ActivityGetIncidentAssignments;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
@@ -223,7 +224,7 @@ public class ActivityDAOImpl implements ActivityDAO {
 				+ "@Destination = :Destination,"
 				+ "@ALS = :ALS,"
 				+ "@Comment = :Comment,"
-				+ "@PointHours = :PointHours"
+				+ "@PointHours = :PointHours,"
 				+ "@Locked = :Locked,"
 				+ "@IsDeleted = :IsDeleted,"
 				+ "@Username = :Username,"
@@ -366,5 +367,17 @@ public class ActivityDAOImpl implements ActivityDAO {
 			
 			return unknownError;
 		}
+	}
+
+	public List<ActivityGetIncidentAssignments> getIncidentAssignments(int activityId) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivityGetIncidentAssignments> query = currentSession.createNativeQuery("EXEC usp_Activity_GetIncidentAssignments :ActivityID", ActivityGetIncidentAssignments.class);
+		query.setParameter("ActivityID", activityId);
+		
+		List<ActivityGetIncidentAssignments> result = query.getResultList();
+		
+		return result;
 	}
 }

@@ -147,13 +147,6 @@
 			$("#activitySearchForm")[0].reset();
 		});
 		
-		// Enable date picker
-		$(".datepicker").datepicker({
-			format: 'mm/dd/yyyy',
-			autoclose: true,
-			todayHighlight: true
-		});
-		
 		// Submit search
 		$("#activitySearchForm").keyup(function(){
 			if(event.keyCode === 13){
@@ -217,7 +210,7 @@
 	        },
 			columns : [ 
 				{
-					render: function(data,type,full){return "<a href='{pageContext.request.contextPath}/Activity/NonIncidentDetail?activityId=" + full["activityId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+					render: function(data,type,full){return "<a href='${pageContext.request.contextPath}/Activity/NonIncidentDetail?activityId=" + full["activityId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
 					orderable: false
 				},
 				{data: "activityType"}, 
@@ -233,47 +226,5 @@
 		$("#searchActivity").click(function(){
 			$("#closedActivities").DataTable().ajax.reload();
 		});
-		
-		$("#saveNewActivity").click(function(){
-			var isValid = 1;
-			var activityDate = $("#newActivityDate").val().trim();
-			var activityTime = $("#newActivityTime").val().trim();
-			
-			if(activityDate == ''){
-				isValid = 0;
-				$("#newActivityDate").addClass("is-invalid");
-			} else {
-				$("#newActivityDate").removeClass("is-invalid");
-			}
-			
-			if(activityTime == ''){
-				isValid = 0;
-				$("#newActivityTime").addClass("is-invalid");
-			} else {
-				$("#newActivityTime").removeClass("is-invalid");
-			}
-			
-			addNewActivity(activityDate + ' ' + activityTime);
-		});
-		
-		function addNewActivity(activityDateTime){
-			$.ajax({
-				url: "${pageContext.request.contextPath}/Activity/CreateNewActivity",
-				method: "POST",
-				data: {
-					activityDate: activityDateTime
-				},
-				success: function(data){
-					if(data.returnCode == 0){
-						location.reload();
-					} else {
-						alert(data.returnMessage);	
-					}
-				},
-				error: function(data){
-					alert("Error creating new activity.");
-				}
-			});
-		}
 	});
 </script>

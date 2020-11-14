@@ -13,5 +13,34 @@ public class SettingsController {
 		
 		return "Settings/index";
 	}
-
+	
+	@GetMapping("/Stations")
+	public String stationSettings() {
+		
+		return "Settings/station";
+	}
+	
+	@GetMapping("/Apparatus")
+	public String apparatusSettings() {
+		
+		return "Settings/apparatus";
+	}
+	
+	@GetMapping("/Activity")
+	public String activitySettings() {
+		
+		return "Settings/activity";
+	}
+	
+	@GetMapping("/EMS")
+	public String emsSettings() {
+		
+		return "Settings/ems";
+	}
+	
+	@GetMapping("/Fundraising")
+	public String fundraisingSettings() {
+		
+		return "Settings/fundraising";
+	}
 }

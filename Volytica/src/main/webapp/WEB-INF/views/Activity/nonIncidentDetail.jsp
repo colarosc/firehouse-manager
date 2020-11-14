@@ -12,12 +12,12 @@
 	</jsp:attribute>
 	
 	<jsp:attribute name="buttonGroup">
-		<div class="">
-			<button type="button" class="btn btn-success btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>><i class="far fa-save" aria-hidden="true"></i> Save</button>
+		<div class="d-print-none">
+			<button id="saveActivity" type="button" class="btn btn-success btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>><i class="far fa-save" aria-hidden="true"></i> Save</button>
 			<c:if test="${activityDetail.locked == 0}"><button id="lockActivity"  type="button" class="btn btn-primary btn-sm"><span class="oi oi-lock-locked"></span> Lock</button></c:if>
 			<c:if test="${activityDetail.locked == 1}"><button id="unlockActivity" type="button" class="btn btn-warning btn-sm"><span class="oi oi-lock-unlocked"></span> Unlock</button></c:if>
 			<button type="button" class="btn btn-secondary btn-sm"><span class="oi oi-print"></span> Print</button>
-			<button type="button" class="btn btn-danger btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>><span class="oi oi-trash"></span> Delete</button>
+			<button id="deleteActivity" type="button" class="btn btn-danger btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>><span class="oi oi-trash"></span> Delete</button>
 		</div>
 	</jsp:attribute>
 	
@@ -43,8 +43,16 @@
 						<input type="text" id="activityTime" class="form-control form-control-sm" value="${activityDetail.activityTime}" />
 					</div>
 					<div class="form-group col-lg-2 col-md-3 col-6">
-						<label for="activityTime">Point Hours</label> 
-						<input type="text" id="activityHours" class="form-control form-control-sm" value="" />
+						<label for="pointTime">Point Hours</label> 
+						<input type="text" id="pointHours" class="form-control form-control-sm" value="${activityDetail.pointHours}" />
+					</div>
+					<div class="form-group col-lg-2 col-md-3 col-6">
+						<label for="">Assignment</label>
+						<select id="assignment" class="form-control form-control-sm">
+							<c:forEach items="${assignments}" var="a">
+								<option value="${a.assignmentId}">${a.assignmentName}</option>
+							</c:forEach>
+						</select>
 					</div>
 					<div class="form-group col-12">
 						<label for="comment">Comment</label> <input type="text"
@@ -56,19 +64,46 @@
 					<c:forEach items="${staff}" var="s">
 						<div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 p-3 highlight">
 							<div class="form-check form-check-inline">
-							 	<input class="form-check-input" type="checkbox" id="inlineCheckbox${s.staffId}" value="option1">
+							 	<input class="form-check-input" type="checkbox" id="inlineCheckbox${s.staffId}" staffId="${s.staffId}" value="option1">
 							 	<label class="form-check-label ml-3" for="inlineCheckbox${s.staffId}"> ${s.displayName}</label>
 							</div>
 						</div>
 					</c:forEach>
 				</div>
+				<input type="hidden" id="activityId" value="${activityDetail.activityId}">  
 			</fieldset>
 		</form:form>
+		
+		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="lockActivtyModal">
+			<div class="modal-dialog  modal-sm">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Lock Activity</h5>
+						<button type="button" class="close" data-dismiss="modal"
+							aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						Are you sure you want to lock this activity?
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+						<button id="confirmLockActivity" type="button" class="btn btn-primary btn-sm"><span class="oi oi-lock-locked"></span> Lock</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		
 	</jsp:attribute>
 </t:default>
 
+<script type="text/javascript" src="${pageContext.request.contextPath}/resources/js/activity.js"></script>
+
 <script>
 	$(document).ready(function() {
+		
+		activity = new activity($("#activityId").val());
 		
 		// Set tab on page load
 		var url = document.location.toString();
@@ -98,8 +133,53 @@
 			
 			if(x == true){
 				$(this).closest(".highlight").addClass("bg-warning");
+				activity.saveStaffAssignment($(this).attr("staffId"),$("#assignment").val(),null,null);
 			} else {
 				$(this).closest(".highlight").removeClass("bg-warning");
+				activity.removeStaffAssignment($(this).attr("staffId"),null,null,null);
+			}
+		});
+		
+		// Lock activity
+		$("#lockActivity").click(function(){
+			$("#lockActivtyModal").modal("show");
+		});
+		
+		$("#confirmLockActivity").click(function(){
+			activity.lockActivity();		
+		});
+		
+		// Unlock activity
+		$("#unlockActivity").click(function(){
+			activity.unlockActivity();
+		});
+		
+		// Save activity
+		$("#saveActivity").click(function(){
+			
+			var activityObj = {
+				activityId: $("#activityId").val(),
+				activityDate: $("#activityDate").val() + " " + $("#activityTime").val(),
+				activityTypeId: $("#activityType").val(),
+				comment: $("#comment").val(),
+				pointHours: $("#pointHours").val()
+			}
+			
+			activity.saveActivity(activityObj);
+		});
+		
+		// Set unsaved changes flag
+		$("#activityDetail :input").change(function(){
+			
+			unsavedChanges = 1;
+		});
+		
+		
+		$(window).on("beforeunload", function(){
+			
+			if(unsavedChanges == 1){
+				confirm();
+				return "You have unsaved changes.";
 			}
 		});
 	});

@@ -10,6 +10,7 @@ import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
 import com.volytica.model.storedprocedure.ActivityGetAssignedStaff;
 import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
+import com.volytica.model.storedprocedure.ActivityGetIncidentAssignments;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
@@ -34,4 +35,5 @@ public interface ActivityDAO {
 	public ActivityUnassignStaff unassignStaffToActivity(ActivityUnassignStaff assignment);
 	public ActivityAssignRole assignStaffToRole(ActivityAssignRole role);
 	public ActivityDeleteActivity deleteActivity(int activityId, int stationId, String username);
+	public List<ActivityGetIncidentAssignments> getIncidentAssignments(int activityId);
 }

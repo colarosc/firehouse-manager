@@ -11,7 +11,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -27,6 +26,7 @@ import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
 import com.volytica.model.storedprocedure.ActivityGetAssignedStaff;
 import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
+import com.volytica.model.storedprocedure.ActivityGetIncidentAssignments;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
@@ -105,12 +105,6 @@ public class ActivityController {
 		return activityService.saveActivity(activity);
 	}
 	
-	@PostMapping("/CreateActivity")
-	@ResponseBody
-	public void createActivity(String activityType) {
-		
-	}
-	
 	@PostMapping("/LockActivity")
 	@ResponseBody
 	public ActivityLockActivity lockActivity(int activityId) {
@@ -134,21 +128,26 @@ public class ActivityController {
 	@GetMapping("/IncidentDetail")
 	public ModelAndView getIncidentDetail(ModelAndView model, @RequestParam("activityId") int activityId) {
 		
-		ActivityGetActivityDetail activityDetail = activityService.getActivityDetail(activityId, (Integer) session.getAttribute("defaultStation"));
+		int stationId = (Integer) session.getAttribute("defaultStation");
+		
+		ActivityGetActivityDetail activityDetail = activityService.getActivityDetail(activityId, stationId);
 		List<ActivityGetIncidentApparatus> apparatus = activityService.getIncidentApparatus(activityId);
 		List<ActivityGetIncidentPositions> positions = activityService.getIncidentPositions(activityId);
-		List<ActivityGetActivityTypes> incidentType = activityService.getIncidentTypes(activityId, (Integer) session.getAttribute("defaultStation"));
+		List<ActivityGetIncidentAssignments> assignments = activityService.getIncidentAssignments(activityId);
+		List<ActivityGetActivityTypes> incidentType = activityService.getIncidentTypes(activityId, stationId);
 		List<LookupList> city = lookupListService.getLookupList("Activity", "City");
 		List<LookupList> emsOutcome = lookupListService.getLookupList("Activity", "EMSOutcome");
 		List<LookupList> als = lookupListService.getLookupList("Activity", "ALS");
 		List<LookupList> destination = lookupListService.getLookupList("Activity", "Destination");
 		List<ActivityGetIncidentStaff> staff = activityService.getIncidentStaff(activityId);
-		List<ActivityGetIncidentRoles> roles = activityService.getIncidentRoles(activityId, (Integer) session.getAttribute("defaultStation"));
+		List<ActivityGetIncidentRoles> roles = activityService.getIncidentRoles(activityId, stationId);
 		
 		model.addObject("activityDetail",activityDetail);
 		model.addObject("apparatus", apparatus);
 		model.addObject("positions",positions);
+		model.addObject("assignments", assignments);
 		model.addObject("incidentType", incidentType);
+		model.addObject("city", city);
 		model.addObject("emsOutcome", emsOutcome);
 		model.addObject("als", als);
 		model.addObject("destination", destination);
@@ -216,16 +215,19 @@ public class ActivityController {
 		ActivityGetActivityDetail activityDetail = activityService.getActivityDetail(activityId, (Integer) session.getAttribute("defaultStation"));
 		List<ActivityGetActivityTypes> activityType = activityService.getNonIncidentTypes(activityId, (Integer) session.getAttribute("defaultStation"));
 		List<ActivityGetIncidentStaff> staff = activityService.getIncidentStaff(activityId);
+		List<ActivityGetIncidentAssignments> assignments = activityService.getIncidentAssignments(activityId);
 		
 		theModel.addObject("activityDetail", activityDetail);
 		theModel.addObject("activityType", activityType);
 		theModel.addObject("staff", staff);
+		theModel.addObject("assignments", assignments);
 		theModel.setViewName("Activity/nonIncidentDetail");
 		
 		return theModel;
 	}
 	
 	@PostMapping("/DeleteActivity")
+	@ResponseBody
 	public ActivityDeleteActivity deleteActivity(int activityId) {
 		
 		int stationId = (Integer) session.getAttribute("defaultStation");

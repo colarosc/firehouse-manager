@@ -23,7 +23,7 @@
 	<jsp:attribute name="content">
 		<form:form id="activityForm">
 			<fieldset id="disable" <c:if test="${activityDetail.locked == 1}">disabled</c:if>>
-				<div class="form-row">
+				<div id="activityDetail" class="form-row">
 					<div class="form-group col-lg-2 col-md-3">
 						<label for="activityType">Incident Type</label> 
 						<select id="activityType" class="form-control form-control-sm" >
@@ -33,13 +33,14 @@
 							</c:forEach>
 						</select>
 					</div>
+					
 					<div class="form-group col-xl-1 col-lg-2 col-md-3 col-6">
-						<label for="activityDate">Date</label> 
-						<input type="text" id="activityDate" class="form-control form-control-sm datepicker" value="${activityDetail.activityDate}" />
+						<label for="activityDate">Date  <span class="badge badge-secondary" data-toggle="tooltip" data-placement="top" data-delay='{"show":"1000", "hide":"100"}' title="Date and time cannot be changed. Please create a new incident with the correct date and time.">?</span></label> 
+						<input type="text" id="activityDate" class="form-control form-control-sm datepicker" value="${activityDetail.activityDate}" disabled />
 					</div>
 					<div class="form-group col-xl-1 col-lg-2 col-md-3 col-6">
 						<label for="activityTime">Time</label> 
-						<input type="text" id="activityTime" class="form-control form-control-sm" value="${activityDetail.activityTime}" />
+						<input type="text" id="activityTime" class="form-control form-control-sm" value="${activityDetail.activityTime}" disabled />
 					</div>
 					<div class="form-group col-lg-2 col-md-3">
 						<label for="fireIncidentNumber">Fire Inc. #</label> 
@@ -56,7 +57,10 @@
 					<div class="form-group col-xl-2 col-md-3">
 						<label for="city">City</label>
 						<select id="city" class="form-control form-control-sm" >
-							<option value="">${activityDetail.city}</option>
+							<option value=""></option>
+							<c:forEach items="${city}" var="c">
+								<option value="${c.listValue}" ${c.listValue == activityDetail.city ? 'selected="selected"' : ''}>${c.listValue}</option>
+							</c:forEach>
 						</select>
 					</div>
 					<div class="w-100 d-none d-lg-block"></div>
@@ -135,14 +139,8 @@
 							<div class="form-group col-6 col-md-5 col-lg-4 col-xl-3">
 								<label for=""><h5>Assignment</h5></label>
 								<select id="nonVehicleAssignment" class="form-control form-control-sm">
-									<c:forEach items="${apparatus}" var="app">
-										<c:if test="${app.isApparatus == 0}">
-											<c:forEach items="${positions}" var="pos">
-												<c:if test="${app.assignmentId == pos.assignmentId}">
-													<option value="${pos.assignmentPositionId}">${pos.positionName}</option>
-												</c:if>
-											</c:forEach>
-										</c:if>
+									<c:forEach items="${assignments}" var="a">
+										<option value="${a.assignmentId}">${a.assignmentName}</option>
 									</c:forEach>
 								</select>
 							</div>
@@ -234,31 +232,93 @@
 				</div>
 			</div>
 		</div>
+		
+		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="lockActivtyModal">
+			<div class="modal-dialog  modal-sm">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Lock Activity</h5>
+						<button type="button" class="close" data-dismiss="modal"
+							aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						Are you sure you want to lock this activity?
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+						<button id="confirmLockActivity" type="button" class="btn btn-primary btn-sm"><span class="oi oi-lock-locked"></span> Lock</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="deleteActivtyModal">
+			<div class="modal-dialog  modal-sm">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Delete Activity</h5>
+						<button type="button" class="close" data-dismiss="modal"
+							aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						Are you sure you want to delete this activity?
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+						<button id="confirmDeleteActivity" type="button" class="btn btn-danger btn-sm"><span class="oi oi-trash"></span> Delete</button>
+					</div>
+				</div>
+			</div>
+		</div>
 	</jsp:attribute>
 	
 </t:default>
 
+<script type="text/javascript" src="${pageContext.request.contextPath}/resources/js/activity.js"></script>
+
 <script>
 	$(document).ready(function() {
 		
-		// Enable date picker
-		$(".datepicker").datepicker({
-			format: 'mm/dd/yyyy',
-			autoclose: true,
-			todayHighlight: true
-		});
+		var unsavedChanges = 0;
+		
+		var isValid = 0;
+		
+		activity = new activity($("#activityId").val());
 		
 		// Show full position name
 		$('.position-name').tooltip('enable');
 		
 		// Lock activity
 		$("#lockActivity").click(function(){
-			lockActivity();		
+			$("#lockActivtyModal").modal("show");
 		});
 		
-		// Lock activity
+		$("#confirmLockActivity").click(function(){
+			validate();
+			
+			if(isValid == 1){
+				x = saveActivity();
+				
+				if(x == 0){
+					y = activity.lockActivity();
+					if(y != 0){
+						$("#lockActivtyModal").modal("hide");
+					}
+				} else {
+					alertToast("danger","Unable to save changes before locking activity.",10);
+				}	
+			} else {
+				$("#lockActivtyModal").modal("hide");
+			}
+		});
+		
+		// Unlock activity
 		$("#unlockActivity").click(function(){
-			unlockActivity();		
+			activity.unlockActivity();
 		});
 		
 		// Save activity
@@ -268,7 +328,16 @@
 		
 		// Delete activity
 		$("#deleteActivity").click(function(){
-			deleteActivity();
+			$("#deleteActivtyModal").modal("show");
+		});
+		
+		$("#confirmDeleteActivity").click(function(){
+			
+			x = activity.deleteActivity();
+			
+			if(x == 0){
+				location.replace("${pageContext.request.contextPath}/Activity/Incidents");
+			}
 		});
 		
 		// Open incident number modal
@@ -314,7 +383,7 @@
 		$("#assignedStaff").dataTable({
 			ajax : {
 				url : "GetAssignedStaff",
-				async: true,
+				async: false,
 				data: function(d){
 					d.activityId = $("#activityId").val();
 				},
@@ -348,7 +417,7 @@
 			var staffId = $(this).val();
 			var assignmentPositionId = $(this).attr("id").replace("position","");
 			
-			staffId = saveStaffAssignment(prevStaffId, staffId, assignmentPositionId, 0);
+			staffId = activity.saveStaffAssignment(staffId, assignmentPositionId, prevStaffId, 0);
 			
 			$(this).attr("staffid",staffId);
 			
@@ -364,14 +433,15 @@
 			var staffId = $("#nonVehicleStaff").val();
 			var assignmentPositionId = $("#nonVehicleAssignment").val();
 			
-			saveStaffAssignment(prevStaffId, staffId, assignmentPositionId, 0);
+			activity.saveStaffAssignment(staffId, assignmentPositionId, prevStaffId, 0);
 			
 			$("#assignedStaff").DataTable().ajax.reload();
 		});
 		
 		// Remove staff from non-vehicle assignment
 		$(document).on("click", "#removeStaff", function(){
-			removeStaffAssignment($(this).attr("staffid"));
+			
+			activity.removeStaffAssignment($(this).attr("staffid"));
 			
 			$("#assignedStaff").DataTable().ajax.reload();
 		});
@@ -381,9 +451,35 @@
 			staffId = $(this).val();
 			roleId = $(this).attr("roleId");
 			
-			assignStaffToRole(staffId, roleId);
+			activity.assignStaffToRole(staffId, roleId);
 		});
 	
+		function saveActivity(){
+			
+			var activityObj = {
+				activityId: $("#activityId").val(),
+				activityDate: $("#activityDate").val() + " " + $("#activityTime").val(),
+				activityTypeId: $("#activityType").val(),
+				fireIncidentNumber: $("#fireIncidentNumber").val(),
+				emsIncidentNumber: $("#emsIncidentNumber").val(),
+				incidentLocation: $("#incidentLocation").val(),
+				city: $("#city").val(),
+				outcome: $("#outcome").val(),
+				destination: $("#destination").val(),
+				als: $("#als").val(),
+				comment: $("#comment").val()
+			}
+			
+			x = activity.saveActivity(activityObj);
+			
+			if(x == 0){
+				unsavedChanges = 0;
+			}
+			
+			return x;
+		}
+		
+		/*
 		function saveStaffAssignment(prevStaffId, staffId, assignmentPositionId, override){
 			
 			var x;
@@ -411,8 +507,11 @@
 						// Display alert modal
 						$("#alreadyAssignedMessage").text(data.returnMessage);
 						$("#alreadyAssignedModal").modal("show");
+						alertToast("warning",data.returnMessage);
 					} else {
-						x = staffId;	
+						x = staffId;
+						
+						alertToast("success",data.returnMessage);
 					}
 				},
 				error: function(data){
@@ -445,73 +544,13 @@
 					alert("Error removing staff from activity.");
 				}
 			});
-		}
-		
-		function assignStaffToRole(staffId, roleId){
-						
-			$.ajax({
-				url: "AssignStaffToRole",
-				method: "POST",
-				data: {
-					activityId: $("#activityId").val(),
-					roleId: roleId,
-					staffId: staffId
-				},
-				success: function(data){
-					if(data.returnCode == 1){
-						alert(data.returnMessage);
-					}
-				},
-				error: function(data){
-					alert("Error updating role.");
-				}
-			});
-		}
-		
-		function lockActivity(){
-			$.ajax({
-				url: "LockActivity",
-				method: "POST",
-				data: {
-					activityId: $("#activityId").val()
-				},
-				success: function(data){
-					if(data.returnCode == 0){
-						location.reload();
-					} else {
-						alert(data.returnMessage);	
-					}
-				},
-				error: function(data){
-					alert("Error locking activity.");
-				}
-			});
-		}
-		
-		function unlockActivity(){
-			$.ajax({
-				url: "UnlockActivity",
-				method: "POST",
-				data: {
-					activityId: $("#activityId").val()
-				},
-				success: function(data){
-					if(data.returnCode == 0){
-						location.reload();
-					} else {
-						alert(data.returnMessage);	
-					}
-				},
-				error: function(data){
-					alert("Error unlocking activity.");
-				}
-			});
-		}
-		
+		}*/
+		/*
 		function saveActivity(){
 			$.ajax({
 				url: "SaveActivity",
 				method: "POST",
+				async: true,
 				data: {
 					activityId: $("#activityId").val(),
 					activityDate: $("#activityDate").val() + " " + $("#activityTime").val(),
@@ -534,26 +573,93 @@
 					alert("Error saving activity.");
 				}
 			});
-		}
+		}*/
 		
-		function deleteActivity(){
-			$.ajax({
-				url: "DeleteActivity",
-				method: "POST",
-				data: {
-					activityId: $("#activityId").val()
-				},
-				success: function(data){
-					if(data.returnCode != 0){
-						alert(data.returnMessage);	
-					} else {
-						location.replace("${pageContext.request.contextPath}/Activity/Incidents");
-					}
-				},
-				error: function(data){
-					alert("Error deleting activity.");
-				}
-			});
+		// Set unsaved changes flag
+		$("#activityDetail :input").change(function(){
+			
+			unsavedChanges = 1;
+		});
+		
+		
+		$(window).on("beforeunload", function(){
+			
+			if(unsavedChanges == 1){
+				confirm();
+				return "You have unsaved changes.";
+			}
+		});
+		
+		// Set required values
+		function validate(){
+			
+			isValid = 1;
+			
+			$("#fireIncidentNumber").removeClass('is-invalid');
+			$("#emsIncidentNumber").removeClass('is-invalid');
+			
+			if($("#activityType").val() == ''){
+				$("#activityType").addClass('is-invalid');
+				isValid = 0;
+			} else {
+				$("#activityType").removeClass('is-invalid');
+			}
+			
+			if($("#activityDate").val() == ''){
+				$("#activityDate").addClass('is-invalid');
+				isValid = 0;
+			} else {
+				$("#activityDate").removeClass('is-invalid');
+			}
+			
+			if($("#activityTime").val() == ''){
+				$("#activityTime").addClass('is-invalid');
+				isValid = 0;
+			} else {
+				$("#activityTime").removeClass('is-invalid');
+			}
+			
+			/*<c:forEach items="${incidentType}" var="type">
+			
+			if(${type.fireIncidentNumberRequired} == 1 && ${type.activityTypeId} == $("#activityType").val() && $("#fireIncidentNumber").val() == ''){
+				$("#fireIncidentNumber").addClass('is-invalid');
+				isValid = 0;
+			} else if(${type.fireIncidentNumberRequired} == 1 && ${type.activityTypeId} == $("#activityType").val() && $("#fireIncidentNumber").val() != '') {
+				$("#fireIncidentNumber").removeClass('is-invalid');
+			}
+			
+			if(${type.emsIncidentNumberRequired} == 1 && ${type.activityTypeId} == $("#activityType").val() && $("#emsIncidentNumber").val() == ''){
+				$("#emsIncidentNumber").addClass('is-invalid');
+				isValid = 0;
+			} else if(${type.emsIncidentNumberRequired} == 1 && ${type.activityTypeId} == $("#activityType").val() && $("#emsIncidentNumber").val() != ''){
+				$("#emsIncidentNumber").removeClass('is-invalid');
+			}
+			
+			if(${type.outcomeRequired} == 1 && ${type.activityTypeId} == $("#activityType").val() && $("#outcome").val() == ''){
+				$("#outcome").addClass('is-invalid');
+				isValid = 0;
+			} else if(${type.outcomeRequired} == 1 && ${type.activityTypeId} == $("#outcome").val() && $("#outcome").val() != ''){
+				$("#outcome").removeClass('is-invalid');
+			}
+			
+			if(${type.destinationRequired} == 1 && ${type.activityTypeId} == $("#activityType").val() && $("#destination").val() == ''){
+				$("#destination").addClass('is-invalid');
+				isValid = 0;
+			} else if(${type.destinationRequired} == 1 && ${type.activityTypeId} == $("#destination").val() && $("#destination").val() != ''){
+				$("#destination").removeClass('is-invalid');
+			}
+			
+			if(${type.alsRequired} == 1 && ${type.activityTypeId} == $("#activityType").val() && $("#als").val() == ''){
+				$("#als").addClass('is-invalid');
+				isValid = 0;
+			} else if(${type.alsRequired} == 1 && ${type.activityTypeId} == $("#als").val() && $("#als").val() != ''){
+				$("#als").removeClass('is-invalid');
+			}
+			
+			</c:forEach>*/
+			
+			alertToast("warning","Required values missing.",5);	
 		}
+
 	});
 </script>
