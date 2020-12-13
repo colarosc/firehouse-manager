@@ -19,6 +19,7 @@ import com.volytica.model.storedprocedure.ActivityGetIncidentAssignments;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
+import com.volytica.model.storedprocedure.ActivityGetNonIncidentStaff;
 import com.volytica.model.storedprocedure.ActivityLockActivity;
 import com.volytica.model.storedprocedure.ActivitySaveActivity;
 import com.volytica.model.storedprocedure.ActivityUnassignStaff;
@@ -77,6 +78,13 @@ public class ActivityServiceImpl implements ActivityService {
 	public List<ActivityGetIncidentStaff> getIncidentStaff(int activityId) {
 		
 		return activityDAO.getIncidentStaff(activityId);
+	}
+	
+	@Override
+	@Transactional
+	public List<ActivityGetNonIncidentStaff> getNonIncidentStaff(int activityId) {
+		
+		return activityDAO.getNonIncidentStaff(activityId);
 	}
 
 	@Override

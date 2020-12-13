@@ -62,9 +62,9 @@
 				<hr>
 				<div class="row">
 					<c:forEach items="${staff}" var="s">
-						<div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 p-3 highlight">
+						<div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 p-3 highlight <c:if test="${not empty s.assignmentPositionId}">bg-warning</c:if>">
 							<div class="form-check form-check-inline">
-							 	<input class="form-check-input" type="checkbox" id="inlineCheckbox${s.staffId}" staffId="${s.staffId}" value="option1">
+							 	<input class="form-check-input" type="checkbox" id="inlineCheckbox${s.staffId}" staffId="${s.staffId}" value="option1" <c:if test="${not empty s.assignmentPositionId}">checked</c:if>>
 							 	<label class="form-check-label ml-3" for="inlineCheckbox${s.staffId}"> ${s.displayName}</label>
 							</div>
 						</div>

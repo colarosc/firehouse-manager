@@ -35,7 +35,7 @@
 					</div>
 					
 					<div class="form-group col-xl-1 col-lg-2 col-md-3 col-6">
-						<label for="activityDate">Date  <span class="badge badge-secondary" data-toggle="tooltip" data-placement="top" data-delay='{"show":"1000", "hide":"100"}' title="Date and time cannot be changed. Please create a new incident with the correct date and time.">?</span></label> 
+						<label for="activityDate">Date  <span class="badge badge-secondary changedate" data-toggle="tooltip" data-placement="right" data-delay='{"show":"500", "hide":"100"}' title="Date and time cannot be changed. Please create a new incident with the correct date and time.">?</span></label> 
 						<input type="text" id="activityDate" class="form-control form-control-sm datepicker" value="${activityDetail.activityDate}" disabled />
 					</div>
 					<div class="form-group col-xl-1 col-lg-2 col-md-3 col-6">
@@ -290,7 +290,7 @@
 		activity = new activity($("#activityId").val());
 		
 		// Show full position name
-		$('.position-name').tooltip('enable');
+		$('.position-name, .changedate').tooltip('enable');
 		
 		// Lock activity
 		$("#lockActivity").click(function(){

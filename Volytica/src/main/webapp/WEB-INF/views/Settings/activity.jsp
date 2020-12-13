@@ -21,7 +21,7 @@
 				  	<div class="form-row mt-3">
 				  		<div class="form-group col-md-2">
 				  			<label for="inputEmail4">Type</label>
-					  		<input type="text" class="form-control form-control-sm datepicker" id="inputEmail4">
+					  		<input type="text" class="form-control form-control-sm" id="inputEmail4">
 				  		</div>
 				  		<div class="form-group col-md-2">
 				  			<label for="inputEmail4">Type</label>
@@ -49,14 +49,6 @@
 								<input type="text" id="startDate" class="form-control form-control-sm datepicker" name="startDate" />
 							</div>
 				  		</div>
-				  		<div class="form-group col-md-1">
-				  			<label for="inputEmail4">Display Order</label>
-      						<select id="" class="form-control form-control-sm">
-      							<option></option>
-      							<option value="1">Incident</option>
-      							<option value="0">Non-incident</option>
-      						</select>
-				  		</div>
 				  	</div>
 				  	<div class="form-row">
 					  	<div class="form-group col-md-2">
@@ -72,9 +64,52 @@
 							</div>
 						</div>
 					</div>
-				  	<div class="row">
+				  	<div class="form-row">
 				  		<div class="col-12">
-							<table class="table table-striped table-sm table-hover" id="">
+							<table class="table table-striped table-sm table-hover" id="activityTypeTable">
+								<thead>
+									<tr>
+										<th>Name</th>
+										<th>Type</th>
+										<th>Start</th>
+										<th>End</th>
+									</tr>
+								</thead>
+								<tbody>
+								
+								</tbody>
+							</table>
+						</div>
+					</div>
+				  </div>
+				  <div class="tab-pane fade" id="nav-roles" role="tabpanel" aria-labelledby="nav-roles-tab">
+				  	<div class="form-row mt-3">
+				  		<div class="form-group col-md-2">
+				  			<label for="inputEmail4">Role</label>
+					  		<input type="text" class="form-control form-control-sm" id="inputEmail4">
+				  		</div>
+				  		<div class="form-group col-md-2">
+				  			<label for="inputEmail4">Effective Start</label>
+				  			<div class="input-group input-group-sm">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><span class="oi oi-calendar"></span></span>
+								</div>
+								<input type="text" id="startDate" class="form-control form-control-sm datepicker" name="startDate" />
+							</div>
+				  		</div>
+				  		<div class="form-group col-md-2">
+				  			<label for="inputEmail4">Effective End</label>
+      						<div class="input-group input-group-sm">
+								<div class="input-group-prepend">
+									<span class="input-group-text"><span class="oi oi-calendar"></span></span>
+								</div>
+								<input type="text" id="startDate" class="form-control form-control-sm datepicker" name="startDate" />
+							</div>
+				  		</div>
+				  	</div>
+				  	<div class="form-row">
+				  		<div class="col-12">
+							<table class="table table-striped table-sm table-hover" id="activityRoleTable">
 								<thead>
 									<tr>
 										<th>Type ID</th>
@@ -91,8 +126,65 @@
 						</div>
 					</div>
 				  </div>
-				  <div class="tab-pane fade" id="nav-roles" role="tabpanel" aria-labelledby="nav-roles-tab">...</div>
-				  <div class="tab-pane fade" id="nav-lists" role="tabpanel" aria-labelledby="nav-lists-tab">...</div>
+				  <div class="tab-pane fade" id="nav-lists" role="tabpanel" aria-labelledby="nav-lists-tab">
+				  	<div class="row">
+					  	<div class="col-xl-2 mt-3">
+						  	<ul class="list-group">
+								<li class="list-group-item bg-warning">City</li>
+								<li class="list-group-item">EMS Outcome</li>
+								<li class="list-group-item">Destination</li>
+								<li class="list-group-item">ALS</li>
+							</ul>
+						</div>
+						<div class="col-xl-10 mt-3">
+							<div class="form-row">
+				  				<div class="col-12">
+				  				
+				  				</div>
+				  			</div>
+				  			<div class="form-row mt-3">
+						  		<div class="form-group col-md-2">
+						  			<label for="inputEmail4">Type</label>
+							  		<input type="text" class="form-control form-control-sm" id="inputEmail4">
+						  		</div>
+						  		<div class="form-group col-md-2">
+						  			<label for="inputEmail4">Effective Start</label>
+						  			<div class="input-group input-group-sm">
+										<div class="input-group-prepend">
+											<span class="input-group-text"><span class="oi oi-calendar"></span></span>
+										</div>
+										<input type="text" id="startDate" class="form-control form-control-sm datepicker" name="startDate" />
+									</div>
+						  		</div>
+						  		<div class="form-group col-md-2">
+						  			<label for="inputEmail4">Effective End</label>
+		      						<div class="input-group input-group-sm">
+										<div class="input-group-prepend">
+											<span class="input-group-text"><span class="oi oi-calendar"></span></span>
+										</div>
+										<input type="text" id="startDate" class="form-control form-control-sm datepicker" name="startDate" />
+									</div>
+						  		</div>
+						  	</div>
+						  	<div class="form-row">
+				  				<div class="col-12">
+				  					<table class="table table-striped table-sm table-hover" id="">
+										<thead>
+											<tr>
+												<th>Name</th>
+												<th>Start</th>
+												<th>End</th>
+											</tr>
+										</thead>
+										<tbody>
+										
+										</tbody>
+									</table>
+				  				</div>
+				  			</div>
+						</div>
+					</div>
+				  </div>
 				</div>
 			</div>
 		</div>
@@ -102,7 +194,42 @@
 	
 <script>
 	$(document).ready(function() {
+		var url = document.location.toString();
 		
+		if (url.match('#')) {
+			$('.nav-tabs a[href="#' + url.split('#')[1] + '"]').tab('show');
+		} 	
+				
+		$('.nav-tabs a').on('shown.bs.tab', function (e) {
+			window.location.hash = e.target.hash;
+		})
+		
+		$(".list-group-item").click(function(){
+			$(".list-group-item").removeClass("bg-warning");
+			$(this).addClass("bg-warning");
+		});
+		
+		// Load open incident table
+		$("#activityTypeTable").dataTable({
+			ajax : {
+				url : "${pageContext.request.contextPath}/Settings/Activity/GetActivityTypes",
+				dataSrc : ""
+			},
+			order : [ [ 2, "desc" ] ],
+			responsive : true,
+			stateSave: true,
+			processing: true,
+	        language: {
+
+	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
+			columns : [ 
+				{data : "activityTypeString"}, 
+				{data : "isIncident"},
+				{data : "effectiveStart"},
+				{data : "effectiveEnd"}
+			]
+		});
 	});
 </script>
 

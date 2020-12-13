@@ -21,6 +21,7 @@ import com.volytica.model.storedprocedure.ActivityGetIncidentAssignments;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
+import com.volytica.model.storedprocedure.ActivityGetNonIncidentStaff;
 import com.volytica.model.storedprocedure.ActivityLockActivity;
 import com.volytica.model.storedprocedure.ActivitySaveActivity;
 import com.volytica.model.storedprocedure.ActivityUnassignStaff;
@@ -113,6 +114,18 @@ public class ActivityDAOImpl implements ActivityDAO {
 		query.setParameter("ActivityID", activityId);
 		
 		List<ActivityGetIncidentStaff> result = query.getResultList();
+		
+		return result;
+	}
+	
+	public List<ActivityGetNonIncidentStaff> getNonIncidentStaff(int activityId){
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivityGetNonIncidentStaff> query = currentSession.createNativeQuery("EXEC usp_Activity_GetNonIncidentStaff :ActivityID", ActivityGetNonIncidentStaff.class);
+		query.setParameter("ActivityID", activityId);
+		
+		List<ActivityGetNonIncidentStaff> result = query.getResultList();
 		
 		return result;
 	}

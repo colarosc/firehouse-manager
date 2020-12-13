@@ -73,6 +73,9 @@
 						<sec:authorize access="hasRole('ROLE_FUNDRAISING_READ')">
 							<li class="nav-item d-none d-xl-block"><a href="${pageContext.request.contextPath}/Fundraising" class="nav-link">Fundraising</a></li>
 						</sec:authorize>
+						<sec:authorize access="hasRole('ROLE_STATION_ADMIN')">
+							<li class="nav-item d-none d-xl-block"><a href="${pageContext.request.contextPath}/Settings" class="nav-link">Settings</a></li>
+						</sec:authorize>
 				</ul>
 				<ul class="navbar-nav mr-2">
 					<li class="nav-item">

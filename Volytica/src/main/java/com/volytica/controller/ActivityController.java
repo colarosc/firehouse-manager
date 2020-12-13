@@ -30,6 +30,7 @@ import com.volytica.model.storedprocedure.ActivityGetIncidentAssignments;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
+import com.volytica.model.storedprocedure.ActivityGetNonIncidentStaff;
 import com.volytica.model.storedprocedure.ActivityLockActivity;
 import com.volytica.model.storedprocedure.ActivitySaveActivity;
 import com.volytica.model.storedprocedure.ActivityUnassignStaff;
@@ -214,7 +215,7 @@ public class ActivityController {
 		
 		ActivityGetActivityDetail activityDetail = activityService.getActivityDetail(activityId, (Integer) session.getAttribute("defaultStation"));
 		List<ActivityGetActivityTypes> activityType = activityService.getNonIncidentTypes(activityId, (Integer) session.getAttribute("defaultStation"));
-		List<ActivityGetIncidentStaff> staff = activityService.getIncidentStaff(activityId);
+		List<ActivityGetNonIncidentStaff> staff = activityService.getNonIncidentStaff(activityId);
 		List<ActivityGetIncidentAssignments> assignments = activityService.getIncidentAssignments(activityId);
 		
 		theModel.addObject("activityDetail", activityDetail);
