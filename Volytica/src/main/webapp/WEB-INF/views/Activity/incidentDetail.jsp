@@ -12,6 +12,7 @@
 	</jsp:attribute>
 	<jsp:attribute name="buttonGroup">
 		<div class="">
+			<button id="detail" type="button" class="btn btn-light btn-sm"><i class="fas fa-bars" aria-hidden="true"></i> Detail</button>
 			<button id="saveActivity" type="button" class="btn btn-success btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>><i class="far fa-save" aria-hidden="true"></i> Save</button>
 			<c:if test="${activityDetail.locked == 0}"><button id="lockActivity"  type="button" class="btn btn-primary btn-sm"><span class="oi oi-lock-locked"></span> Lock</button></c:if>
 			<c:if test="${activityDetail.locked == 1}"><button id="unlockActivity" type="button" class="btn btn-warning btn-sm"><span class="oi oi-lock-unlocked"></span> Unlock</button></c:if>
@@ -182,6 +183,30 @@
 			</fieldset>
 			<input type="hidden" id="activityId" value="${activityDetail.activityId}">  
 		</form:form>
+		
+		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="importDetailModal">
+			<div class="modal-dialog  modal-lg">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Import Detail</h5>
+						<button type="button" class="close" data-dismiss="modal"
+							aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						<div class="form-row">
+							<div class="col text-left">
+								${importDetail.messageText}
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+					</div>
+				</div>
+			</div>
+		</div>
 		
 		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="incidentNumberModal">
 			<div class="modal-dialog  modal-sm">
@@ -660,6 +685,11 @@
 			
 			alertToast("warning","Required values missing.",5);	
 		}
+		
+		// Show import detail modal
+		$("#detail").click(function(){
+			$("#importDetailModal").modal("show");
+		});
 
 	});
 </script>

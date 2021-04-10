@@ -23,6 +23,7 @@ import com.volytica.model.storedprocedure.ActivityAssignStaff;
 import com.volytica.model.storedprocedure.ActivityDeleteActivity;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
+import com.volytica.model.storedprocedure.ActivityGetActivityImportDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
 import com.volytica.model.storedprocedure.ActivityGetAssignedStaff;
 import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
@@ -142,6 +143,7 @@ public class ActivityController {
 		List<LookupList> destination = lookupListService.getLookupList("Activity", "Destination");
 		List<ActivityGetIncidentStaff> staff = activityService.getIncidentStaff(activityId);
 		List<ActivityGetIncidentRoles> roles = activityService.getIncidentRoles(activityId, stationId);
+		ActivityGetActivityImportDetail importDetail = activityService.getActivityImportDetail(activityId, stationId);
 		
 		model.addObject("activityDetail",activityDetail);
 		model.addObject("apparatus", apparatus);
@@ -154,6 +156,7 @@ public class ActivityController {
 		model.addObject("destination", destination);
 		model.addObject("staff", staff);
 		model.addObject("roles", roles);
+		model.addObject("importDetail", importDetail);
 		model.setViewName("Activity/incidentDetail");
 		
 		return model;
@@ -235,5 +238,14 @@ public class ActivityController {
 		String userName = SecurityContextHolder.getContext().getAuthentication().getName();
 		
 		return activityService.deleteActivity(activityId, stationId, userName);
+	}
+	
+	@GetMapping("/GetActivityImportDetail")
+	@ResponseBody
+	public ActivityGetActivityImportDetail getActivityImportDetail(int activityId) {
+		
+		int stationId = (Integer) session.getAttribute("defaultStation");
+		
+		return activityService.getActivityImportDetail(activityId, stationId);
 	}
 }

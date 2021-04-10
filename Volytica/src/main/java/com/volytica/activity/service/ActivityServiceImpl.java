@@ -12,6 +12,7 @@ import com.volytica.model.storedprocedure.ActivityAssignStaff;
 import com.volytica.model.storedprocedure.ActivityDeleteActivity;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
+import com.volytica.model.storedprocedure.ActivityGetActivityImportDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
 import com.volytica.model.storedprocedure.ActivityGetAssignedStaff;
 import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
@@ -159,5 +160,12 @@ public class ActivityServiceImpl implements ActivityService {
 	public List<ActivityGetIncidentAssignments> getIncidentAssignments(int activityId) {
 		
 		return activityDAO.getIncidentAssignments(activityId);
+	}
+	
+	@Override
+	@Transactional
+	public ActivityGetActivityImportDetail getActivityImportDetail(int activityId, int stationId) {
+		
+		return activityDAO.getActivityImportDetail(activityId, stationId);
 	}
 }

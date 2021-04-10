@@ -113,13 +113,23 @@
 					<div class="modal-body">
 						<form:form id="newIncidentForm">
 							<div class="form-row">
-								<div class="form-group col-6 col-md-4">
+								<div class="form-group col-6">
 									<label for="newActivityDate">Incident Date</label>
-									<input type="text" id="newActivityDate" class="form-control form-control-sm datepicker" placeholder="MM/DD/YYYY"/>
+									<div class="input-group input-group-sm">
+										<div class="input-group-prepend">
+											<span class="input-group-text" id="inputGroupPrepend2"><span class="oi oi-calendar"></span></span>
+										</div>
+										<input type="text" id="newActivityDate" class="form-control form-control-sm datepicker" placeholder="MM/DD/YYYY" readonly/>
+									</div>
 								</div>
-								<div class="form-group col-6 col-md-4">
+								<div class="form-group col-6">
 									<label for="newActivityTime">Incident Time</label>
-									<input type="text" id="newActivityTime" class="form-control form-control-sm" placeholder="HH:MM:SS"/>
+									<div class="input-group input-group-sm">
+										<div class="input-group-prepend">
+											<span class="input-group-text" id="inputGroupPrepend"><span class="oi oi-clock"></span></span>
+										</div>
+										<input type="text" id="newActivityTime" class="form-control form-control-sm" placeholder="HHMM or HHMMSS"/>
+									</div>
 								</div>
 							</div>
 						</form:form>

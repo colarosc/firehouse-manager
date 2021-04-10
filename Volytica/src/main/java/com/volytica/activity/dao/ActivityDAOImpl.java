@@ -14,6 +14,7 @@ import com.volytica.model.storedprocedure.ActivityAssignStaff;
 import com.volytica.model.storedprocedure.ActivityDeleteActivity;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
+import com.volytica.model.storedprocedure.ActivityGetActivityImportDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
 import com.volytica.model.storedprocedure.ActivityGetAssignedStaff;
 import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
@@ -392,5 +393,30 @@ public class ActivityDAOImpl implements ActivityDAO {
 		List<ActivityGetIncidentAssignments> result = query.getResultList();
 		
 		return result;
+	}
+
+	@Override
+	public ActivityGetActivityImportDetail getActivityImportDetail(int activityId, int stationId) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivityGetActivityImportDetail> query = currentSession.createNativeQuery("EXEC usp_Activity_GetActivityImportDetail :ActivityID, :StationID", ActivityGetActivityImportDetail.class);
+		query.setParameter("ActivityID", activityId);
+		query.setParameter("StationID", stationId);
+		
+		try {
+			ActivityGetActivityImportDetail result = query.getSingleResult();
+			
+			return result;
+		} catch (Exception e) {
+			ActivityGetActivityImportDetail unknownError = new ActivityGetActivityImportDetail();
+			unknownError.setMessageText("No import data found.");;
+			unknownError.setActivityId(activityId);
+			unknownError.setStationId(stationId);
+			
+			log.error(e);
+			
+			return unknownError;
+		}
 	}
 }

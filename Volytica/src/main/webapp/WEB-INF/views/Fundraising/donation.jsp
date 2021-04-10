@@ -34,8 +34,7 @@
 									<span class="input-group-text" id="inputGroupPrepend2"><span
 										class="oi oi-calendar"></span></span>
 								</div>
-								<input type="text" id="endDate" readonly="readonly" class="form-control form-control-sm datepicker"
-									name="endDate" />
+								<input type="text" id="endDate" readonly="readonly" class="form-control form-control-sm datepicker" name="endDate" />
 							</div>
 						</div>
 						<div class="form-group col-12">
