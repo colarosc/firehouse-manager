@@ -12,7 +12,8 @@
 	</jsp:attribute>
 	<jsp:attribute name="buttonGroup">
 		<div class="">
-			<button id="detail" type="button" class="btn btn-light btn-sm"><i class="fas fa-bars" aria-hidden="true"></i> Detail</button>
+			<button id="import" type="button" class="btn btn-info btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>><i class="fas fa-sync-alt"></i> Import</button>
+			<button id="detail" type="button" class="btn btn-dark btn-sm"><i class="fas fa-bars" aria-hidden="true"></i> Detail</button>
 			<button id="saveActivity" type="button" class="btn btn-success btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>><i class="far fa-save" aria-hidden="true"></i> Save</button>
 			<c:if test="${activityDetail.locked == 0}"><button id="lockActivity"  type="button" class="btn btn-primary btn-sm"><span class="oi oi-lock-locked"></span> Lock</button></c:if>
 			<c:if test="${activityDetail.locked == 1}"><button id="unlockActivity" type="button" class="btn btn-warning btn-sm"><span class="oi oi-lock-unlocked"></span> Unlock</button></c:if>
@@ -30,7 +31,7 @@
 						<select id="activityType" class="form-control form-control-sm" >
 							<option value=""></option>
 							<c:forEach items="${incidentType}" var="type">
-								<option value="${type.activityTypeId}" ${type.activityTypeId == activityDetail.activityTypeId ? 'selected="selected"' : ''}>${type.activityType}</option>
+								<option value="${type.activityTypeId}" ${type.activityTypeId == activityDetail.activityTypeId ? 'selected="selected"' : ''} firerequired="${type.fireIncidentNumberRequired}" emsrequired="${type.emsIncidentNumberRequired}">${type.activityType}</option>
 							</c:forEach>
 						</select>
 					</div>
@@ -166,10 +167,10 @@
 					</div>
 					<div id="roles" class="col-md-4">
 						<div class="form-row">
-							<div class="form-group col-12 pb-3">
+							<div id="roles" class="form-group col-12 pb-3">
 								<c:forEach items="${roles}" var="role">
 									<label for="incidentRole${role.lookupListId}"><h5>${role.listValue}</h5></label> 
-									<select id="incidentRole${role.lookupListId}" roleId="${role.lookupListId}" class="form-control form-control-sm mb-3">
+									<select id="incidentRole${role.lookupListId}" roleId="${role.lookupListId}" class="form-control form-control-sm mb-3 role-validate">
 										<option></option>
 										<c:forEach items="${staff}" var="s">
 											<option value="${s.staffId}" <c:if test="${role.staffId == s.staffId}">selected</c:if>>${s.displayName}</option>
@@ -314,15 +315,28 @@
 		
 		activity = new activity($("#activityId").val());
 		
+		// Submit search
+		$("#incidentNumberModal").keyup(function(){
+			if(event.keyCode === 13){
+				$("#applyIncidentNumber").click();
+			}
+		});
+		
 		// Show full position name
 		$('.position-name, .changedate').tooltip('enable');
 		
 		// Lock activity
 		$("#lockActivity").click(function(){
-			$("#lockActivtyModal").modal("show");
+			
+			validate();
+			
+			if(isValid == 1){
+				$("#lockActivtyModal").modal("show");
+			}
 		});
 		
 		$("#confirmLockActivity").click(function(){
+			
 			validate();
 			
 			if(isValid == 1){
@@ -367,6 +381,7 @@
 		
 		// Open incident number modal
 		$("#fireIncidentNumber, #emsIncidentNumber").click(function(){
+			
 			var incYear = $(this).val().substring(0,4);
 			var incNum = $(this).val().substring(5,11);
 			var incNumType = $(this).attr("incNumType");
@@ -385,6 +400,7 @@
 		
 		// Apply formatted incident number to form field
 		$("#applyIncidentNumber").click(function(){
+			
 			var incNum = $("#incidentNumberYear").val() + "-" + $("#incidentNumber").val().padStart(6,"0");
 			var incNumType = $("#applyIncidentNumber").attr("incNumType");
 			
@@ -393,12 +409,12 @@
 					$("#incidentNumberYear, #incidentNumber").addClass("is-invalid");
 
 				} else {
-					$("#" + incNumType + "IncidentNumber").val(incNum);
+					$("#" + incNumType + "IncidentNumber").val(incNum).change();
 					$("#incidentNumberYear, #incidentNumber").removeClass("is-invalid");
 					$("#incidentNumberModal").modal("hide");
 				}
 			} else {
-				$("#" + incNumType + "IncidentNumber").val("");
+				$("#" + incNumType + "IncidentNumber").val("").change();
 				$("#incidentNumberYear, #incidentNumber").removeClass("is-invalid");
 				$("#incidentNumberModal").modal("hide");
 			}
@@ -406,6 +422,7 @@
 		
 		// Load assigned staff
 		$("#assignedStaff").dataTable({
+			
 			ajax : {
 				url : "GetAssignedStaff",
 				async: false,
@@ -454,6 +471,7 @@
 		
 		// Assign staff to non-vehicle assignment
 		$("#addNonVehicleStaff").click(function(){
+			
 			var prevStaffId = 0;
 			var staffId = $("#nonVehicleStaff").val();
 			var assignmentPositionId = $("#nonVehicleAssignment").val();
@@ -473,6 +491,7 @@
 		
 		// Assign staff to role
 		$("#roles select").change(function(){
+			
 			staffId = $(this).val();
 			roleId = $(this).attr("roleId");
 			
@@ -503,103 +522,7 @@
 			
 			return x;
 		}
-		
-		/*
-		function saveStaffAssignment(prevStaffId, staffId, assignmentPositionId, override){
-			
-			var x;
-			
-			$.ajax({
-				url: "AssignStaffToActivity",
-				method: "POST",
-				data: {
-					activityId: $("#activityId").val(),
-					assignmentPositionId: assignmentPositionId,
-					staffId: staffId,
-					override: override
-				},
-				async: false,
-				success: function(data){
-					if(data.returnCode == 1){
-						// Set staff ID to previous staff ID to restor drop down value
-						x = prevStaffId;
-						
-						alert(data.returnMessage);
-					} else if(data.returnCode == 2){
-						// Set staff ID to previous staff ID to restor drop down value
-						x = prevStaffId;
-						
-						// Display alert modal
-						$("#alreadyAssignedMessage").text(data.returnMessage);
-						$("#alreadyAssignedModal").modal("show");
-						alertToast("warning",data.returnMessage);
-					} else {
-						x = staffId;
-						
-						alertToast("success",data.returnMessage);
-					}
-				},
-				error: function(data){
-					// Set staff ID to previous staff ID to restor drop down value
-					x = prevStaffId;
-					
-					alert("Error assigning staff to activity.");
-				}
-			});
-			
-			return x;
-		}
-		
-		function removeStaffAssignment(staffId){
-			
-			$.ajax({
-				url: "UnassignStaffFromActivity",
-				method: "POST",
-				data: {
-					activityId: $("#activityId").val(),
-					staffId: staffId
-				},
-				async: false,
-				success: function(data){
-					if(data.returnCode == 1){
-						alert(data.returnMessage);
-					}
-				},
-				error: function(data){
-					alert("Error removing staff from activity.");
-				}
-			});
-		}*/
-		/*
-		function saveActivity(){
-			$.ajax({
-				url: "SaveActivity",
-				method: "POST",
-				async: true,
-				data: {
-					activityId: $("#activityId").val(),
-					activityDate: $("#activityDate").val() + " " + $("#activityTime").val(),
-					activityTypeId: $("#activityType").val(),
-					fireIncidentNumber: $("#fireIncidentNumber").val(),
-					emsIncidentNumber: $("#emsIncidentNumber").val(),
-					incidentLocation: $("#incidentLocation").val(),
-					city: $("#city").val(),
-					outcome: $("#outcome").val(),
-					destination: $("#destination").val(),
-					als: $("#als").val(),
-					comment: $("#comment").val()
-				},
-				success: function(data){
-					if(data.returnCode != 0){
-						alert(data.returnMessage);	
-					}
-				},
-				error: function(data){
-					alert("Error saving activity.");
-				}
-			});
-		}*/
-		
+	
 		// Set unsaved changes flag
 		$("#activityDetail :input").change(function(){
 			
@@ -620,76 +543,44 @@
 			
 			isValid = 1;
 			
-			$("#fireIncidentNumber").removeClass('is-invalid');
-			$("#emsIncidentNumber").removeClass('is-invalid');
+			$("#activityForm select,input").removeClass("is-invalid");
 			
-			if($("#activityType").val() == ''){
-				$("#activityType").addClass('is-invalid');
-				isValid = 0;
-			} else {
-				$("#activityType").removeClass('is-invalid');
+			var requiredFields = [];
+			var fireRequired = $("#activityType option:selected").attr("firerequired");//, this).attr("firerequired");
+			var emsRequired = $("#activityType option:selected").attr("emsrequired");
+			
+			if(fireRequired == 1 || $("#fireIncidentNumber").val() != ""){
+				requiredFields.push("#fireIncidentNumber");
+				
+				 $(".role-validate").each(function(){
+					 requiredFields.push("#incidentRole" + $(this).attr("roleid"));
+				 });
 			}
 			
-			if($("#activityDate").val() == ''){
-				$("#activityDate").addClass('is-invalid');
-				isValid = 0;
-			} else {
-				$("#activityDate").removeClass('is-invalid');
+			if(emsRequired == 1 || $("#emsIncidentNumber").val() != ""){
+				requiredFields.push("#emsIncidentNumber");
+				requiredFields.push("#outcome");
+				requiredFields.push("#destination");
+				requiredFields.push("#als");
 			}
+		
+			requiredFields.push("#city");
 			
-			if($("#activityTime").val() == ''){
-				$("#activityTime").addClass('is-invalid');
-				isValid = 0;
-			} else {
-				$("#activityTime").removeClass('is-invalid');
+			isValid = activity.checkRequiredFields(requiredFields);
+			
+			if(isValid == 0){
+				alertToast("danger","Required values missing.",1);	
 			}
-			
-			/*<c:forEach items="${incidentType}" var="type">
-			
-			if(${type.fireIncidentNumberRequired} == 1 && ${type.activityTypeId} == $("#activityType").val() && $("#fireIncidentNumber").val() == ''){
-				$("#fireIncidentNumber").addClass('is-invalid');
-				isValid = 0;
-			} else if(${type.fireIncidentNumberRequired} == 1 && ${type.activityTypeId} == $("#activityType").val() && $("#fireIncidentNumber").val() != '') {
-				$("#fireIncidentNumber").removeClass('is-invalid');
-			}
-			
-			if(${type.emsIncidentNumberRequired} == 1 && ${type.activityTypeId} == $("#activityType").val() && $("#emsIncidentNumber").val() == ''){
-				$("#emsIncidentNumber").addClass('is-invalid');
-				isValid = 0;
-			} else if(${type.emsIncidentNumberRequired} == 1 && ${type.activityTypeId} == $("#activityType").val() && $("#emsIncidentNumber").val() != ''){
-				$("#emsIncidentNumber").removeClass('is-invalid');
-			}
-			
-			if(${type.outcomeRequired} == 1 && ${type.activityTypeId} == $("#activityType").val() && $("#outcome").val() == ''){
-				$("#outcome").addClass('is-invalid');
-				isValid = 0;
-			} else if(${type.outcomeRequired} == 1 && ${type.activityTypeId} == $("#outcome").val() && $("#outcome").val() != ''){
-				$("#outcome").removeClass('is-invalid');
-			}
-			
-			if(${type.destinationRequired} == 1 && ${type.activityTypeId} == $("#activityType").val() && $("#destination").val() == ''){
-				$("#destination").addClass('is-invalid');
-				isValid = 0;
-			} else if(${type.destinationRequired} == 1 && ${type.activityTypeId} == $("#destination").val() && $("#destination").val() != ''){
-				$("#destination").removeClass('is-invalid');
-			}
-			
-			if(${type.alsRequired} == 1 && ${type.activityTypeId} == $("#activityType").val() && $("#als").val() == ''){
-				$("#als").addClass('is-invalid');
-				isValid = 0;
-			} else if(${type.alsRequired} == 1 && ${type.activityTypeId} == $("#als").val() && $("#als").val() != ''){
-				$("#als").removeClass('is-invalid');
-			}
-			
-			</c:forEach>*/
-			
-			alertToast("warning","Required values missing.",5);	
 		}
 		
 		// Show import detail modal
 		$("#detail").click(function(){
 			$("#importDetailModal").modal("show");
 		});
-
+		
+		// Refresh data from import
+		$("#import").click(function(){
+			activity.getActivityImportDetail();
+		});
 	});
-</script>
+</script>);

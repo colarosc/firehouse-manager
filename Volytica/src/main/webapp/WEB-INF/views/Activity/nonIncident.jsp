@@ -54,11 +54,21 @@
 									<div class="form-row">
 										<div class="form-group col-md-3 col-xl-2">
 											<label for="startDate">Start Date</label>
-											<input type="text" id="startDate" class="form-control form-control-sm datepicker" />
+											<div class="input-group input-group-sm">
+												<div class="input-group-prepend">
+													<span class="input-group-text"><span class="oi oi-calendar"></span></span>
+												</div>
+												<input type="text" id="startDate" class="form-control form-control-sm datepicker" />
+											</div>
 										</div>
 										<div class="form-group col-md-3 col-xl-2">
 											<label for="endDate">End Date</label>
-											<input type="text" id="endDate" class="form-control form-control-sm datepicker" />
+											<div class="input-group input-group-sm">
+												<div class="input-group-prepend">
+													<span class="input-group-text"><span class="oi oi-calendar"></span></span>
+												</div>
+												<input type="text" id="endDate" class="form-control form-control-sm datepicker" />
+											</div>
 										</div>
 										<div class="form-group col-md-2 col-xl-1">
 											<label for="clearSearch" style="color: #FFFFFF;">. </label>
@@ -98,7 +108,7 @@
 			<div class="modal-dialog">
 				<div class="modal-content">
 					<div class="modal-header">
-						<h5 class="modal-title">New Activity</h5>
+						<h5 class="modal-title">New Non-Incident</h5>
 						<button type="button" class="close" data-dismiss="modal"
 							aria-label="Close">
 							<span aria-hidden="true">&times;</span>
@@ -107,20 +117,30 @@
 					<div class="modal-body">
 						<form:form id="newActivityForm">
 							<div class="form-row">
-								<div class="form-group col-6 col-md-4">
+								<div class="form-group col-6">
 									<label for="newActivityDate">Activity Date</label>
-									<input type="text" id="newActivityDate" class="form-control form-control-sm datepicker" placeholder="MM/DD/YYYY"/>
+									<div class="input-group input-group-sm">
+										<div class="input-group-prepend">
+											<span class="input-group-text"><span class="oi oi-calendar"></span></span>
+										</div>
+										<input type="text" id="newActivityDate" class="form-control form-control-sm datepicker" placeholder="MM/DD/YYYY" readonly/>
+									</div>
 								</div>
-								<div class="form-group col-6 col-md-4">
+								<div class="form-group col-6">
 									<label for="newActivityTime">Activity Time</label>
-									<input type="text" id="newActivityTime" class="form-control form-control-sm" placeholder="HH:MM:SS"/>
+									<div class="input-group input-group-sm">
+										<div class="input-group-prepend">
+											<span class="input-group-text"><span class="oi oi-clock"></span></span>
+										</div>
+										<input type="text" id="newActivityTime" class="form-control form-control-sm" placeholder="HHMM or HHMMSS"/>
+									</div>
 								</div>
 							</div>
 						</form:form>
 					</div>
 					<div class="modal-footer">
 						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
-						<button id="saveNewActivity" type="button" class="btn btn-success btn-sm">Save</button>
+						<button id="saveNewIncident" type="button" class="btn btn-success btn-sm">Save</button>
 					</div>
 				</div>
 			</div>
@@ -129,8 +149,12 @@
 	</jsp:attribute>
 </t:default>
 
+<script type="text/javascript" src="${pageContext.request.contextPath}/resources/js/activity.js"></script>
+
 <script>
 	$(document).ready(function() {
+		
+		activity = new activity(null);
 		
 		// Set tab on page load
 		var url = document.location.toString();
@@ -183,7 +207,7 @@
 					respoonsivePriority: 1
 				},
 				{data : "activityType", responsivePriority: 1}, 
-				{data : "activityDate", responsivePriority: 2}, 
+				{data : "activityDate", responsivePriority: 2, type: "date"}, 
 				{data : "incidentLocation", responsivePriority: 3}
 			]
 		});
@@ -222,9 +246,21 @@
 			]
 		});
 		
-		
 		$("#searchActivity").click(function(){
 			$("#closedActivities").DataTable().ajax.reload();
+		});
+		
+		$("#newActivityModal").click(function(){	
+			var date = $("#newActivityDate").val().trim();
+			var time = activity.formatTime($("#newActivityTime").val().trim());
+			
+			var isValid = activity.newActivityFormValidation("#newActivityDate", "#newActivityTime");
+			
+			if(isValid == 1 && date !== null && time !== null){
+				activity.addNewActivity(date + " " + time);
+			} else {
+				alertToast("danger","Invalid date or time.");
+			}
 		});
 	});
 </script>

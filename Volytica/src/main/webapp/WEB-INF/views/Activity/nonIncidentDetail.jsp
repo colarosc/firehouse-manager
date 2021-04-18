@@ -25,7 +25,7 @@
 		<form:form id="nonIncidentForm">
 			<fieldset id="disable" <c:if test="${activityDetail.locked == 1}">disabled</c:if>>
 				<div class="row">
-					<div class="form-group col-lg-2 col-md-3">
+					<div class="form-group col-lg-3 col-md-6">
 						<label for="activityType">Activity Type</label> 
 						<select id="activityType" class="form-control form-control-sm" >
 							<option value=""></option>
@@ -36,17 +36,17 @@
 					</div>
 					<div class="form-group col-lg-2 col-md-3 col-6">
 						<label for="activityDate">Date</label> 
-						<input type="text" id="activityDate" class="form-control form-control-sm datepicker" value="${activityDetail.activityDate}" />
+						<input type="text" id="activityDate" class="form-control form-control-sm datepicker" value="${activityDetail.activityDate}" disabled />
 					</div>
 					<div class="form-group col-lg-2 col-md-3 col-6">
 						<label for="activityTime">Time</label> 
-						<input type="text" id="activityTime" class="form-control form-control-sm" value="${activityDetail.activityTime}" />
+						<input type="text" id="activityTime" class="form-control form-control-sm" value="${activityDetail.activityTime}" disabled />
 					</div>
-					<div class="form-group col-lg-2 col-md-3 col-6">
+					<div class="form-group col-lg-2 col-6">
 						<label for="pointTime">Point Hours</label> 
 						<input type="text" id="pointHours" class="form-control form-control-sm" value="${activityDetail.pointHours}" />
 					</div>
-					<div class="form-group col-lg-2 col-md-3 col-6">
+					<div class="form-group col-lg-3 col-6">
 						<label for="">Assignment</label>
 						<select id="assignment" class="form-control form-control-sm">
 							<c:forEach items="${assignments}" var="a">
@@ -95,6 +95,27 @@
 			</div>
 		</div>
 		
+		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="deleteActivtyModal">
+			<div class="modal-dialog  modal-sm">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Delete Activity</h5>
+						<button type="button" class="close" data-dismiss="modal"
+							aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						Are you sure you want to delete this activity?
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+						<button id="confirmDeleteActivity" type="button" class="btn btn-danger btn-sm"><span class="oi oi-trash"></span> Delete</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		
 	</jsp:attribute>
 </t:default>
 
@@ -103,13 +124,11 @@
 <script>
 	$(document).ready(function() {
 		
-		activity = new activity($("#activityId").val());
+		var unsavedChanges = 0;
 		
-		// Set tab on page load
-		var url = document.location.toString();
-		if (url.match('#')) {
-			$('.nav-tabs a[href="#' + url.split('#')[1] + '"]').tab('show');
-		} 	
+		var isValid = 0;
+		
+		activity = new activity($("#activityId").val());
 				
 		$('.nav-tabs a').on('shown.bs.tab', function (e) {
 			window.location.hash = e.target.hash;
@@ -118,13 +137,6 @@
 		// Clear search form
 		$("#clearSearch").click(function(){
 			$("#activitySearchForm")[0].reset();
-		});
-		
-		// Enable date picker
-		$(".datepicker").datepicker({
-			format: 'mm/dd/yyyy',
-			autoclose: true,
-			todayHighlight: true
 		});
 		
 		// Highlight selected
@@ -142,11 +154,31 @@
 		
 		// Lock activity
 		$("#lockActivity").click(function(){
-			$("#lockActivtyModal").modal("show");
+			
+			validate();
+			
+			if(isValid == 1){
+				$("#lockActivtyModal").modal("show");
+			}
 		});
 		
 		$("#confirmLockActivity").click(function(){
-			activity.lockActivity();		
+			validate();
+			
+			if(isValid == 1){
+				x = saveActivity();
+				
+				if(x == 0){
+					y = activity.lockActivity();
+					if(y != 0){
+						$("#lockActivtyModal").modal("hide");
+					}
+				} else {
+					alertToast("danger","Unable to save changes before locking activity.",10);
+				}	
+			} else {
+				$("#lockActivtyModal").modal("hide");
+			}		
 		});
 		
 		// Unlock activity
@@ -157,15 +189,21 @@
 		// Save activity
 		$("#saveActivity").click(function(){
 			
-			var activityObj = {
-				activityId: $("#activityId").val(),
-				activityDate: $("#activityDate").val() + " " + $("#activityTime").val(),
-				activityTypeId: $("#activityType").val(),
-				comment: $("#comment").val(),
-				pointHours: $("#pointHours").val()
-			}
+			saveActivity();
+		});
+		
+		// Delete activity
+		$("#deleteActivity").click(function(){
+			$("#deleteActivtyModal").modal("show");
+		});
+		
+		$("#confirmDeleteActivity").click(function(){
 			
-			activity.saveActivity(activityObj);
+			x = activity.deleteActivity();
+			
+			if(x == 0){
+				location.replace("${pageContext.request.contextPath}/Activity/NonIncidents");
+			}
 		});
 		
 		// Set unsaved changes flag
@@ -182,5 +220,41 @@
 				return "You have unsaved changes.";
 			}
 		});
+		
+		function saveActivity(){
+			var x;
+			
+			var activityObj = {
+				activityId: $("#activityId").val(),
+				activityTypeId: $("#activityType").val(),
+				activityDate: $("#activityDate").val() + " " + $("#activityTime").val(),
+				comment: $("#comment").val(),
+				pointHours: $("#pointHours").val()
+			}
+			
+			x = activity.saveActivity(activityObj);
+			
+			if(x == 0){
+				unsavedChanges = 0;
+			}
+			
+			return x;
+		}
+		
+		// Set required values
+		function validate(){
+			
+			isValid = 1;
+			
+			$("#nonIncidentForm select,input").removeClass("is-invalid");
+			
+			var requiredFields = ["#activityType","#pointHours","#assignment"];
+			
+			isValid = activity.checkRequiredFields(requiredFields);
+			
+			if(isValid == 0){
+				alertToast("danger","Required values missing.",1);	
+			}
+		}
 	});
 </script>

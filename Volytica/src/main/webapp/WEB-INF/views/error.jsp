@@ -19,7 +19,17 @@
 				<h3>${errorMessage}</h3>
 			</div>
 		</div>
-
+		<div class="row">
+			<div class="col-12 text-center">
+				<button id="back" type="button" class="btn btn-light btn-sm"><i class="far fa-arrow-alt-circle-left"></i> Previous Page</button>
+			</div>
+		</div>
 	</jsp:attribute>
 	
 </t:default>
+
+<script>
+	$("#back").click(function(){
+		window.history.back();
+	});
+</script>

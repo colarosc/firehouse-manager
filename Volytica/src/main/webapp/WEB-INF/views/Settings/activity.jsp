@@ -49,6 +49,16 @@
 								<input type="text" id="startDate" class="form-control form-control-sm datepicker" name="startDate" />
 							</div>
 				  		</div>
+				  		<div class="form-group col-md-2 col-xl-1">
+							<label for="clearSearch" style="color: #FFFFFF;">. </label>
+							<button type="button" id="clearSearch" name="clearActivityType" class="btn btn-sm btn-secondary btn-block">
+								Clear
+							</button>
+						</div>
+						<div class="form-group col-md-2 col-xl-1">
+							<label for="searchActivity" style="color: #FFFFFF;">. </label>
+							<button type="button" id="saveActivityType" class="btn btn-sm btn-success btn-block">Save</button>
+						</div>
 				  	</div>
 				  	<div class="form-row">
 					  	<div class="form-group col-md-2">
@@ -69,6 +79,8 @@
 							<table class="table table-striped table-sm table-hover" id="activityTypeTable">
 								<thead>
 									<tr>
+										<th></th>
+										<th>Type ID</th>
 										<th>Name</th>
 										<th>Type</th>
 										<th>Start</th>
@@ -215,7 +227,7 @@
 				url : "${pageContext.request.contextPath}/Settings/Activity/GetActivityTypes",
 				dataSrc : ""
 			},
-			order : [ [ 2, "desc" ] ],
+			order : [ [ 1, "desc" ] ],
 			responsive : true,
 			stateSave: true,
 			processing: true,
@@ -224,11 +236,21 @@
 	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
 	        },
 			columns : [ 
+				{
+					render: function(data,type,full){return "<a href='#' id='editActivityType' activityTypeId='" + full["activityTypeId"] + "'><i class='fas fa-edit'></i></a>"},
+					orderable: false
+				},
+				{data : "activityTypeId"}, 
 				{data : "activityTypeString"}, 
 				{data : "isIncident"},
 				{data : "effectiveStart"},
 				{data : "effectiveEnd"}
 			]
+		});
+		
+		// Edit activity type
+		$(document).on("click","#editActivityType",function(){
+			$("#startDate").prop("disabled",true);
 		});
 	});
 </script>

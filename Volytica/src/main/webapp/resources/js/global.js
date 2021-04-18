@@ -42,6 +42,5 @@ function alertToast(alertType, alertMessage, timeout){
 
 // Generic show modal
 function showModal(modalSelector){
-	
 	$(modalSelector).modal("show");
 }

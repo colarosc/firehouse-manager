@@ -4,5 +4,7 @@
 </li>
 <li class="nav-item"><a id="nonIncidentMenu" class="nav-link"
 	href="${pageContext.request.contextPath}/Activity/NonIncidents"><i class="far fa-bookmark" style="color: #1B4F72"></i> Non-Incidents
+<li class="nav-item"><a id="nonIncidentMenu" class="nav-link"
+	href="#"><i class="fas fa-running" style="color: green"></i> Staff Activity Report
 </a>
 </li>

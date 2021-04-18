@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.annotation.Secured;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
+import org.springframework.stereotype.Service;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -132,34 +133,43 @@ public class ActivityController {
 		
 		int stationId = (Integer) session.getAttribute("defaultStation");
 		
-		ActivityGetActivityDetail activityDetail = activityService.getActivityDetail(activityId, stationId);
-		List<ActivityGetIncidentApparatus> apparatus = activityService.getIncidentApparatus(activityId);
-		List<ActivityGetIncidentPositions> positions = activityService.getIncidentPositions(activityId);
-		List<ActivityGetIncidentAssignments> assignments = activityService.getIncidentAssignments(activityId);
-		List<ActivityGetActivityTypes> incidentType = activityService.getIncidentTypes(activityId, stationId);
-		List<LookupList> city = lookupListService.getLookupList("Activity", "City");
-		List<LookupList> emsOutcome = lookupListService.getLookupList("Activity", "EMSOutcome");
-		List<LookupList> als = lookupListService.getLookupList("Activity", "ALS");
-		List<LookupList> destination = lookupListService.getLookupList("Activity", "Destination");
-		List<ActivityGetIncidentStaff> staff = activityService.getIncidentStaff(activityId);
-		List<ActivityGetIncidentRoles> roles = activityService.getIncidentRoles(activityId, stationId);
-		ActivityGetActivityImportDetail importDetail = activityService.getActivityImportDetail(activityId, stationId);
+		try {
+			ActivityGetActivityDetail activityDetail = activityService.getActivityDetail(activityId, stationId);
 		
-		model.addObject("activityDetail",activityDetail);
-		model.addObject("apparatus", apparatus);
-		model.addObject("positions",positions);
-		model.addObject("assignments", assignments);
-		model.addObject("incidentType", incidentType);
-		model.addObject("city", city);
-		model.addObject("emsOutcome", emsOutcome);
-		model.addObject("als", als);
-		model.addObject("destination", destination);
-		model.addObject("staff", staff);
-		model.addObject("roles", roles);
-		model.addObject("importDetail", importDetail);
-		model.setViewName("Activity/incidentDetail");
-		
-		return model;
+			List<ActivityGetIncidentApparatus> apparatus = activityService.getIncidentApparatus(activityId);
+			List<ActivityGetIncidentPositions> positions = activityService.getIncidentPositions(activityId);
+			List<ActivityGetIncidentAssignments> assignments = activityService.getIncidentAssignments(activityId);
+			List<ActivityGetActivityTypes> incidentType = activityService.getIncidentTypes(activityId, stationId);
+			List<LookupList> city = lookupListService.getLookupList("Activity", "City");
+			List<LookupList> emsOutcome = lookupListService.getLookupList("Activity", "EMSOutcome");
+			List<LookupList> als = lookupListService.getLookupList("Activity", "ALS");
+			List<LookupList> destination = lookupListService.getLookupList("Activity", "Destination");
+			List<ActivityGetIncidentStaff> staff = activityService.getIncidentStaff(activityId);
+			List<ActivityGetIncidentRoles> roles = activityService.getIncidentRoles(activityId, stationId);
+			ActivityGetActivityImportDetail importDetail = activityService.getActivityImportDetail(activityId, stationId);
+			
+			model.addObject("activityDetail",activityDetail);
+			model.addObject("apparatus", apparatus);
+			model.addObject("positions",positions);
+			model.addObject("assignments", assignments);
+			model.addObject("incidentType", incidentType);
+			model.addObject("city", city);
+			model.addObject("emsOutcome", emsOutcome);
+			model.addObject("als", als);
+			model.addObject("destination", destination);
+			model.addObject("staff", staff);
+			model.addObject("roles", roles);
+			model.addObject("importDetail", importDetail);
+			model.setViewName("Activity/incidentDetail");
+			
+			activityId = activityDetail.getActivityId();
+			
+			return model;
+		} catch (Exception e) {
+			model.setViewName("/FHM/error");
+			
+			return model;
+		}
 	}
 	
 	@GetMapping("/GetAssignedStaff")
@@ -247,5 +257,33 @@ public class ActivityController {
 		int stationId = (Integer) session.getAttribute("defaultStation");
 		
 		return activityService.getActivityImportDetail(activityId, stationId);
+	}
+	
+	@GetMapping("/PrintIncidentDetail")
+	public ModelAndView printIncidentDetail(ModelAndView model, @RequestParam("activityId") int activityId) {
+		
+		int stationId = (Integer) session.getAttribute("defaultStation");
+		
+		try {
+			ActivityGetActivityDetail activityDetail = activityService.getActivityDetail(activityId, stationId);
+		
+			List<ActivityGetIncidentApparatus> apparatus = activityService.getIncidentApparatus(activityId);
+			List<ActivityGetIncidentPositions> positions = activityService.getIncidentPositions(activityId);
+			List<ActivityGetIncidentRoles> roles = activityService.getIncidentRoles(activityId, stationId);
+			
+			model.addObject("activityDetail",activityDetail);
+			model.addObject("apparatus", apparatus);
+			model.addObject("positions",positions);
+			model.addObject("roles", roles);
+			model.setViewName("Activity/incidentDetailPrint");
+			
+			activityId = activityDetail.getActivityId();
+			
+			return model;
+		} catch (Exception e) {
+			model.setViewName("/FHM/error");
+			
+			return model;
+		}
 	}
 }

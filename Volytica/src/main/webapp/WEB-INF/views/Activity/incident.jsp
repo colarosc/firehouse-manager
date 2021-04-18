@@ -57,11 +57,21 @@
 									<div class="form-row">
 										<div class="form-group col-md-3 col-xl-2">
 											<label for="startDate">Start Date</label>
-											<input type="text" id="startDate" class="form-control form-control-sm datepicker" />
+											<div class="input-group input-group-sm">
+												<div class="input-group-prepend">
+													<span class="input-group-text"><span class="oi oi-calendar"></span></span>
+												</div>
+												<input type="text" id="startDate" class="form-control form-control-sm datepicker" />
+											</div>
 										</div>
 										<div class="form-group col-md-3 col-xl-2">
 											<label for="endDate">End Date</label>
-											<input type="text" id="endDate" class="form-control form-control-sm datepicker" />
+											<div class="input-group input-group-sm">
+												<div class="input-group-prepend">
+													<span class="input-group-text"><span class="oi oi-calendar"></span></span>
+												</div>
+												<input type="text" id="endDate" class="form-control form-control-sm datepicker" />
+											</div>
 										</div>
 										<div class="form-group col-md-2 col-xl-1">
 											<label for="clearSearch" style="color: #FFFFFF;">. </label>
@@ -117,7 +127,7 @@
 									<label for="newActivityDate">Incident Date</label>
 									<div class="input-group input-group-sm">
 										<div class="input-group-prepend">
-											<span class="input-group-text" id="inputGroupPrepend2"><span class="oi oi-calendar"></span></span>
+											<span class="input-group-text"><span class="oi oi-calendar"></span></span>
 										</div>
 										<input type="text" id="newActivityDate" class="form-control form-control-sm datepicker" placeholder="MM/DD/YYYY" readonly/>
 									</div>
@@ -126,7 +136,7 @@
 									<label for="newActivityTime">Incident Time</label>
 									<div class="input-group input-group-sm">
 										<div class="input-group-prepend">
-											<span class="input-group-text" id="inputGroupPrepend"><span class="oi oi-clock"></span></span>
+											<span class="input-group-text"><span class="oi oi-clock"></span></span>
 										</div>
 										<input type="text" id="newActivityTime" class="form-control form-control-sm" placeholder="HHMM or HHMMSS"/>
 									</div>
@@ -145,8 +155,12 @@
 	</jsp:attribute>
 </t:default>
 
+<script type="text/javascript" src="${pageContext.request.contextPath}/resources/js/activity.js"></script>
+
 <script>
 	$(document).ready(function() {
+		
+		activity = new activity();
 		
 		// Set tab on page load
 		var url = document.location.toString();
@@ -161,13 +175,6 @@
 		// Clear search form
 		$("#clearSearch").click(function(){
 			$("#activitySearchForm")[0].reset();
-		});
-		
-		// Enable date picker
-		$(".datepicker").datepicker({
-			format: 'mm/dd/yyyy',
-			autoclose: true,
-			todayHighlight: true
 		});
 		
 		// Submit search
@@ -206,7 +213,7 @@
 					respoonsivePriority: 1
 				},
 				{data : "activityType", responsivePriority: 1}, 
-				{data : "activityDate", responsivePriority: 2}, 
+				{data : "activityDate", responsivePriority: 2, type: "date"}, 
 				{data : "incidentLocation", responsivePriority: 3},
 				{data : "city", responsivePriority: 4},
 				{data : "fireIncidentNumber", responsivePriority: 5},
@@ -256,46 +263,17 @@
 			$("#closedActivities").DataTable().ajax.reload();
 		});
 		
-		$("#saveNewIncident").click(function(){
-			var isValid = 1;
-			var activityDate = $("#newActivityDate").val().trim();
-			var activityTime = $("#newActivityTime").val().trim();
+		$("#saveNewIncident").click(function(){	
+			var date = $("#newActivityDate").val().trim();
+			var time = activity.formatTime($("#newActivityTime").val().trim());
 			
-			if(activityDate == ''){
-				isValid = 0;
-				$("#newActivityDate").addClass("is-invalid");
+			var isValid = activity.newActivityFormValidation("#newActivityDate", "#newActivityTime");
+			
+			if(isValid == 1 && date !== null && time !== null){
+				activity.addNewActivity(date + " " + time);
 			} else {
-				$("#newActivityDate").removeClass("is-invalid");
+				alertToast("danger","Invalid date or time.");
 			}
-			
-			if(activityTime == ''){
-				isValid = 0;
-				$("#newActivityTime").addClass("is-invalid");
-			} else {
-				$("#newActivityTime").removeClass("is-invalid");
-			}
-			
-			addNewIncident(activityDate + ' ' + activityTime);
 		});
-		
-		function addNewIncident(activityDateTime){
-			$.ajax({
-				url: "${pageContext.request.contextPath}/Activity/CreateNewActivity",
-				method: "POST",
-				data: {
-					activityDate: activityDateTime
-				},
-				success: function(data){
-					if(data.returnCode == 0){
-						location.reload();
-					} else {
-						alert(data.returnMessage);	
-					}
-				},
-				error: function(data){
-					alert("Error creating new incident.");
-				}
-			});
-		}
 	});
 </script>
