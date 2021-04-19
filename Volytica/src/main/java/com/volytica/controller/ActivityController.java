@@ -270,6 +270,7 @@ public class ActivityController {
 			List<ActivityGetIncidentApparatus> apparatus = activityService.getIncidentApparatus(activityId);
 			List<ActivityGetIncidentPositions> positions = activityService.getIncidentPositions(activityId);
 			List<ActivityGetIncidentRoles> roles = activityService.getIncidentRoles(activityId, stationId);
+			List<ActivityGetAssignedStaff> assignments = activityService.getAssignedStaff(activityId, stationId);
 			
 			model.addObject("activityDetail",activityDetail);
 			model.addObject("apparatus", apparatus);

@@ -17,7 +17,7 @@
 			<button id="saveActivity" type="button" class="btn btn-success btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>><i class="far fa-save" aria-hidden="true"></i> Save</button>
 			<c:if test="${activityDetail.locked == 0}"><button id="lockActivity"  type="button" class="btn btn-primary btn-sm"><span class="oi oi-lock-locked"></span> Lock</button></c:if>
 			<c:if test="${activityDetail.locked == 1}"><button id="unlockActivity" type="button" class="btn btn-warning btn-sm"><span class="oi oi-lock-unlocked"></span> Unlock</button></c:if>
-			<button type="button" class="btn btn-secondary btn-sm"><span class="oi oi-print"></span> Print</button>
+			<button id="printActivity" type="button" class="btn btn-secondary btn-sm"><span class="oi oi-print"></span> Print</button>
 			<button id="deleteActivity" type="button" class="btn btn-danger btn-sm" <c:if test="${activityDetail.locked == 1}">disabled</c:if>><span class="oi oi-trash"></span> Delete</button>
 		</div>
 	</jsp:attribute>
@@ -581,6 +581,11 @@
 		// Refresh data from import
 		$("#import").click(function(){
 			activity.getActivityImportDetail();
+		});
+		
+		// Print invoice
+		$("#printActivity").click(function(){
+			open("${pageContext.request.contextPath}/Activity/PrintIncidentDetail?activityId=" + $("#activityId").val()).print(); return false;
 		});
 	});
 </script>);

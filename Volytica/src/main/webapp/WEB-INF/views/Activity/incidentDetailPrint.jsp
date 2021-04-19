@@ -1,3 +1,7 @@
+<%@page import="java.util.function.Predicate"%>
+<%@page import="org.hibernate.dialect.function.PositionSubstringFunction"%>
+<%@page import="java.util.List"%>
+<%@page import="java.util.Iterator"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 
@@ -44,7 +48,7 @@
 		<div class="row">
 			<c:forEach items="${apparatus}" var="app">
 				<c:if test="${app.isApparatus == 1}">
-					<div class="col-3 mb-4"><h4 class="text-center bg-secondary text-white p-2">${app.assignmentName}</h4>
+					<div class="col-4 mb-4"><h4 class="text-center bg-secondary text-white p-2">${app.assignmentName}</h4>
 					<c:forEach items="${positions}" var="pos">
 						<c:if test="${app.assignmentId == pos.assignmentId}">
 							<div class="row">
@@ -61,19 +65,21 @@
 		<hr />
 
 		<div class="row">
-			<c:forEach items="${apparatus}" var="app">
-				<c:if test="${app.isApparatus == 0}">
-					<div class="col-3 mb-4"><h4 class="text-center bg-secondary text-white p-2">${app.assignmentName}</h4>
-					<c:forEach items="${positions}" var="pos">
-						<c:if test="${app.assignmentId == pos.assignmentId}">
+			<div class="col-8">
+				<c:forEach items="${apparatus}" var="app">
+					<c:if test="${app.isApparatus == 0}">
+						<div class="col-12 mb-4"><h4 class="text-center bg-secondary text-white p-2">${app.assignmentName}</h4>
 							<div class="row">
-								<div class="col-10"><span class="courier">${pos.staffName}</span></div>
+								<c:forEach items="${assignments}" var="a">
+									<c:if test="${app.positionName == a.positionName}">
+										<div class="col-4"><span class="courier">${a.staffName}</span></div>
+									</c:if>
+								</c:forEach>
 							</div>
-						</c:if>
-					</c:forEach>
-					</div>
-				</c:if>
-			</c:forEach>
+						</div>
+					</c:if>
+				</c:forEach>
+			</div>
 		</div>
 		
 		<div class="row">
