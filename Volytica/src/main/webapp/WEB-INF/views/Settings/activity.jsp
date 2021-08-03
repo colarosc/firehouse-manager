@@ -61,19 +61,22 @@
 						</div>
 				  	</div>
 				  	<div class="form-row">
-					  	<div class="form-group col-md-2">
+					  	<div class="form-group col-md-4">
 					  		<div class="form-check form-check-inline">
 								<input class="form-check-input" type="checkbox" id="inlineCheckbox1" value="1">
 								<label class="form-check-label" for="inlineCheckbox1">Fire Incident Number Required</label>
 							</div>
 						</div>
-						<div class="form-group col-md-2">
+						<div class="form-group col-md-4">
 							<div class="form-check form-check-inline">
 								<input class="form-check-input" type="checkbox" id="inlineCheckbox2" value="1">
 								<label class="form-check-label" for="inlineCheckbox2">EMS Incident Number Required</label>
 							</div>
 						</div>
 					</div>
+					
+					<hr>
+					
 				  	<div class="form-row">
 				  		<div class="col-12">
 							<table class="table table-striped table-sm table-hover" id="activityTypeTable">

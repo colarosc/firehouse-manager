@@ -9,19 +9,17 @@
 <%@taglib uri="http://www.springframework.org/security/tags" prefix="sec"%>
 
 
-<t:print>
+<t:pagedjs>
 	<jsp:attribute name="title">
-		<h3><b>Incident Report</b></h3>
+		<span id="title">
+			<b>Incident Report</b>
+			<br />
+			<b>Incident Type:</b> ${activityDetail.activityType}	
+		</span>
 	</jsp:attribute>
 
 	<jsp:attribute name="content">
-		
-		<div class="row">
-			<div class="col-12 text-center"><b>Incident Type:</b> ${activityDetail.activityType}</div>
-		</div>
-		
-		<br>
-		
+	
 		<div class="row">
 			<div class="col-4 pb-2 pt-2 border border-dark"><b>Date:</b> <span class="courier pl-3">${activityDetail.activityDate} ${activityDetail.activityTime}</span></div>
 			<div class="col-4 pb-2 pt-2 border border-dark"><b>Fire Inc. #:</b> <span class="courier pl-3">${activityDetail.fireIncidentNumber}</span></div>
@@ -52,8 +50,8 @@
 					<c:forEach items="${positions}" var="pos">
 						<c:if test="${app.assignmentId == pos.assignmentId}">
 							<div class="row">
-								<div class="col-2">${pos.positionAbbreviation}</div>
-								<div class="col-10"><span class="courier">${pos.staffName}</span></div>
+								<div class="col-2 ml-0 mr-0">${pos.positionAbbreviation}</div>
+								<div class="col-10 ml-0 mr-0"><span class="courier">${pos.staffName}</span></div>
 							</div>
 						</c:if>
 					</c:forEach>
@@ -68,7 +66,7 @@
 			<div class="col-8">
 				<c:forEach items="${apparatus}" var="app">
 					<c:if test="${app.isApparatus == 0}">
-						<div class="col-12 mb-4"><h4 class="text-center bg-secondary text-white p-2">${app.assignmentName}</h4>
+						<div class="col-12 mb-4"><p class="text-center bg-secondary text-white p-2">${app.assignmentName}</p>
 							<div class="row">
 								<c:forEach items="${assignments}" var="a">
 									<c:if test="${app.positionName == a.positionName}">
@@ -93,4 +91,4 @@
 		</div>
 		
 	</jsp:attribute>
-</t:print>
+</t:pagedjs>	

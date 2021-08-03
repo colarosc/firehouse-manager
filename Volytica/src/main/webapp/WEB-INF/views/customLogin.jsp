@@ -1,4 +1,5 @@
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
 <!doctype html>
 <html lang="en">
@@ -49,13 +50,14 @@
 		font-size: 3.5rem;
 	}
 }
+
 </style>
 <!-- Custom styles for this template -->
 <link
 	href="https://getbootstrap.com/docs/4.3/examples/dashboard/dashboard.css"
 	rel="stylesheet">
 </head>
-<body>
+<body style="background-color: #f4f4f4;">
 
 	<div class="container">
 		<div class="col-md-8 col-lg-6 col-xl-4 offset-md-2 offset-lg-3 offset-xl-4">
@@ -67,6 +69,15 @@
 				<div class="card-header">Login</div>
 				<div class="card-body">
 					<form:form action="AuthenticateUser" method="POST">
+						<c:if test="${param.error == 1}"> 
+							<div class="row">
+								<div class="col-md">
+									<div class="alert alert-danger bg-danger text-white" role="alert">
+										<i class="fas fa-exclamation-triangle"></i> Invalid user name or password.
+									</div>
+								</div>
+							</div>
+						</c:if>
 						<div class="form-group row">
 							<div class="col-md">
 								<label for="username">User Name</label>
@@ -98,21 +109,12 @@
 				|| document
 						.write('<script src="/docs/4.3/assets/js/vendor/jquery.min.js"><\/script>')
 	</script>
-	<script
-		src="https://getbootstrap.com/docs/4.3/dist/js/bootstrap.bundle.min.js"
-		integrity="sha384-xrRywqdh3PHs8keKZN+8zzc5TX0GRTLCcmivcbNJWm2rs5C8PRhcEn3czEjhAO9o"
-		crossorigin="anonymous"></script>
-	<script type="text/javascript" charset="utf8"
-		src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.0/dist/jquery.validate.min.js"></script>
-	<script
-		src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.9.0/feather.min.js"></script>
-	<script
-		src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.3/Chart.min.js"></script>
-	<script
-		src="https://getbootstrap.com/docs/4.3/examples/dashboard/dashboard.js"></script>
-	<script type="text/javascript" charset="utf8"
-		src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
-
+	<script src="https://getbootstrap.com/docs/4.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-xrRywqdh3PHs8keKZN+8zzc5TX0GRTLCcmivcbNJWm2rs5C8PRhcEn3czEjhAO9o" crossorigin="anonymous"></script>
+	<script type="text/javascript" charset="utf8" src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.0/dist/jquery.validate.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.9.0/feather.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.3/Chart.min.js"></script>
+	<script src="https://getbootstrap.com/docs/4.3/examples/dashboard/dashboard.js"></script>
+	<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
 
 </body>
 </html>
