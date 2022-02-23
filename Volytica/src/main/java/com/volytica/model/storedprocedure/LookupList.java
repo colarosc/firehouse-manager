@@ -38,7 +38,7 @@ public class LookupList {
 	private String updatedBy;
 	
 	@Column(name = "DisplayOrder")
-	private int displayOrder;
+	private Integer displayOrder;
 	
 	public LookupList() {
 		
