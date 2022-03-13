@@ -39,5 +39,5 @@ public interface ActivityDAO {
 	public ActivityAssignRole assignStaffToRole(ActivityAssignRole role);
 	public ActivityDeleteActivity deleteActivity(int activityId, int stationId, String username);
 	public List<ActivityGetIncidentAssignments> getIncidentAssignments(int activityId);
-	public ActivityGetActivityImportDetail getActivityImportDetail(int activityId, int stationId);
+	public ActivityGetActivityImportDetail getActivityImportDetail(int activityId, int stationId );
 }
