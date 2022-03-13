@@ -1,46 +1,40 @@
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 
-<%@ include file="../Template/header.html" %>
-<%@ include file="../Template/leftnav.jsp" %>
+<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
+<%@taglib uri="http://www.springframework.org/security/tags" prefix="sec"%>
 
-    <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
-      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-        <h1 class="h2">Campaigns</h1>
-        <div class="btn-toolbar mb-2 mb-md-0">
-          <div class="btn-group mr-2">
-            <!-- <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary">Export</button> -->
-          </div>
-        </div>
-      </div>
-			<div class="row">
-				<div class="col-xl">
-					<button type="button" id="addCampaign" class="btn btn-success btn-sm"><i class="fas fa-plus"></i> Add Campaign</button>	
-				</div>
+
+<t:default>
+	<jsp:attribute name="title">
+		Campaigns
+	</jsp:attribute>
+
+	<jsp:attribute name="content">
+		<div class="row">
+			<div class="col-xl">
+				<button type="button" id="addCampaign" class="btn btn-success btn-sm"><i class="fas fa-plus"></i> Add Campaign</button>	
 			</div>
-			<br />
-			<div class="row">
-				<div class="col-xl">
-				<table id="campaignList" class="table table-striped table-sm" style="width: 100%;">
-					<thead>
-						<tr>
-							<th>Campaign Year</th>
-							<th>Description</th>
-							<th>Status</th>
-							<th>Collected</th>
-						</tr>
-					</thead>
-					<tbody>
+		</div>
+		<br />
+		<div class="row">
+			<div class="col-xl">
+			<table id="campaignList" class="table table-striped table-sm" style="width: 100%;">
+				<thead>
+					<tr>
+						<th>Campaign Year</th>
+						<th>Description</th>
+						<th>Status</th>
+						<th>Collected</th>
+					</tr>
+				</thead>
+				<tbody>
 
-					</tbody>
-				</table>
-				</div>
+				</tbody>
+			</table>
 			</div>
-
-    </main>
-  </div>
-</div>
+		</div>
 
 		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="campaignModal">
 			<div class="modal-dialog">
@@ -111,9 +105,9 @@
 				</div>
 			</div>
 		</div>
+	</jsp:attribute>
+</t:default>
 
-<%@ include file="../Template/footer.html" %>
-	       
 <script>
 	// Set menu link as active
 	$("#campaignsMenu").addClass("active");

@@ -14,17 +14,21 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no">
 		<meta name="description" content="">
 
-		<title>Volytica - Data Management</title>
+		<link rel="icon" href="${pageContext.request.contextPath}/resources/images/favicon.ico">
+		
+		<title>FHM - Firehouse Manager</title>
 		
 		<!-- Bootstrap core CSS -->
 		<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-		<link rel="stylesheet" type="text/css" href="//cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css">
+		<!--<link rel="stylesheet" type="text/css" href="//cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css">-->
+		<!--<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/1.0.7/css/responsive.dataTables.min.css">-->
+		<link rel="stylesheet" type="text/css" href="//cdn.datatables.net/1.10.24/css/jquery.dataTables.min.css">
 		
 		<link href="https://cdnjs.cloudflare.com/ajax/libs/open-iconic/1.1.1/font/css/open-iconic-bootstrap.css" rel="stylesheet">
 		
 		<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.css" />
-		<link rel="stylesheet" href="/Volytica/resources/css/override.css" />
+		<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/override.css" />
 		
 		<script src="https://kit.fontawesome.com/82e885f270.js" crossorigin="anonymous"></script>
 		
@@ -54,22 +58,26 @@
 		-->
 	</head>
 	<body>
-		<nav class="navbar navbar-dark sticky-top bg-dark navbar-expand-md flex-md-nowrap p-0 shadow">
-			<a class="navbar-brand col-md-2 mr-0 px-3" href="/Volytica">Volytica</a>
+		<nav class="navbar navbar-dark sticky-top bg-dark navbar-expand-md flex-md-nowrap p-0 shadow d-print-none">
+			<a class="navbar-brand col-md-2 mr-0 px-3" href="${pageContext.request.contextPath}"><i class="fas fa-database" style="color: orange"></i> FHM<span style="color:#B3B3B3;">4</span></a>
+			
 			<button class="navbar-toggler position-absolute d-md-none  ml-auto" type="button" data-toggle="collapse" data-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
 				<span class="navbar-toggler-icon"></span>
 			</button>
 			<div class="collapse navbar-collapse" id="menu">
 				<ul class="navbar-nav mr-auto">
-					<sec:authorize access="hasRole('ROLE_ACTIVITY_READ')">
-						<li class="nav-item"><a href="${pageContext.request.contextPath}/Activity" class="nav-link">Activity</a></li>
-					</sec:authorize>
-					<sec:authorize access="hasRole('ROLE_EMS_READ')">
-						<li class="nav-item"><a href="${pageContext.request.contextPath}/EMS" class="nav-link">EMS</a></li>
-					</sec:authorize>
-					<sec:authorize access="hasRole('ROLE_FUNDRAISING_READ')">
-						<li class="nav-item"><a href="${pageContext.request.contextPath}/Fundraising" class="nav-link">Fundraising</a></li>
-					</sec:authorize>
+						<sec:authorize access="hasRole('ROLE_ACTIVITY_READ')">
+							<li class="nav-item d-none d-xl-block"><a href="${pageContext.request.contextPath}/Activity" class="nav-link">Activity</a></li>
+						</sec:authorize>
+						<sec:authorize access="hasRole('ROLE_EMS_READ')">
+							<li class="nav-item d-none d-xl-block"><a href="${pageContext.request.contextPath}/EMS" class="nav-link">EMS</a></li>
+						</sec:authorize>
+						<sec:authorize access="hasRole('ROLE_FUNDRAISING_READ')">
+							<li class="nav-item d-none d-xl-block"><a href="${pageContext.request.contextPath}/Fundraising" class="nav-link">Fundraising</a></li>
+						</sec:authorize>
+						<sec:authorize access="hasRole('ROLE_STATION_ADMIN')">
+							<li class="nav-item d-none d-xl-block"><a href="${pageContext.request.contextPath}/Settings" class="nav-link">Settings</a></li>
+						</sec:authorize>
 				</ul>
 				<ul class="navbar-nav mr-2">
 					<li class="nav-item">
@@ -89,19 +97,38 @@
 						</select>
 					</li>
 					<li class="nav-item">
-						<form:form id="logout" action="/Volytica/logout" method="POST">
-							<a href="#" onclick="document.getElementById('logout').submit();" class="nav-link">Sign Out</a>
-						</form:form>
+						<a href="#" id="signOut" class="nav-link">Sign Out</a>
 					</li>
 				</ul>
 			</div>
 		</nav>
 		<div class="container-fluid">
 			<div class="row">
-				<nav id="sidebarMenu" class="col-md-2 d-md-block bg-light sidebar collapse">
+				<nav id="sidebarMenu" class="col-md-2 d-md-block bg-light sidebar collapse d-print-none">
 					<div class="sidebar-sticky">
 						<ul class="nav flex-column">
+							
 							<jsp:include page="leftnav.jsp" />
+							
+							<li class="nav-item mt-3 d-md-none">
+								<span class="nav-link">Department:</span>
+							</li>
+							<li class="nav-item  ml-3 d-md-none">
+								<select class="form-control-sm" disabled>
+									<option>Clarks Summit Fire Co.</option>
+								</select>
+							</li>
+							<li class="nav-item d-md-none">
+								<span class="nav-link">Station:</span>
+							</li>
+							<li class="nav-item ml-3 d-md-none">
+								<select class="form-control-sm" disabled>
+									<option>Headquarters</option>
+								</select>
+							</li>
+							<li class="nav-item d-md-none">
+								<a href="#" id="signOutLeft" class="nav-link">Sign Out</a>
+							</li>
 						</ul>
 					</div>
 				</nav>
@@ -116,7 +143,38 @@
 					</div>
 				</div>
 			</div>
+
 			<jsp:invoke fragment="content"/>
+			
+			<div class="p-3"></div>
+			
+			<div id="alertToast" style="position: fixed; top: 4.5em; right: 1em;"></div>
+			
+			<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="signOutModal">
+				<div class="modal-dialog  modal-sm">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title">Sign Out</h5>
+							<button type="button" class="close" data-dismiss="modal"
+								aria-label="Close">
+								<span aria-hidden="true">&times;</span>
+							</button>
+						</div>
+						<div class="modal-body">
+							<div class="form-row">
+								<div class="col text-center">
+									 Are you sure you want to sign out?
+								</div>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+							<button type="button" class="btn btn-danger btn-sm" onclick="window.location.href='${pageContext.request.contextPath}/logout'">Sign Out</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
 		</main>
 	
 		<script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
@@ -128,8 +186,17 @@
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.9.0/feather.min.js"></script>
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.3/Chart.min.js"></script>
 		<script src="https://getbootstrap.com/docs/4.3/examples/dashboard/dashboard.js"></script>
-		<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+		<!--<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>-->
+		<script type="text/javascript" charset="utf8" src="//cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.js"></script>
+		<script type="text/javascript" src="${pageContext.request.contextPath}/resources/js/global.js"></script>
+		<script>
+			$(document).ready(function(){
+				$("#signOut, #signOutLeft").click(function(){
+					showModal("#signOutModal");
+				});
+			});
+		</script>
 	
 	</body>
 </html>

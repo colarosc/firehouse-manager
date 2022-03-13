@@ -10,7 +10,13 @@
 	<jsp:attribute name="title">
 		Incidents
 	</jsp:attribute>
-
+	
+	<jsp:attribute name="buttonGroup">
+		<div class="">
+			<button id="addNewIncident" type="button" class="btn btn-success btn-sm"><span class="oi oi-plus"></span> New</button>
+		</div>
+	</jsp:attribute>
+	
 	<jsp:attribute name="content">
 		<div class="row">
 			<div class="col-12">
@@ -50,22 +56,22 @@
 								<form:form id="activitySearchForm">
 									<div class="form-row">
 										<div class="form-group col-md-3 col-xl-2">
-											<label for="activityTpye">Incident Type</label>
-											<select id="activityType" class="form-control form-control-sm" >
-												<option value=""></option>
-												<!-- <option value="-1" selected></option> -->
-												<c:forEach items="${incidentType}" var="type">
-													<option value="${type.lookupListId}">${type.listValue}</option>
-												</c:forEach>
-											</select>
-										</div>
-										<div class="form-group col-md-3 col-xl-2">
 											<label for="startDate">Start Date</label>
-											<input type="text" id="startDate" class="form-control form-control-sm datepicker" />
+											<div class="input-group input-group-sm">
+												<div class="input-group-prepend">
+													<span class="input-group-text"><span class="oi oi-calendar"></span></span>
+												</div>
+												<input type="text" id="startDate" class="form-control form-control-sm datepicker" />
+											</div>
 										</div>
 										<div class="form-group col-md-3 col-xl-2">
 											<label for="endDate">End Date</label>
-											<input type="text" id="endDate" class="form-control form-control-sm datepicker" />
+											<div class="input-group input-group-sm">
+												<div class="input-group-prepend">
+													<span class="input-group-text"><span class="oi oi-calendar"></span></span>
+												</div>
+												<input type="text" id="endDate" class="form-control form-control-sm datepicker" />
+											</div>
 										</div>
 										<div class="form-group col-md-2 col-xl-1">
 											<label for="clearSearch" style="color: #FFFFFF;">. </label>
@@ -117,22 +123,23 @@
 					<div class="modal-body">
 						<form:form id="newIncidentForm">
 							<div class="form-row">
-								<div class="form-group col-md-4">
-									<label for="newActivityTpye">Incident Type</label>
-									<select id="newActivityType" class="form-control form-control-sm" >
-										<option value=""></option>
-										<c:forEach items="${incidentType}" var="type">
-											<option value="${type.listValue}">${type.listValue}</option>
-										</c:forEach>
-									</select>
-								</div>
-								<div class="form-group col-6 col-md-4">
+								<div class="form-group col-6">
 									<label for="newActivityDate">Incident Date</label>
-									<input type="text" id="newActivityDate" class="form-control form-control-sm" />
+									<div class="input-group input-group-sm">
+										<div class="input-group-prepend">
+											<span class="input-group-text"><span class="oi oi-calendar"></span></span>
+										</div>
+										<input type="text" id="newActivityDate" class="form-control form-control-sm datepicker" placeholder="MM/DD/YYYY" readonly/>
+									</div>
 								</div>
-								<div class="form-group col-6 col-md-4">
+								<div class="form-group col-6">
 									<label for="newActivityTime">Incident Time</label>
-									<input type="text" id="newActivityTime" class="form-control form-control-sm" />
+									<div class="input-group input-group-sm">
+										<div class="input-group-prepend">
+											<span class="input-group-text"><span class="oi oi-clock"></span></span>
+										</div>
+										<input type="text" id="newActivityTime" class="form-control form-control-sm" placeholder="HHMM or HHMMSS"/>
+									</div>
 								</div>
 							</div>
 						</form:form>
@@ -144,11 +151,16 @@
 				</div>
 			</div>
 		</div>
+		
 	</jsp:attribute>
 </t:default>
 
+<script type="text/javascript" src="${pageContext.request.contextPath}/resources/js/activity.js"></script>
+
 <script>
 	$(document).ready(function() {
+		
+		activity = new activity();
 		
 		// Set tab on page load
 		var url = document.location.toString();
@@ -163,13 +175,6 @@
 		// Clear search form
 		$("#clearSearch").click(function(){
 			$("#activitySearchForm")[0].reset();
-		});
-		
-		// Enable date picker
-		$(".datepicker").datepicker({
-			format: 'mm/dd/yyyy',
-			autoclose: true,
-			todayHighlight: true
 		});
 		
 		// Submit search
@@ -187,7 +192,10 @@
 		// Load open incident table
 		$("#openActivities").dataTable({
 			ajax : {
-				url : "Activity/GetOpenActivities",
+				url : "${pageContext.request.contextPath}/Activity/GetOpenActivities",
+				data: function(d){
+					d.isIncident = 1	
+				},
 				dataSrc : ""
 			},
 			order : [ [ 2, "desc" ] ],
@@ -200,30 +208,28 @@
 	        },
 			columns : [ 
 				{
-					render: function(data,type,full){return "<a href='Activity/IncidentDetail?activityId=" + full["activityId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
-					orderable: false
+					render: function(data,type,full){return "<a href='${pageContext.request.contextPath}/Activity/IncidentDetail?activityId=" + full["activityId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+					orderable: false,
+					respoonsivePriority: 1
 				},
-				{data : "activityType"}, 
-				{data : "activityDate"}, 
-				{data : "incidentLocation"},
-				{data : "city"},
-				{data : "fireIncidentNumber"},
-				{data : "emsIncidentNumber"}
+				{data : "activityType", responsivePriority: 1}, 
+				{data : "activityDate", responsivePriority: 2, type: "date"}, 
+				{data : "incidentLocation", responsivePriority: 3},
+				{data : "city", responsivePriority: 4},
+				{data : "fireIncidentNumber", responsivePriority: 5},
+				{data : "emsIncidentNumber", responsivePriority: 6}
 			]
 		});
-		
-		// Remove -1 option from select list after table initialization
-		$("#activityType option[value='-1'][selected='selected']").add();
 		
 		// Load closed incident table
 		$("#closedActivities").dataTable({
 			ajax : {
-				url : "Activity/GetClosedActivities",
+				url : "${pageContext.request.contextPath}/Activity/GetClosedActivities",
 				async: true,
 				data: function(d){
-					d.activityType = $("#activityType").val();
 					d.startDate = $("#startDate").val();
-					d.endDate = $("#endDate").val() + " 23:59:59";
+					d.endDate = $("#endDate").val();
+					d.isIncident = 1;
 				},
                 dataSrc: ""
  			},
@@ -237,7 +243,7 @@
 	        },
 			columns : [ 
 				{
-					render: function(data,type,full){return "<a href='Activity/IncidentDetail?activityId=" + full["activityId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+					render: function(data,type,full){return "<a href='${pageContext.request.contextPath}/Activity/IncidentDetail?activityId=" + full["activityId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
 					orderable: false
 				},
 				{data: "activityType"}, 
@@ -252,11 +258,22 @@
 			]
 		});
 		
-		// Remove -1 option from select list after table initialization
-		//$("#activityType option[value='-1']").remove();
 		
 		$("#searchActivity").click(function(){
 			$("#closedActivities").DataTable().ajax.reload();
+		});
+		
+		$("#saveNewIncident").click(function(){	
+			var date = $("#newActivityDate").val().trim();
+			var time = activity.formatTime($("#newActivityTime").val().trim());
+			
+			var isValid = activity.newActivityFormValidation("#newActivityDate", "#newActivityTime");
+			
+			if(isValid == 1 && date !== null && time !== null){
+				activity.addNewActivity(date + " " + time);
+			} else {
+				alertToast("danger","Invalid date or time.");
+			}
 		});
 	});
 </script>

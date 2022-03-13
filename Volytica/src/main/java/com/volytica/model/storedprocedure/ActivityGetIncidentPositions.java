@@ -25,6 +25,9 @@ public class ActivityGetIncidentPositions {
 	@Column(name = "StaffID")
 	private Integer staffId;
 	
+	@Column(name = "StaffName")
+	private String staffName;
+	
 	public ActivityGetIncidentPositions() {
 		
 	}
@@ -67,5 +70,13 @@ public class ActivityGetIncidentPositions {
 
 	public void setStaffId(Integer staffId) {
 		this.staffId = staffId;
+	}
+
+	public String getStaffName() {
+		return staffName;
+	}
+
+	public void setStaffName(String staffName) {
+		this.staffName = staffName;
 	}
 }

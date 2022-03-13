@@ -19,6 +19,9 @@ public class ActivityGetIncidentRoles {
 	@Column(name = "StaffID")
 	private Integer staffId;
 	
+	@Column(name = "StaffName")
+	private String staffName;
+	
 	@Column(name = "ListValue")
 	private String listValue;
 
@@ -44,6 +47,14 @@ public class ActivityGetIncidentRoles {
 
 	public void setStaffId(Integer staffId) {
 		this.staffId = staffId;
+	}
+
+	public String getStaffName() {
+		return staffName;
+	}
+
+	public void setStaffName(String staffName) {
+		this.staffName = staffName;
 	}
 
 	public String getListValue() {

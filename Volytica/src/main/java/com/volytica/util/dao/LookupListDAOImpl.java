@@ -2,6 +2,7 @@ package com.volytica.util.dao;
 
 import java.util.List;
 
+import org.apache.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.Query;
@@ -9,15 +10,21 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.volytica.model.storedprocedure.LookupList;
+import com.volytica.security.SecurityConfig;
 
 @Repository
 public class LookupListDAOImpl implements LookupListDAO {
+	
+	static Logger log = Logger.getLogger(SecurityConfig.class);
 	
 	@Autowired
 	private SessionFactory sessionFactory;
 
 	@Override
 	public List<LookupList> getLookupList(String module, String list) {
+		
+		log.debug("Module: " + module);
+		log.debug("List: " + list);
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		

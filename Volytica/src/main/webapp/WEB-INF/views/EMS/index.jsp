@@ -154,37 +154,37 @@
 									<div id="donorSearch">
 										<form:form id="pcrSearchForm" name="pcrSearchForm">
 											<div class="form-row">
-												<div class="form-group col-md-1">
+												<div class="form-group col-sm-6 col-lg-2 col-xl-1">
 													<label for="searchPcrExternalPcrId">PCR ID</label>
 													<input type="text" id="searchPcrExternalPcrId" name="searchPcrExternalPcrId" class="form-control form-control-sm" />
 												</div>
-												<div class="form-group col-md-1">
+												<div class="form-group col-sm-6 col-lg-2 col-xl-1">
 													<label for="searchPcrIncidentNumber">Inc. #</label>
 													<input type="text" id="searchPcrIncidentNumber" name="searchPcrIncidentNumber" class="form-control form-control-sm" />
 												</div>
-												<div class="form-group col-md-1">
+												<div class="form-group col-sm-6 col-lg-2 col-xl-1">
 													<label for="searchPcrStartDate">Start Date</label>
 													<input type="text" id="searchPcrStartDate" name="searchPcrStartDate" readonly="readonly" class="form-control form-control-sm datepicker" />
 												</div>
-												<div class="form-group col-md-1">
+												<div class="form-group col-sm-6 col-lg-2 col-xl-1">
 													<label for="searchPcrEndDate">End Date</label>
 													<input type="text" id="searchPcrEndDate" name="searchPcrEndDate" readonly="readonly" class="form-control form-control-sm datepicker" />
 												</div>
-												<div class="form-group col-md-2">
+												<div class="form-group col-sm-6 col-lg-2 col-xl-2">
 													<label for="searchPcrFirstName">First Name</label>
 													<input type="text" id="searchPcrFirstName" name="searchPcrFirstName" class="form-control form-control-sm" />
 												</div>
-												<div class="form-group col-md-2">
+												<div class="form-group col-sm-6 col-lg-2 col-xl-2">
 													<label for="searchPcrLastName">Last Name</label>
 													<input type="text" id="searchPcrLastName" name="searchPcrLastName" class="form-control form-control-sm" />
 												</div>
-												<div class="form-group col-md-1">
+												<div class="form-group col-sm-6 col-lg-2 col-xl-1">
 													<label for="clearPcrSearch" style="color: #FFFFFF;">. </label>
 													<button type="button" id="clearPcrSearch" name="clearPcrSearch" class="btn btn-sm btn-secondary btn-block">
 														Clear
 													</button>
 												</div>
-												<div class="form-group col-md-1">
+												<div class="form-group col-sm-6 col-lg-2 col-xl-1">
 													<label for="searchPcr" style="color: #FFFFFF;">. </label>
 													<button type="button" id="searchPcr" class="btn btn-sm btn-success btn-block">Search</button>
 												</div>

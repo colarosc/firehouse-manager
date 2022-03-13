@@ -7,16 +7,23 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.volytica.activity.dao.ActivityDAO;
+import com.volytica.model.storedprocedure.ActivityAssignRole;
+import com.volytica.model.storedprocedure.ActivityAssignStaff;
+import com.volytica.model.storedprocedure.ActivityDeleteActivity;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
+import com.volytica.model.storedprocedure.ActivityGetActivityImportDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
 import com.volytica.model.storedprocedure.ActivityGetAssignedStaff;
 import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
+import com.volytica.model.storedprocedure.ActivityGetIncidentAssignments;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
+import com.volytica.model.storedprocedure.ActivityGetNonIncidentStaff;
 import com.volytica.model.storedprocedure.ActivityLockActivity;
 import com.volytica.model.storedprocedure.ActivitySaveActivity;
+import com.volytica.model.storedprocedure.ActivityUnassignStaff;
 import com.volytica.model.storedprocedure.ActivityUnlockActivity;
 
 @Service
@@ -38,24 +45,19 @@ public class ActivityServiceImpl implements ActivityService {
 		
 		return activityDAO.getActivityDetail(activityId, stationId);
 	}
-
-	@Override
-	public void createActivity() {
-		// TODO Auto-generated method stub
-		
-	}
+	
 	@Override
 	@Transactional
-	public ActivityLockActivity lockActivity(int activityId, int stationId) {
+	public ActivityLockActivity lockActivity(int activityId, int stationId, String userName) {
 		
-		return activityDAO.lockActivity(activityId, stationId);
+		return activityDAO.lockActivity(activityId, stationId, userName);
 	}
 	
 	@Override
 	@Transactional
-	public ActivityUnlockActivity unlockActivity(int activityId, int stationId) {
+	public ActivityUnlockActivity unlockActivity(int activityId, int stationId, String userName) {
 		
-		return activityDAO.unlockActivity(activityId, stationId);
+		return activityDAO.unlockActivity(activityId, stationId, userName);
 	}
 
 	@Override
@@ -77,6 +79,13 @@ public class ActivityServiceImpl implements ActivityService {
 	public List<ActivityGetIncidentStaff> getIncidentStaff(int activityId) {
 		
 		return activityDAO.getIncidentStaff(activityId);
+	}
+	
+	@Override
+	@Transactional
+	public List<ActivityGetNonIncidentStaff> getNonIncidentStaff(int activityId) {
+		
+		return activityDAO.getNonIncidentStaff(activityId);
 	}
 
 	@Override
@@ -104,8 +113,59 @@ public class ActivityServiceImpl implements ActivityService {
 	
 	@Override
 	@Transactional
+	public List<ActivityGetActivityTypes> getNonIncidentTypes(int activityId, int stationId) {
+		
+		int isIncident = 0;
+		
+		return activityDAO.getActivityTypes(activityId, stationId, isIncident);
+	}
+	
+	@Override
+	@Transactional
 	public ActivitySaveActivity saveActivity(ActivitySaveActivity activity) {
 		
 		return activityDAO.saveActivity(activity);
+	}
+	
+	@Override
+	@Transactional
+	public ActivityAssignStaff assignStaffToActivity(ActivityAssignStaff assignment) {
+		
+		return activityDAO.assignStaffToActivity(assignment);
+	}
+	
+	@Override
+	@Transactional
+	public ActivityUnassignStaff unassignStaffToActivity(ActivityUnassignStaff assignment) {
+		
+		return activityDAO.unassignStaffToActivity(assignment);
+	}
+	
+	@Override
+	@Transactional
+	public ActivityAssignRole assignStaffToRole(ActivityAssignRole role) {
+		
+		return activityDAO.assignStaffToRole(role);
+	}
+	
+	@Override
+	@Transactional
+	public ActivityDeleteActivity deleteActivity(int activityId, int stationId, String userName) {
+		
+		return activityDAO.deleteActivity(activityId, stationId, userName);
+	}
+	
+	@Override
+	@Transactional
+	public List<ActivityGetIncidentAssignments> getIncidentAssignments(int activityId) {
+		
+		return activityDAO.getIncidentAssignments(activityId);
+	}
+	
+	@Override
+	@Transactional
+	public ActivityGetActivityImportDetail getActivityImportDetail(int activityId, int stationId) {
+		
+		return activityDAO.getActivityImportDetail(activityId, stationId);
 	}
 }

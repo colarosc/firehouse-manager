@@ -436,7 +436,7 @@
 		// Initialize unmathced list table
 		$("#unmatchedList").DataTable({
 			"ajax": {
-				"url": '/Volytica/EMS/GetInterceptStatusList/Unmatched',
+				"url": 'GetInterceptStatusList/Unmatched',
 				"type": 'GET',
 				"processing": true,
 				"async": true,
@@ -467,7 +467,7 @@
 		// Initialize pending list table
 		$("#pendingList").DataTable({
 			"ajax": {
-				"url": '/Volytica/EMS/GetInterceptStatusList/Pending',
+				"url": 'GetInterceptStatusList/Pending',
 				"type": 'GET',
 				"processing": true,
 				"async": true,
@@ -498,7 +498,7 @@
 		// Initialize ready for payment list table
 		$("#readyForPaymentList").DataTable({
 			"ajax": {
-				"url": '/Volytica/EMS/GetInterceptStatusList/ReadyForPayment',
+				"url": 'GetInterceptStatusList/ReadyForPayment',
 				"type": 'GET',
 				"processing": true,
 				"async": true,
@@ -537,7 +537,7 @@
 
 			if(interceptDate != "") {
 				$.ajax({
-		            url:"/Volytica/EMS/GetPossibleInterceptPCRMatch",
+		            url:"GetPossibleInterceptPCRMatch",
 		            data: { "interceptDate": $("#interceptDate").val() },
 		            method: 'GET',
 		            dataType: "json",
@@ -563,7 +563,7 @@
 		// Assign PCR to intercept
 		function assignIntercept(interceptId, pcrId){
 			$.ajax({
-	            url:"/Volytica/EMS/AssignPCRtoIntercept",
+	            url:"AssignPCRtoIntercept",
 	            data: { 
 	            	"interceptId": interceptId,
 	            	"pcrId": pcrId
@@ -588,7 +588,7 @@
 		// Unassign PCR from intercept
 		function unassignIntercept(interceptId){
 			$.ajax({
-	            url:"/Volytica/EMS/UnassignPCRFromIntercept",
+	            url:"UnassignPCRFromIntercept",
 	            data: { 
 	            	"interceptId": interceptId
 	            },
@@ -608,7 +608,7 @@
 		// Delete intercept
 		function deleteIntercept(interceptId){
 			$.ajax({
-	            url:"/Volytica/EMS/DeleteIntercept",
+	            url:"DeleteIntercept",
 	            data: { 
 	            	"interceptId": interceptId
 	            },
@@ -632,7 +632,7 @@
 		// Load manage intercept form
 		function loadInterceptForm(interceptId){
 			$.ajax({
-	            url:'/Volytica/EMS/GetIntercepts',
+	            url:'GetIntercepts',
 	            data: { "interceptId": interceptId },
 	            method: 'GET',
 	            dataType: "json",
@@ -689,7 +689,7 @@
 		
 		function searchPcr(firstName, lastName){
 			$.ajax({
-	            url:'/Volytica/EMS/GetPCRs',
+	            url:'GetPCRs',
 	            data: { 
 	            	"firstName": firstName,
 	            	"lastName": lastName
@@ -715,7 +715,7 @@
 		// Process intercepts ready for payment and generate invoice
 		function processInterceptPayment(){
 			$.ajax({
-	            url:'/Volytica/EMS/ProcessInterceptPayment',
+	            url:'ProcessInterceptPayment',
 	            method: 'POST',
 	            async: false,
 	            success: function (response) {
@@ -730,7 +730,7 @@
 		// Set payment override flag
 		function paymentOverride(interceptId){
 			$.ajax({
-	            url:'/Volytica/EMS/ApprovePaymentOverride',
+	            url:'ApprovePaymentOverride',
 	            data: { 
 	            	"interceptId": interceptId 
 	            },
@@ -748,7 +748,7 @@
 		// Auto approve qualified intercepts
 		function autoApprove(){
 			$.ajax({
-	            url:'/Volytica/EMS/AutoApprovePayments',
+	            url:'AutoApprovePayments',
 	            method: 'POST',
 	            async: false,
 	            success: function (response) {
@@ -763,7 +763,7 @@
 		// Assign intercepts ready for payment to invoice
 		function addToInvoice(){
 			$.ajax({
-	            url:'/Volytica/EMS/ProcessApprovedIntercepts',
+	            url:'ProcessApprovedIntercepts',
 	            method: 'POST',
 	            async: false,
 	            success: function (response) {

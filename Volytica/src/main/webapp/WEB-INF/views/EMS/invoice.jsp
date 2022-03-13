@@ -143,13 +143,13 @@
 		
 		// Print invoice
 		$("#printInterceptInvoice").click(function(){
-			open("/Volytica/EMS/PrintInterceptInvoice?interceptInvoiceId=" + $("#interceptInvoiceId").val()).print(); return false;
+			open("${pageContext.request.contextPath}/EMS/PrintInterceptInvoice?interceptInvoiceId=" + $("#interceptInvoiceId").val()).print(); return false;
 		});
 		
 		// Initialize invoice list
 		$("#invoiceList").DataTable({
 			ajax : {
-				url : "/Volytica/EMS/GetInterceptInvoices",
+				url : "${pageContext.request.contextPath}/EMS/GetInterceptInvoices",
 				dataSrc : ""
 			},
 			order : [ [ 0, "desc" ] ],
@@ -187,7 +187,7 @@
 		// Initialize intercept payment table
 		$("#interceptList").DataTable({
 			ajax : {
-				url : "/Volytica/EMS/GetInterceptPayments",
+				url : "${pageContext.request.contextPath}/EMS/GetInterceptPayments",
 				dataSrc : "",
 				data: function(d){
 					d.interceptInvoiceId = $("#interceptInvoiceId").val();
@@ -229,7 +229,7 @@
 		function loadInvoiceDetail(interceptInvoiceId){
 			// Populate header detail
 			$.ajax({
-	            url:"/Volytica/EMS/GetInterceptInvoices",
+	            url:"${pageContext.request.contextPath}/EMS/GetInterceptInvoices",
 	            data: { 
 	            	"interceptInvoiceId": interceptInvoiceId
 	            },
@@ -256,7 +256,7 @@
 		// Save intercept invoive detail
 		function saveInterceptInvoice() {
 			$.ajax({
-	            url:"/Volytica/EMS/SaveInterceptInvoice",
+	            url:"${pageContext.request.contextPath}/EMS/SaveInterceptInvoice",
 	            data: { 
 	            	"interceptInvoiceId": $("#interceptInvoiceId").val(),
 	            	"paidDate": $("#paidDate").val(),

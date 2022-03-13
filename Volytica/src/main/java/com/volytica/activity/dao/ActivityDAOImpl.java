@@ -9,16 +9,23 @@ import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
+import com.volytica.model.storedprocedure.ActivityAssignRole;
+import com.volytica.model.storedprocedure.ActivityAssignStaff;
+import com.volytica.model.storedprocedure.ActivityDeleteActivity;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
+import com.volytica.model.storedprocedure.ActivityGetActivityImportDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
 import com.volytica.model.storedprocedure.ActivityGetAssignedStaff;
 import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
+import com.volytica.model.storedprocedure.ActivityGetIncidentAssignments;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
+import com.volytica.model.storedprocedure.ActivityGetNonIncidentStaff;
 import com.volytica.model.storedprocedure.ActivityLockActivity;
 import com.volytica.model.storedprocedure.ActivitySaveActivity;
+import com.volytica.model.storedprocedure.ActivityUnassignStaff;
 import com.volytica.model.storedprocedure.ActivityUnlockActivity;
 import com.volytica.security.SecurityConfig;
 
@@ -38,11 +45,11 @@ public class ActivityDAOImpl implements ActivityDAO {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<ActivityGetActivities> query = currentSession.createNativeQuery("EXEC usp_Activity_GetActivities :ActivityID, :IncidentNumber, :Locked, :ActivityType, :StartDate, :EndDate, :StationID", ActivityGetActivities.class);
+		Query<ActivityGetActivities> query = currentSession.createNativeQuery("EXEC usp_Activity_GetActivities :ActivityID, :IncidentNumber, :Locked, :IsIncident, :StartDate, :EndDate, :StationID", ActivityGetActivities.class);
 		query.setParameter("ActivityID", activity.getActivityId());
 		query.setParameter("IncidentNumber", activity.getIncidentNumber());
 		query.setParameter("Locked", activity.getLocked());
-		query.setParameter("ActivityType", activity.getActivityType());
+		query.setParameter("IsIncident", activity.getIsIncident());
 		query.setParameter("StartDate", activity.getStartDate());
 		query.setParameter("EndDate", activity.getEndDate());
 		query.setParameter("StationID", activity.getDefaultStationId());
@@ -50,7 +57,7 @@ public class ActivityDAOImpl implements ActivityDAO {
 		log.debug("Activity ID: " + activity.getActivityId() );
 		log.debug("Incident Number: " + activity.getIncidentNumber());
 		log.debug("Locked: " + activity.getLocked());
-		log.debug("ActivityType: " + activity.getActivityType());
+		log.debug("IsIncident: " + activity.getIsIncident());
 		log.debug("StartDate: " + activity.getStartDate());
 		log.debug("EndDate: " + activity.getEndDate());
 		log.debug("Station ID: " + activity.getDefaultStationId());
@@ -112,6 +119,18 @@ public class ActivityDAOImpl implements ActivityDAO {
 		return result;
 	}
 	
+	public List<ActivityGetNonIncidentStaff> getNonIncidentStaff(int activityId){
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivityGetNonIncidentStaff> query = currentSession.createNativeQuery("EXEC usp_Activity_GetNonIncidentStaff :ActivityID", ActivityGetNonIncidentStaff.class);
+		query.setParameter("ActivityID", activityId);
+		
+		List<ActivityGetNonIncidentStaff> result = query.getResultList();
+		
+		return result;
+	}
+	
 	public List<ActivityGetAssignedStaff> getAssignedStaff(int activityId, int stationId){
 		
 		Session currentSession = sessionFactory.getCurrentSession();
@@ -152,14 +171,14 @@ public class ActivityDAOImpl implements ActivityDAO {
 		return result;
 	}
 	
-	public ActivityLockActivity lockActivity(int activityId, int stationId) {
+	public ActivityLockActivity lockActivity(int activityId, int stationId, String userName) {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
 		Query<ActivityLockActivity> query = currentSession.createNativeQuery("EXEC usp_Activity_LockActivity :ActivityID, :StationID, :Username", ActivityLockActivity.class);
 		query.setParameter("ActivityID", activityId);
 		query.setParameter("StationID", stationId);
-		query.setParameter("Username", "");
+		query.setParameter("Username", userName);
 		
 		try {
 			ActivityLockActivity result = query.getSingleResult();
@@ -171,18 +190,20 @@ public class ActivityDAOImpl implements ActivityDAO {
 			unknownError.setReturnCode(1);
 			unknownError.setReturnMessage("Error locking record.");
 			
+			log.error(e);
+			
 			return unknownError;
 		}
 	}
 	
-	public ActivityUnlockActivity unlockActivity(int activityId, int stationId) {
+	public ActivityUnlockActivity unlockActivity(int activityId, int stationId, String userName) {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
 		Query<ActivityUnlockActivity> query = currentSession.createNativeQuery("EXEC usp_Activity_UnlockActivity :ActivityID, :StationID, :Username", ActivityUnlockActivity.class);
 		query.setParameter("ActivityID", activityId);
 		query.setParameter("StationID", stationId);
-		query.setParameter("Username", "");
+		query.setParameter("Username", userName);
 		
 		try {
 			ActivityUnlockActivity result = query.getSingleResult();
@@ -194,6 +215,8 @@ public class ActivityDAOImpl implements ActivityDAO {
 			unknownError.setReturnCode(1);
 			unknownError.setReturnMessage("Error locking record.");
 			
+			log.error(e);
+			
 			return unknownError;
 		}
 	}
@@ -202,17 +225,37 @@ public class ActivityDAOImpl implements ActivityDAO {
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<ActivitySaveActivity> query = currentSession.createNativeQuery("EXEC usp_Activity_SaveActivity :ActivityID, :ActivityDate, :ActivityTypeID, :FireIncidentNumber, :EMSIncidentNumber, :IncidentLocation, :City, :Outcome, :Destination, :ALS, :Locked, :IsDeleted, :Username, :StationID", ActivitySaveActivity.class);
+		Query<ActivitySaveActivity> query = currentSession.createNativeQuery(""
+				+ "EXEC usp_Activity_SaveActivity "
+				+ "@ActivityID = :ActivityID,"
+				+ "@ActivityDate = :ActivityDate,"
+				+ "@ActivityTypeID = :ActivityTypeID,"
+				+ "@FireIncidentNumber = :FireIncidentNumber,"
+				+ "@EMSIncidentNumber = :EMSIncidentNumber,"
+				+ "@IncidentLocation = :IncidentLocation,"
+				+ "@City = :City,"
+				+ "@Outcome = :Outcome,"
+				+ "@Destination = :Destination,"
+				+ "@ALS = :ALS,"
+				+ "@Comment = :Comment,"
+				+ "@PointHours = :PointHours,"
+				+ "@Locked = :Locked,"
+				+ "@IsDeleted = :IsDeleted,"
+				+ "@Username = :Username,"
+				+ "@StationID = :StationID",
+				ActivitySaveActivity.class);
 		query.setParameter("ActivityID", activity.getActivityId());
 		query.setParameter("ActivityDate", activity.getActivityDate());
 		query.setParameter("ActivityTypeID", activity.getActivityTypeId());
 		query.setParameter("FireIncidentNumber", activity.getFireIncidentNumber());
-		query.setParameter("EMSIncidentNumber", activity.getFireIncidentNumber());
+		query.setParameter("EMSIncidentNumber", activity.getEmsIncidentNumber());
 		query.setParameter("IncidentLocation", activity.getIncidentLocation());
 		query.setParameter("City", activity.getCity());
 		query.setParameter("Outcome", activity.getOutcome());
 		query.setParameter("Destination", activity.getDestination());
 		query.setParameter("ALS", activity.getAls());
+		query.setParameter("PointHours", activity.getPointHours());
+		query.setParameter("Comment", activity.getComment());
 		query.setParameter("Locked", activity.getLocked());
 		query.setParameter("IsDeleted", activity.getIsDeleted());
 		query.setParameter("Username", activity.getUsername());
@@ -227,6 +270,151 @@ public class ActivityDAOImpl implements ActivityDAO {
 			unknownError.setActivityId(activity.getActivityId());
 			unknownError.setReturnCode(1);
 			unknownError.setReturnMessage("Error locking record.");
+			
+			log.error(e);
+			
+			return unknownError;
+		}
+	}
+	
+	public ActivityAssignStaff assignStaffToActivity(ActivityAssignStaff assignment) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivityAssignStaff> query = currentSession.createNativeQuery("EXEC usp_Activity_AssignStaff :ActivityID, :StaffID, :AssignmentPositionID, :Override, :Username, :StationID", ActivityAssignStaff.class);
+		query.setParameter("ActivityID", assignment.getActivityId());
+		query.setParameter("StaffID", assignment.getStaffId());
+		query.setParameter("AssignmentPositionID", assignment.getAssignmentPositionId());
+		query.setParameter("Override", assignment.getOverride());
+		query.setParameter("Username", assignment.getUsername());
+		query.setParameter("StationID", assignment.getStationId());
+		
+		try {
+			ActivityAssignStaff result = query.getSingleResult();
+			
+			return result;
+		} catch (Exception e) {
+			ActivityAssignStaff unknownError = new ActivityAssignStaff();
+			unknownError.setActivityId(assignment.getActivityId());
+			unknownError.setReturnCode(1);
+			unknownError.setReturnMessage("Error saving staff assignment.");
+			
+			log.error(e);
+			
+			return unknownError;
+		}
+	}
+	
+	public ActivityUnassignStaff unassignStaffToActivity(ActivityUnassignStaff assignment) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivityUnassignStaff> query = currentSession.createNativeQuery("EXEC usp_Activity_UnassignStaff :ActivityID, :StaffID, :Username, :StationID", ActivityUnassignStaff.class);
+		query.setParameter("ActivityID", assignment.getActivityId());
+		query.setParameter("StaffID", assignment.getStaffId());
+		query.setParameter("Username", assignment.getUsername());
+		query.setParameter("StationID", assignment.getStationId());
+		
+		try {
+			ActivityUnassignStaff result = query.getSingleResult();
+			
+			return result;
+		} catch (Exception e) {
+			ActivityUnassignStaff unknownError = new ActivityUnassignStaff();
+			unknownError.setActivityId(assignment.getActivityId());
+			unknownError.setReturnCode(1);
+			unknownError.setReturnMessage("Error saving staff assignment.");
+			
+			log.error(e);
+			
+			return unknownError;
+		}
+	}
+	
+	public ActivityAssignRole assignStaffToRole(ActivityAssignRole role) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivityAssignRole> query = currentSession.createNativeQuery("EXEC usp_Activity_AssignRole :ActivityID, :StaffID, :RoleID, :Username, :StationID", ActivityAssignRole.class);
+		query.setParameter("ActivityID", role.getActivityId());
+		query.setParameter("StaffID", role.getStaffId());
+		query.setParameter("RoleID", role.getRoleId());
+		query.setParameter("Username", role.getUsername());
+		query.setParameter("StationID", role.getStationId());
+		
+		try {
+			ActivityAssignRole result = query.getSingleResult();
+			
+			return result;
+		} catch (Exception e) {
+			ActivityAssignRole unknownError = new ActivityAssignRole();
+			unknownError.setActivityId(role.getActivityId());
+			unknownError.setReturnCode(1);
+			unknownError.setReturnMessage("Error assigning staff to role.");
+			
+			log.error(e);
+			
+			return unknownError;
+		}
+	}
+	
+	public ActivityDeleteActivity deleteActivity(int activityId, int stationId, String userName) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivityDeleteActivity> query = currentSession.createNativeQuery("EXEC usp_Activity_DeleteActivity :ActivityID, :StationID, :Username", ActivityDeleteActivity.class);
+		query.setParameter("ActivityID", activityId);
+		query.setParameter("StationID", stationId);
+		query.setParameter("Username", userName);
+		
+		try {
+			ActivityDeleteActivity result = query.getSingleResult();
+			
+			return result;
+		} catch (Exception e) {
+			ActivityDeleteActivity unknownError = new ActivityDeleteActivity();
+			unknownError.setActivityId(activityId);
+			unknownError.setReturnCode(1);
+			unknownError.setReturnMessage("Error locking record.");
+			
+			log.error(e);
+			
+			return unknownError;
+		}
+	}
+
+	public List<ActivityGetIncidentAssignments> getIncidentAssignments(int activityId) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivityGetIncidentAssignments> query = currentSession.createNativeQuery("EXEC usp_Activity_GetIncidentAssignments :ActivityID", ActivityGetIncidentAssignments.class);
+		query.setParameter("ActivityID", activityId);
+		
+		List<ActivityGetIncidentAssignments> result = query.getResultList();
+		
+		return result;
+	}
+
+	@Override
+	public ActivityGetActivityImportDetail getActivityImportDetail(int activityId, int stationId) {
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivityGetActivityImportDetail> query = currentSession.createNativeQuery("EXEC usp_Activity_GetActivityImportDetail :ActivityID, :StationID", ActivityGetActivityImportDetail.class);
+		query.setParameter("ActivityID", activityId);
+		query.setParameter("StationID", stationId);
+		
+		try {
+			ActivityGetActivityImportDetail result = query.getSingleResult();
+			
+			return result;
+		} catch (Exception e) {
+			ActivityGetActivityImportDetail unknownError = new ActivityGetActivityImportDetail();
+			unknownError.setMessageText("No import data found.");;
+			unknownError.setActivityId(activityId);
+			unknownError.setStationId(stationId);
+			
+			log.error(e);
 			
 			return unknownError;
 		}

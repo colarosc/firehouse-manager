@@ -22,6 +22,9 @@ public class ActivityGetActivityDetail {
 
 	@Column(name = "ActivityTypeID")
 	private Integer activityTypeId;
+	
+	@Column(name = "ActivityType")
+	private String activityType;
 
 	@Column(name = "FireIncidentNumber")
 	private String fireIncidentNumber;
@@ -53,8 +56,11 @@ public class ActivityGetActivityDetail {
 	@Column(name = "Updated")
 	private Date updated;
 
-	@Column(name = "CommentID")
+	@Column(name = "Comment")
 	private String comment;
+	
+	@Column(name = "PointHours")
+	private Double pointHours;
 	
 	public ActivityGetActivityDetail() {
 		
@@ -82,6 +88,14 @@ public class ActivityGetActivityDetail {
 
 	public void setActivityTypeId(Integer activityTypeId) {
 		this.activityTypeId = activityTypeId;
+	}
+	
+	public String getActivityType() {
+		return activityType;
+	}
+
+	public void setActivityType(String activityType) {
+		this.activityType = activityType;
 	}
 
 	public String getFireIncidentNumber() {
@@ -148,16 +162,16 @@ public class ActivityGetActivityDetail {
 		this.locked = locked;
 	}
 
-	public Date getCreated() {
-		return created;
+	public String getCreated() {
+		return FormatValue.formatDate(created, 0);
 	}
 
 	public void setCreated(Date created) {
 		this.created = created;
 	}
 
-	public Date getUpdated() {
-		return updated;
+	public String getUpdated() {
+		return FormatValue.formatDate(updated, 0);
 	}
 
 	public void setUpdated(Date updated) {
@@ -173,6 +187,14 @@ public class ActivityGetActivityDetail {
 	}
 	
 	public String getActivityTime() {
-		return FormatValue.formatDate(activityDate, 3);
+		return FormatValue.formatDate(activityDate, 4);
+	}
+
+	public Double getPointHours() {
+		return pointHours;
+	}
+
+	public void setPointHours(Double pointHours) {
+		this.pointHours = pointHours;
 	}
 }

@@ -45,6 +45,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 				.anyRequest().fullyAuthenticated()
 				.and()
 			.formLogin()
+			.failureUrl("/UserLogin?error=1")
 			.loginPage("/UserLogin")
     		.loginProcessingUrl("/AuthenticateUser")
     		.defaultSuccessUrl("/")

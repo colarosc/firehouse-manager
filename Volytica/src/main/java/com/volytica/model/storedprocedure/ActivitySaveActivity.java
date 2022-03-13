@@ -61,6 +61,12 @@ public class ActivitySaveActivity {
 	@Transient 
 	private String username;
 	
+	@Transient
+	private String comment;
+	
+	@Transient
+	private Double pointHours;
+	
 	@Column(name = "ReturnCode")
 	private Integer returnCode;
 	
@@ -96,7 +102,7 @@ public class ActivitySaveActivity {
 	}
 
 	public void setFireIncidentNumber(String fireIncidentNumber) {
-		this.fireIncidentNumber = fireIncidentNumber;
+		this.fireIncidentNumber = (fireIncidentNumber != "") ? fireIncidentNumber : null;
 	}
 
 	public String getEmsIncidentNumber() {
@@ -104,7 +110,7 @@ public class ActivitySaveActivity {
 	}
 
 	public void setEmsIncidentNumber(String emsIncidentNumber) {
-		this.emsIncidentNumber = emsIncidentNumber;
+		this.emsIncidentNumber = (emsIncidentNumber != "") ? emsIncidentNumber : null;
 	}
 
 	public String getIncidentLocation() {
@@ -193,6 +199,22 @@ public class ActivitySaveActivity {
 
 	public void setUsername(String username) {
 		this.username = username;
+	}
+	
+	public String getComment() {
+		return comment;
+	}
+
+	public void setComment(String comment) {
+		this.comment = comment;
+	}
+
+	public Double getPointHours() {
+		return pointHours;
+	}
+
+	public void setPointHours(Double pointHours) {
+		this.pointHours = pointHours;
 	}
 
 	public Integer getReturnCode() {

@@ -1,9 +1,19 @@
 package com.volytica.util.model;
 
+public class LookupList extends com.volytica.model.storedprocedure.LookupList {
+	
+	// version deprecated
+	public LookupList() {
+		
+	}
+}
+
+/*
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Table;
+
 
 @Entity
 @Table(name = "LookupList")
@@ -38,7 +48,7 @@ public class LookupList {
 	private String updatedBy;
 	
 	@Column(name = "DisplayOrder")
-	private int displayOrder;
+	private Integer displayOrder;
 	
 	public LookupList() {
 		
@@ -126,3 +136,4 @@ public class LookupList {
 	
 	
 }
+*/
