@@ -583,7 +583,7 @@
 			activity.getActivityImportDetail();
 		});
 		
-		// Print invoice
+		// Print incident detail
 		$("#printActivity").click(function(){
 			open("${pageContext.request.contextPath}/Activity/PrintIncidentDetail?activityId=" + $("#activityId").val()).print(); return false;
 		});

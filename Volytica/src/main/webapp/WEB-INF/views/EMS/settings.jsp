@@ -19,12 +19,26 @@
 	    <div class="row">
 			<div class="col-12 pb-5">
 				<ul class="nav nav-tabs">
+					<li class="nav-item">
+				  		<a class="nav-link active" id="pcr-progress-tab" data-toggle="tab" href="#pcrProgressTab" role="tab" aria-controls="pcrProgress" aria-selected="true">PCR Progress</a>
+				  	</li>
 				  	<li class="nav-item">
-				  		<a class="nav-link active" id="intercept-tab" data-toggle="tab" href="#interceptTab" role="tab" aria-controls="intercept" aria-selected="true">Intercept</a>
+				  		<a class="nav-link" id="intercept-tab" data-toggle="tab" href="#interceptTab" role="tab" aria-controls="intercept" aria-selected="true">Intercept</a>
 				  	</li>
 				</ul>
-				
-					<div class="tab-pane fade show active" id="interceptTab" role="tabpanel" aria-labelledby="intercept-tab">
+				<div class="tab-content" id="myTabContent">
+					<div class="tab-pane fade show active" id="pcrProgressTab" role="tabpanel" aria-labelledby="pcr-progress-tab">
+						<div class="card mt-4">
+							progress name,
+							date start,
+							date end,
+							activity type,
+							fire number incident number valued,
+							ems number incident valued,
+							outcomes to include
+						</div>
+					</div>
+					<div class="tab-pane fade" id="interceptTab" role="tabpanel" aria-labelledby="intercept-tab">
 						<div class="form-row pt-3">
 							<div class="col-xl-3">
 								<label for="selectInterceptTemplate">Template</label>

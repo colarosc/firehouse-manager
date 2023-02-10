@@ -1,11 +1,16 @@
 package com.volytica.controller;
 
+import java.io.FileNotFoundException;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.servlet.http.HttpSession;
 
 import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.annotation.Secured;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
@@ -17,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
 
+import com.fhm.jasper.JasperReportService;
 import com.volytica.activity.service.ActivityService;
 import com.volytica.model.storedprocedure.ActivityAssignRole;
 import com.volytica.model.storedprocedure.ActivityAssignStaff;
@@ -39,6 +45,8 @@ import com.volytica.model.storedprocedure.ActivityUnlockActivity;
 import com.volytica.model.storedprocedure.LookupList;
 import com.volytica.util.service.LookupListService;
 
+import net.sf.jasperreports.engine.JRException;
+
 @Controller
 @RequestMapping("/Activity")
 @Secured("ROLE_ACTIVITY_READ")
@@ -54,6 +62,9 @@ public class ActivityController {
 	
 	@Autowired
 	private LookupListService lookupListService;
+	
+	@Autowired
+	private JasperReportService jasperReportService;
 	
 	@RequestMapping("")
 	public String redirect() {
@@ -77,7 +88,7 @@ public class ActivityController {
 		return theModel;
 	}
 
-	@RequestMapping("/GetOpenActivities")
+	@RequestMapping(path="/GetOpenActivities",produces=MediaType.APPLICATION_JSON_VALUE)
 	@ResponseBody
 	public List<ActivityGetActivities> getOpenActivities(ActivityGetActivities activity) {
 		
@@ -87,7 +98,7 @@ public class ActivityController {
 		return activityService.getActivityList(activity);
 	}
 	
-	@RequestMapping("/GetClosedActivities")
+	@RequestMapping(path="/GetClosedActivities",produces=MediaType.APPLICATION_JSON_VALUE)
 	@ResponseBody
 	public List<ActivityGetActivities> getClosedActivities(ActivityGetActivities activity, Model model) {
 		
@@ -97,7 +108,7 @@ public class ActivityController {
 		return activityService.getActivityList(activity);
 	}
 	
-	@PostMapping("/SaveActivity")
+	@PostMapping(path="/SaveActivity",produces=MediaType.APPLICATION_JSON_VALUE)
 	@ResponseBody
 	public ActivitySaveActivity saveActivity(ActivitySaveActivity activity) {
 		
@@ -107,9 +118,11 @@ public class ActivityController {
 		return activityService.saveActivity(activity);
 	}
 	
-	@PostMapping("/LockActivity")
+	@PostMapping(path="/LockActivity",produces=MediaType.APPLICATION_JSON_VALUE)
 	@ResponseBody
-	public ActivityLockActivity lockActivity(int activityId) {
+	public ActivityLockActivity lockActivity(int activityId) throws FileNotFoundException, JRException {
+		
+		archiveIncidentDetailReport(activityId);
 		
 		String userName = SecurityContextHolder.getContext().getAuthentication().getName();
 		Integer stationId = (Integer) session.getAttribute("defaultStation");
@@ -117,7 +130,7 @@ public class ActivityController {
 		return activityService.lockActivity(activityId, stationId, userName);
 	}
 	
-	@PostMapping("/UnlockActivity")
+	@PostMapping(path="/UnlockActivity",produces=MediaType.APPLICATION_JSON_VALUE)
 	@ResponseBody
 	public ActivityUnlockActivity unlockActivity(int activityId) {
 		
@@ -173,7 +186,7 @@ public class ActivityController {
 		}
 	}
 	
-	@GetMapping("/GetAssignedStaff")
+	@GetMapping(path="/GetAssignedStaff",produces=MediaType.APPLICATION_JSON_VALUE)
 	@ResponseBody
 	public List<ActivityGetAssignedStaff> getAssignedStaff(Integer activityId) {
 		
@@ -184,7 +197,7 @@ public class ActivityController {
 		return activityService.getAssignedStaff(activityId, (Integer) session.getAttribute("defaultStation"));
 	}
 	
-	@PostMapping("/AssignStaffToActivity")
+	@PostMapping(path="/AssignStaffToActivity",produces=MediaType.APPLICATION_JSON_VALUE)
 	@ResponseBody
 	public ActivityAssignStaff assignStaffToActivity(ActivityAssignStaff assignment) {
 		
@@ -194,7 +207,7 @@ public class ActivityController {
 		return activityService.assignStaffToActivity(assignment);
 	}
 	
-	@PostMapping("/UnassignStaffFromActivity")
+	@PostMapping(path="/UnassignStaffFromActivity",produces=MediaType.APPLICATION_JSON_VALUE)
 	@ResponseBody
 	public ActivityUnassignStaff unassignStaffToActivity(ActivityUnassignStaff assignment) {
 		
@@ -204,7 +217,7 @@ public class ActivityController {
 		return activityService.unassignStaffToActivity(assignment);
 	}
 	
-	@PostMapping("/AssignStaffToRole")
+	@PostMapping(path="/AssignStaffToRole",produces=MediaType.APPLICATION_JSON_VALUE)
 	@ResponseBody
 	public ActivityAssignRole assignStaffToRole(ActivityAssignRole role) {
 		
@@ -214,7 +227,7 @@ public class ActivityController {
 		return activityService.assignStaffToRole(role);
 	}
 	
-	@PostMapping("/CreateNewActivity")
+	@PostMapping(path="/CreateNewActivity",produces=MediaType.APPLICATION_JSON_VALUE)
 	@ResponseBody
 	public ActivitySaveActivity createNewActivity(ActivitySaveActivity activity) {
 		
@@ -241,7 +254,7 @@ public class ActivityController {
 		return theModel;
 	}
 	
-	@PostMapping("/DeleteActivity")
+	@PostMapping(path="/DeleteActivity",produces=MediaType.APPLICATION_JSON_VALUE)
 	@ResponseBody
 	public ActivityDeleteActivity deleteActivity(int activityId) {
 		
@@ -251,7 +264,7 @@ public class ActivityController {
 		return activityService.deleteActivity(activityId, stationId, userName);
 	}
 	
-	@GetMapping("/GetActivityImportDetail")
+	@GetMapping(path="/GetActivityImportDetail",produces=MediaType.APPLICATION_JSON_VALUE)
 	@ResponseBody
 	public ActivityGetActivityImportDetail getActivityImportDetail(int activityId) {
 		
@@ -260,7 +273,7 @@ public class ActivityController {
 		return activityService.getActivityImportDetail(activityId, stationId);
 	}
 	
-	@GetMapping("/PrintIncidentDetail")
+	/*@GetMapping("/PrintIncidentDetail")
 	public ModelAndView printIncidentDetail(ModelAndView model, @RequestParam("activityId") int activityId) {
 		
 		int stationId = (Integer) session.getAttribute("defaultStation");
@@ -287,5 +300,52 @@ public class ActivityController {
 			
 			return model;
 		}
+	}*/
+	
+	@GetMapping("/PrintIncidentDetail")
+	public ResponseEntity<byte[]> printIncidentDetailReport(@RequestParam("activityId") int activityId) throws FileNotFoundException, JRException {
+		
+		Integer stationId = (Integer) session.getAttribute("defaultStation");
+		String userName = SecurityContextHolder.getContext().getAuthentication().getName();
+		
+		Map<String, Object> parameters = new HashMap<>();
+		parameters.put("stationId", stationId);
+		parameters.put("userName", userName);
+		parameters.put("activityId", activityId);
+		
+		return jasperReportService.printReport("IncidentDetail.jrxml", parameters);
+	}
+	
+	public void archiveIncidentDetailReport(int activityId) throws FileNotFoundException, JRException {
+		
+		Integer stationId = (Integer) session.getAttribute("defaultStation");
+		String userName = SecurityContextHolder.getContext().getAuthentication().getName();
+		
+		ActivityGetActivityDetail activityDetail = activityService.getActivityDetail(activityId, stationId);
+		
+		String type = activityDetail.getActivityType();
+		String fireInc = activityDetail.getFireIncidentNumber();
+		String emsInc = activityDetail.getEmsIncidentNumber();
+		String date = activityDetail.getActivityDate().replace("\\", "").replace("/", "").replace("-","");
+		String time = activityDetail.getActivityTime().replace(":", "");
+		
+		if(fireInc == null || fireInc.trim().length() == 0) {
+			fireInc = "0000-000000";
+		}
+		
+		if(emsInc == null || emsInc.trim().length() == 0) {
+			emsInc = "0000-000000";
+		}
+		
+		// IncidentDetail_1_Fire_F2023-000023_E0000-000000_20230201_012300.pdf
+		// IncidentDetail_1_EMS_F0000-000000_E2023-00122_20230201_012300.pdf
+		String fileName = "IncidentDetail_" + stationId.toString() + "_" + type + "_F" + fireInc + "_E" + emsInc + "_" + date + "_" + time + ".pdf";
+		
+		Map<String, Object> parameters = new HashMap<>();
+		parameters.put("stationId", stationId);
+		parameters.put("userName", userName);
+		parameters.put("department", "Clarks Summit Fire Co.");
+		
+		jasperReportService.archiveReport("IncidentDetail.jrxml", fileName, "c:\\ReportExport", parameters);
 	}
 }

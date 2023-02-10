@@ -16,6 +16,12 @@ public class ActivityGetIncidentPositions {
 	@Column(name = "AssignmentID")
 	private int assignmentId;
 	
+	@Column(name = "AssignmentName")
+	private String assignmentName ;
+	
+	@Column(name = "AssignmentAbbrevitation")
+	private String assignmentAbbrevitation ;
+	
 	@Column(name = "PositionName")
 	private String positionName ;
 	
@@ -27,6 +33,9 @@ public class ActivityGetIncidentPositions {
 	
 	@Column(name = "StaffName")
 	private String staffName;
+	
+	@Column(name = "IsApparatus")
+	private int isApparatus;
 	
 	public ActivityGetIncidentPositions() {
 		
@@ -46,6 +55,22 @@ public class ActivityGetIncidentPositions {
 
 	public void setAssignmentId(int assignmentId) {
 		this.assignmentId = assignmentId;
+	}
+
+	public String getAssignmentName() {
+		return assignmentName;
+	}
+
+	public void setAssignmentName(String assignmentName) {
+		this.assignmentName = assignmentName;
+	}
+
+	public String getAssignmentAbbrevitation() {
+		return assignmentAbbrevitation;
+	}
+
+	public void setAssignmentAbbrevitation(String assignmentAbbrevitation) {
+		this.assignmentAbbrevitation = assignmentAbbrevitation;
 	}
 
 	public String getPositionName() {
@@ -78,5 +103,13 @@ public class ActivityGetIncidentPositions {
 
 	public void setStaffName(String staffName) {
 		this.staffName = staffName;
+	}
+
+	public int getIsApparatus() {
+		return isApparatus;
+	}
+
+	public void setIsApparatus(int isApparatus) {
+		this.isApparatus = isApparatus;
 	}
 }
