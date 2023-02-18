@@ -19,8 +19,8 @@ public class ActivityGetIncidentPositions {
 	@Column(name = "AssignmentName")
 	private String assignmentName ;
 	
-	@Column(name = "AssignmentAbbrevitation")
-	private String assignmentAbbrevitation ;
+	@Column(name = "AssignmentAbbreviation")
+	private String assignmentAbbreviation;
 	
 	@Column(name = "PositionName")
 	private String positionName ;
@@ -65,12 +65,12 @@ public class ActivityGetIncidentPositions {
 		this.assignmentName = assignmentName;
 	}
 
-	public String getAssignmentAbbrevitation() {
-		return assignmentAbbrevitation;
+	public String getAssignmentAbbreviation() {
+		return assignmentAbbreviation;
 	}
 
-	public void setAssignmentAbbrevitation(String assignmentAbbrevitation) {
-		this.assignmentAbbrevitation = assignmentAbbrevitation;
+	public void setAssignmentAbbreviation(String assignmentAbbreviation) {
+		this.assignmentAbbreviation = assignmentAbbreviation;
 	}
 
 	public String getPositionName() {

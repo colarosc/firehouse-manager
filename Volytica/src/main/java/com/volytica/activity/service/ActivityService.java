@@ -13,6 +13,7 @@ import com.volytica.model.storedprocedure.ActivityGetAssignedStaff;
 import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
 import com.volytica.model.storedprocedure.ActivityGetIncidentAssignments;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
+import com.volytica.model.storedprocedure.ActivityGetIncidentPositionsPivoted;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
 import com.volytica.model.storedprocedure.ActivityGetNonIncidentStaff;
@@ -27,7 +28,7 @@ public interface ActivityService {
 	public ActivityLockActivity lockActivity(int activityId, int stationId, String userName);
 	public ActivityUnlockActivity unlockActivity(int activityId, int stationId, String userName);
 	public List<ActivityGetIncidentApparatus> getIncidentApparatus(int activityId);
-	public List<ActivityGetIncidentPositions> getIncidentPositions(int activityId);
+	public List<ActivityGetIncidentPositions> getIncidentPositions(int activityId, int stationId);
 	public List<ActivityGetIncidentStaff> getIncidentStaff(int activityId);
 	public List<ActivityGetNonIncidentStaff> getNonIncidentStaff(int activityId);
 	public List<ActivityGetAssignedStaff> getAssignedStaff(int activityId, int stationId);

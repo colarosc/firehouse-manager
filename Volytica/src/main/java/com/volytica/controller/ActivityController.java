@@ -149,7 +149,7 @@ public class ActivityController {
 			ActivityGetActivityDetail activityDetail = activityService.getActivityDetail(activityId, stationId);
 		
 			List<ActivityGetIncidentApparatus> apparatus = activityService.getIncidentApparatus(activityId);
-			List<ActivityGetIncidentPositions> positions = activityService.getIncidentPositions(activityId);
+			List<ActivityGetIncidentPositions> positions = activityService.getIncidentPositions(activityId, stationId);
 			List<ActivityGetIncidentAssignments> assignments = activityService.getIncidentAssignments(activityId);
 			List<ActivityGetActivityTypes> incidentType = activityService.getIncidentTypes(activityId, stationId);
 			List<LookupList> city = lookupListService.getLookupList("Activity", "City");
