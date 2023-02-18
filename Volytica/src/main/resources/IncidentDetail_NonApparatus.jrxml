@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="IncidentDetail_NonApparatus" columnCount="2" printOrder="Horizontal" pageWidth="390" pageHeight="842" columnWidth="168" leftMargin="36" rightMargin="18" topMargin="0" bottomMargin="0" uuid="5e864ab9-ce14-459b-ae33-2c8404205c87">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="FirehouseManager"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="inch"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="inch"/>
+	<parameter name="activityId" class="java.lang.String"/>
+	<parameter name="stationId" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[EXEC dbo.usp_Activity_GetIncidentPositions @ActivityID = $P{activityId} , @ShowApparatus = 0, @ShowNonApparatus = 1, @StationID = $P{stationId}]]>
+	</queryString>
+	<field name="AssignmentPositionID" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="AssignmentPositionID"/>
+		<property name="com.jaspersoft.studio.field.label" value="AssignmentPositionID"/>
+	</field>
+	<field name="AssignmentID" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="AssignmentID"/>
+		<property name="com.jaspersoft.studio.field.label" value="AssignmentID"/>
+	</field>
+	<field name="AssignmentName" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="AssignmentName"/>
+		<property name="com.jaspersoft.studio.field.label" value="AssignmentName"/>
+	</field>
+	<field name="AssignmentAbbreviation" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="AssignmentAbbreviation"/>
+		<property name="com.jaspersoft.studio.field.label" value="AssignmentAbbreviation"/>
+	</field>
+	<field name="PositionName" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionName"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionName"/>
+	</field>
+	<field name="PositionAbbrevitation" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionAbbrevitation"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionAbbrevitation"/>
+	</field>
+	<field name="StaffID" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="StaffID"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffID"/>
+	</field>
+	<field name="StaffName" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName"/>
+	</field>
+	<field name="IsApparatus" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="IsApparatus"/>
+		<property name="com.jaspersoft.studio.field.label" value="IsApparatus"/>
+	</field>
+	<field name="DisplayOrder" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="DisplayOrder"/>
+		<property name="com.jaspersoft.studio.field.label" value="DisplayOrder"/>
+	</field>
+	<field name="ApparatusDisplayOrder" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="ApparatusDisplayOrder"/>
+		<property name="com.jaspersoft.studio.field.label" value="ApparatusDisplayOrder"/>
+	</field>
+	<group name="Group1">
+		<groupExpression><![CDATA[$F{AssignmentName}]]></groupExpression>
+		<groupHeader>
+			<band height="30">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<textField>
+					<reportElement mode="Opaque" x="0" y="0" width="335" height="20" backcolor="#FF9C08" uuid="3e7492f0-f8de-406b-9f16-69f5b67e0da6">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{AssignmentName}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="10">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="15" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="160" height="15" uuid="3b3a355c-1d0a-4fbc-9d8c-70f2bc3c9ffa">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textFieldExpression><![CDATA[$F{StaffName}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

@@ -1,0 +1,566 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="IncidentDetail_Apparatus" columnCount="3" printOrder="Horizontal" pageWidth="612" pageHeight="842" columnWidth="180" leftMargin="36" rightMargin="36" topMargin="0" bottomMargin="0" uuid="29aff51a-fd61-44c1-ac8e-bad129b1feb0">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="FirehouseManager"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="inch"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="activityId" class="java.lang.String"/>
+	<parameter name="stationId" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[EXEC usp_Activity_GetIncidentPositionsPivoted @ActivityID = $P{activityId}, @StationID = $P{stationId}]]>
+	</queryString>
+	<field name="AssignmentID" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="AssignmentID"/>
+		<property name="com.jaspersoft.studio.field.label" value="AssignmentID"/>
+	</field>
+	<field name="AssignmentName" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="AssignmentName"/>
+		<property name="com.jaspersoft.studio.field.label" value="AssignmentName"/>
+	</field>
+	<field name="AssignmentAbbreviation" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="AssignmentAbbreviation"/>
+		<property name="com.jaspersoft.studio.field.label" value="AssignmentAbbreviation"/>
+	</field>
+	<field name="IsApparatus" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="IsApparatus"/>
+		<property name="com.jaspersoft.studio.field.label" value="IsApparatus"/>
+	</field>
+	<field name="DisplayOrder" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="DisplayOrder"/>
+		<property name="com.jaspersoft.studio.field.label" value="DisplayOrder"/>
+	</field>
+	<field name="PositionAbbreviation1" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionAbbreviation1"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionAbbreviation1"/>
+	</field>
+	<field name="PositionName1" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionName1"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionName1"/>
+	</field>
+	<field name="StaffName1" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName1"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName1"/>
+	</field>
+	<field name="PositionAbbreviation2" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionAbbreviation2"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionAbbreviation2"/>
+	</field>
+	<field name="PositionName2" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionName2"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionName2"/>
+	</field>
+	<field name="StaffName2" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName2"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName2"/>
+	</field>
+	<field name="PositionAbbreviation3" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionAbbreviation3"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionAbbreviation3"/>
+	</field>
+	<field name="PositionName3" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionName3"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionName3"/>
+	</field>
+	<field name="StaffName3" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName3"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName3"/>
+	</field>
+	<field name="PositionAbbreviation4" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionAbbreviation4"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionAbbreviation4"/>
+	</field>
+	<field name="PositionName4" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionName4"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionName4"/>
+	</field>
+	<field name="StaffName4" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName4"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName4"/>
+	</field>
+	<field name="PositionAbbreviation5" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionAbbreviation5"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionAbbreviation5"/>
+	</field>
+	<field name="PositionName5" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionName5"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionName5"/>
+	</field>
+	<field name="StaffName5" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName5"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName5"/>
+	</field>
+	<field name="PositionAbbreviation6" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionAbbreviation6"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionAbbreviation6"/>
+	</field>
+	<field name="PositionName6" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionName6"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionName6"/>
+	</field>
+	<field name="StaffName6" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName6"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName6"/>
+	</field>
+	<field name="PositionAbbreviation7" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionAbbreviation7"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionAbbreviation7"/>
+	</field>
+	<field name="PositionName7" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionName7"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionName7"/>
+	</field>
+	<field name="StaffName7" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName7"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName7"/>
+	</field>
+	<field name="PositionAbbreviation8" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionAbbreviation8"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionAbbreviation8"/>
+	</field>
+	<field name="PositionName8" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionName8"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionName8"/>
+	</field>
+	<field name="StaffName8" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName8"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName8"/>
+	</field>
+	<field name="PositionAbbreviation9" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionAbbreviation9"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionAbbreviation9"/>
+	</field>
+	<field name="PositionName9" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionName9"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionName9"/>
+	</field>
+	<field name="StaffName9" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName9"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName9"/>
+	</field>
+	<field name="PositionAbbreviation10" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionAbbreviation10"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionAbbreviation10"/>
+	</field>
+	<field name="PositionName10" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionName10"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionName10"/>
+	</field>
+	<field name="StaffName10" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName10"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName10"/>
+	</field>
+	<field name="PositionAbbreviation11" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionAbbreviation11"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionAbbreviation11"/>
+	</field>
+	<field name="PositionName11" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionName11"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionName11"/>
+	</field>
+	<field name="StaffName11" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName11"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName11"/>
+	</field>
+	<field name="PositionAbbreviation12" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionAbbreviation12"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionAbbreviation12"/>
+	</field>
+	<field name="PositionName12" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionName12"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionName12"/>
+	</field>
+	<field name="StaffName12" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName12"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName12"/>
+	</field>
+	<field name="PositionAbbreviation13" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionAbbreviation13"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionAbbreviation13"/>
+	</field>
+	<field name="PositionName13" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionName13"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionName13"/>
+	</field>
+	<field name="StaffName13" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName13"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName13"/>
+	</field>
+	<field name="PositionAbbreviation14" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionAbbreviation14"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionAbbreviation14"/>
+	</field>
+	<field name="PositionName14" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionName14"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionName14"/>
+	</field>
+	<field name="StaffName14" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName14"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName14"/>
+	</field>
+	<field name="PositionAbbreviation15" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionAbbreviation15"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionAbbreviation15"/>
+	</field>
+	<field name="PositionName15" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PositionName15"/>
+		<property name="com.jaspersoft.studio.field.label" value="PositionName15"/>
+	</field>
+	<field name="StaffName15" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName15"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName15"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="10">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+		<band height="20">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="0" y="0" width="170" height="20" backcolor="#FF9C08" uuid="87a959e4-59d4-4d1c-b51e-fb696621d376">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{AssignmentName}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{PositionAbbreviation1}.trim().length()>0]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="20" height="15" uuid="bd0a0881-904d-4156-88af-927064aaadb3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{PositionAbbreviation1}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="20" y="0" width="150" height="15" isPrintWhenDetailOverflows="true" uuid="6ac8ef6b-0b9c-4be1-91b5-ae2247c76395">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{StaffName1}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.layout"/>
+			<printWhenExpression><![CDATA[$F{PositionAbbreviation2}.trim().length()>0]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="20" height="15" uuid="38d61585-5986-478c-afc9-566bffcb140f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{PositionAbbreviation2}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="20" y="0" width="150" height="15" uuid="e88a1885-3caa-4ce4-81dc-ceba7f841ca2">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{StaffName2}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{PositionAbbreviation3}.trim().length()>0]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="20" height="15" uuid="068bfbdb-8560-48ed-a784-6ed4f81da347">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{PositionAbbreviation3}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="20" y="0" width="150" height="15" uuid="6575a99d-a9cb-4125-8198-cf2636d534d3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{StaffName3}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{PositionAbbreviation4}.trim().length()>0]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="20" height="15" uuid="860d01c3-1428-4a41-a2c8-7318ecedc8af">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{PositionAbbreviation4}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="20" y="0" width="150" height="15" uuid="b0533888-d76e-4962-940f-c32eef0d454e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{StaffName4}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{PositionAbbreviation5}.trim().length()>0]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="20" height="15" uuid="ed43ab9f-e119-4444-8633-c3a64929cf97">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{PositionAbbreviation5}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="20" y="0" width="150" height="15" uuid="63353660-941f-4f11-bbee-93c4044ba197">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{StaffName5}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{PositionAbbreviation6}.trim().length()>0]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="20" height="15" uuid="9b390150-214c-479f-8c4f-aaf7a3d8c57f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{PositionAbbreviation6}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="20" y="0" width="150" height="15" uuid="c632d29e-353a-4d19-8687-ce6ddba44f3d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{StaffName6}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{PositionAbbreviation7}.trim().length()>0]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="20" height="15" uuid="9dd7c9c8-d96c-4ade-bb3a-0bc53dba7b68">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{PositionAbbreviation7}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="20" y="0" width="150" height="15" uuid="541999f2-b314-4216-8665-4eeb09ff4c08">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{StaffName7}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{PositionAbbreviation8}.trim().length()>0]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="20" height="15" uuid="767b4465-b487-438a-8903-fdfff3cdc083">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{PositionAbbreviation8}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="20" y="0" width="150" height="15" uuid="a1fe24b6-9fc5-4894-966d-d0b433edc410">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{StaffName8}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{PositionAbbreviation9}.trim().length()>0]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="20" height="15" uuid="7f398836-ab86-4124-bb01-b2253caa6e36">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{PositionAbbreviation9}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="20" y="0" width="150" height="15" uuid="453b6db8-fe40-431d-a08c-2008796c28af">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{StaffName9}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{PositionAbbreviation10}.trim().length()>0]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="20" height="15" uuid="06d20812-a737-47fc-9821-181d674a9bd6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{PositionAbbreviation10}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="20" y="0" width="150" height="15" uuid="1916910b-9f51-4cd2-a027-fce65fcd771e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{StaffName10}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{PositionAbbreviation11}.trim().length()>0]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="20" height="15" uuid="79d1ebb6-6cbe-419e-8d1b-c8d90cfe12de">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{PositionAbbreviation11}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="20" y="0" width="150" height="15" uuid="8230c35b-cdd5-4f98-8023-43215441f09a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{StaffName11}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{PositionAbbreviation12}.trim().length()>0]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="20" height="15" uuid="caed3e55-626c-4071-a1e7-92603b1be1e8">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{PositionAbbreviation12}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="20" y="0" width="150" height="15" uuid="fbbd2848-f1aa-4f01-98ea-b20f0576a1d7">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{StaffName12}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{PositionAbbreviation13}.trim().length()>0]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="20" height="15" uuid="709f007b-43a4-431e-9ee0-63168ac0a761">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{PositionAbbreviation13}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="20" y="0" width="150" height="15" uuid="7e868560-a93c-4656-babc-c448fc4a0f7a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{StaffName13}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{PositionAbbreviation14}.trim().length()>0]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="20" height="15" uuid="82f19546-efa9-41de-b7ca-41113b833e28">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{PositionAbbreviation14}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="20" y="0" width="150" height="15" uuid="8b0e4486-06fb-41c2-85bc-39b1d167420d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{StaffName14}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<printWhenExpression><![CDATA[$F{PositionAbbreviation15}.trim().length()>0]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="20" height="15" uuid="a087dfcd-cc86-41c3-8d6c-7005956b8b7a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{PositionAbbreviation15}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="20" y="0" width="150" height="15" uuid="764eee82-f4f8-474c-bb27-5f2c169c1846">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{StaffName15}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

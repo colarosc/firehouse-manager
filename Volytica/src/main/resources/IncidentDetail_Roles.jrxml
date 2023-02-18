@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="IncidentDetail_Roles" pageWidth="219" pageHeight="50" columnWidth="165" leftMargin="18" rightMargin="36" topMargin="0" bottomMargin="0" uuid="0cf8ff92-4794-4d05-ba62-2a38fca2d456">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="FirehouseManager"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="activityId" class="java.lang.String"/>
+	<parameter name="stationId" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[EXEC usp_Activity_GetIncidentRoles @ActivityID = 13188, @StationID  = 1]]>
+	</queryString>
+	<field name="LookupListID" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="LookupListID"/>
+		<property name="com.jaspersoft.studio.field.label" value="LookupListID"/>
+	</field>
+	<field name="ActivityRoleID" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="ActivityRoleID"/>
+		<property name="com.jaspersoft.studio.field.label" value="ActivityRoleID"/>
+	</field>
+	<field name="StaffID" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="StaffID"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffID"/>
+	</field>
+	<field name="StaffName" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName"/>
+	</field>
+	<field name="ListValue" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="ListValue"/>
+		<property name="com.jaspersoft.studio.field.label" value="ListValue"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="50" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField>
+				<reportElement mode="Opaque" x="0" y="0" width="165" height="20" backcolor="#FF9C08" uuid="25bed08c-9185-47dd-819f-57ca7cdbbf5b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true" isItalic="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ListValue}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="30" width="165" height="15" uuid="4e898015-0055-4c59-9c51-26a53eae246f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textFieldExpression><![CDATA[$F{StaffName}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="5">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</detail>
+</jasperReport>
