@@ -7,7 +7,7 @@
 	<property name="com.jaspersoft.studio.unit.bottomMargin" value="inch"/>
 	<property name="com.jaspersoft.studio.unit.leftMargin" value="inch"/>
 	<property name="com.jaspersoft.studio.unit.rightMargin" value="inch"/>
-	<parameter name="stationId" class="java.lang.String"/>
+	<parameter name="stationId" class="java.lang.Integer"/>
 	<parameter name="startDate" class="java.lang.String"/>
 	<parameter name="endDate" class="java.lang.String"/>
 	<queryString language="SQL">
@@ -45,6 +45,7 @@
 		<property name="com.jaspersoft.studio.field.name" value="ActivityType"/>
 		<property name="com.jaspersoft.studio.field.label" value="ActivityType"/>
 	</field>
+	<variable name="formattedStartDate" class="java.lang.String"/>
 	<group name="Group1" keepTogether="true">
 		<groupExpression><![CDATA[$F{StaffName}]]></groupExpression>
 		<groupHeader>
@@ -155,6 +156,6 @@
 		</band>
 	</pageFooter>
 	<summary>
-		<band height="67"/>
+		<band height="69"/>
 	</summary>
 </jasperReport>

@@ -116,6 +116,8 @@
 			</div>
 		</div>
 		
+		<%@ include file="../Staff/staffActivityReportModal.jsp" %>
+		
 	</jsp:attribute>
 </t:default>
 

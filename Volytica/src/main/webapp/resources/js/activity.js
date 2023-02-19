@@ -232,43 +232,55 @@ class activity {
 		});
 	}
 	
-	addNewActivity(activityDateTime){
-		$.ajax({
-			url: "/FHM/Activity/CreateNewActivity",
-			method: "POST",
-			data: {
-				activityDate: activityDateTime
-			},
-			success: function(data){
-				if(data.returnCode == 0){
-					location.reload();
-				} else {
-					alert(data.returnMessage);	
+	addNewActivity(activityDate, activityTimeHour, activityTimeMinute){
+		var isValid = 0;
+		var activityDateTime = activityDate + " " + this.formatTime(activityTimeHour + ":" + activityTimeMinute)
+		
+		isValid = this.newActivityFormValidation(activityDate, activityTimeHour, activityTimeMinute);
+		alert(activityDateTime);
+		if (isValid == 1) {
+			$.ajax({
+				url: "/FHM/Activity/CreateNewActivity",
+				method: "POST",
+				data: {
+					activityDate: activityDateTime
+				},
+				success: function(data){
+					if(data.returnCode == 0){
+						location.reload();
+					} else {
+						alert(data.returnMessage);	
+					}
+				},
+				error: function(data){
+					alert("Error creating new activity.");
 				}
-			},
-			error: function(data){
-				alert("Error creating new activity.");
-			}
-		});
+			});
+		}
 	}
 
-	newActivityFormValidation(activityFormDate, activityFormTime){
+	newActivityFormValidation(activityDate, activityTimeHour, activityTimeMinute){
 		var isValid = 1;
-		var activityDate = $(activityFormDate).val().trim();
-		var activityTime = $(activityFormTime).val().trim();
 		
 		if(activityDate == ''){
 			isValid = 0;
-			$(activityFormDate).addClass("is-invalid");
+			$("#newActivityDate").addClass("is-invalid");
 		} else {
-			$(activityFormDate).removeClass("is-invalid");
+			$("#newActivityDate").removeClass("is-invalid");
 		}
 		
-		if(activityTime == ''){
+		if(activityTimeHour == ''){
 			isValid = 0;
-			$(activityFormTime).addClass("is-invalid");
+			$("#newActivityTimeHour").addClass("is-invalid");
 		} else {
-			$(activityFormTime).removeClass("is-invalid");
+			$("#newActivityTimeHour").removeClass("is-invalid");
+		}
+		
+		if(activityTimeMinute == ''){
+			isValid = 0;
+			$("#newActivityTimeMinute").addClass("is-invalid");
+		} else {
+			$("#newActivityTimeMinute").removeClass("is-invalid");
 		}
 		
 		return isValid;
@@ -321,6 +333,26 @@ class activity {
 		
 		for(let i = 0; i < fields.length; i++){
 			if($(fields[i]).val() == ''){
+				$(fields[i]).addClass('is-invalid');
+				isValid = 0;
+			} else {
+				$(fields[i]).removeClass('is-invalid');
+			}
+		}
+		
+		return isValid;
+	}
+	
+	checkRequiredTimes(fields){
+		
+		var isValid = 1;
+		
+		var time;
+		
+		for(let i = 0; i < fields.length; i++){
+			time = this.formatTime($(fields[i]).val());
+			
+			if(!time){
 				$(fields[i]).addClass('is-invalid');
 				isValid = 0;
 			} else {

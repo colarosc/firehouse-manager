@@ -29,6 +29,10 @@ public class FormatValue {
 				pattern = "HH:mm:ss";
 				break;
 	
+			case 5:
+				pattern = "yyyy-MM-dd HH:mm:ss";
+				break;
+				
 			default:
 				pattern = "MM/dd/yyyy HH:mm:ss";
 				break;

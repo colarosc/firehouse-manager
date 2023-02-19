@@ -1,6 +1,7 @@
 package com.volytica.controller;
 
 import java.io.FileNotFoundException;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -43,6 +44,7 @@ import com.volytica.model.storedprocedure.ActivitySaveActivity;
 import com.volytica.model.storedprocedure.ActivityUnassignStaff;
 import com.volytica.model.storedprocedure.ActivityUnlockActivity;
 import com.volytica.model.storedprocedure.LookupList;
+import com.volytica.util.service.FormatValue;
 import com.volytica.util.service.LookupListService;
 
 import net.sf.jasperreports.engine.JRException;
@@ -303,7 +305,7 @@ public class ActivityController {
 	}*/
 	
 	@GetMapping("/PrintIncidentDetail")
-	public ResponseEntity<byte[]> printIncidentDetailReport( ("activityId") int activityId) throws FileNotFoundException, JRException {
+	public ResponseEntity<byte[]> printIncidentDetailReport(@RequestParam("activityId") int activityId) throws FileNotFoundException, JRException {
 		
 		Integer stationId = (Integer) session.getAttribute("defaultStation");
 		String userName = SecurityContextHolder.getContext().getAuthentication().getName();
@@ -350,14 +352,17 @@ public class ActivityController {
 	}
 	
 	@GetMapping("/PrintStaffActivity")
-	public ResponseEntity<byte[]> printStaffActivityReport() throws FileNotFoundException, JRException {
+	public ResponseEntity<byte[]> printStaffActivityReport(@RequestParam("startDate") Date startDate, @RequestParam("endDate") Date endDate) throws FileNotFoundException, JRException {
+		
 		
 		Integer stationId = (Integer) session.getAttribute("defaultStation");
+		String formattedStartDate = FormatValue.formatDate(startDate,5);
+		String formattedEndDate = FormatValue.formatDate(endDate,5);
 		
 		Map<String, Object> parameters = new HashMap<>();
 		parameters.put("stationId", stationId);
-		parameters.put("startDate", startDate);
-		parameters.put("endDate", endDate);
+		parameters.put("startDate", formattedStartDate);
+		parameters.put("endDate", formattedEndDate);
 		
 		return jasperReportService.printReport("StaffActivity.jrxml", parameters);
 	}
