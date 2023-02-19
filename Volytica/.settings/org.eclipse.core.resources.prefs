@@ -1,9 +1,10 @@
 eclipse.preferences.version=1
-encoding//src/main/resources/Blank_Letter.jrxml=UTF-8
+encoding//src/main/resources/Department.jrxml=UTF-8
 encoding//src/main/resources/IncidentDetail.jrxml=UTF-8
 encoding//src/main/resources/IncidentDetail_Apparatus.jrxml=UTF-8
 encoding//src/main/resources/IncidentDetail_Department.jrxml=UTF-8
 encoding//src/main/resources/IncidentDetail_NonApparatus.jrxml=UTF-8
 encoding//src/main/resources/IncidentDetail_Roles.jrxml=UTF-8
+encoding//src/main/resources/StaffActivity.jrxml=UTF-8
 encoding//src/main/resources/legacy\ incident\ report.jrxml=UTF-8
 encoding//src/main/webapp/WEB-INF/views/index.jsp=UTF-8

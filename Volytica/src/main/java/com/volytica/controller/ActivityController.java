@@ -303,7 +303,7 @@ public class ActivityController {
 	}*/
 	
 	@GetMapping("/PrintIncidentDetail")
-	public ResponseEntity<byte[]> printIncidentDetailReport(@RequestParam("activityId") int activityId) throws FileNotFoundException, JRException {
+	public ResponseEntity<byte[]> printIncidentDetailReport( ("activityId") int activityId) throws FileNotFoundException, JRException {
 		
 		Integer stationId = (Integer) session.getAttribute("defaultStation");
 		String userName = SecurityContextHolder.getContext().getAuthentication().getName();
@@ -347,5 +347,18 @@ public class ActivityController {
 		parameters.put("department", "Clarks Summit Fire Co.");
 		
 		jasperReportService.archiveReport("IncidentDetail.jrxml", fileName, "c:\\ReportExport", parameters);
+	}
+	
+	@GetMapping("/PrintStaffActivity")
+	public ResponseEntity<byte[]> printStaffActivityReport() throws FileNotFoundException, JRException {
+		
+		Integer stationId = (Integer) session.getAttribute("defaultStation");
+		
+		Map<String, Object> parameters = new HashMap<>();
+		parameters.put("stationId", stationId);
+		parameters.put("startDate", startDate);
+		parameters.put("endDate", endDate);
+		
+		return jasperReportService.printReport("StaffActivity.jrxml", parameters);
 	}
 }
