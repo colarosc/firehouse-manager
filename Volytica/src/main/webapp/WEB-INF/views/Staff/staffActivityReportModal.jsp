@@ -1,5 +1,5 @@
 <div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="staffActivityReportModal">
-	<div class="modal-dialog  modal-sm">
+	<div class="modal-dialog  modal-md">
 		<div class="modal-content">
 			<div class="modal-header">
 				<h5 class="modal-title">Staff Activity Report</h5>
@@ -43,7 +43,6 @@
 				</form:form>
 			</div>
 			<div class="modal-footer">
-				<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Clear</button>
 				<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
 				<button id="runStaffActivityReport" type="button" class="btn btn-primary btn-sm"><span class="oi oi-trash"></span> Run</button>
 			</div>

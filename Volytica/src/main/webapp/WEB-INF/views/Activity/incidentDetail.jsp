@@ -203,6 +203,7 @@
 						</div>
 					</div>
 					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary btn-sm" onclick="open('${pageContext.request.contextPath}/Activity/PrintImportDetail?activityId=${activityDetail.activityId}','_blank')">Print</button>
 						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
 					</div>
 				</div>

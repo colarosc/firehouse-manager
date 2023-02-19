@@ -16,6 +16,7 @@ import org.springframework.security.access.annotation.Secured;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.ui.context.Theme;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -354,7 +355,6 @@ public class ActivityController {
 	@GetMapping("/PrintStaffActivity")
 	public ResponseEntity<byte[]> printStaffActivityReport(@RequestParam("startDate") Date startDate, @RequestParam("endDate") Date endDate) throws FileNotFoundException, JRException {
 		
-		
 		Integer stationId = (Integer) session.getAttribute("defaultStation");
 		String formattedStartDate = FormatValue.formatDate(startDate,5);
 		String formattedEndDate = FormatValue.formatDate(endDate,5);
@@ -365,5 +365,18 @@ public class ActivityController {
 		parameters.put("endDate", formattedEndDate);
 		
 		return jasperReportService.printReport("StaffActivity.jrxml", parameters);
+	}
+	
+	@GetMapping("/PrintImportDetail")
+	public ModelAndView printImportDetail(ModelAndView model, @RequestParam("activityId") int activityId) {
+		
+		Integer stationId = (Integer) session.getAttribute("defaultStation");
+		
+		ActivityGetActivityImportDetail importDetail = activityService.getActivityImportDetail(activityId, stationId);
+		
+		model.addObject("importDetail", importDetail);
+		model.setViewName("Activity/printImportDetail");
+		
+		return model;
 	}
 }
