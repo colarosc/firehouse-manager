@@ -52,7 +52,7 @@ import net.sf.jasperreports.engine.JRException;
 
 @Controller
 @RequestMapping("/Activity")
-@Secured("ROLE_ACTIVITY_READ")
+@Secured({"ROLE_ACTIVITY_READ","ROLE_ACTIVITY_ADMIN"})
 public class ActivityController {
 
 	static Logger log = Logger.getLogger(ActivityController.class);

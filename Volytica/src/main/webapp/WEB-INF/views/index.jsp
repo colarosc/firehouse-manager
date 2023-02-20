@@ -12,7 +12,7 @@
 
 	<jsp:attribute name="content">
 		<div class="row">
-				<sec:authorize access="hasRole('ROLE_ACTIVITY_READ')">
+				<sec:authorize access="hasAnyRole('ROLE_ACTIVITY_READ','ROLE_ACTIVITY_ADMIN')">
 					<a href="Activity" class="col-6 col-sm-6 col-md-4 col-lg-3 col-xl-2 pb-4">
 						<div class="card bg-light">
 							<div class="card-body">
