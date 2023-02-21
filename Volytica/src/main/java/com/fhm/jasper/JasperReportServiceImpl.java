@@ -32,10 +32,10 @@ public class JasperReportServiceImpl implements JasperReportService {
 	private JasperPrint generateReport(String reportTemplate, Map<String, Object> parameters) throws FileNotFoundException, JRException, SQLException {
 
 		Properties properties = new Properties();
-		properties.setProperty("user", "jasper");
-		properties.setProperty("password", "jasper");
+		properties.setProperty("user", "sa");
+		properties.setProperty("password", "Ckingdom2000");
 		
-		Connection connection = DriverManager.getConnection("jdbc:sqlserver://datawarehouse.csfire.net:1433;databaseName=Volytica", properties);
+		Connection connection = DriverManager.getConnection("jdbc:sqlserver://localhost:1433;databaseName=FirehouseManager", properties);
 		
 		File file = ResourceUtils.getFile("classpath:" + reportTemplate);
 
