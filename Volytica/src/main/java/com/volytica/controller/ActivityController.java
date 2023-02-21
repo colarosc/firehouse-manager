@@ -123,9 +123,13 @@ public class ActivityController {
 	
 	@PostMapping(path="/LockActivity",produces=MediaType.APPLICATION_JSON_VALUE)
 	@ResponseBody
-	public ActivityLockActivity lockActivity(int activityId) throws FileNotFoundException, JRException {
+	public ActivityLockActivity lockActivity(int activityId) {
 		
-		archiveIncidentDetailReport(activityId);
+		try {
+			archiveIncidentDetailReport(activityId);
+		} catch (Exception e) {
+			log.error(e);
+		}
 		
 		String userName = SecurityContextHolder.getContext().getAuthentication().getName();
 		Integer stationId = (Integer) session.getAttribute("defaultStation");
@@ -346,6 +350,7 @@ public class ActivityController {
 		
 		Map<String, Object> parameters = new HashMap<>();
 		parameters.put("stationId", stationId);
+		parameters.put("activityId", activityId);
 		parameters.put("userName", userName);
 		parameters.put("department", "Clarks Summit Fire Co.");
 		

@@ -591,5 +591,26 @@
 		$("#printActivity").click(function(){
 			open("${pageContext.request.contextPath}/Activity/PrintIncidentDetail?activityId=" + $("#activityId").val()).print(); return false;
 		});
+		
+		// Run staff activity report
+		$("#runStaffActivityReport").click(function(){
+			var startDate = $("#staffActivityReportStartDate").val();
+			var startHour = activity.formatTime($("#staffActivityReportStartTime").val());
+			var endDate = $("#staffActivityReportEndDate").val();
+			var endHour = activity.formatTime($("#staffActivityReportEndTime").val());
+			
+			var isValid = 0;
+			
+			isValid = activity.checkRequiredFields(["#staffActivityReportStartDate","#staffActivityReportEndDate"]);
+			isValid = activity.checkRequiredTimes(["#staffActivityReportStartTime","#staffActivityReportEndTime"]);
+			
+			if(isValid == 1){
+				
+				startDate = startDate + " " + startHour;
+				endDate = endDate + " " + endHour;
+				
+				open("${pageContext.request.contextPath}/Activity/PrintStaffActivity?startDate=" + startDate + "&endDate=" + endDate);
+			}
+		});
 	});
 </script>);
