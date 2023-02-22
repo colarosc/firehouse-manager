@@ -165,7 +165,6 @@
 											<option>21</option>
 											<option>22</option>
 											<option>23</option>
-											<option>24</option>
 										</select>
 										<span class="pl-1 pr-1"> <b>:</b> </span>
 										<select id="newActivityTimeMinute" class="form-control form-control-sm">
@@ -369,12 +368,13 @@
 			var endDate = $("#staffActivityReportEndDate").val();
 			var endHour = activity.formatTime($("#staffActivityReportEndTime").val());
 			
-			var isValid = 0;
+			var isValid1 = 0;
+			var isValid2 = 0;
 			
-			isValid = activity.checkRequiredFields(["#staffActivityReportStartDate","#staffActivityReportEndDate"]);
-			isValid = activity.checkRequiredTimes(["#staffActivityReportStartTime","#staffActivityReportEndTime"]);
+			isValid1 = activity.checkRequiredFields(["#staffActivityReportStartDate","#staffActivityReportEndDate"]);
+			isValid2 = activity.checkRequiredTimes(["#staffActivityReportStartTime","#staffActivityReportEndTime"]);
 			
-			if(isValid == 1){
+			if(isValid1 == 1 && isValid2 == 1){
 				
 				startDate = startDate + " " + startHour;
 				endDate = endDate + " " + endHour;
