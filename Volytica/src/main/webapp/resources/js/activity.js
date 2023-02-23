@@ -237,7 +237,7 @@ class activity {
 		var activityDateTime = activityDate + " " + this.formatTime(activityTimeHour + ":" + activityTimeMinute)
 		
 		isValid = this.newActivityFormValidation(activityDate, activityTimeHour, activityTimeMinute);
-		alert(activityDateTime);
+		
 		if (isValid == 1) {
 			$.ajax({
 				url: "/FHM/Activity/CreateNewActivity",
