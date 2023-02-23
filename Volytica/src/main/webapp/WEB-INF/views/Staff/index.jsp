@@ -112,21 +112,21 @@
 						<form:form id="newIncidentForm">
 							<div class="form-row">
 								<div class="form-group col-xl-3 col-md-4">
-									<label for="endDate">Effective Start</label>
+									<label for="staffEffectiveStart">Effective Start</label>
 									<div class="input-group input-group-sm">
 										<div class="input-group-prepend">
 											<span class="input-group-text"><span class="oi oi-calendar"></span></span>
 										</div>
-										<input type="text" id="endDate" class="form-control form-control-sm datepicker" />
+										<input type="text" id="staffEffectiveStart" class="form-control form-control-sm datepicker" disabled />
 									</div>
 								</div>
 								<div class="form-group col-xl-3 col-md-4">
-									<label for="endDate">Effective End</label>
+									<label for="staffEffectiveEnd">Effective End</label>
 									<div class="input-group input-group-sm">
 										<div class="input-group-prepend">
 											<span class="input-group-text"><span class="oi oi-calendar"></span></span>
 										</div>
-										<input type="text" id="endDate" class="form-control form-control-sm datepicker" />
+										<input type="text" id="staffEffectiveEnd" class="form-control form-control-sm datepicker" disabled />
 									</div>
 								</div>
 							</div>
@@ -147,7 +147,7 @@
 					</div>
 					<div class="modal-footer">
 						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
-						<button id="saveNewActivity" type="button" class="btn btn-success btn-sm">Save</button>
+						<button id="saveStaff" type="button" class="btn btn-success btn-sm">Save</button>
 					</div>
 				</div>
 			</div>
@@ -177,9 +177,6 @@
 		$("#activeStaffTable").dataTable({
 			ajax : {
 				url : "${pageContext.request.contextPath}/Staff/GetStaff/Active",
-				//data: function(d){
-				//	d.isIncident = 1	
-				//},
 				dataSrc : ""
 			},
 			order : [ [ 2, "asc" ] ],
@@ -207,9 +204,6 @@
 		$("#inactiveStaffTable").dataTable({
 			ajax : {
 				url : "${pageContext.request.contextPath}/Staff/GetStaff/Inactive",
-				//data: function(d){
-				//	d.isIncident = 1	
-				//},
 				dataSrc : ""
 			},
 			order : [ [ 2, "asc" ] ],
@@ -222,7 +216,7 @@
 	        },
 			columns : [ 
 				{
-					render: function(data,type,full){return "<a href='${pageContext.request.contextPath}/Activity/IncidentDetail?activityId=" + full["activityId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+					render: function(data,type,full){return "<a href='#' id='openstaffdetail' staffid='" + full["staffId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
 					orderable: false,
 					respoonsivePriority: 1
 				},
@@ -236,6 +230,33 @@
 		
 		$(document).on("click", "#openstaffdetail", function(){
 			var staffId = $(this).attr("staffid")
+			
+			$("#staffEffectiveDates").dataTable().fnDestroy()
+				
+			$("#staffEffectiveDates").dataTable({
+		 		ajax: {
+		                url: "${pageContext.request.contextPath}/Staff/GetStaffStatus/" + staffId,
+		                dataSrc: ""
+		 			},
+		 		order: [[0,"desc"]],
+		 		responsive: true,
+		 		searching: false,
+		 		lengthChange: false,
+				processing: true,
+		        language: {
+
+		            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+		        },
+		        columns : [ 
+					{
+						render: function(data,type,full){return "<a href='#' id='loadStaffStatusDetail' staffstatusid='" + full["staffStatusId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+						orderable: false,
+						respoonsivePriority: 2
+					},
+					{data : "effectiveStart", responsivePriority: 1},
+					{data : "effectiveEnd", responsivePriority: 1}
+				]
+			});
 			
 			$.ajax({
 	            url:'${pageContext.request.contextPath}/Staff/GetStaffDetail/' + staffId,
@@ -254,6 +275,63 @@
 	                showErrorModal("Unable to staff detail.", "ERROR: Unable to load requested staff details.");
 	            }
 	        });
+		});
+		
+		$(document).on("click", "#loadStaffStatusDetail", function(){
+			var staffStatusId = $(this).attr("staffstatusid");
+			
+			$.ajax({
+	            url:'${pageContext.request.contextPath}/Staff/GetStaffStatusDetail/' + staffStatusId,
+	            method: 'GET',
+	            dataType: "json",
+	            async: true,
+	            success: function (response) {
+	            	$("#staffEffectiveStart").datepicker("setDate", response.effectiveStart);
+	            	$("#staffEffectiveStart").datepicker("setDate", response.effectiveStart);
+	            	$('input[id="staffStatusId"]').val(response.staffStatusId);
+	            },
+	            error:function(data,status,er) {
+	                showErrorModal("Unable to staff status dates.", "ERROR: Unable to load requested staff status details for effective dates.");
+	            }
+	        });
+		});
+		
+		$("#saveStaff").click(function(){
+			
+			staffId = $("#staffId").val()
+			
+			if(staffId == ""){
+				staffId = 0;
+			}
+			
+			$.ajax({
+				url: "${pageContext.request.contextPath}/Staff/SaveStaff/" + staffId,
+				method: "POST",
+				async: false,
+				data: {
+					staffId: staffId,
+					firstName: $("#staffFirstName").val(),
+					lastName: $("#staffLastName").val(),
+					prefix: $("#staffPrefix").val(),
+					suffix: $("#staffSuffix").val(),
+					mi: $("#staffMi").val(),
+					username: $("#staffUsername").val()
+				},
+				success: function(data){
+					if(data.returnCode != 0){
+						alertToast("danger",data.returnMessage,5);
+					} else {
+						alertToast("success",data.returnMessage);
+					}
+					
+					x = data.returnCode;
+				},
+				error: function(data){
+					alertToast("danger","Error saving user. Scripting call failed.",10);
+					
+					x = data.returnCode;
+				}
+			});
 		});
 	});
 </script>

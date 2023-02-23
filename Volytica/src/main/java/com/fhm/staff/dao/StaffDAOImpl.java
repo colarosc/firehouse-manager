@@ -9,9 +9,11 @@ import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.StaffGetStaff;
 import com.volytica.model.storedprocedure.StaffGetStaffDetail;
+import com.volytica.model.storedprocedure.StaffGetStatus;
+import com.volytica.model.storedprocedure.StaffGetStatusDetail;
+import com.volytica.model.storedprocedure.StaffSaveStaff;
 import com.volytica.security.SecurityConfig;
 
 @Repository
@@ -45,6 +47,57 @@ public class StaffDAOImpl implements StaffDAO {
 		
 		try {
 			StaffGetStaffDetail result = query.getSingleResult();
+			return result;
+		} catch (Exception e) {
+			return null;
+		}
+	}
+	
+	public List<StaffGetStatus> getStaffStatus(int staffId, int stationId){
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<StaffGetStatus> query = currentSession.createNativeQuery("EXEC usp_Staff_GetStaffStatus :StaffID, :StationID", StaffGetStatus.class);
+		query.setParameter("StaffID", staffId);
+		query.setParameter("StationID", stationId);
+		
+		List<StaffGetStatus> result = query.getResultList();
+		
+		return result;
+	}
+	
+	public StaffGetStatusDetail getStaffStatusDetail(int staffStatusId, int stationId){
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<StaffGetStatusDetail> query = currentSession.createNativeQuery("EXEC usp_Staff_GetStaffStatusDetail :StaffStatusID, :StationID", StaffGetStatusDetail.class);
+		query.setParameter("StaffStatusID", staffStatusId);
+		query.setParameter("StationID", stationId);
+		
+		try {
+			StaffGetStatusDetail result = query.getSingleResult();
+			return result;
+		} catch (Exception e) {
+			return null;
+		}
+	}
+	
+	public StaffSaveStaff saveStaff(StaffSaveStaff staffSaveStaff){
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<StaffSaveStaff> query = currentSession.createNativeQuery("EXEC usp_Staff_SaveStaff :StaffID, :FirstName, :LastName, :Prefix, :Suffix, :MI, :Username, :StationID", StaffSaveStaff.class);
+		query.setParameter("StaffID", staffSaveStaff.getStaffid());
+		query.setParameter("FirstName", staffSaveStaff.getFirstName());
+		query.setParameter("LastName", staffSaveStaff.getLastName());
+		query.setParameter("Prefix", staffSaveStaff.getPrefix());
+		query.setParameter("Suffix", staffSaveStaff.getSuffix());
+		query.setParameter("MI", staffSaveStaff.getMi());
+		query.setParameter("Username", staffSaveStaff.getUsername());
+		query.setParameter("StationID", staffSaveStaff.getStationId());
+		
+		try {
+			StaffSaveStaff result = query.getSingleResult();
 			return result;
 		} catch (Exception e) {
 			return null;

@@ -203,7 +203,7 @@
 						</div>
 					</div>
 					<div class="modal-footer">
-						<button type="button" class="btn btn-secondary btn-sm" onclick="open('${pageContext.request.contextPath}/Activity/PrintImportDetail?activityId=${activityDetail.activityId}','_blank')">Print</button>
+						<button id="printImportDetail" type="button" class="btn btn-secondary btn-sm" >Print</button>
 						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
 					</div>
 				</div>
@@ -592,6 +592,11 @@
 			open("${pageContext.request.contextPath}/Activity/PrintIncidentDetail?activityId=" + $("#activityId").val()).print(); return false;
 		});
 		
+		// Print import detail
+		$("#printImportDetail").click(function(){
+			open("${pageContext.request.contextPath}/Activity/PrintImportDetail?activityId=" + $("#activityId").val()).print(); return false;
+		});
+		
 		// Run staff activity report
 		$("#runStaffActivityReport").click(function(){
 			var startDate = $("#staffActivityReportStartDate").val();
@@ -599,12 +604,13 @@
 			var endDate = $("#staffActivityReportEndDate").val();
 			var endHour = activity.formatTime($("#staffActivityReportEndTime").val());
 			
-			var isValid = 0;
+			var isValid1 = 0;
+			var isValid2 = 0;
 			
-			isValid = activity.checkRequiredFields(["#staffActivityReportStartDate","#staffActivityReportEndDate"]);
-			isValid = activity.checkRequiredTimes(["#staffActivityReportStartTime","#staffActivityReportEndTime"]);
+			isValid1 = activity.checkRequiredFields(["#staffActivityReportStartDate","#staffActivityReportEndDate"]);
+			isValid2 = activity.checkRequiredTimes(["#staffActivityReportStartTime","#staffActivityReportEndTime"]);
 			
-			if(isValid == 1){
+			if(isValid1 == 1 && isValid2 == 1){
 				
 				startDate = startDate + " " + startHour;
 				endDate = endDate + " " + endHour;

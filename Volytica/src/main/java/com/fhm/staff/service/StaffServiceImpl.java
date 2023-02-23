@@ -9,6 +9,9 @@ import org.springframework.transaction.annotation.Transactional;
 import com.fhm.staff.dao.StaffDAO;
 import com.volytica.model.storedprocedure.StaffGetStaff;
 import com.volytica.model.storedprocedure.StaffGetStaffDetail;
+import com.volytica.model.storedprocedure.StaffGetStatus;
+import com.volytica.model.storedprocedure.StaffGetStatusDetail;
+import com.volytica.model.storedprocedure.StaffSaveStaff;
 
 @Service
 public class StaffServiceImpl implements StaffService {
@@ -28,5 +31,26 @@ public class StaffServiceImpl implements StaffService {
 	public StaffGetStaffDetail getStaffDetail(int staffId, int stationId) {
 		
 		return staffDAO.getStaffDetail(staffId, stationId);
+	}
+
+	@Override
+	@Transactional
+	public List<StaffGetStatus> getStaffStatus(int staffId, int stationId) {
+		
+		return staffDAO.getStaffStatus(staffId, stationId);
+	}
+
+	@Override
+	@Transactional
+	public StaffGetStatusDetail getStaffStatusDetail(int staffStatusId, int stationId) {
+		
+		return staffDAO.getStaffStatusDetail(staffStatusId, stationId);
+	}
+	
+	@Override
+	@Transactional
+	public StaffSaveStaff saveStaff(StaffSaveStaff staffSaveStaff) {
+
+		return staffDAO.saveStaff(staffSaveStaff);
 	}
 }
