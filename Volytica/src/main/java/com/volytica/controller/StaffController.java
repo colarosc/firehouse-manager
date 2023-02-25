@@ -4,15 +4,14 @@ import java.util.List;
 
 import javax.servlet.http.HttpSession;
 
+import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
-import org.springframework.security.access.annotation.Secured;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
 
@@ -22,11 +21,15 @@ import com.volytica.model.storedprocedure.StaffGetStaffDetail;
 import com.volytica.model.storedprocedure.StaffGetStatus;
 import com.volytica.model.storedprocedure.StaffGetStatusDetail;
 import com.volytica.model.storedprocedure.StaffSaveStaff;
+import com.volytica.model.storedprocedure.StaffSaveStaffStatus;
+import com.volytica.security.SecurityConfig;
 
 @Controller
 @RequestMapping("/Staff")
 //@Secured({"ROLE_STAFF_READ","ROLE_DEPARTMENT_ADMIN"})
 public class StaffController {
+	
+	static Logger log = Logger.getLogger(SecurityConfig.class);
 
 	@Autowired
 	private StaffService staffService;
@@ -78,19 +81,25 @@ public class StaffController {
 		return staffService.getStaffStatusDetail(staffStatusId, stationId);
 	}
 	
-	@PostMapping(path="/SaveStaff/{staffId}",produces=MediaType.APPLICATION_JSON_VALUE)
+	@PostMapping(path="/SaveStaff",produces=MediaType.APPLICATION_JSON_VALUE)
 	@ResponseBody
 	public StaffSaveStaff saveStaff(StaffSaveStaff staffSaveStaff) {
 		
+		log.info(staffSaveStaff.toString());
 		
 		staffSaveStaff.setStationId((Integer) session.getAttribute("defaultStation"));
 		staffSaveStaff.setUsername(SecurityContextHolder.getContext().getAuthentication().getName());
 		
 		return staffService.saveStaff(staffSaveStaff);
 	}
-	/*
-	public List<String> saveStaffStatus() {
+	
+	@PostMapping(path="/SaveStaffStatus",produces=MediaType.APPLICATION_JSON_VALUE)
+	@ResponseBody
+	public StaffSaveStaffStatus saveStaffStatus(StaffSaveStaffStatus staffSaveStaffStatus) {
 		
-		return null;
-	}*/
+		staffSaveStaffStatus.setStationId((Integer) session.getAttribute("defaultStation"));
+		staffSaveStaffStatus.setUsername(SecurityContextHolder.getContext().getAuthentication().getName());
+		
+		return staffService.saveStaffStatus(staffSaveStaffStatus);
+	}
 }

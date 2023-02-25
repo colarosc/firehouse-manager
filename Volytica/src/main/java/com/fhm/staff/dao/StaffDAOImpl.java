@@ -14,6 +14,7 @@ import com.volytica.model.storedprocedure.StaffGetStaffDetail;
 import com.volytica.model.storedprocedure.StaffGetStatus;
 import com.volytica.model.storedprocedure.StaffGetStatusDetail;
 import com.volytica.model.storedprocedure.StaffSaveStaff;
+import com.volytica.model.storedprocedure.StaffSaveStaffStatus;
 import com.volytica.security.SecurityConfig;
 
 @Repository
@@ -84,10 +85,12 @@ public class StaffDAOImpl implements StaffDAO {
 	
 	public StaffSaveStaff saveStaff(StaffSaveStaff staffSaveStaff){
 		
+		log.info("Staff ID:" + staffSaveStaff.getStaffId());
+		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
 		Query<StaffSaveStaff> query = currentSession.createNativeQuery("EXEC usp_Staff_SaveStaff :StaffID, :FirstName, :LastName, :Prefix, :Suffix, :MI, :Username, :StationID", StaffSaveStaff.class);
-		query.setParameter("StaffID", staffSaveStaff.getStaffid());
+		query.setParameter("StaffID", staffSaveStaff.getStaffId());
 		query.setParameter("FirstName", staffSaveStaff.getFirstName());
 		query.setParameter("LastName", staffSaveStaff.getLastName());
 		query.setParameter("Prefix", staffSaveStaff.getPrefix());
@@ -98,6 +101,27 @@ public class StaffDAOImpl implements StaffDAO {
 		
 		try {
 			StaffSaveStaff result = query.getSingleResult();
+			return result;
+		} catch (Exception e) {
+			return null;
+		}
+	}
+	
+	public StaffSaveStaffStatus saveStaffStatus(StaffSaveStaffStatus staffSaveStaffStatus){
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<StaffSaveStaffStatus> query = currentSession.createNativeQuery("EXEC usp_Staff_SaveStaffStatus :StaffStatusID, :StaffID, :Status, :EffectiveStart, :EffectiveEnd, :Username, :StationID", StaffSaveStaffStatus.class);
+		query.setParameter("StaffStatusID", staffSaveStaffStatus.getStaffStatusId());
+		query.setParameter("StaffID", staffSaveStaffStatus.getStaffId());
+		query.setParameter("Status", null);
+		query.setParameter("EffectiveStart", staffSaveStaffStatus.getEffectiveStart());
+		query.setParameter("EffectiveEnd", staffSaveStaffStatus.getEffectiveEnd());
+		query.setParameter("Username", staffSaveStaffStatus.getUsername());
+		query.setParameter("StationID", staffSaveStaffStatus.getStationId());
+		
+		try {
+			StaffSaveStaffStatus result = query.getSingleResult();
 			return result;
 		} catch (Exception e) {
 			return null;

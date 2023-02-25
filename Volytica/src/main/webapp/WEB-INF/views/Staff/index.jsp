@@ -107,6 +107,7 @@
 									<input type="text" id="staffSuffix" class="form-control form-control-sm" value="" />
 								</div>
 							</div>
+							<input type="hidden" id="staffId" value="" />
 						</form:form>
 						<hr />
 						<form:form id="newIncidentForm">
@@ -298,24 +299,26 @@
 		
 		$("#saveStaff").click(function(){
 			
-			staffId = $("#staffId").val()
+			id = $("#staffId").val()
+			alert($("#staffId").val());
 			
-			if(staffId == ""){
-				staffId = 0;
-			}
+			/*if(id == ""){
+				id = 0;
+			}*/
 			
 			$.ajax({
-				url: "${pageContext.request.contextPath}/Staff/SaveStaff/" + staffId,
+				url: "${pageContext.request.contextPath}/Staff/SaveStaff",
 				method: "POST",
 				async: false,
 				data: {
-					staffId: staffId,
+					
 					firstName: $("#staffFirstName").val(),
 					lastName: $("#staffLastName").val(),
 					prefix: $("#staffPrefix").val(),
 					suffix: $("#staffSuffix").val(),
 					mi: $("#staffMi").val(),
-					username: $("#staffUsername").val()
+					username: $("#staffUsername").val(),
+					staffId: 231
 				},
 				success: function(data){
 					if(data.returnCode != 0){
@@ -332,6 +335,37 @@
 					x = data.returnCode;
 				}
 			});
+			
+			/*if(staffStatusId != ""){
+				$.ajax({
+					url: "${pageContext.request.contextPath}/Staff/SaveStaffStatus/0",
+					method: "POST",
+					async: false,
+					data: {
+						staffId: staffId,
+						firstName: $("#staffFirstName").val(),
+						lastName: $("#staffLastName").val(),
+						prefix: $("#staffPrefix").val(),
+						suffix: $("#staffSuffix").val(),
+						mi: $("#staffMi").val(),
+						username: $("#staffUsername").val()
+					},
+					success: function(data){
+						if(data.returnCode != 0){
+							alertToast("danger",data.returnMessage,5);
+						} else {
+							alertToast("success",data.returnMessage);
+						}
+						
+						x = data.returnCode;
+					},
+					error: function(data){
+						alertToast("danger","Error saving user. Scripting call failed.",10);
+						
+						x = data.returnCode;
+					}
+				});
+			}*/
 		});
 	});
 </script>

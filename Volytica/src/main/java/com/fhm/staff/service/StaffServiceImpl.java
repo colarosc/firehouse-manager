@@ -12,6 +12,7 @@ import com.volytica.model.storedprocedure.StaffGetStaffDetail;
 import com.volytica.model.storedprocedure.StaffGetStatus;
 import com.volytica.model.storedprocedure.StaffGetStatusDetail;
 import com.volytica.model.storedprocedure.StaffSaveStaff;
+import com.volytica.model.storedprocedure.StaffSaveStaffStatus;
 
 @Service
 public class StaffServiceImpl implements StaffService {
@@ -52,5 +53,12 @@ public class StaffServiceImpl implements StaffService {
 	public StaffSaveStaff saveStaff(StaffSaveStaff staffSaveStaff) {
 
 		return staffDAO.saveStaff(staffSaveStaff);
+	}
+
+	@Override
+	@Transactional
+	public StaffSaveStaffStatus saveStaffStatus(StaffSaveStaffStatus staffSaveStaffStatus) {
+		
+		return staffDAO.saveStaffStatus(staffSaveStaffStatus);
 	}
 }

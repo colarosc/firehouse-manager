@@ -11,8 +11,8 @@ import javax.persistence.Transient;
 public class StaffSaveStaff {
 
 	@Id
-	@Column(name = "StaffId")
-	private int staffid;		
+	@Column(name = "StaffID")
+	private Integer staffId;		
 			
 	@Transient
 	private String firstName; 
@@ -45,12 +45,19 @@ public class StaffSaveStaff {
 		
 	}
 
-	public int getStaffid() {
-		return staffid;
+	@Override
+	public String toString() {
+		return "StaffSaveStaff [staffId=" + staffId + ", firstName=" + firstName + ", lastName=" + lastName
+				+ ", prefix=" + prefix + ", suffix=" + suffix + ", mi=" + mi + ", username=" + username + ", stationId="
+				+ stationId + ", returnCode=" + returnCode + ", returnMessage=" + returnMessage + "]";
 	}
 
-	public void setStaffid(int staffid) {
-		this.staffid = staffid;
+	public int getStaffId() {
+		return staffId;
+	}
+
+	public void setStaffid(int staffId) {
+		this.staffId = staffId;
 	}
 
 	public String getFirstName() {
