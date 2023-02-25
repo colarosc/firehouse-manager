@@ -299,26 +299,25 @@
 		
 		$("#saveStaff").click(function(){
 			
-			id = $("#staffId").val()
+			staffId = $("#staffId").val()
 			alert($("#staffId").val());
 			
-			/*if(id == ""){
+			if(staffId == ""){
 				id = 0;
-			}*/
+			}
 			
 			$.ajax({
 				url: "${pageContext.request.contextPath}/Staff/SaveStaff",
 				method: "POST",
 				async: false,
 				data: {
-					
+					staffId: staffId,
 					firstName: $("#staffFirstName").val(),
 					lastName: $("#staffLastName").val(),
 					prefix: $("#staffPrefix").val(),
 					suffix: $("#staffSuffix").val(),
 					mi: $("#staffMi").val(),
-					username: $("#staffUsername").val(),
-					staffId: 231
+					username: $("#staffUsername").val()
 				},
 				success: function(data){
 					if(data.returnCode != 0){

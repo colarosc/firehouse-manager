@@ -56,7 +56,7 @@ public class StaffSaveStaff {
 		return staffId;
 	}
 
-	public void setStaffid(int staffId) {
+	public void setStaffId(int staffId) {
 		this.staffId = staffId;
 	}
 

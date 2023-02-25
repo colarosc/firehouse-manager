@@ -51,7 +51,13 @@ public class StaffServiceImpl implements StaffService {
 	@Override
 	@Transactional
 	public StaffSaveStaff saveStaff(StaffSaveStaff staffSaveStaff) {
-
+		
+		Integer staffId = staffSaveStaff.getStaffId();
+		
+		if(staffId == null) {
+			staffSaveStaff.setStaffId(0);
+		}
+		
 		return staffDAO.saveStaff(staffSaveStaff);
 	}
 
