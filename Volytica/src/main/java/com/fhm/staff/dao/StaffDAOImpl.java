@@ -27,6 +27,8 @@ public class StaffDAOImpl implements StaffDAO {
 
 	public List<StaffGetStaff> getStaff(String status, int stationId){
 		
+		log.info("Status: " + status);
+		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
 		Query<StaffGetStaff> query = currentSession.createNativeQuery("EXEC usp_Staff_GetStaff :Status, :StationID", StaffGetStaff.class);
@@ -39,6 +41,8 @@ public class StaffDAOImpl implements StaffDAO {
 	}
 	
 	public StaffGetStaffDetail getStaffDetail(int staffId, int stationId){
+		
+		log.info("StaffID: " + staffId);
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
@@ -56,6 +60,8 @@ public class StaffDAOImpl implements StaffDAO {
 	
 	public List<StaffGetStatus> getStaffStatus(int staffId, int stationId){
 		
+		log.info("StaffID: " + staffId);
+		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
 		Query<StaffGetStatus> query = currentSession.createNativeQuery("EXEC usp_Staff_GetStaffStatus :StaffID, :StationID", StaffGetStatus.class);
@@ -68,6 +74,8 @@ public class StaffDAOImpl implements StaffDAO {
 	}
 	
 	public StaffGetStatusDetail getStaffStatusDetail(int staffStatusId, int stationId){
+		
+		log.info("StaffStatusID: " + staffStatusId);
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
@@ -85,7 +93,7 @@ public class StaffDAOImpl implements StaffDAO {
 	
 	public StaffSaveStaff saveStaff(StaffSaveStaff staffSaveStaff){
 		
-		log.info("Staff ID:" + staffSaveStaff.getStaffId());
+		log.info(staffSaveStaff.toString());
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
@@ -108,6 +116,8 @@ public class StaffDAOImpl implements StaffDAO {
 	}
 	
 	public StaffSaveStaffStatus saveStaffStatus(StaffSaveStaffStatus staffSaveStaffStatus){
+		
+		log.info(staffSaveStaffStatus.toString());
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		

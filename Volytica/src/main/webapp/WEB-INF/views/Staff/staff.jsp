@@ -192,7 +192,7 @@
 			showModal("#staffModal");
 		});
 		
-		// Load open incident table
+		// Load active table
 		loadStaffTable("#activeStaffTable","Active");
 		
 		// Load inactive staff table
@@ -262,6 +262,12 @@
 				// Clear form
 				clearForm("#staffForm");
 				clearForm("#staffStatusForm");
+				
+				// Load active table
+				loadStaffTable("#activeStaffTable","Active");
+				
+				// Load inactive staff table
+				loadStaffTable("#inactiveStaffTable","Inactive");
 			}
 		});
 		
@@ -415,6 +421,8 @@
 						x = data.returnCode;
 					}
 				});
+				
+				return x;
 			}
 			
 			//return x;
