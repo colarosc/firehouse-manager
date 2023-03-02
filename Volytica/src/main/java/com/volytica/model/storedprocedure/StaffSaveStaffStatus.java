@@ -14,25 +14,25 @@ public class StaffSaveStaffStatus {
 
 	@Id
 	@Column(name = "StaffStatusID")
-	private int staffStatusId;		
+	private Integer staffStatusId;		
 			
 	@Transient
-	private int staffId;
+	private Integer staffId;
 	
 	@Transient
 	private String status;
 	
 	@Transient
-	private Date effectiveStart;
+	private String effectiveStart;
 	
 	@Transient
-	private Date effectiveEnd;
+	private String effectiveEnd;
 	
 	@Transient
 	private String username;
 	
 	@Transient
-	private int stationId;
+	private Integer stationId;
 	
 	@Column(name = "ReturnCode")
 	private Integer returnCode;
@@ -40,23 +40,19 @@ public class StaffSaveStaffStatus {
 	@Column(name = "ReturnMessage")
 	private String returnMessage;
 
-	public StaffSaveStaffStatus() {
-		
-	}
-
-	public int getStaffStatusId() {
+	public Integer getStaffStatusId() {
 		return staffStatusId;
 	}
 
-	public void setStaffStatusId(int staffStatusId) {
+	public void setStaffStatusId(Integer staffStatusId) {
 		this.staffStatusId = staffStatusId;
 	}
 
-	public int getStaffId() {
+	public Integer getStaffId() {
 		return staffId;
 	}
 
-	public void setStaffId(int staffId) {
+	public void setStaffId(Integer staffId) {
 		this.staffId = staffId;
 	}
 
@@ -68,19 +64,19 @@ public class StaffSaveStaffStatus {
 		this.status = status;
 	}
 
-	public Date getEffectiveStart() {
+	public String getEffectiveStart() {
 		return effectiveStart;
 	}
 
-	public void setEffectiveStart(Date effectiveStart) {
+	public void setEffectiveStart(String effectiveStart) {
 		this.effectiveStart = effectiveStart;
 	}
 
-	public Date getEffectiveEnd() {
+	public String getEffectiveEnd() {
 		return effectiveEnd;
 	}
 
-	public void setEffectiveEnd(Date effectiveEnd) {
+	public void setEffectiveEnd(String effectiveEnd) {
 		this.effectiveEnd = effectiveEnd;
 	}
 
@@ -92,11 +88,11 @@ public class StaffSaveStaffStatus {
 		this.username = username;
 	}
 
-	public int getStationId() {
+	public Integer getStationId() {
 		return stationId;
 	}
 
-	public void setStationId(int stationId) {
+	public void setStationId(Integer stationId) {
 		this.stationId = stationId;
 	}
 

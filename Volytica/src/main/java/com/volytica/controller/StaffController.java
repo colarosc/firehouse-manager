@@ -95,7 +95,7 @@ public class StaffController {
 	
 	@PostMapping(path="/SaveStaffStatus",produces=MediaType.APPLICATION_JSON_VALUE)
 	@ResponseBody
-	public StaffSaveStaffStatus saveStaffStatus(StaffSaveStaffStatus staffSaveStaffStatus) {
+	public StaffSaveStaffStatus safeStaffStatus(StaffSaveStaffStatus staffSaveStaffStatus) {
 		
 		staffSaveStaffStatus.setStationId((Integer) session.getAttribute("defaultStation"));
 		staffSaveStaffStatus.setUsername(SecurityContextHolder.getContext().getAuthentication().getName());

@@ -44,3 +44,24 @@ function alertToast(alertType, alertMessage, timeout){
 function showModal(modalSelector){
 	$(modalSelector).modal("show");
 }
+
+// Clear form
+function clearForm(form){
+	$(form)[0].reset();
+}
+
+function requiredFieldsValidation(fields){
+	
+	var isValid = 1;
+	
+	for(let i = 0; i < fields.length; i++){
+		if($(fields[i]).val() == ''){
+			$(fields[i]).addClass('is-invalid');
+			isValid = 0;
+		} else {
+			$(fields[i]).removeClass('is-invalid');
+		}
+	}
+	
+	return isValid;
+}

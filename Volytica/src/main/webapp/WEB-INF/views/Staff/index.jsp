@@ -80,7 +80,7 @@
 						</button>
 					</div>
 					<div class="modal-body">
-						<form:form id="newIncidentForm">
+						<form:form id="staffForm">
 							<div class="form-row">
 								<div class="form-group col-md-1"">
 									<label for="staffId">ID</label> 
@@ -110,7 +110,7 @@
 							<input type="hidden" id="staffId" value="" />
 						</form:form>
 						<hr />
-						<form:form id="newIncidentForm">
+						<form:form id="staffStatusForm">
 							<div class="form-row">
 								<div class="form-group col-xl-3 col-md-4">
 									<label for="staffEffectiveStart">Effective Start</label>
@@ -118,7 +118,7 @@
 										<div class="input-group-prepend">
 											<span class="input-group-text"><span class="oi oi-calendar"></span></span>
 										</div>
-										<input type="text" id="staffEffectiveStart" class="form-control form-control-sm datepicker" disabled />
+										<input type="text" id="staffEffectiveStart" class="form-control form-control-sm datepicker" />
 									</div>
 								</div>
 								<div class="form-group col-xl-3 col-md-4">
@@ -127,10 +127,11 @@
 										<div class="input-group-prepend">
 											<span class="input-group-text"><span class="oi oi-calendar"></span></span>
 										</div>
-										<input type="text" id="staffEffectiveEnd" class="form-control form-control-sm datepicker" disabled />
+										<input type="text" id="staffEffectiveEnd" class="form-control form-control-sm datepicker" />
 									</div>
 								</div>
 							</div>
+							<unput type="hidden" id="staffStatusId" value="" />
 						</form:form>
 						
 						<table id="staffEffectiveDates" class="table table-striped table-sm" style="width: 100%">
@@ -159,6 +160,7 @@
 	</jsp:attribute>
 </t:default>
 
+<script type="text/javascript" src="${pageContext.request.contextPath}/resources/js/global.js"></script>
 <script type="text/javascript" src="${pageContext.request.contextPath}/resources/js/staff.js"></script>
 
 <script>
@@ -167,6 +169,11 @@
 		//staff = new staff();
 		
 		$("#addNewStaff").click(function(){
+			clearForm("#staffForm");
+			clearForm("#staffStatusForm");
+			
+			loadEffectiveDatesTable(0);
+			
 			showModal("#staffModal");
 		});
 		
@@ -175,89 +182,15 @@
 		});
 		
 		// Load open incident table
-		$("#activeStaffTable").dataTable({
-			ajax : {
-				url : "${pageContext.request.contextPath}/Staff/GetStaff/Active",
-				dataSrc : ""
-			},
-			order : [ [ 2, "asc" ] ],
-			responsive : true,
-			stateSave: true,
-			processing: true,
-	        language: {
-
-	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
-	        },
-			columns : [ 
-				{
-					render: function(data,type,full){return "<a href='#' id='openstaffdetail' staffid='" + full["staffId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
-					orderable: false,
-					respoonsivePriority: 1
-				},
-				{data : "staffId", responsivePriority: 1}, 
-				{data : "lastName", responsivePriority: 2}, 
-				{data : "firstName", responsivePriority: 3}, 
-				{data : "mi", responsivePriority: 4}
-			]
-		});
+		loadStaffTable("#activeStaffTable","Active");
 		
-		// Load open incident table
-		$("#inactiveStaffTable").dataTable({
-			ajax : {
-				url : "${pageContext.request.contextPath}/Staff/GetStaff/Inactive",
-				dataSrc : ""
-			},
-			order : [ [ 2, "asc" ] ],
-			responsive : true,
-			stateSave: true,
-			processing: true,
-	        language: {
-
-	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
-	        },
-			columns : [ 
-				{
-					render: function(data,type,full){return "<a href='#' id='openstaffdetail' staffid='" + full["staffId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
-					orderable: false,
-					respoonsivePriority: 1
-				},
-				{data : "staffId", responsivePriority: 1}, 
-				{data : "lastName", responsivePriority: 2}, 
-				{data : "firstName", responsivePriority: 3}, 
-				{data : "mi", responsivePriority: 4}
-			]
-		});
-		
+		// Load inactive staff table
+		loadStaffTable("#inactiveStaffTable","Inactive");
 		
 		$(document).on("click", "#openstaffdetail", function(){
 			var staffId = $(this).attr("staffid")
 			
-			$("#staffEffectiveDates").dataTable().fnDestroy()
-				
-			$("#staffEffectiveDates").dataTable({
-		 		ajax: {
-		                url: "${pageContext.request.contextPath}/Staff/GetStaffStatus/" + staffId,
-		                dataSrc: ""
-		 			},
-		 		order: [[0,"desc"]],
-		 		responsive: true,
-		 		searching: false,
-		 		lengthChange: false,
-				processing: true,
-		        language: {
-
-		            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
-		        },
-		        columns : [ 
-					{
-						render: function(data,type,full){return "<a href='#' id='loadStaffStatusDetail' staffstatusid='" + full["staffStatusId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
-						orderable: false,
-						respoonsivePriority: 2
-					},
-					{data : "effectiveStart", responsivePriority: 1},
-					{data : "effectiveEnd", responsivePriority: 1}
-				]
-			});
+			loadEffectiveDatesTable(staffId);
 			
 			$.ajax({
 	            url:'${pageContext.request.contextPath}/Staff/GetStaffDetail/' + staffId,
@@ -289,7 +222,7 @@
 	            success: function (response) {
 	            	$("#staffEffectiveStart").datepicker("setDate", response.effectiveStart);
 	            	$("#staffEffectiveStart").datepicker("setDate", response.effectiveStart);
-	            	$('input[id="staffStatusId"]').val(response.staffStatusId);
+	            	$("#staffStatusId").val(response.staffStatusId);
 	            },
 	            error:function(data,status,er) {
 	                showErrorModal("Unable to staff status dates.", "ERROR: Unable to load requested staff status details for effective dates.");
@@ -299,45 +232,85 @@
 		
 		$("#saveStaff").click(function(){
 			
-			staffId = $("#staffId").val()
-			alert($("#staffId").val());
 			
-			if(staffId == ""){
-				id = 0;
-			}
 			
-			$.ajax({
-				url: "${pageContext.request.contextPath}/Staff/SaveStaff",
-				method: "POST",
-				async: false,
-				data: {
-					staffId: staffId,
-					firstName: $("#staffFirstName").val(),
-					lastName: $("#staffLastName").val(),
-					prefix: $("#staffPrefix").val(),
-					suffix: $("#staffSuffix").val(),
-					mi: $("#staffMi").val(),
-					username: $("#staffUsername").val()
-				},
-				success: function(data){
-					if(data.returnCode != 0){
-						alertToast("danger",data.returnMessage,5);
-					} else {
-						alertToast("success",data.returnMessage);
-					}
-					
-					x = data.returnCode;
-				},
-				error: function(data){
-					alertToast("danger","Error saving user. Scripting call failed.",10);
-					
-					x = data.returnCode;
-				}
+			
+		});
+		
+		function loadEffectiveDatesTable(staffId){
+			
+			$("#staffEffectiveDates").dataTable().fnDestroy();
+			
+			$("#staffEffectiveDates").dataTable({
+		 		ajax: {
+		                url: "${pageContext.request.contextPath}/Staff/GetStaffStatus/" + staffId,
+		                dataSrc: ""
+		 			},
+		 		order: [[0,"desc"]],
+		 		responsive: true,
+		 		searching: false,
+		 		lengthChange: false,
+				processing: true,
+		        language: {
+
+		            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+		        },
+		        columns : [ 
+					{
+						render: function(data,type,full){return "<a href='#' id='loadStaffStatusDetail' staffstatusid='" + full["staffStatusId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+						orderable: false,
+						respoonsivePriority: 2
+					},
+					{data : "effectiveStart", responsivePriority: 1},
+					{data : "effectiveEnd", responsivePriority: 1}
+				]
 			});
+		}
+		
+		function loadStaffTable(table, status){
 			
-			/*if(staffStatusId != ""){
+			$(table).dataTable().fnDestroy();
+			
+			$(table).dataTable({
+				ajax : {
+					url : "${pageContext.request.contextPath}/Staff/GetStaff/" + status,
+					dataSrc : ""
+				},
+				order : [ [ 2, "asc" ] ],
+				responsive : true,
+				stateSave: true,
+				processing: true,
+		        language: {
+		
+		            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+		        },
+				columns : [ 
+					{
+						render: function(data,type,full){return "<a href='#' id='openstaffdetail' staffid='" + full["staffId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+						orderable: false,
+						respoonsivePriority: 1
+					},
+					{data : "staffId", responsivePriority: 1}, 
+					{data : "lastName", responsivePriority: 2}, 
+					{data : "firstName", responsivePriority: 3}, 
+					{data : "mi", responsivePriority: 4}
+				]
+			});
+		}
+		
+		function saveStaff(){
+			
+			isValid = requiredFieldsValidation(["#staffFirstName","#staffLastName"]);
+			
+			if(isValid == 1){
+				staffId = $("#staffId").val()
+				
+				if(staffId == ""){
+					id = 0;
+				}
+				
 				$.ajax({
-					url: "${pageContext.request.contextPath}/Staff/SaveStaffStatus/0",
+					url: "${pageContext.request.contextPath}/Staff/SaveStaff",
 					method: "POST",
 					async: false,
 					data: {
@@ -364,7 +337,11 @@
 						x = data.returnCode;
 					}
 				});
-			}*/
-		});
+			}
+		}
+		
+		function saveStaffStatus(){
+			
+		}
 	});
 </script>

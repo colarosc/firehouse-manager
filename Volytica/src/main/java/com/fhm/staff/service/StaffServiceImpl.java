@@ -65,6 +65,12 @@ public class StaffServiceImpl implements StaffService {
 	@Transactional
 	public StaffSaveStaffStatus saveStaffStatus(StaffSaveStaffStatus staffSaveStaffStatus) {
 		
+		Integer staffStatusId = staffSaveStaffStatus.getStaffStatusId();;
+		
+		if(staffStatusId == null) {
+			staffSaveStaffStatus.setStaffStatusId(0);
+		}
+		
 		return staffDAO.saveStaffStatus(staffSaveStaffStatus);
 	}
 }

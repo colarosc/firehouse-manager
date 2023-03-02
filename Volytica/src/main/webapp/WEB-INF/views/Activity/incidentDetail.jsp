@@ -569,6 +569,7 @@
 			}
 		
 			requiredFields.push("#city");
+			requiredFields.push("#activityType");
 			
 			isValid = activity.checkRequiredFields(requiredFields);
 			
