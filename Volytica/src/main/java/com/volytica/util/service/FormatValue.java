@@ -59,4 +59,12 @@ public class FormatValue {
 		}
 	}
 
+	public static String emptyToNull(String string) {
+		
+		if(string.isEmpty()) {
+			string = null;
+		}
+		
+		return string;
+	}
 }

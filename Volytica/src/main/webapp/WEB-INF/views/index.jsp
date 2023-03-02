@@ -48,7 +48,7 @@
 						</div>
 					</a> 
 				</sec:authorize>
-				<sec:authorize access="hasAnyRole('ROLE_STATION_ADMIN')">
+				<sec:authorize access="hasAnyRole('ROLE_STAFF_READ','ROLE_STATION_ADMIN')">
 					<a href="Staff" class="col-6 col-sm-6 col-md-4 col-lg-3 col-xl-2 pb-4">
 						<div class="card bg-light">
 							<div class="card-body">

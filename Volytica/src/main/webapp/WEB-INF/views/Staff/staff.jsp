@@ -112,6 +112,10 @@
 						<hr />
 						<form:form id="staffStatusForm">
 							<div class="form-row">
+								<div class="form-group col-md-1"">
+									<label for="staffStatusId">ID</label> 
+									<input type="text" id="staffStatusId" class="form-control form-control-sm" value="" disabled />
+								</div>
 								<div class="form-group col-xl-3 col-md-4">
 									<label for="staffEffectiveStart">Effective Start</label>
 									<div class="input-group input-group-sm">
@@ -130,8 +134,13 @@
 										<input type="text" id="staffEffectiveEnd" class="form-control form-control-sm datepicker" />
 									</div>
 								</div>
+								<div class="form-group col-xl-3 col-md-4">
+									<label for="clearStaffStatusDates"><span style="color: #ffffff;">.</span></label>
+									<br />
+									<button type="button" id="clearStaffStatusDates" class="btn btn-secondary btn-sm">Clear</button>
+								</div>
 							</div>
-							<unput type="hidden" id="staffStatusId" value="" />
+							<input type="hidden" id="" value="" />
 						</form:form>
 						
 						<table id="staffEffectiveDates" class="table table-striped table-sm" style="width: 100%">
@@ -174,6 +183,8 @@
 			
 			loadEffectiveDatesTable(0);
 			
+			$("#staffId").val(0);
+			
 			showModal("#staffModal");
 		});
 		
@@ -186,6 +197,11 @@
 		
 		// Load inactive staff table
 		loadStaffTable("#inactiveStaffTable","Inactive");
+		
+		// Clear statf status effective dates
+		$("#clearStaffStatusDates").click(function(){
+			clearForm("#staffStatusForm");
+		});
 		
 		$(document).on("click", "#openstaffdetail", function(){
 			var staffId = $(this).attr("staffid")
@@ -221,7 +237,7 @@
 	            async: true,
 	            success: function (response) {
 	            	$("#staffEffectiveStart").datepicker("setDate", response.effectiveStart);
-	            	$("#staffEffectiveStart").datepicker("setDate", response.effectiveStart);
+	            	$("#staffEffectiveEnd").datepicker("setDate", response.effectiveEnd);
 	            	$("#staffStatusId").val(response.staffStatusId);
 	            },
 	            error:function(data,status,er) {
@@ -231,10 +247,22 @@
 		});
 		
 		$("#saveStaff").click(function(){
+			var returnCode = 1;
 			
+			returnCode = saveStaff();
 			
+			if($("#staffEffectiveStart").val() != ""){
+				returnCode = saveStaffStatus();
+			}
 			
-			
+			if(returnCode == 0){
+				// Close modal
+				$("#staffModal").modal("hide");
+				
+				// Clear form
+				clearForm("#staffForm");
+				clearForm("#staffStatusForm");
+			}
 		});
 		
 		function loadEffectiveDatesTable(staffId){
@@ -300,6 +328,8 @@
 		
 		function saveStaff(){
 			
+			var returnCode = 1;
+			
 			isValid = requiredFieldsValidation(["#staffFirstName","#staffLastName"]);
 			
 			if(isValid == 1){
@@ -332,16 +362,62 @@
 						x = data.returnCode;
 					},
 					error: function(data){
-						alertToast("danger","Error saving user. Scripting call failed.",10);
+						alertToast("danger","Error saving staff. Scripting call failed.",10);
 						
 						x = data.returnCode;
 					}
 				});
 			}
+			
+			return x;
 		}
 		
 		function saveStaffStatus(){
 			
+			var returnCode = 1;
+			var staffId = $("#staffId").val();
+			var staffStatusId = $("#staffStatusId").val();
+			
+			isValid = requiredFieldsValidation(["#effectiveDate"]);
+			
+			if(isValid == 1){
+				
+				if(staffStatusId == ""){
+					staffStatusId = 0;
+				}
+				
+				$.ajax({
+					url: "${pageContext.request.contextPath}/Staff/SaveStaffStatus",
+					method: "POST",
+					async: false,
+					data: {
+						staffStatusId: staffStatusId,
+						staffId: staffId,
+						effectiveStart: $("#staffEffectiveStart").val(),
+						effectiveEnd: $("#staffEffectiveEnd").val()
+					},
+					success: function(data){
+						if(data.returnCode != 0){
+							alertToast("danger",data.returnMessage,5);
+						} else {
+							alertToast("success",data.returnMessage);
+						}
+						
+						x = data.returnCode;
+						
+						clearForm("#staffStatusForm");
+						
+						loadEffectiveDatesTable(staffId);
+					},
+					error: function(data){
+						alertToast("danger","Error saving staff status. Scripting call failed.",10);
+						
+						x = data.returnCode;
+					}
+				});
+			}
+			
+			//return x;
 		}
 	});
 </script>

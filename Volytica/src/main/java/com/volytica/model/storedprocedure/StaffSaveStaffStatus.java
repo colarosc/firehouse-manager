@@ -1,12 +1,12 @@
 package com.volytica.model.storedprocedure;
 
-import java.util.Date;
-
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Table;
 import javax.persistence.Transient;
+
+import com.volytica.util.service.FormatValue;
 
 @Entity
 @Table(name = "StaffSaveStaffStatus")
@@ -69,7 +69,7 @@ public class StaffSaveStaffStatus {
 	}
 
 	public void setEffectiveStart(String effectiveStart) {
-		this.effectiveStart = effectiveStart;
+		this.effectiveStart = FormatValue.emptyToNull(effectiveStart);
 	}
 
 	public String getEffectiveEnd() {
@@ -77,7 +77,7 @@ public class StaffSaveStaffStatus {
 	}
 
 	public void setEffectiveEnd(String effectiveEnd) {
-		this.effectiveEnd = effectiveEnd;
+		this.effectiveEnd = FormatValue.emptyToNull(effectiveEnd);
 	}
 
 	public String getUsername() {

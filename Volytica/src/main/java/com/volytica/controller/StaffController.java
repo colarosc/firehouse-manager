@@ -7,6 +7,7 @@ import javax.servlet.http.HttpSession;
 import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,7 +27,7 @@ import com.volytica.security.SecurityConfig;
 
 @Controller
 @RequestMapping("/Staff")
-//@Secured({"ROLE_STAFF_READ","ROLE_DEPARTMENT_ADMIN"})
+@Secured({"ROLE_STAFF_READ","ROLE_DEPARTMENT_ADMIN"})
 public class StaffController {
 	
 	static Logger log = Logger.getLogger(SecurityConfig.class);
@@ -40,7 +41,7 @@ public class StaffController {
 	@RequestMapping("")
 	public ModelAndView staffHome(ModelAndView model) {
 		
-		model.setViewName("Staff/index");
+		model.setViewName("Staff/staff");
 		
 		return model;
 	}
