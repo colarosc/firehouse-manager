@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Blank_Letter" columnCount="5" printOrder="Horizontal" pageWidth="612" pageHeight="792" columnWidth="108" leftMargin="36" rightMargin="36" topMargin="36" bottomMargin="36" uuid="a442f232-9c6a-4354-82a0-f8676f86f5ed">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="FirehouseManager"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="inch"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="inch"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="inch"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="inch"/>
+	<parameter name="stationId" class="java.lang.Integer"/>
+	<parameter name="startDate" class="java.lang.String"/>
+	<parameter name="endDate" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[EXEC usp_Activity_GetStaffActivityTotals @StationID = $P{stationId}, @StartDate = $P{startDate}, @EndDate = $P{endDate}]]>
+	</queryString>
+	<field name="TotalByType" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="TotalByType"/>
+		<property name="com.jaspersoft.studio.field.label" value="TotalByType"/>
+	</field>
+	<field name="PercentByType" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="PercentByType"/>
+		<property name="com.jaspersoft.studio.field.label" value="PercentByType"/>
+	</field>
+	<field name="RankByType" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="RankByType"/>
+		<property name="com.jaspersoft.studio.field.label" value="RankByType"/>
+	</field>
+	<field name="TotalOverall" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="TotalOverall"/>
+		<property name="com.jaspersoft.studio.field.label" value="TotalOverall"/>
+	</field>
+	<field name="RankOverall" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="RankOverall"/>
+		<property name="com.jaspersoft.studio.field.label" value="RankOverall"/>
+	</field>
+	<field name="StaffID" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="StaffID"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffID"/>
+	</field>
+	<field name="StaffName" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="StaffName"/>
+		<property name="com.jaspersoft.studio.field.label" value="StaffName"/>
+	</field>
+	<field name="ActivityType" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="ActivityType"/>
+		<property name="com.jaspersoft.studio.field.label" value="ActivityType"/>
+	</field>
+	<variable name="formattedStartDate" class="java.lang.String"/>
+	<group name="Group1" keepTogether="true">
+		<groupExpression><![CDATA[$F{StaffName}]]></groupExpression>
+		<groupHeader>
+			<band height="19">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement x="0" y="0" width="540" height="15" printWhenGroupChanges="Group1" uuid="abd2f256-b4d5-4aa3-b991-f0d675f12ada">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					</reportElement>
+					<textElement verticalAlignment="Top">
+						<paragraph leftIndent="5"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{StaffName}]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement x="160" y="0" width="190" height="15" uuid="ede4bdca-1115-4bc5-858b-39d07cd7b659">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textFieldExpression><![CDATA["Total Activities: " + $F{TotalOverall}]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement x="350" y="0" width="190" height="15" uuid="c4ed1cc0-8f81-4750-bc6e-a1851f1b5294">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textFieldExpression><![CDATA["Rank Overall: " + $F{RankOverall}]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement x="0" y="18" width="539" height="1" uuid="ce7b62c8-3d49-4364-8a6b-fcc28656ab41">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+				</line>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="8"/>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="29" splitType="Stretch">
+			<subreport isUsingCache="false">
+				<reportElement x="-36" y="0" width="611" height="29" uuid="e6e08ccd-2667-4419-bfa9-ac9b87f7d534"/>
+				<subreportParameter name="stationId">
+					<subreportParameterExpression><![CDATA[$P{stationId}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["Department.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="30" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="540" height="30" uuid="f19e5d6a-29f4-4f2e-9334-9c53973ef39a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Staff Activity]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="31">
+			<textField>
+				<reportElement mode="Opaque" x="0" y="0" width="100" height="15" backcolor="#E6E6E6" uuid="fd5b618b-417d-4e56-828f-dea08f2daa92">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ActivityType}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="15" width="100" height="15" uuid="79619e90-f2ef-4544-88a8-2ce8adb892ec">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<textElement>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Total: " + $F{TotalByType}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement stretchType="ElementGroupHeight" x="104" y="0" width="1" height="30" uuid="9b63e067-9b47-4e94-8650-22a5848cf3dd"/>
+			</line>
+			<line>
+				<reportElement x="0" y="30" width="540" height="1" uuid="407141ec-6229-4d15-88ce-caa8bcc14bb8"/>
+			</line>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="30" splitType="Stretch">
+			<textField>
+				<reportElement x="170" y="0" width="100" height="30" uuid="da4e80f2-cfbf-4e04-aa69-23dcd6c129f2"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="270" y="0" width="100" height="30" uuid="f69cee4e-1d0c-4b06-b87e-0dff7783f85d"/>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="69"/>
+	</summary>
+</jasperReport>

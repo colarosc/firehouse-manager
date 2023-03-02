@@ -95,12 +95,13 @@ public class ActivityDAOImpl implements ActivityDAO {
 		return result;
 	}
 	
-	public List<ActivityGetIncidentPositions> getIncidentPositions(int activityId){
+	public List<ActivityGetIncidentPositions> getIncidentPositions(int activityId, int stationId){
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<ActivityGetIncidentPositions> query = currentSession.createNativeQuery("EXEC usp_Activity_GetIncidentPositions :ActivityID", ActivityGetIncidentPositions.class);
+		Query<ActivityGetIncidentPositions> query = currentSession.createNativeQuery("EXEC usp_Activity_GetIncidentPositions :ActivityID, 1, 1, :StationID", ActivityGetIncidentPositions.class);
 		query.setParameter("ActivityID", activityId);
+		query.setParameter("StationID", stationId);
 		
 		List<ActivityGetIncidentPositions> result = query.getResultList();
 		

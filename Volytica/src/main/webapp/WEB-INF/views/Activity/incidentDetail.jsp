@@ -203,6 +203,7 @@
 						</div>
 					</div>
 					<div class="modal-footer">
+						<button id="printImportDetail" type="button" class="btn btn-secondary btn-sm" >Print</button>
 						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
 					</div>
 				</div>
@@ -300,6 +301,9 @@
 				</div>
 			</div>
 		</div>
+		
+		<%@ include file="../Staff/staffActivityReportModal.jsp" %>
+
 	</jsp:attribute>
 	
 </t:default>
@@ -565,6 +569,7 @@
 			}
 		
 			requiredFields.push("#city");
+			requiredFields.push("#activityType");
 			
 			isValid = activity.checkRequiredFields(requiredFields);
 			
@@ -583,9 +588,36 @@
 			activity.getActivityImportDetail();
 		});
 		
-		// Print invoice
+		// Print incident detail
 		$("#printActivity").click(function(){
 			open("${pageContext.request.contextPath}/Activity/PrintIncidentDetail?activityId=" + $("#activityId").val()).print(); return false;
+		});
+		
+		// Print import detail
+		$("#printImportDetail").click(function(){
+			open("${pageContext.request.contextPath}/Activity/PrintImportDetail?activityId=" + $("#activityId").val()).print(); return false;
+		});
+		
+		// Run staff activity report
+		$("#runStaffActivityReport").click(function(){
+			var startDate = $("#staffActivityReportStartDate").val();
+			var startHour = activity.formatTime($("#staffActivityReportStartTime").val());
+			var endDate = $("#staffActivityReportEndDate").val();
+			var endHour = activity.formatTime($("#staffActivityReportEndTime").val());
+			
+			var isValid1 = 0;
+			var isValid2 = 0;
+			
+			isValid1 = activity.checkRequiredFields(["#staffActivityReportStartDate","#staffActivityReportEndDate"]);
+			isValid2 = activity.checkRequiredTimes(["#staffActivityReportStartTime","#staffActivityReportEndTime"]);
+			
+			if(isValid1 == 1 && isValid2 == 1){
+				
+				startDate = startDate + " " + startHour;
+				endDate = endDate + " " + endHour;
+				
+				open("${pageContext.request.contextPath}/Activity/PrintStaffActivity?startDate=" + startDate + "&endDate=" + endDate);
+			}
 		});
 	});
 </script>);

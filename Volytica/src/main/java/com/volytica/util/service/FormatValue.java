@@ -29,6 +29,10 @@ public class FormatValue {
 				pattern = "HH:mm:ss";
 				break;
 	
+			case 5:
+				pattern = "yyyy-MM-dd HH:mm:ss";
+				break;
+				
 			default:
 				pattern = "MM/dd/yyyy HH:mm:ss";
 				break;
@@ -55,4 +59,12 @@ public class FormatValue {
 		}
 	}
 
+	public static String emptyToNull(String string) {
+		
+		if(string.isEmpty()) {
+			string = null;
+		}
+		
+		return string;
+	}
 }

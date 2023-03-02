@@ -75,6 +75,9 @@
 						<sec:authorize access="hasRole('ROLE_FUNDRAISING_READ')">
 							<li class="nav-item d-none d-xl-block"><a href="${pageContext.request.contextPath}/Fundraising" class="nav-link">Fundraising</a></li>
 						</sec:authorize>
+						<sec:authorize access="hasAnyRole('ROLE_STAFF_READ','ROLE_STATION_ADMIN')">
+							<li class="nav-item d-none d-xl-block"><a href="${pageContext.request.contextPath}/Staff" class="nav-link">Staff</a></li>
+						</sec:authorize>
 						<sec:authorize access="hasRole('ROLE_STATION_ADMIN')">
 							<li class="nav-item d-none d-xl-block"><a href="${pageContext.request.contextPath}/Settings" class="nav-link">Settings</a></li>
 						</sec:authorize>

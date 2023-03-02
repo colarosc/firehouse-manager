@@ -116,6 +116,8 @@
 			</div>
 		</div>
 		
+		<%@ include file="../Staff/staffActivityReportModal.jsp" %>
+		
 	</jsp:attribute>
 </t:default>
 
@@ -256,5 +258,27 @@
 				alertToast("danger","Required values missing.",1);	
 			}
 		}
+		
+		// Run staff activity report
+		$("#runStaffActivityReport").click(function(){
+			var startDate = $("#staffActivityReportStartDate").val();
+			var startHour = activity.formatTime($("#staffActivityReportStartTime").val());
+			var endDate = $("#staffActivityReportEndDate").val();
+			var endHour = activity.formatTime($("#staffActivityReportEndTime").val());
+			
+			var isValid1 = 0;
+			var isValid2 = 0;
+			
+			isValid1 = activity.checkRequiredFields(["#staffActivityReportStartDate","#staffActivityReportEndDate"]);
+			isValid2 = activity.checkRequiredTimes(["#staffActivityReportStartTime","#staffActivityReportEndTime"]);
+			
+			if(isValid1 == 1 && isValid2 == 1){
+				
+				startDate = startDate + " " + startHour;
+				endDate = endDate + " " + endHour;
+				
+				open("${pageContext.request.contextPath}/Activity/PrintStaffActivity?startDate=" + startDate + "&endDate=" + endDate);
+			}
+		});
 	});
 </script>

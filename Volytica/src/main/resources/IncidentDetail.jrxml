@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="IncidentReportDetail" pageWidth="612" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="540" leftMargin="36" rightMargin="36" topMargin="36" bottomMargin="36" uuid="5e95c755-71c8-435a-abf9-1e7702223bcd">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="FirehouseManager"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="inch"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="inch"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="inch"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="inch"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="inch"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="inch"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="stationId" class="java.lang.Integer"/>
+	<parameter name="userName" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="activityId" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[EXEC usp_Activity_GetActivityDetail
+		@ActivityID = $P{activityId},
+		@StationID = $P{stationId}]]>
+	</queryString>
+	<field name="ActivityID" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="ActivityID"/>
+		<property name="com.jaspersoft.studio.field.label" value="ActivityID"/>
+	</field>
+	<field name="ActivityDate" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="ActivityDate"/>
+		<property name="com.jaspersoft.studio.field.label" value="ActivityDate"/>
+	</field>
+	<field name="ActivityTypeID" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="ActivityTypeID"/>
+		<property name="com.jaspersoft.studio.field.label" value="ActivityTypeID"/>
+	</field>
+	<field name="ActivityType" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="ActivityType"/>
+		<property name="com.jaspersoft.studio.field.label" value="ActivityType"/>
+	</field>
+	<field name="FireIncidentNumber" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="FireIncidentNumber"/>
+		<property name="com.jaspersoft.studio.field.label" value="FireIncidentNumber"/>
+	</field>
+	<field name="EMSIncidentNumber" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="EMSIncidentNumber"/>
+		<property name="com.jaspersoft.studio.field.label" value="EMSIncidentNumber"/>
+	</field>
+	<field name="IncidentLocation" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="IncidentLocation"/>
+		<property name="com.jaspersoft.studio.field.label" value="IncidentLocation"/>
+	</field>
+	<field name="City" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="City"/>
+		<property name="com.jaspersoft.studio.field.label" value="City"/>
+	</field>
+	<field name="Outcome" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Outcome"/>
+		<property name="com.jaspersoft.studio.field.label" value="Outcome"/>
+	</field>
+	<field name="Destination" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Destination"/>
+		<property name="com.jaspersoft.studio.field.label" value="Destination"/>
+	</field>
+	<field name="ALS" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="ALS"/>
+		<property name="com.jaspersoft.studio.field.label" value="ALS"/>
+	</field>
+	<field name="Locked" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="Locked"/>
+		<property name="com.jaspersoft.studio.field.label" value="Locked"/>
+	</field>
+	<field name="Created" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="Created"/>
+		<property name="com.jaspersoft.studio.field.label" value="Created"/>
+	</field>
+	<field name="Updated" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="Updated"/>
+		<property name="com.jaspersoft.studio.field.label" value="Updated"/>
+	</field>
+	<field name="Comment" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Comment"/>
+		<property name="com.jaspersoft.studio.field.label" value="Comment"/>
+	</field>
+	<field name="PointHours" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="PointHours"/>
+		<property name="com.jaspersoft.studio.field.label" value="PointHours"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="138" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement x="50" y="50" width="120" height="15" uuid="0b4abdaa-ea6a-4da8-a773-566c60a0803e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA[$F{FireIncidentNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="420" y="50" width="120" height="15" uuid="6ce5593c-91af-42a7-a544-a505e8ed5d7e"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA[$F{EMSIncidentNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="50" y="66" width="120" height="15" uuid="e101e3d5-e329-4865-9633-0953bbb83b18">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA[$F{ActivityDate}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="50" y="81" width="490" height="15" uuid="217a8072-3f57-45ed-b89e-3720857b6224">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="SansSerif" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{IncidentLocation}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="390" y="66" width="150" height="15" uuid="4ee79f4c-2761-44dc-8996-d36428b91f50">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA[$F{City}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="50" width="50" height="15" uuid="73ac9337-0ed4-4b91-ba12-b71c38df0662">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fire Inc #: ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="367" y="50" width="53" height="15" uuid="94828b01-0653-43b1-9a84-c96e29753e49">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[EMS Inc #: ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="65" width="30" height="15" uuid="d05833ba-0855-4e34-852b-45e1ada148aa">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="80" width="50" height="15" uuid="a11c709b-626a-439a-a946-90cbb21876db">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Location:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="367" y="66" width="23" height="15" uuid="756e0fb4-ec38-4f77-9ef4-d4242d877961">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[City:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="50" y="96" width="490" height="15" uuid="5c76e268-43ec-4360-aa0e-94ca7422d8ee">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA[$F{Comment}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="96" width="50" height="15" uuid="b778eabf-7cb9-4e9b-869a-7577e7851f2f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Comment:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="240" y="65" width="30" height="15" uuid="009c182e-7220-41e8-b34c-473000862922"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA[$F{PointHours}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="180" y="66" width="60" height="15" uuid="374a64c4-43f6-4b23-9259-50173dc74bd9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Point Hours:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="113" width="50" height="15" uuid="06272abd-dfa8-44f1-870d-d0d493024095">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Outcome:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="174" y="113" width="60" height="15" uuid="2d96d32b-d8c8-4f5c-9ae1-0516ff43cc6a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Destination:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="370" y="113" width="30" height="15" uuid="b956e793-764f-475f-8028-3837c332b070">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Bottom">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[ALS:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="50" y="113" width="120" height="15" uuid="93b82808-c71d-4bb3-8028-c9e739a08a23">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textFieldExpression><![CDATA[$F{Outcome}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="235" y="113" width="130" height="15" uuid="30d37091-1d47-4474-bfe6-4997999a79f6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textFieldExpression><![CDATA[$F{Destination}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="400" y="113" width="140" height="15" uuid="6944ba7e-7290-430d-95bb-8606191af717">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textFieldExpression><![CDATA[$F{ALS}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="20" width="540" height="30" uuid="f4fbb5d3-c44a-42d1-b08f-cce83f390c5d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ActivityType} + " Report"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="-34" y="2" width="609" height="18" uuid="bc7ec3bd-b99a-41c7-88b5-ec999e92e3b7"/>
+				<subreportParameter name="stationId">
+					<subreportParameterExpression><![CDATA[$P{stationId}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["IncidentDetail_Department.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</title>
+	<detail>
+		<band height="31" splitType="Stretch">
+			<subreport>
+				<reportElement x="-36" y="0" width="611" height="30" uuid="c370bbb0-3996-4614-a1ac-e5038afbc7a2"/>
+				<subreportParameter name="stationId">
+					<subreportParameterExpression><![CDATA[$P{stationId}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="activityId">
+					<subreportParameterExpression><![CDATA[$P{activityId}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["IncidentDetail_Apparatus.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="20">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+		<band height="34">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<subreport>
+				<reportElement x="-35" y="0" width="390" height="30" uuid="fcf283f6-58a8-45f3-a899-f3ad796409b4">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<subreportParameter name="stationId">
+					<subreportParameterExpression><![CDATA[$P{stationId}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="activityId">
+					<subreportParameterExpression><![CDATA[$P{activityId}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["IncidentDetail_NonApparatus.jasper"]]></subreportExpression>
+			</subreport>
+			<line>
+				<reportElement stretchType="ContainerHeight" x="355" y="0" width="1" height="30" uuid="909117cf-7d31-4184-9ce1-b02a4c1f28d5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="2.0"/>
+				</graphicElement>
+			</line>
+			<subreport>
+				<reportElement x="356" y="0" width="219" height="30" uuid="b4f74574-777b-4979-89bd-867ab6cf6717">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["IncidentDetail_Roles.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="54" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<staticText>
+				<reportElement positionType="FixRelativeToBottom" x="381" y="19" width="40" height="15" uuid="e8d2fb72-51ab-48eb-9ac0-bd3b000859bb">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Locked:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="431" y="20" width="110" height="15" uuid="502d36f0-e409-4af8-8a97-755fb7d221da"/>
+				<textFieldExpression><![CDATA[$F{Locked}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="4" width="50" height="15" uuid="18b444fd-bbdb-46eb-8ca0-cc6519b6f998">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Updated:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="FixRelativeToBottom" x="381" y="4" width="40" height="15" uuid="a8857100-e3f2-4e3a-b642-8b238b08ee5d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Printed:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="20" width="50" height="15" uuid="5742e8cd-bad3-4ddc-848a-acdcb34522aa">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Created:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="50" y="19" width="100" height="15" uuid="1594e4d3-60e0-44f6-b017-7f7497f1000b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{Created}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="50" y="4" width="100" height="15" uuid="4c5ae2ba-983b-4dba-bd88-7e7e603c841e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{Updated}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="34" width="270" height="19" uuid="41bda46a-c701-469d-a99a-ca67dd8dabc8"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="270" y="34" width="270" height="19" uuid="f4d85f57-2b98-4a62-abf9-27eea31a544b"/>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="yyyy-MM-dd HH:mm:ss">
+				<reportElement x="431" y="4" width="110" height="14" uuid="361ae157-322c-4e40-8f6b-5ab9d489b655"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>
