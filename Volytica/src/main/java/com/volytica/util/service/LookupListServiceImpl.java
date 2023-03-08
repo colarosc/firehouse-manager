@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.volytica.model.storedprocedure.LookupList;
+import com.volytica.model.storedprocedure.LookupListGetListValues;
 import com.volytica.util.dao.LookupListDAO;
 
 @Service
@@ -21,6 +22,11 @@ public class LookupListServiceImpl implements LookupListService {
 		
 		return lookupListDAO.getLookupList(module, list);
 	}
-	
 
+	@Override
+	@Transactional
+	public List<LookupListGetListValues> getLookupList(String module, String list, String useDate) {
+		
+		return lookupListDAO.getLookupList(module, list, useDate);
+	}
 }
