@@ -44,7 +44,7 @@
 			</div>
 			<div class="modal-footer">
 				<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
-				<button id="runStaffActivityReport" type="button" class="btn btn-primary btn-sm"><span class="oi oi-trash"></span> Run</button>
+				<button id="runStaffActivityReport" type="button" class="btn btn-primary btn-sm"><i class="oi oi-print"></i> Run</button>
 			</div>
 		</div>
 	</div>

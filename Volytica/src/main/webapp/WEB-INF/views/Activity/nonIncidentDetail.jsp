@@ -61,14 +61,62 @@
 				</div>
 				<hr>
 				<div class="row">
-					<c:forEach items="${staff}" var="s">
-						<div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 p-3 highlight <c:if test="${not empty s.assignmentPositionId}">bg-warning</c:if>">
-							<div class="form-check form-check-inline">
-							 	<input class="form-check-input" type="checkbox" id="inlineCheckbox${s.staffId}" staffId="${s.staffId}" value="option1" <c:if test="${not empty s.assignmentPositionId}">checked</c:if>>
-							 	<label class="form-check-label ml-3" for="inlineCheckbox${s.staffId}"> ${s.displayName}</label>
+					<div class="col-12">
+					
+						<ul class="nav nav-tabs">
+						  <li class="nav-item">
+						  	<a class="nav-link active" id="active-tab" data-toggle="tab" href="#activeTab" role="tab" aria-controls="activeTab" aria-selected="true">Active</a>
+						  </li>
+						  <li class="nav-item">
+						    <a class="nav-link" id="inactive-tab" data-toggle="tab" href="#inactiveTab" role="tab" aria-controls="inactiveTab" aria-selected="false">Inactive</a>
+						  </li>
+						</ul>
+						<div class="tab-content">
+						<br />
+							<div class="tab-pane fade show active" id="activeTab" role="tabpanel" aria-labelledby="active-tab">
+								<div class="row">
+									<c:forEach items="${staff}" var="s">
+										<div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 highlight <c:if test="${not empty s.assignmentPositionId}">bg-warning</c:if>" for="inlineCheckbox${s.staffId}">
+											<div class="form-check form-check-inline">
+											 	<input class="form-check-input" type="checkbox" id="inlineCheckbox${s.staffId}" staffId="${s.staffId}" value="option1" <c:if test="${not empty s.assignmentPositionId}">checked</c:if>>
+											 	<label class="form-check-label p-3" style="display: block; width: 300px;" for="inlineCheckbox${s.staffId}"> ${s.displayName}</label>
+											</div>
+										</div>
+									</c:forEach>
+								</div>
+							</div>
+							<div class="tab-pane fade" id="inactiveTab" role="tabpanel" aria-labelledby="inactive-tab">
+								<div class="row">
+									<c:forEach items="${nonRecentStaff}" var="ns">
+										<div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 highlight <c:if test="${not empty ns.assignmentPositionId}">bg-warning</c:if>" for="inlineCheckbox${ns.staffId}">
+											<div class="form-check form-check-inline">
+											 	<input class="form-check-input" type="checkbox" id="inlineCheckbox${ns.staffId}" staffId="${ns.staffId}" value="option1" <c:if test="${not empty ns.assignmentPositionId}">checked</c:if>>
+											 	<label class="form-check-label p-3" style="display: block; width: 300px;" for="inlineCheckbox${ns.staffId}"> ${ns.displayName}</label>
+											</div>
+										</div>
+									</c:forEach>
+								</div>
 							</div>
 						</div>
-					</c:forEach>
+					</div>
+				</div>
+				<div class="row">
+				
+					<!--
+					
+					<div class="tab-content col-12" id="activeTabContent">
+						<div class="tab-pane fade show active" id="activeTab" role="tabpanel" aria-labelledby="active-tab">
+							<c:forEach items="${staff}" var="s">
+								<div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 p-3 highlight <c:if test="${not empty s.assignmentPositionId}">bg-warning</c:if>" for="inlineCheckbox${s.staffId}">
+									<div class="form-check form-check-inline">
+									 	<input class="form-check-input" type="checkbox" id="inlineCheckbox${s.staffId}" staffId="${s.staffId}" value="option1" <c:if test="${not empty s.assignmentPositionId}">checked</c:if>>
+									 	<label class="form-check-label ml-3 p-0" for="inlineCheckbox${s.staffId}"> ${s.displayName}</label>
+									</div>
+								</div>
+							</c:forEach>
+						</div>
+					</div>
+					-->
 				</div>
 				<input type="hidden" id="activityId" value="${activityDetail.activityId}">  
 			</fieldset>
@@ -156,7 +204,6 @@
 		
 		// Lock activity
 		$("#lockActivity").click(function(){
-			
 			validate();
 			
 			if(isValid == 1){
@@ -165,6 +212,8 @@
 		});
 		
 		$("#confirmLockActivity").click(function(){
+			$(".overlay").show();
+			
 			validate();
 			
 			if(isValid == 1){
@@ -174,12 +223,15 @@
 					y = activity.lockActivity();
 					if(y != 0){
 						$("#lockActivtyModal").modal("hide");
+						$(".overlay").hide();
 					}
 				} else {
 					alertToast("danger","Unable to save changes before locking activity.",10);
+					$(".overlay").hide();
 				}	
 			} else {
 				$("#lockActivtyModal").modal("hide");
+				$(".overlay").hide();
 			}		
 		});
 		

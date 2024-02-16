@@ -54,10 +54,20 @@
 			[role="main"] {
 			    padding-top: 48px;
 			}
+			
+			
 		</style>
 		-->
 	</head>
 	<body>
+		<div class="overlay" style="display: none">
+			<div id="spinner">
+				<div class="spinner-border text-warning" role="status">
+					<span class="sr-only">Loading...</span>
+				</div>
+			</div>
+		</div>
+		
 		<nav class="navbar navbar-dark sticky-top bg-dark navbar-expand-md flex-md-nowrap p-0 shadow d-print-none">
 			<a class="navbar-brand col-md-2 mr-0 px-3" href="${pageContext.request.contextPath}"><i class="fas fa-database" style="color: orange"></i> FHM<span style="color:#B3B3B3;">4</span></a>
 			

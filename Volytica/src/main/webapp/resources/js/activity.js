@@ -27,7 +27,7 @@ class activity {
 				if(data.returnCode == 0){
 					location.reload();
 				} else {
-					alertToast("warning",data.returnMessage,10);	
+					alertToast("warning",data.returnMessage,30);	
 				}
 				
 				returnCode = data.returnCode;
@@ -43,6 +43,8 @@ class activity {
 	}
 	
 	unlockActivity(){
+		
+		$(".overlay").show();
 		
 		var returnCode;
 		
@@ -68,6 +70,8 @@ class activity {
 				returnCode = data.returnCode;
 			}
 		});
+		
+		$(".overlay").hide();
 		
 		return returnCode;
 	}
@@ -232,7 +236,7 @@ class activity {
 		});
 	}
 	
-	addNewActivity(activityDate, activityTimeHour, activityTimeMinute){
+	addNewActivity(activityDate, activityTimeHour, activityTimeMinute, isIncident){
 		var isValid = 0;
 		var activityDateTime = activityDate + " " + this.formatTime(activityTimeHour + ":" + activityTimeMinute)
 		
@@ -243,7 +247,8 @@ class activity {
 				url: "/FHM/Activity/CreateNewActivity",
 				method: "POST",
 				data: {
-					activityDate: activityDateTime
+					activityDate: activityDateTime,
+					isIncident: isIncident
 				},
 				success: function(data){
 					if(data.returnCode == 0){
@@ -302,16 +307,45 @@ class activity {
 		return time;
 	}
 
-	getActivityImportDetail(){
+	getActivityImportDetail(activityImportId){
+		
+		var messageText = "";
+		
 		$.ajax({
 			url: "/FHM/Activity/GetActivityImportDetail",
 			method: "GET",
 			async: false,
 			data: {
-				activityId: this.activityId
+				activityImportId: activityImportId
 			},
 			success: function(data){
-				if(data.returnCode == 0){
+				if(data.returnCode == 1){
+					alertToast("warning",data.messageText,5);
+				} else {
+					messageText = data.messageText;
+				}
+			},
+			error: function(data){
+				alertToast("danger","Error retrieving import data.",10);
+			}
+		});
+		
+		return messageText;
+	}
+	
+	applyActivityImportDetail(activityImportId){
+		
+		var messageText = "";
+		
+		$.ajax({
+			url: "/FHM/Activity/GetActivityImportDetail",
+			method: "GET",
+			async: false,
+			data: {
+				activityImportId: activityImportId
+			},
+			success: function(data){
+				if(data.returnCode == 1){
 					alertToast("warning",data.messageText,5);
 				} else {
 					$("#incidentLocation").val(data.incidentLocation).change();

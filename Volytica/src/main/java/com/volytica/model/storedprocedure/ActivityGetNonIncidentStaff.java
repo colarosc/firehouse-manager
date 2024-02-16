@@ -4,6 +4,7 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 
 @Entity
 @Table(name = "ActivityGetIncidentStaff")
@@ -18,6 +19,9 @@ public class ActivityGetNonIncidentStaff {
 	
 	@Column(name = "AssignmentPositionID")
 	private Integer assignmentPositionId;
+	
+	@Transient
+	private String recentActivity;
 
 	public int getStaffId() {
 		return staffId;
@@ -41,5 +45,13 @@ public class ActivityGetNonIncidentStaff {
 
 	public void setAssignmentPositionId(Integer assignmentPositionId) {
 		this.assignmentPositionId = assignmentPositionId;
+	}
+
+	public String getRecentActivity() {
+		return recentActivity;
+	}
+
+	public void setRecentActivity(String recentActivity) {
+		this.recentActivity = recentActivity;
 	}
 }

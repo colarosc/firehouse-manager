@@ -13,12 +13,12 @@ import com.volytica.model.storedprocedure.ActivityDeleteActivity;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityImportDetail;
+import com.volytica.model.storedprocedure.ActivityGetActivityImports;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
 import com.volytica.model.storedprocedure.ActivityGetAssignedStaff;
 import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
 import com.volytica.model.storedprocedure.ActivityGetIncidentAssignments;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
-import com.volytica.model.storedprocedure.ActivityGetIncidentPositionsPivoted;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
 import com.volytica.model.storedprocedure.ActivityGetNonIncidentStaff;
@@ -86,7 +86,14 @@ public class ActivityServiceImpl implements ActivityService {
 	@Transactional
 	public List<ActivityGetNonIncidentStaff> getNonIncidentStaff(int activityId) {
 		
-		return activityDAO.getNonIncidentStaff(activityId);
+		return activityDAO.getNonIncidentStaff(activityId,null);
+	}
+	
+	@Override
+	@Transactional
+	public List<ActivityGetNonIncidentStaff> getNonIncidentStaff(int activityId, String recentActivity) {
+		
+		return activityDAO.getNonIncidentStaff(activityId,recentActivity);
 	}
 
 	@Override
@@ -165,8 +172,17 @@ public class ActivityServiceImpl implements ActivityService {
 	
 	@Override
 	@Transactional
-	public ActivityGetActivityImportDetail getActivityImportDetail(int activityId, int stationId) {
+	public ActivityGetActivityImportDetail getActivityImportDetail(Integer activityImportId, int stationId) {
+		if(activityImportId == null) {
+			activityImportId = 0;
+		}
 		
-		return activityDAO.getActivityImportDetail(activityId, stationId);
+		return activityDAO.getActivityImportDetail(activityImportId, stationId);
+	}
+	
+	@Override
+	@Transactional
+	public List<ActivityGetActivityImports> getActivityImportList(ActivityGetActivityImports activityImport) {
+		return activityDAO.getActivityImportList(activityImport);
 	}
 }

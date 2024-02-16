@@ -6,6 +6,7 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 
 import com.volytica.util.service.FormatValue;
 
@@ -64,6 +65,9 @@ public class ActivityGetActivityImportDetail {
 	
 	@Column(name = "Updated")
 	private Date updated;
+	
+	@Transient
+	private Integer returnCode;
 
 	public int getActivityImportId() {
 		return activityImportId;
@@ -199,5 +203,13 @@ public class ActivityGetActivityImportDetail {
 
 	public void setUpdated(Date updated) {
 		this.updated = updated;
+	}
+
+	public Integer getReturnCode() {
+		return returnCode;
+	}
+
+	public void setReturnCode(Integer returnCode) {
+		this.returnCode = returnCode;
 	}
 }
