@@ -323,6 +323,21 @@ class activity {
 					alertToast("warning",data.messageText,5);
 				} else {
 					messageText = data.messageText;
+					$("#activityImportIncidentLocation").val(data.incidentLocation).change();
+					$("#activityImportIncidentIdentifier").val(data.incidentIdentifier).change();
+					$("#activityImportId").val(data.activityImportId).change();
+					$("#activityImportIncidentDate").val(data.incidentDate).change();
+					$("#activityImportIncidentType").val(data.incidentType).change();
+					$("#activityImportFireIncidentNumber").val(data.fireIncidentNumber).change();
+					$("#activityImportEMSIncidentNumber").val(data.emsIncidentNumber).change();
+					$("#activityImportAssignedUnits").val(data.assignedUnits).change();
+					$("#activityImportProcessed").val(data.proccessed).change();
+					$("#activityImportNarrative").val(data.narrative).change();
+					$("#activityImportActivityId").val(data.activityId).change();
+					$("#activityImportCreated").val(data.created).change();
+					$("#activityImportCreatedBy").val(data.createdBy).change();
+					$("#activityImportUpdated").val(data.updated).change();
+					$("#activityImportUpdatedBy").val(data.updatedBy).change();
 				}
 			},
 			error: function(data){
