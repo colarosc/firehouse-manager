@@ -65,3 +65,23 @@ function requiredFieldsValidation(fields){
 	
 	return isValid;
 }
+
+function requiredTimesValidation(fields){
+	
+	var isValid = 1;
+	
+	var time;
+	
+	for(let i = 0; i < fields.length; i++){
+		time = this.formatTime($(fields[i]).val());
+		
+		if(!time){
+			$(fields[i]).addClass('is-invalid');
+			isValid = 0;
+		} else {
+			$(fields[i]).removeClass('is-invalid');
+		}
+	}
+	
+	return isValid;
+}

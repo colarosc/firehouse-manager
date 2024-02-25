@@ -34,6 +34,28 @@ public class SettingsGetActivityTypes {
 	
 	@Column(name = "StationName")
 	private String stationName;
+	
+	@Column(name = "FireIncidentNumberRequired")
+	private Boolean fireIncidentNumberRequired;
+	
+	@Column(name = "EMSIncidentNumberRequired")
+	private Boolean emsIncidentNumberRequired;
+
+	public Boolean getFireIncidentNumberRequired() {
+		return fireIncidentNumberRequired;
+	}
+
+	public void setFireIncidentNumberRequired(Boolean fireIncidentNumberRequired) {
+		this.fireIncidentNumberRequired = fireIncidentNumberRequired;
+	}
+
+	public Boolean getEmsIncidentNumberRequired() {
+		return emsIncidentNumberRequired;
+	}
+
+	public void setEmsIncidentNumberRequired(Boolean emsIncidentNumberRequired) {
+		this.emsIncidentNumberRequired = emsIncidentNumberRequired;
+	}
 
 	public int getActivityTypeId() {
 		return activityTypeId;
@@ -57,6 +79,10 @@ public class SettingsGetActivityTypes {
 		} else {
 			return "Non-Incident";
 		}
+	}
+	
+	public Integer getIsIncidentBool() {
+		return this.isIncident;
 	}
 
 	public void setIsIncident(Integer isIncident) {

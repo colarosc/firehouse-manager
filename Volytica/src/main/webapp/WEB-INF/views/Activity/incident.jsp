@@ -27,6 +27,9 @@
 				  <li class="nav-item">
 				    <a class="nav-link" id="closed-tab" data-toggle="tab" href="#closedTab" role="tab" aria-controls="closedTab" aria-selected="false">Closed</a>
 				  </li>
+				  <li class="nav-item">
+				    <a class="nav-link" id="imported-tab" data-toggle="tab" href="#importedTab" role="tab" aria-controls="importedTab" aria-selected="false">Imported</a>
+				  </li>
 				</ul>
 				
 				<div class="tab-content" id="incidentTabContent">
@@ -105,11 +108,65 @@
 							</tbody>
 						</table>
 					</div>
+					<div class="tab-pane fade show" id="importedTab" role="tabpanel" aria-labelledby="imported-tab">
+						<br />
+						<div class="row">
+							<div class="col-md-12">
+								<form:form id="importedSearchForm">
+									<div class="form-row">
+										<div class="form-group col-md-3 col-xl-2">
+											<label for="importedStartDate">Start Date</label>
+											<div class="input-group input-group-sm">
+												<div class="input-group-prepend">
+													<span class="input-group-text"><span class="oi oi-calendar"></span></span>
+												</div>
+												<input type="text" id="importedStartDate" class="form-control form-control-sm datepicker" />
+											</div>
+										</div>
+										<div class="form-group col-md-3 col-xl-2">
+											<label for="importedEndDate">End Date</label>
+											<div class="input-group input-group-sm">
+												<div class="input-group-prepend">
+													<span class="input-group-text"><span class="oi oi-calendar"></span></span>
+												</div>
+												<input type="text" id="importedEndDate" class="form-control form-control-sm datepicker" />
+											</div>
+										</div>
+										<div class="form-group col-md-2 col-xl-1">
+											<label for="clearImportedSearch" style="color: #FFFFFF;">. </label>
+											<button type="button" id="clearImportedSearch" name="clearImportedSearch" class="btn btn-sm btn-secondary btn-block">
+												Clear
+											</button>
+										</div>
+										<div class="form-group col-md-2 col-xl-1">
+											<label for="searchActivity" style="color: #FFFFFF;">. </label>
+											<button type="button" id="searchImportedActivity" class="btn btn-sm btn-success btn-block">Search</button>
+										</div>
+									</div>
+								</form:form>
+							</div>
+						</div>
+						
+						<table id="importedActivities" class="table table-striped table-sm" style="width: 100%">
+							<thead>
+								<tr>
+									<th>Import ID</th>
+									<th>Incident Date</th>
+									<th>Location</th>
+									<th>Created</th>
+									<th>Updated</th>
+								</tr>
+							</thead>
+							<tbody>
+							
+							</tbody>
+						</table>
+					</div>
 				</div>
 				
 			</div>
 		</div>
-	
+			
 		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="newIncidentModal">
 			<div class="modal-dialog">
 				<div class="modal-content">
@@ -245,6 +302,8 @@
 		
 		<%@ include file="../Staff/staffActivityReportModal.jsp" %>
 		
+		<%@ include file="importDetailModal.jsp" %>
+		
 	</jsp:attribute>
 </t:default>
 
@@ -252,6 +311,7 @@
 
 <script>
 	$(document).ready(function() {
+		$('#spinner').show();
 		
 		activity = new activity();
 		
@@ -270,10 +330,22 @@
 			$("#activitySearchForm")[0].reset();
 		});
 		
+		// Clear import search form
+		$("#clearImportedSearch").click(function(){
+			$("#importedSearchForm")[0].reset();
+		});
+		
 		// Submit search
 		$("#activitySearchForm").keyup(function(){
 			if(event.keyCode === 13){
 				$("#searchActivity").click();
+			}
+		});
+		
+		// Submit search
+		$("#importedSearchForm").keyup(function(){
+			if(event.keyCode === 13){
+				$("#searchImportedActivity").click();
 			}
 		});
 		
@@ -351,14 +423,54 @@
 			]
 		});
 		
+		// Load imported incident table
+		$("#importedActivities").dataTable({
+			ajax : {
+				url : "${pageContext.request.contextPath}/Activity/GetImportedActivities",
+				async: true,
+				data: function(d){
+					d.startDate = $("#importedStartDate").val();
+					d.endDate = $("#importedEndDate").val();
+				},
+                dataSrc: ""
+ 			},
+			order : [ [ 3, "desc" ] ],
+			responsive : true,
+			stateSave: true,
+			processing: true,
+	        language: {
+
+	            processing: '<div class="spinner-border text-primary"><span class="sr-only"> </span></div>'
+	        },
+			columns : [ 
+				{
+					render: function(data,type,full){return "<a href='#' id='importDetail' activityimportid='" + full["activityImportId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
+					orderable: false,
+					responsivePriority: 1
+				},
+				{data: "incidentDate", type: "date"}, 
+				{data: "incidentLocation"},
+				{data: "created", type: "date"},
+				{data: "updated", type: "date"}
+			],
+			columnDefs: [
+				{ type: 'date', 'targets': [3] }
+			]
+		});
+		
 		// Search closed activies
 		$("#searchActivity").click(function(){
 			$("#closedActivities").DataTable().ajax.reload();
 		});
 		
+		// Search imported activies
+		$("#searchImportedActivity").click(function(){
+			$("#importedActivities").DataTable().ajax.reload();
+		});
+		
 		// Save new activity
 		$("#saveNewActivity").click(function(){
-			activity.addNewActivity($("#newActivityDate").val(), $("#newActivityTimeHour").val(), $("#newActivityTimeMinute").val());
+			activity.addNewActivity($("#newActivityDate").val(), $("#newActivityTimeHour").val(), $("#newActivityTimeMinute").val(),1);
 		});
 		
 		// Run staff activity report
@@ -381,6 +493,16 @@
 				
 				open("${pageContext.request.contextPath}/Activity/PrintStaffActivity?startDate=" + startDate + "&endDate=" + endDate);
 			}
+		});
+		
+		// Show import detail modal
+		$(document).on("click", "#importDetail", function() {
+			
+			var activityImportId = $(this).attr("activityimportid");
+			
+			importDetail = activity.getActivityImportDetail(activityImportId);
+			$("#messageText").html(importDetail);
+			$("#importDetailModal").modal("show");
 		});
 	});
 </script>

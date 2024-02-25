@@ -62,6 +62,9 @@ public class ActivityGetActivityDetail {
 	@Column(name = "PointHours")
 	private Double pointHours;
 	
+	@Column(name = "ActivityImportID")
+	private Integer activityImportId;
+	
 	public ActivityGetActivityDetail() {
 		
 	}
@@ -196,5 +199,13 @@ public class ActivityGetActivityDetail {
 
 	public void setPointHours(Double pointHours) {
 		this.pointHours = pointHours;
+	}
+
+	public Integer getActivityImportId() {
+		return activityImportId;
+	}
+
+	public void setActivityImportId(Integer activityImportId) {
+		this.activityImportId = activityImportId;
 	}
 }

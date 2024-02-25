@@ -8,7 +8,7 @@
 
 <t:default>
 	<jsp:attribute name="title">
-		Non-Incidents
+		Activities
 	</jsp:attribute>
 	
 	<jsp:attribute name="buttonGroup">
@@ -345,7 +345,7 @@
 		
 		// Save new activity
 		$("#saveNewActivity").click(function(){
-			activity.addNewActivity($("#newActivityDate").val(), $("#newActivityTimeHour").val(), $("#newActivityTimeMinute").val());
+			activity.addNewActivity($("#newActivityDate").val(), $("#newActivityTimeHour").val(), $("#newActivityTimeMinute").val(),0);
 		});
 		
 		// Run staff activity report

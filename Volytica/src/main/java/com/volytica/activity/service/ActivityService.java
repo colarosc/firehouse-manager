@@ -8,12 +8,12 @@ import com.volytica.model.storedprocedure.ActivityDeleteActivity;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityImportDetail;
+import com.volytica.model.storedprocedure.ActivityGetActivityImports;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
 import com.volytica.model.storedprocedure.ActivityGetAssignedStaff;
 import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
 import com.volytica.model.storedprocedure.ActivityGetIncidentAssignments;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
-import com.volytica.model.storedprocedure.ActivityGetIncidentPositionsPivoted;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
 import com.volytica.model.storedprocedure.ActivityGetNonIncidentStaff;
@@ -31,6 +31,7 @@ public interface ActivityService {
 	public List<ActivityGetIncidentPositions> getIncidentPositions(int activityId, int stationId);
 	public List<ActivityGetIncidentStaff> getIncidentStaff(int activityId);
 	public List<ActivityGetNonIncidentStaff> getNonIncidentStaff(int activityId);
+	public List<ActivityGetNonIncidentStaff> getNonIncidentStaff(int activityId, String recentActivity);
 	public List<ActivityGetAssignedStaff> getAssignedStaff(int activityId, int stationId);
 	public List<ActivityGetIncidentRoles> getIncidentRoles(int activityId, int stationId);
 	public List<ActivityGetActivityTypes> getIncidentTypes(int activityId, int stationId);
@@ -41,5 +42,6 @@ public interface ActivityService {
 	public ActivityAssignRole assignStaffToRole(ActivityAssignRole role);
 	public ActivityDeleteActivity deleteActivity(int activityId, int stationId, String userName);
 	public List<ActivityGetIncidentAssignments> getIncidentAssignments(int activityId);
-	public ActivityGetActivityImportDetail getActivityImportDetail(int activityId, int stationId);
+	public ActivityGetActivityImportDetail getActivityImportDetail(Integer activityImportId, int stationId);
+	public List<ActivityGetActivityImports> getActivityImportList(ActivityGetActivityImports activityImport);
 }

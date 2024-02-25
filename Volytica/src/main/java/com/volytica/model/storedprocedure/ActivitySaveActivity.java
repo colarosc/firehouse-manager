@@ -65,6 +65,9 @@ public class ActivitySaveActivity {
 	private String comment;
 	
 	@Transient
+	private String isIncident;
+	
+	@Transient
 	private Double pointHours;
 	
 	@Column(name = "ReturnCode")
@@ -231,5 +234,13 @@ public class ActivitySaveActivity {
 
 	public void setReturnMessage(String returnMessage) {
 		this.returnMessage = returnMessage;
+	}
+
+	public String getIsIncident() {
+		return isIncident;
+	}
+
+	public void setIsIncident(String isIncident) {
+		this.isIncident = isIncident;
 	}
 }

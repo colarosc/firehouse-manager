@@ -182,33 +182,11 @@
 					</div>
 				</div>
 			</fieldset>
-			<input type="hidden" id="activityId" value="${activityDetail.activityId}">  
+			<input type="hidden" id="activityId" value="${activityDetail.activityId}"> 
+			<input type="hidden" id="activityImportId" value="${importDetail.activityImportId}">  
 		</form:form>
 		
-		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="importDetailModal">
-			<div class="modal-dialog  modal-lg">
-				<div class="modal-content">
-					<div class="modal-header">
-						<h5 class="modal-title">Import Detail</h5>
-						<button type="button" class="close" data-dismiss="modal"
-							aria-label="Close">
-							<span aria-hidden="true">&times;</span>
-						</button>
-					</div>
-					<div class="modal-body">
-						<div class="form-row">
-							<div class="col text-left">
-								${importDetail.messageText}
-							</div>
-						</div>
-					</div>
-					<div class="modal-footer">
-						<button id="printImportDetail" type="button" class="btn btn-secondary btn-sm" >Print</button>
-						<button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
-					</div>
-				</div>
-			</div>
-		</div>
+		<%@ include file="importDetailModal.jsp" %>
 		
 		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="incidentNumberModal">
 			<div class="modal-dialog  modal-sm">
@@ -331,7 +309,6 @@
 		
 		// Lock activity
 		$("#lockActivity").click(function(){
-			
 			validate();
 			
 			if(isValid == 1){
@@ -340,6 +317,7 @@
 		});
 		
 		$("#confirmLockActivity").click(function(){
+			$(".overlay").show();
 			
 			validate();
 			
@@ -350,12 +328,15 @@
 					y = activity.lockActivity();
 					if(y != 0){
 						$("#lockActivtyModal").modal("hide");
+						$(".overlay").hide();
 					}
 				} else {
 					alertToast("danger","Unable to save changes before locking activity.",10);
+					$(".overlay").hide();
 				}	
 			} else {
 				$("#lockActivtyModal").modal("hide");
+				$(".overlay").hide();
 			}
 		});
 		
@@ -585,7 +566,7 @@
 		
 		// Refresh data from import
 		$("#import").click(function(){
-			activity.getActivityImportDetail();
+			activity.applyActivityImportDetail($("#activityImportId").val());
 		});
 		
 		// Print incident detail
@@ -595,7 +576,7 @@
 		
 		// Print import detail
 		$("#printImportDetail").click(function(){
-			open("${pageContext.request.contextPath}/Activity/PrintImportDetail?activityId=" + $("#activityId").val()).print(); return false;
+			open("${pageContext.request.contextPath}/Activity/PrintImportDetail?activityId=" + $("#activityImportId").val()).print(); return false;
 		});
 		
 		// Run staff activity report

@@ -15,6 +15,7 @@ import com.volytica.model.storedprocedure.ActivityDeleteActivity;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityImportDetail;
+import com.volytica.model.storedprocedure.ActivityGetActivityImports;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
 import com.volytica.model.storedprocedure.ActivityGetAssignedStaff;
 import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
@@ -120,12 +121,13 @@ public class ActivityDAOImpl implements ActivityDAO {
 		return result;
 	}
 	
-	public List<ActivityGetNonIncidentStaff> getNonIncidentStaff(int activityId){
+	public List<ActivityGetNonIncidentStaff> getNonIncidentStaff(int activityId, String recentActivity){
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<ActivityGetNonIncidentStaff> query = currentSession.createNativeQuery("EXEC usp_Activity_GetNonIncidentStaff :ActivityID", ActivityGetNonIncidentStaff.class);
+		Query<ActivityGetNonIncidentStaff> query = currentSession.createNativeQuery("EXEC usp_Activity_GetNonIncidentStaff :ActivityID, :RecentActivity", ActivityGetNonIncidentStaff.class);
 		query.setParameter("ActivityID", activityId);
+		query.setParameter("RecentActivity", recentActivity);
 		
 		List<ActivityGetNonIncidentStaff> result = query.getResultList();
 		
@@ -243,7 +245,8 @@ public class ActivityDAOImpl implements ActivityDAO {
 				+ "@Locked = :Locked,"
 				+ "@IsDeleted = :IsDeleted,"
 				+ "@Username = :Username,"
-				+ "@StationID = :StationID",
+				+ "@StationID = :StationID,"
+				+ "@IsIncident = :IsIncident",
 				ActivitySaveActivity.class);
 		query.setParameter("ActivityID", activity.getActivityId());
 		query.setParameter("ActivityDate", activity.getActivityDate());
@@ -261,6 +264,7 @@ public class ActivityDAOImpl implements ActivityDAO {
 		query.setParameter("IsDeleted", activity.getIsDeleted());
 		query.setParameter("Username", activity.getUsername());
 		query.setParameter("StationID", activity.getStationId());
+		query.setParameter("IsIncident", activity.getIsIncident());
 		
 		try {
 			ActivitySaveActivity result = query.getSingleResult();
@@ -397,12 +401,15 @@ public class ActivityDAOImpl implements ActivityDAO {
 	}
 
 	@Override
-	public ActivityGetActivityImportDetail getActivityImportDetail(int activityId, int stationId) {
+	public ActivityGetActivityImportDetail getActivityImportDetail(int activityImportId, int stationId) {
+		
+		log.debug("Activity Import ID: " + Integer.toString(activityImportId));
+		log.debug("StationID: " + Integer.toString(stationId));
 		
 		Session currentSession = sessionFactory.getCurrentSession();
 		
-		Query<ActivityGetActivityImportDetail> query = currentSession.createNativeQuery("EXEC usp_Activity_GetActivityImportDetail :ActivityID, :StationID", ActivityGetActivityImportDetail.class);
-		query.setParameter("ActivityID", activityId);
+		Query<ActivityGetActivityImportDetail> query = currentSession.createNativeQuery("EXEC usp_Activity_GetActivityImportDetail :ActivityImportID, :StationID", ActivityGetActivityImportDetail.class);
+		query.setParameter("ActivityImportID", activityImportId);
 		query.setParameter("StationID", stationId);
 		
 		try {
@@ -412,12 +419,31 @@ public class ActivityDAOImpl implements ActivityDAO {
 		} catch (Exception e) {
 			ActivityGetActivityImportDetail unknownError = new ActivityGetActivityImportDetail();
 			unknownError.setMessageText("No import data found.");;
-			unknownError.setActivityId(activityId);
+			unknownError.setActivityId(activityImportId);
 			unknownError.setStationId(stationId);
+			unknownError.setReturnCode(1);
 			
 			log.error(e);
 			
 			return unknownError;
 		}
+	}
+	
+	public List<ActivityGetActivityImports> getActivityImportList(ActivityGetActivityImports activityImport){
+		
+		Session currentSession = sessionFactory.getCurrentSession();
+		
+		Query<ActivityGetActivityImports> query = currentSession.createNativeQuery("EXEC usp_Activity_GetActivityImports :StartDate, :EndDate, :StationID", ActivityGetActivityImports.class);
+		query.setParameter("StartDate", activityImport.getStartDate());
+		query.setParameter("EndDate", activityImport.getEndDate());
+		query.setParameter("StationID", activityImport.getStationId());
+		
+		log.debug("StartDate: " + activityImport.getStartDate());
+		log.debug("EndDate: " + activityImport.getEndDate());
+		log.debug("Station ID: " + activityImport.getStationId());
+		
+		List<ActivityGetActivityImports> result = query.getResultList();
+		
+		return result;
 	}
 }

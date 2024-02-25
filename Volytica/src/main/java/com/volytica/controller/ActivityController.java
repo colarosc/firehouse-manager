@@ -16,7 +16,6 @@ import org.springframework.security.access.annotation.Secured;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.ui.context.Theme;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -32,6 +31,7 @@ import com.volytica.model.storedprocedure.ActivityDeleteActivity;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityImportDetail;
+import com.volytica.model.storedprocedure.ActivityGetActivityImports;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
 import com.volytica.model.storedprocedure.ActivityGetAssignedStaff;
 import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
@@ -44,7 +44,7 @@ import com.volytica.model.storedprocedure.ActivityLockActivity;
 import com.volytica.model.storedprocedure.ActivitySaveActivity;
 import com.volytica.model.storedprocedure.ActivityUnassignStaff;
 import com.volytica.model.storedprocedure.ActivityUnlockActivity;
-import com.volytica.model.storedprocedure.LookupList;
+import com.volytica.model.storedprocedure.LookupListGetListValues;
 import com.volytica.util.service.FormatValue;
 import com.volytica.util.service.LookupListService;
 
@@ -111,6 +111,15 @@ public class ActivityController {
 		return activityService.getActivityList(activity);
 	}
 	
+	@RequestMapping(path="/GetImportedActivities",produces=MediaType.APPLICATION_JSON_VALUE)
+	@ResponseBody
+	public List<ActivityGetActivityImports> getActivityImportList(ActivityGetActivityImports activityImport, Model model) {
+		
+		activityImport.setStationId((Integer) session.getAttribute("defaultStation"));
+		
+		return activityService.getActivityImportList(activityImport);
+	}
+	
 	@PostMapping(path="/SaveActivity",produces=MediaType.APPLICATION_JSON_VALUE)
 	@ResponseBody
 	public ActivitySaveActivity saveActivity(ActivitySaveActivity activity) {
@@ -159,13 +168,13 @@ public class ActivityController {
 			List<ActivityGetIncidentPositions> positions = activityService.getIncidentPositions(activityId, stationId);
 			List<ActivityGetIncidentAssignments> assignments = activityService.getIncidentAssignments(activityId);
 			List<ActivityGetActivityTypes> incidentType = activityService.getIncidentTypes(activityId, stationId);
-			List<LookupList> city = lookupListService.getLookupList("Activity", "City");
-			List<LookupList> emsOutcome = lookupListService.getLookupList("Activity", "EMSOutcome");
-			List<LookupList> als = lookupListService.getLookupList("Activity", "ALS");
-			List<LookupList> destination = lookupListService.getLookupList("Activity", "Destination");
+			List<LookupListGetListValues> city = lookupListService.getLookupList("Activity", "City", activityDetail.getActivityDate());
+			List<LookupListGetListValues> emsOutcome = lookupListService.getLookupList("Activity", "EMSOutcome", activityDetail.getActivityDate());
+			List<LookupListGetListValues> als = lookupListService.getLookupList("Activity", "ALS", activityDetail.getActivityDate());
+			List<LookupListGetListValues> destination = lookupListService.getLookupList("Activity", "Destination", activityDetail.getActivityDate());
 			List<ActivityGetIncidentStaff> staff = activityService.getIncidentStaff(activityId);
 			List<ActivityGetIncidentRoles> roles = activityService.getIncidentRoles(activityId, stationId);
-			ActivityGetActivityImportDetail importDetail = activityService.getActivityImportDetail(activityId, stationId);
+			ActivityGetActivityImportDetail importDetail = activityService.getActivityImportDetail(activityDetail.getActivityImportId(), stationId);
 			
 			model.addObject("activityDetail",activityDetail);
 			model.addObject("apparatus", apparatus);
@@ -249,12 +258,14 @@ public class ActivityController {
 		
 		ActivityGetActivityDetail activityDetail = activityService.getActivityDetail(activityId, (Integer) session.getAttribute("defaultStation"));
 		List<ActivityGetActivityTypes> activityType = activityService.getNonIncidentTypes(activityId, (Integer) session.getAttribute("defaultStation"));
-		List<ActivityGetNonIncidentStaff> staff = activityService.getNonIncidentStaff(activityId);
+		List<ActivityGetNonIncidentStaff> staff = activityService.getNonIncidentStaff(activityId, "YES");
+		List<ActivityGetNonIncidentStaff> nonRecentStaff = activityService.getNonIncidentStaff(activityId, "NO");
 		List<ActivityGetIncidentAssignments> assignments = activityService.getIncidentAssignments(activityId);
 		
 		theModel.addObject("activityDetail", activityDetail);
 		theModel.addObject("activityType", activityType);
 		theModel.addObject("staff", staff);
+		theModel.addObject("nonRecentStaff", nonRecentStaff);
 		theModel.addObject("assignments", assignments);
 		theModel.setViewName("Activity/nonIncidentDetail");
 		
@@ -273,11 +284,11 @@ public class ActivityController {
 	
 	@GetMapping(path="/GetActivityImportDetail",produces=MediaType.APPLICATION_JSON_VALUE)
 	@ResponseBody
-	public ActivityGetActivityImportDetail getActivityImportDetail(int activityId) {
+	public ActivityGetActivityImportDetail getActivityImportDetail(Integer activityImportId) {
 		
 		int stationId = (Integer) session.getAttribute("defaultStation");
 		
-		return activityService.getActivityImportDetail(activityId, stationId);
+		return activityService.getActivityImportDetail(activityImportId, stationId);
 	}
 	
 	/*@GetMapping("/PrintIncidentDetail")
