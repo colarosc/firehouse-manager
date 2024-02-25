@@ -7,3 +7,6 @@
 <li class="nav-item">
 	<a id="staffActivityReportLink" class="nav-link" href="#" onclick="$('#staffActivityReportModal').modal('show')"><i class="fas fa-running" style="color: green"></i> Staff Activity Report</a>
 </li>
+<li class="nav-item">
+	<a id="activitySettings" class="nav-link" href="${pageContext.request.contextPath}/Settings/Activity"><i class="fas fa-cog" style="color: #000000"></i> Settings</a>
+</li>

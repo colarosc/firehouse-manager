@@ -187,6 +187,30 @@
 					</div>
 				</div>
 			</div>
+			
+			<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="sessionExpiredModal">
+				<div class="modal-dialog  modal-sm">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title">Session Expired</h5>
+							<button type="button" class="close" data-dismiss="modal"
+								aria-label="Close">
+								<span aria-hidden="true">&times;</span>
+							</button>
+						</div>
+						<div class="modal-body">
+							<div class="form-row">
+								<div class="col text-center">
+									Your session has expired. Please log in.
+								</div>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-danger btn-sm" onclick="window.location.href='${pageContext.request.contextPath}'">Login</button>
+						</div>
+					</div>
+				</div>
+			</div>
 
 		</main>
 	
@@ -208,8 +232,20 @@
 				$("#signOut, #signOutLeft").click(function(){
 					showModal("#signOutModal");
 				});
+				
+				window.setInterval(function(){
+					$.get("${pageContext.request.contextPath}/SessionCheck")
+				}, 1260000);
 			});
 		</script>
+		
+		<script type="text/javascript">
+		    $(document).ajaxComplete(function (event, xhr, settings) {
+		        if(xhr.responseText.indexOf("LOGIN_PAGE_IDENTIFIER") != -1)
+		        	showModal("#sessionExpiredModal");
+		    });
+		</script>
+				
 	
 	</body>
 </html>

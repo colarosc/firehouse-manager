@@ -434,7 +434,7 @@
 				},
                 dataSrc: ""
  			},
-			order : [ [ 2, "desc" ] ],
+			order : [ [ 3, "desc" ] ],
 			responsive : true,
 			stateSave: true,
 			processing: true,
@@ -446,7 +446,7 @@
 				{
 					render: function(data,type,full){return "<a href='#' id='importDetail' activityimportid='" + full["activityImportId"] + "'><i class='fas fa-external-link-alt'></i></a>"},
 					orderable: false,
-					respoonsivePriority: 1
+					responsivePriority: 1
 				},
 				{data: "incidentDate", type: "date"}, 
 				{data: "incidentLocation"},
@@ -454,7 +454,7 @@
 				{data: "updated", type: "date"}
 			],
 			columnDefs: [
-				{ type: 'date', 'targets': [2] }
+				{ type: 'date', 'targets': [3] }
 			]
 		});
 		

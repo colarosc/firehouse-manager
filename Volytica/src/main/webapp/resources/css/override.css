@@ -147,7 +147,7 @@ body {
 	user-select: none;
 }
 
-.datepicker{ z-index: 1042 !important;}
+.dropdown-menu{ z-index: 1042 !important;}
 
 .overlay {
 	position: fixed;
