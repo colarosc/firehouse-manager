@@ -11,7 +11,6 @@ import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import com.volytica.model.storedprocedure.GenericWriteReturn;
 import com.volytica.security.SecurityConfig;
 
 @Repository
@@ -48,6 +47,11 @@ public class GenericDAOImpl<T> implements GenericDAO<T> {
 		
 		Query<T> query = currentSession.createNativeQuery(nativeQuery, type);
 		
+		for(Entry<String, Object> parms : parameters.entrySet()) {
+			query.setParameter(parms.getKey(), parms.getValue());
+			log.info(parms.getKey() + ":" + parms.getValue());
+		}
+		
 		try {
 			log.info("CLASS PROPERTIES: " + type.toString());
 		} catch (Exception e){
@@ -56,16 +60,16 @@ public class GenericDAOImpl<T> implements GenericDAO<T> {
 		
 		try {
 			T result = query.getSingleResult();
-			return result;
+			return (T)result;
 		} catch (Exception e) {
-			GenericWriteReturn unknownError = new GenericWriteReturn();
-			unknownError.setId(0);
-			unknownError.setReturnMessage("Unable to execute query.");;
-			unknownError.setReturnCode(1);
+//			GenericWriteReturn unknownError = new GenericWriteReturn();
+//			unknownError.setId(0);
+//			unknownError.setReturnMessage("Unable to execute query.");;
+//			unknownError.setReturnCode(1);
 			
 			log.error(e);
 			
-			return (T) unknownError;
+			return null;
 		}
 	}
 }

@@ -9,5 +9,4 @@ public interface LookupListSettingsService {
 	public List<SettingsGetLookupListValues> getLookupListValues(SettingsGetLookupListValues lookupList);
 	public SettingsGetLookupListValues getLookupListValue(SettingsGetLookupListValues lookupList);
 	public SettingsSaveLookupListValue saveLookupListValue(SettingsSaveLookupListValue lookupList);
-	public List<SettingsGetLookupListValues> getLookupListAll(SettingsGetLookupListValues lookupList);
 }

@@ -1,39 +1,68 @@
 package com.volytica.settings.service;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.fhm.generic.dao.GenericDAO;
 import com.volytica.model.storedprocedure.SettingsGetActivityTypes;
 import com.volytica.model.storedprocedure.SettingsSaveActivityType;
-import com.volytica.settings.dao.ActivitySettingsDAO;
+import com.volytica.security.SecurityConfig;
 
 @Service
+@Transactional
+@SuppressWarnings({"rawtypes","unchecked"})
 public class ActivitySettingsServiceImpl implements ActivitySettingsService {
 	
+	static Logger log = Logger.getLogger(SecurityConfig.class);
+	
 	@Autowired
-	private ActivitySettingsDAO activitySettings; 
+	private GenericDAO genericDAO;
 	
 	@Override
-	@Transactional
 	public List<SettingsGetActivityTypes> getActivityTypes(SettingsGetActivityTypes activityTypes) {
 		
-		return activitySettings.getActivityTypes(activityTypes);
+		String query = "EXEC usp_Settings_GetActivityTypes :StationID";
+		
+		Map<String, Object> parameters = new HashMap<String, Object>();
+		parameters.put("StationID", activityTypes.getStationId());
+		
+		return genericDAO.getAllResults(activityTypes.getClass(), query, parameters);
 	}
 
 	@Override
-	@Transactional
 	public SettingsGetActivityTypes getActivityType(SettingsGetActivityTypes activityTypes) {
 		
-		return activitySettings.getActivityType(activityTypes);
+		String query = "EXEC usp_Settings_GetActivityTypes :StationID, :ActivityTypeID";
+		
+		Map<String, Object> parameters = new HashMap<String, Object>();
+		parameters.put("StationID", activityTypes.getStationId());
+		parameters.put("ActivityTypeID", activityTypes.getActivityTypeId());
+		
+		return (SettingsGetActivityTypes) genericDAO.getSingelResult(activityTypes.getClass(), query, parameters);
 	}
 
 	@Override
-	@Transactional
 	public SettingsSaveActivityType saveActivityType(SettingsSaveActivityType activityType) {
 		
-		return activitySettings.saveActivityType(activityType);
+		String query = "EXEC usp_Settings_SaveActivityType :ActivityTypeID, :ActivityType, :IsIncident, :EffectiveStart, :EffectiveEnd, :StationID, :Username, :FireIncidentNumberRequired, :EMSIncidentNumberRequired";
+		
+		Map<String, Object> parameters = new HashMap<String, Object>();
+		parameters.put("ActivityTypeID", activityType.getActivityTypeId());
+		parameters.put("ActivityType", activityType.getActivityType());
+		parameters.put("IsIncident", activityType.getIsIncident());
+		parameters.put("EffectiveStart", activityType.getEffectiveStart());
+		parameters.put("EffectiveEnd", activityType.getEffectiveEnd());
+		parameters.put("StationID", activityType.getStationId());
+		parameters.put("Username", null);
+		parameters.put("FireIncidentNumberRequired", activityType.getFireIncidentNumberRequired());
+		parameters.put("EMSIncidentNumberRequired", activityType.getEmsIncidentNumberRequired());
+		
+		return (SettingsSaveActivityType) genericDAO.getSingelResult(activityType.getClass(), query, parameters);
 	}
 }
