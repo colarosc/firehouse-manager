@@ -328,31 +328,35 @@
 		// Save activity type
 		$("#saveActivityType").click(function(){
 			
-			$.ajax({
-				url: "/FHM/Settings/Activity/SaveActivityType",
-				method: "POST",
-				async: false,
-				data: {
-					activityTypeId: $("#activityTypeId").val(),
-					effectiveEnd: $("#activityTypeEffectiveEnd").val()
-				},
-				success: function(data){
-					if(data.returnCode == 0){
-						$("#activityTypeTable").DataTable().ajax.reload();
-					} else {
-						alertToast("warning",data.returnMessage,30);	
-					}
-					
-					returnCode = data.returnCode;
-				},
-				error: function(data){
-					alertToast("danger","Error saving activity type.",15);
-					
-					returnCode = data.returnCode;
-				}
-			});
+			var isValid = validateActivityTypeForm()
 			
-			clearActivityTypeForm();
+			if(isValid == 1){
+				$.ajax({
+					url: "/FHM/Settings/Activity/SaveActivityType",
+					method: "POST",
+					async: false,
+					data: {
+						activityTypeId: $("#activityTypeId").val(),
+						effectiveEnd: $("#activityTypeEffectiveEnd").val()
+					},
+					success: function(data){
+						if(data.returnCode == 0){
+							$("#activityTypeTable").DataTable().ajax.reload();
+						} else {
+							alertToast("warning",data.returnMessage,30);	
+						}
+						
+						returnCode = data.returnCode;
+					},
+					error: function(data){
+						alertToast("danger","Error saving activity type.",15);
+						
+						returnCode = data.returnCode;
+					}
+				});
+				
+				clearActivityTypeForm();
+			}
 		});
 		
 		// Edit lookup list value
@@ -432,11 +436,11 @@
 		}
 		
 		function validateActivityTypeForm(){
-			return requiredFieldsValidation();
+			return requiredFieldsValidation(["#activityTypeString","#activityTypeIsIncident","#activityTypeEffectiveStart"]);
 		}
 		
 		function validateLookupListForm(){
-			return requiredFieldsValidation("#lookupListValue,#lookupListStartDate");
+			return requiredFieldsValidation(["#lookupListValue","#lookupListStartDate"]);
 		}
 	});
 </script>
