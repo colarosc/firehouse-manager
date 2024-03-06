@@ -186,8 +186,6 @@
 			<input type="hidden" id="activityImportId" value="${importDetail.activityImportId}">  
 		</form:form>
 		
-		<%@ include file="importDetailModal.jsp" %>
-		
 		<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="incidentNumberModal">
 			<div class="modal-dialog  modal-sm">
 				<div class="modal-content">
@@ -574,10 +572,7 @@
 			open("${pageContext.request.contextPath}/Activity/PrintIncidentDetail?activityId=" + $("#activityId").val()).print(); return false;
 		});
 		
-		// Print import detail
-		$("#printImportDetail").click(function(){
-			open("${pageContext.request.contextPath}/Activity/PrintImportDetail?activityId=" + $("#activityImportId").val()).print(); return false;
-		});
+		
 		
 		// Run staff activity report
 		$("#runStaffActivityReport").click(function(){
@@ -601,4 +596,6 @@
 			}
 		});
 	});
-</script>);
+</script>
+
+<%@ include file="importDetailModal.jsp" %>

@@ -138,6 +138,18 @@ body {
     right: 1rem;
 }
 
+.nav-tabs .nav-link{
+	font-weight: bold;
+	border-color: #e9ecef #e9ecef #dee2e6;
+}
+
+.nav-tabs .nav-link.active {
+	border-color: #ffc107 #dee2e6 #fff;
+	border-top: solid 4px orange;
+    padding-bottom: 8px;
+    padding-top: 5px;
+}
+
 .bd-placeholder-img {
 	font-size: 1.125rem;
 	text-anchor: middle;
