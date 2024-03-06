@@ -12,6 +12,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+import org.springframework.security.web.savedrequest.HttpSessionRequestCache;
+import org.springframework.security.web.savedrequest.SavedRequest;
 import org.springframework.stereotype.Component;
 
 import com.volytica.model.storedprocedure.UserSaveUser;
@@ -28,7 +30,7 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
 
 	@Override
 	public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
-			Authentication authentication) throws IOException, ServletException {
+		Authentication authentication) throws IOException, ServletException {
 		
 		User user = (User)SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 		
@@ -46,8 +48,15 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
 		session.setAttribute("defaultStation", user.getDefaultStation());
 		session.setAttribute("currentStation", user.getDefaultStation());
 		
-		// Redirect home
-		response.sendRedirect(request.getContextPath());
+		// Redirect to requested page or home
+		HttpSessionRequestCache requestCache = new HttpSessionRequestCache();
+		SavedRequest savedRequest = requestCache.getRequest(request, response);
+		
+		if(savedRequest != null) {
+			response.sendRedirect(savedRequest.getRedirectUrl());
+		} else {
+			response.sendRedirect(request.getContextPath());
+		}
 	}
 }
 

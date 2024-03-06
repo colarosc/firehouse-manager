@@ -302,8 +302,6 @@
 		
 		<%@ include file="../Staff/staffActivityReportModal.jsp" %>
 		
-		<%@ include file="importDetailModal.jsp" %>
-		
 	</jsp:attribute>
 </t:default>
 
@@ -506,3 +504,5 @@
 		});
 	});
 </script>
+
+<%@ include file="importDetailModal.jsp" %>

@@ -52,6 +52,8 @@ function clearForm(form){
 
 function requiredFieldsValidation(fields){
 	
+	
+	
 	var isValid = 1;
 	
 	for(let i = 0; i < fields.length; i++){

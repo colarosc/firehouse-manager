@@ -120,3 +120,12 @@
 		</div>
 	</div>
 </div>
+
+<script>
+	$(document).ready(function(){
+		//Print import detail
+		$("#printImportDetail").click(function(){
+			open("${pageContext.request.contextPath}/Activity/PrintImportDetail?activityId=" + $("#activityImportId").val()).print(); return false;
+		});
+	});
+</script>

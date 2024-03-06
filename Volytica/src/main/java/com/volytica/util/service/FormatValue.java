@@ -5,7 +5,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
-public class FormatValue {
+public class FormatValue<T> {
 
 	public static String formatDate(Date dateIn, Integer formatType) {
 		

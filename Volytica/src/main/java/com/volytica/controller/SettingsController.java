@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.volytica.model.storedprocedure.SettingsGetActivityTypes;
+import com.volytica.model.storedprocedure.SettingsGetAssignments;
 import com.volytica.model.storedprocedure.SettingsGetLookupListValues;
 import com.volytica.model.storedprocedure.SettingsSaveActivityType;
 import com.volytica.model.storedprocedure.SettingsSaveLookupListValue;
@@ -40,7 +41,7 @@ public class SettingsController {
 	@GetMapping("")
 	public String settingsMain() {
 		
-		return "Settings/index";
+		return "redirect:/Settings/Activity";
 	}
 	
 	@GetMapping("/Stations")
@@ -126,8 +127,24 @@ public class SettingsController {
 		lookupList.setStationId((Integer) session.getAttribute("defaultStation"));
 		lookupList.setUsername(SecurityContextHolder.getContext().getAuthentication().getName());
 		
-		log.info(lookupList.toString());
-		
 		return lookupListSettings.saveLookupListValue(lookupList);
+	}
+	
+	@GetMapping(path="Assignment/GetAllApparatus",produces=MediaType.APPLICATION_JSON_VALUE)
+	@ResponseBody
+	public List<SettingsGetAssignments> getAllApparatus(SettingsGetAssignments assignments) {
+		
+		assignments.setStationId((Integer) session.getAttribute("defaultStation"));;
+		
+		return activitySettings.getAllApparatus(assignments);
+	}
+	
+	@GetMapping(path="Assignment/GetAssignments",produces=MediaType.APPLICATION_JSON_VALUE)
+	@ResponseBody
+	public List<SettingsGetAssignments> getAssignments(SettingsGetAssignments assignments) {
+		
+		assignments.setStationId((Integer) session.getAttribute("defaultStation"));;
+		
+		return activitySettings.getAssignments(assignments);
 	}
 }
