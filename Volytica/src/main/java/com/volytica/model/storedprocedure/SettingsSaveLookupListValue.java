@@ -12,7 +12,7 @@ public class SettingsSaveLookupListValue {
 
 	@Id
 	@Column(name = "LookupListID")
-	private int lookupListId;
+	private Integer lookupListId;
 	
 	@Transient
 	private String module;
@@ -52,11 +52,11 @@ public class SettingsSaveLookupListValue {
 				+ ", returnMessage=" + returnMessage + "]";
 	}
 
-	public int getLookupListId() {
+	public Integer getLookupListId() {
 		return lookupListId;
 	}
 	
-	public void setLookupListId(int lookupListId) {
+	public void setLookupListId(Integer lookupListId) {
 		this.lookupListId = lookupListId;
 	}
 	

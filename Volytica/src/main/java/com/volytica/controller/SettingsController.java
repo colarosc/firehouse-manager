@@ -56,6 +56,12 @@ public class SettingsController {
 		return "Settings/apparatus";
 	}
 	
+	@GetMapping("/Assignment")
+	public String assignmentSettings() {
+		
+		return "Settings/assignment";
+	}
+	
 	@GetMapping("/Activity")
 	public String activitySettings() {
 		
@@ -126,7 +132,7 @@ public class SettingsController {
 		
 		lookupList.setStationId((Integer) session.getAttribute("defaultStation"));
 		lookupList.setUsername(SecurityContextHolder.getContext().getAuthentication().getName());
-		
+		log.info(lookupList.toString());
 		return lookupListSettings.saveLookupListValue(lookupList);
 	}
 	
