@@ -1,15 +1,24 @@
 package com.volytica.activity.service;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+import org.apache.log4j.Logger;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.fhm.generic.dao.GenericDAO;
 import com.volytica.activity.dao.ActivityDAO;
 import com.volytica.model.storedprocedure.ActivityAssignRole;
 import com.volytica.model.storedprocedure.ActivityAssignStaff;
 import com.volytica.model.storedprocedure.ActivityDeleteActivity;
+import com.volytica.model.storedprocedure.ActivityExportIncidentData;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityImportDetail;
@@ -21,15 +30,23 @@ import com.volytica.model.storedprocedure.ActivityGetIncidentAssignments;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
+import com.volytica.model.storedprocedure.ActivityGetIncompleteNFIRS;
 import com.volytica.model.storedprocedure.ActivityGetNonIncidentStaff;
 import com.volytica.model.storedprocedure.ActivityLockActivity;
 import com.volytica.model.storedprocedure.ActivitySaveActivity;
 import com.volytica.model.storedprocedure.ActivityUnassignStaff;
 import com.volytica.model.storedprocedure.ActivityUnlockActivity;
+import com.volytica.security.SecurityConfig;
 
 @Service
+@SuppressWarnings({"rawtypes","unchecked"})
 public class ActivityServiceImpl implements ActivityService {
 
+	static Logger log = Logger.getLogger(SecurityConfig.class);
+	
+	@Autowired
+	private GenericDAO genericDAO;
+	
 	@Autowired
 	private ActivityDAO activityDAO;
 	
@@ -184,5 +201,33 @@ public class ActivityServiceImpl implements ActivityService {
 	@Transactional
 	public List<ActivityGetActivityImports> getActivityImportList(ActivityGetActivityImports activityImport) {
 		return activityDAO.getActivityImportList(activityImport);
+	}
+	
+	@Override
+	@Transactional
+	public List<ActivityGetIncompleteNFIRS> getIncompleteNFIRS(ActivityGetIncompleteNFIRS incomplete) {
+		
+		String query = "EXEC usp_Activity_GetIncompleteNFIRS :ActivityRoleID, :StationID";
+		
+		Map<String, Object> parameters = new HashMap<String, Object>();
+		parameters.put("ActivityRoleID", 2010);
+		parameters.put("StationID", incomplete.getStationId());
+		
+		return genericDAO.getAllResults(incomplete.getClass(), query, parameters);
+	}
+
+	@Override
+	@Transactional
+	public List<ActivityExportIncidentData> exportIncidentDataExcel(int stationId) {
+		String query = "EXEC usp_Activity_ExportIncidentData :StationID";
+		
+		Map<String, Object> parameters = new HashMap<String, Object>();
+		parameters.put("StationID", stationId);
+		
+		ActivityExportIncidentData export = new ActivityExportIncidentData();
+		
+		List<ActivityExportIncidentData> incidentData = genericDAO.getAllResults(export.getClass(), query, parameters);
+		
+		return incidentData;
 	}
 }

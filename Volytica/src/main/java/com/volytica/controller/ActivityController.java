@@ -1,14 +1,19 @@
 package com.volytica.controller;
 
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 import org.apache.log4j.Logger;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -28,6 +33,7 @@ import com.volytica.activity.service.ActivityService;
 import com.volytica.model.storedprocedure.ActivityAssignRole;
 import com.volytica.model.storedprocedure.ActivityAssignStaff;
 import com.volytica.model.storedprocedure.ActivityDeleteActivity;
+import com.volytica.model.storedprocedure.ActivityExportIncidentData;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityImportDetail;
@@ -39,6 +45,7 @@ import com.volytica.model.storedprocedure.ActivityGetIncidentAssignments;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
+import com.volytica.model.storedprocedure.ActivityGetIncompleteNFIRS;
 import com.volytica.model.storedprocedure.ActivityGetNonIncidentStaff;
 import com.volytica.model.storedprocedure.ActivityLockActivity;
 import com.volytica.model.storedprocedure.ActivitySaveActivity;
@@ -47,6 +54,8 @@ import com.volytica.model.storedprocedure.ActivityUnlockActivity;
 import com.volytica.model.storedprocedure.LookupListGetListValues;
 import com.volytica.util.service.FormatValue;
 import com.volytica.util.service.LookupListService;
+
+import java.io.OutputStream;
 
 import net.sf.jasperreports.engine.JRException;
 
@@ -394,5 +403,93 @@ public class ActivityController {
 		model.setViewName("Activity/printImportDetail");
 		
 		return model;
+	}
+	
+	@GetMapping("/IncompleteNFIRS")
+	public ModelAndView getIncompleteNFIRS(ModelAndView theModel) {
+		
+		ActivityGetIncompleteNFIRS incomplete = new ActivityGetIncompleteNFIRS();
+		
+		incomplete.setStationId((Integer) session.getAttribute("defaultStation"));
+		incomplete.setActivityRoleId(2010);
+		
+		List<ActivityGetIncompleteNFIRS> nfirs = activityService.getIncompleteNFIRS(incomplete);
+		
+		theModel.addObject("nfirs",nfirs);
+		theModel.setViewName("Activity/incompleteNfirs");
+		
+		return theModel;
+	}
+	
+	@GetMapping("/ExportIncidentData")
+	public void exportIncidentDataExcel(HttpServletResponse response) throws IOException {
+		
+		Integer stationId = (Integer) session.getAttribute("defaultStation");
+		
+		List<ActivityExportIncidentData> incidentData = activityService.exportIncidentDataExcel(stationId);
+		
+		 // Create a new Excel workbook
+        XSSFWorkbook workbook = new XSSFWorkbook();
+        Sheet sheet = workbook.createSheet("Data");
+        
+        // Create header row
+        Row headerRow = sheet.createRow(0);
+        headerRow.createCell(0).setCellValue("ActivityID");
+        headerRow.createCell(1).setCellValue("ActivityDateTime");
+        headerRow.createCell(2).setCellValue("ActivityDate");
+        headerRow.createCell(3).setCellValue("ActivityTime");
+        headerRow.createCell(4).setCellValue("ActivityYear");
+        headerRow.createCell(5).setCellValue("ActivityMonth");
+        headerRow.createCell(6).setCellValue("ActivityDay");
+        headerRow.createCell(7).setCellValue("ActivityHour");
+        headerRow.createCell(8).setCellValue("ActivityMinute");
+        headerRow.createCell(9).setCellValue("FirehouseManagerActivityType");
+        headerRow.createCell(10).setCellValue("HasFireIncident");
+        headerRow.createCell(11).setCellValue("HasEMSIncident");
+        headerRow.createCell(12).setCellValue("FireIncidentNumber");
+        headerRow.createCell(13).setCellValue("EMSIncidentNumber");
+        headerRow.createCell(14).setCellValue("IncidentLocation");
+        headerRow.createCell(15).setCellValue("City");
+        headerRow.createCell(16).setCellValue("EMSOutcome");
+        headerRow.createCell(17).setCellValue("EMSDestination");
+        headerRow.createCell(18).setCellValue("EMSALS");
+        headerRow.createCell(19).setCellValue("NumberOfResponders");
+        
+        // Write data rows
+        int rowNum = 1;
+        
+        for (ActivityExportIncidentData data : incidentData) {
+            Row row = sheet.createRow(rowNum++);
+            row.createCell(0).setCellValue(data.getActivityId());
+            row.createCell(1).setCellValue(data.getActivityDateTime());
+            row.createCell(2).setCellValue(data.getActivityDate());
+            row.createCell(3).setCellValue(data.getActivityTime());
+            row.createCell(4).setCellValue(data.getActivityYear());
+            row.createCell(5).setCellValue(data.getActivityMonth());
+            row.createCell(6).setCellValue(data.getActivityDay());
+            row.createCell(7).setCellValue(data.getActivityHour());
+            row.createCell(8).setCellValue(data.getActivityMinute());
+            row.createCell(9).setCellValue(data.getFirehouseManagerActivityType());
+            row.createCell(10).setCellValue(data.getHasFireIncident());
+            row.createCell(11).setCellValue(data.getHasEmsIncident());
+            row.createCell(12).setCellValue(data.getFireIncidentNumber());
+            row.createCell(13).setCellValue(data.getEmsIncidentNumber());
+            row.createCell(14).setCellValue(data.getIncidentLocation());
+            row.createCell(15).setCellValue(data.getCity());
+            row.createCell(16).setCellValue(data.getEmsOutcome());
+            row.createCell(17).setCellValue(data.getEmsDestination());
+            row.createCell(18).setCellValue(data.getEmsAls());
+            row.createCell(19).setCellValue(data.getNumberOfResponders());
+        }
+        
+        // Set response headers
+        response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        response.setHeader("Content-Disposition", "attachment; filename=data_export.xlsx");
+        
+        // Write workbook to response output stream
+        OutputStream outputStream = response.getOutputStream();
+        workbook.write(outputStream);
+        workbook.close();
+        outputStream.close();
 	}
 }

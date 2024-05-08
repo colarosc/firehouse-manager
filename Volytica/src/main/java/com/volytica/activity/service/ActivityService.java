@@ -5,6 +5,7 @@ import java.util.List;
 import com.volytica.model.storedprocedure.ActivityAssignRole;
 import com.volytica.model.storedprocedure.ActivityAssignStaff;
 import com.volytica.model.storedprocedure.ActivityDeleteActivity;
+import com.volytica.model.storedprocedure.ActivityExportIncidentData;
 import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityImportDetail;
@@ -16,6 +17,7 @@ import com.volytica.model.storedprocedure.ActivityGetIncidentAssignments;
 import com.volytica.model.storedprocedure.ActivityGetIncidentPositions;
 import com.volytica.model.storedprocedure.ActivityGetIncidentRoles;
 import com.volytica.model.storedprocedure.ActivityGetIncidentStaff;
+import com.volytica.model.storedprocedure.ActivityGetIncompleteNFIRS;
 import com.volytica.model.storedprocedure.ActivityGetNonIncidentStaff;
 import com.volytica.model.storedprocedure.ActivityLockActivity;
 import com.volytica.model.storedprocedure.ActivitySaveActivity;
@@ -44,4 +46,6 @@ public interface ActivityService {
 	public List<ActivityGetIncidentAssignments> getIncidentAssignments(int activityId);
 	public ActivityGetActivityImportDetail getActivityImportDetail(Integer activityImportId, int stationId);
 	public List<ActivityGetActivityImports> getActivityImportList(ActivityGetActivityImports activityImport);
+	public List<ActivityGetIncompleteNFIRS> getIncompleteNFIRS(ActivityGetIncompleteNFIRS incomplete);
+	public List<ActivityExportIncidentData> exportIncidentDataExcel(int stationId);
 }

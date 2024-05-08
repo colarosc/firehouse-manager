@@ -98,6 +98,9 @@
 					</form:form>
 				</div>
 			</div>
+			<div class="col-12 text-center mt-5">
+				Tracking ${stats.incidentCount} incidents and ${stats.staffMemberResponses} staff member responses since 2015.
+			</div>
 		</div>
 	</div>
 	
