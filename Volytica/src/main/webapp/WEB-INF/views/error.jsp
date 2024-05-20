@@ -24,6 +24,11 @@
 				<button id="back" type="button" class="btn btn-light btn-sm"><i class="far fa-arrow-alt-circle-left"></i> Previous Page</button>
 			</div>
 		</div>
+		<div class="row">
+			<div class="col-12 text-center">
+				<h3>${errorDetail}</h3>
+			</div>
+		</div>
 	</jsp:attribute>
 	
 </t:default>

@@ -24,11 +24,11 @@
         <servlet-name>dispatcher</servlet-name>
         <url-pattern>/</url-pattern>
     </servlet-mapping>
-    
+    <!-- 
     <error-page>
     	<location>/Error</location>
     </error-page>
-    
+    -->
     <session-config>
     	<session-timeout>20</session-timeout>
     </session-config>

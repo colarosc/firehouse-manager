@@ -38,6 +38,7 @@ import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityImportDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityImports;
+import com.volytica.model.storedprocedure.ActivityGetActivityListWithRoles;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
 import com.volytica.model.storedprocedure.ActivityGetAssignedStaff;
 import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
@@ -405,20 +406,21 @@ public class ActivityController {
 		return model;
 	}
 	
-	@GetMapping("/IncompleteNFIRS")
-	public ModelAndView getIncompleteNFIRS(ModelAndView theModel) {
+	@GetMapping("/IncidentListWithRoles")
+	public ModelAndView incidentListWithRoles(ModelAndView theModel) {
 		
-		ActivityGetIncompleteNFIRS incomplete = new ActivityGetIncompleteNFIRS();
-		
-		incomplete.setStationId((Integer) session.getAttribute("defaultStation"));
-		incomplete.setActivityRoleId(2010);
-		
-		List<ActivityGetIncompleteNFIRS> nfirs = activityService.getIncompleteNFIRS(incomplete);
-		
-		theModel.addObject("nfirs",nfirs);
-		theModel.setViewName("Activity/incompleteNfirs");
+		theModel.setViewName("Activity/listWithRoles");
 		
 		return theModel;
+	}
+	
+	@GetMapping(path="/GetIncidentListWithRoles",produces=MediaType.APPLICATION_JSON_VALUE)
+	@ResponseBody
+	public List<ActivityGetActivityListWithRoles> getIncidentListWithRoles() {
+		
+		Integer stationId = (Integer) session.getAttribute("defaultStation");
+		
+		return activityService.getActivityListWithRoles(stationId);
 	}
 	
 	@GetMapping("/ExportIncidentData")
@@ -491,5 +493,13 @@ public class ActivityController {
         workbook.write(outputStream);
         workbook.close();
         outputStream.close();
+	}
+	
+	@GetMapping(path="/IncidentDataJSON",produces=MediaType.APPLICATION_JSON_VALUE)
+	@ResponseBody
+	public List<ActivityExportIncidentData> incidentDataExport(HttpServletResponse response) throws IOException {
+		Integer stationId = (Integer) session.getAttribute("defaultStation");
+
+		return activityService.exportIncidentDataExcel(stationId);
 	}
 }

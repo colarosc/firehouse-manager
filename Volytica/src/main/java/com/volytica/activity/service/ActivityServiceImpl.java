@@ -23,6 +23,7 @@ import com.volytica.model.storedprocedure.ActivityGetActivities;
 import com.volytica.model.storedprocedure.ActivityGetActivityDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityImportDetail;
 import com.volytica.model.storedprocedure.ActivityGetActivityImports;
+import com.volytica.model.storedprocedure.ActivityGetActivityListWithRoles;
 import com.volytica.model.storedprocedure.ActivityGetActivityTypes;
 import com.volytica.model.storedprocedure.ActivityGetAssignedStaff;
 import com.volytica.model.storedprocedure.ActivityGetIncidentApparatus;
@@ -205,15 +206,14 @@ public class ActivityServiceImpl implements ActivityService {
 	
 	@Override
 	@Transactional
-	public List<ActivityGetIncompleteNFIRS> getIncompleteNFIRS(ActivityGetIncompleteNFIRS incomplete) {
+	public List<ActivityGetActivityListWithRoles> getActivityListWithRoles(Integer stationId) {
 		
-		String query = "EXEC usp_Activity_GetIncompleteNFIRS :ActivityRoleID, :StationID";
+		String query = "EXEC usp_Activity_GetActivityListWithRoles :StationID";
 		
 		Map<String, Object> parameters = new HashMap<String, Object>();
-		parameters.put("ActivityRoleID", 2010);
-		parameters.put("StationID", incomplete.getStationId());
+		parameters.put("StationID", stationId);
 		
-		return genericDAO.getAllResults(incomplete.getClass(), query, parameters);
+		return genericDAO.getAllResults(ActivityGetActivityListWithRoles.class, query, parameters);
 	}
 
 	@Override
