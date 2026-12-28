@@ -1,0 +1,23 @@
+name: Java 8 WAR
+on:
+  pull_request:
+    branches: [development]
+  push:
+    branches: [development]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: '8'
+          cache: maven
+          cache-dependency-path: Volytica/pom.xml
+      - run: mvn -B -ntp -f Volytica/pom.xml clean verify
