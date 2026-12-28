@@ -1,29 +1,5 @@
-# README #
+# Firehouse Manager
 
-This README would normally document whatever steps are necessary to get your application up and running.
+Volytica is a Java 8 Spring MVC application deployed as a WAR on Tomcat. Start with the [development and deployment guide](docs/development.md), [SQL Server inventory](docs/database.md) and [agent instructions](AGENTS.md).
 
-### What is this repository for? ###
-
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
-
-### How do I get set up? ###
-
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
-
-### Contribution guidelines ###
-
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
+From the repository root with a Java 8 JDK and Maven 3.9, run `mvn -B -ntp -f Volytica/pom.xml clean verify`. This does not require a live database or directory. Running the application requires six external settings and a provisioned database. Historical builds contain exposed credentials and must not be redistributed.

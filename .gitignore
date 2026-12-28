@@ -1,0 +1,8 @@
+.env
+.env.*
+*.local.properties
+*.bak
+*.pfx
+*.jks
+*.key
+*.war

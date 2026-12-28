@@ -1,0 +1,32 @@
+name: firehouse-dev
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: ${FHM_LOCAL_ACCEPT_EULA:?Review SQL Server terms first}
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${FHM_LOCAL_ADMIN:?Generate a disposable local admin password}
+    healthcheck:
+      test: ["CMD-SHELL", "SQLCMDPASSWORD=\"$$MSSQL_SA_PASSWORD\" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -Q 'SELECT 1' -b >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  web:
+    image: tomcat:8.5-jdk8
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18080:8080"
+    volumes:
+      - ./Volytica/target/Volytica-0.0.1.war:/usr/local/tomcat/webapps/Volytica.war:ro
+    environment:
+      FHM_DB_URL: &jdbc "jdbc:sqlserver://db:1433;databaseName=FirehouseDev;encrypt=true;trustServerCertificate=true"
+      FHM_REPORT_DB_URL: *jdbc
+      FHM_DB_USER: fhm_local
+      FHM_DB_PASSWORD: ${FHM_LOCAL_APP:?Generate a disposable local application password}
+      FHM_AD_DOMAIN: dev.invalid
+      FHM_LDAP_URL: ldap://127.0.0.1:1389
+networks:
+  default:
+    internal: true
