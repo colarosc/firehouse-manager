@@ -2,6 +2,7 @@ package com.volytica.security;
 
 import org.apache.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
@@ -12,13 +13,15 @@ import org.springframework.security.ldap.authentication.ad.ActiveDirectoryLdapAu
 import org.springframework.security.ldap.userdetails.UserDetailsContextMapper;
 
 @Configuration
-@EnableWebSecurity(debug = true)
+@EnableWebSecurity
 @EnableGlobalMethodSecurity(securedEnabled = true)
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
 	
-	private String domain = "csfire.net";
+	@Value("${FHM_AD_DOMAIN}")
+	private String domain;
 	
-	private String ldapProvider = "ldap://csfire.net:389/";
+	@Value("${FHM_LDAP_URL}")
+	private String ldapProvider;
 	
 	@Autowired
 	private CustomAuthenticationSuccessHandler authHandler;

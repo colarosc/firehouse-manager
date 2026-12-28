@@ -3,11 +3,12 @@ package com.fhm.jasper;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Map;
-import java.util.Properties;
 
+import javax.sql.DataSource;
+
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.apache.log4j.Logger;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -29,21 +30,23 @@ public class JasperReportServiceImpl implements JasperReportService {
 	
 	static Logger log = Logger.getLogger(ActivityController.class);
 	
+	private final DataSource reportDataSource;
+
+
+	public JasperReportServiceImpl(@Qualifier("reportSqlServer") DataSource reportDataSource) {
+		this.reportDataSource = reportDataSource;
+
+	}
+
 	private JasperPrint generateReport(String reportTemplate, Map<String, Object> parameters) throws FileNotFoundException, JRException, SQLException {
 
-		Properties properties = new Properties();
-		properties.setProperty("user", "sa");
-		properties.setProperty("password", "Ckingdom2000");
-		
-		Connection connection = DriverManager.getConnection("jdbc:sqlserver://localhost:1433;databaseName=FirehouseManager", properties);
-		
 		File file = ResourceUtils.getFile("classpath:" + reportTemplate);
 
 		JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 		
-		JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, parameters, connection);
-		
-		return jasperPrint;
+		try (Connection connection = reportDataSource.getConnection()) {
+			return JasperFillManager.fillReport(jasperReport, parameters, connection);
+		}
 	}
 	
 	@Override
