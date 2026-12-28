@@ -36,7 +36,7 @@ public class LoginStatistics {
 	}
 
 	public String getIncidentCount() {
-		return FormatValue.formatNumberWithSeperator(incidentCount);
+		return FormatValue.formatNumberWithSeperator(incidentCount == null ? 0 : incidentCount);
 	}
 
 	public void setIncidentCount(Integer incidentCount) {
@@ -44,7 +44,7 @@ public class LoginStatistics {
 	}
 
 	public String getStaffMemberResponses() {
-		return FormatValue.formatNumberWithSeperator(staffMemberResponses);
+		return FormatValue.formatNumberWithSeperator(staffMemberResponses == null ? 0 : staffMemberResponses);
 	}
 
 	public void setStaffMemberResponses(Integer staffMemberResponses) {

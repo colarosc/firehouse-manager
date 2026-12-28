@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -17,19 +18,16 @@ import org.springframework.security.ldap.userdetails.UserDetailsContextMapper;
 @EnableGlobalMethodSecurity(securedEnabled = true)
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
 	
-	@Value("${FHM_AD_DOMAIN}")
-	private String domain;
-	
-	@Value("${FHM_LDAP_URL}")
-	private String ldapProvider;
-	
 	@Autowired
 	private CustomAuthenticationSuccessHandler authHandler;
 
 	static Logger log = Logger.getLogger(SecurityConfig.class);
 	
 	@Bean
-	public ActiveDirectoryLdapAuthenticationProvider activeDirectoryLdapAuthenticationProvider(){
+	@Profile("!local-login")
+	public ActiveDirectoryLdapAuthenticationProvider activeDirectoryLdapAuthenticationProvider(
+			@Value("${FHM_AD_DOMAIN}") String domain,
+			@Value("${FHM_LDAP_URL}") String ldapProvider) {
 		ActiveDirectoryLdapAuthenticationProvider ldap = new ActiveDirectoryLdapAuthenticationProvider(domain, ldapProvider);
 		ldap.setUserDetailsContextMapper(userDetailsContextMapper());
 

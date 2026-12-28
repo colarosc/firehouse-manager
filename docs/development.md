@@ -23,7 +23,21 @@ Maven 3.9.16 and Corretto 8u514 built this locally with a populated cache. On th
 
 JUnit checks login error handling with a fake user service and resolves the actual XML data sources with synthetic properties, including missing password rejection. CI verifies the WAR on development pushes and PRs without runtime settings. Add controller and service tests per feature. Once fixtures exist, test DAO parameter and result contracts, station isolation, unauthorized requests, login/logout, imports and PDF output in a disposable environment. CI does not test JSP rendering or start Tomcat.
 
-## Local sandbox
+## Windows development login
+
+Run **Start Local Login.cmd** from the repository root after the Java 8 build. Choose a fresh temporary password (12 or more characters, up to 72 UTF-8 bytes). Never use a work password. Leave the window open, wait for startup, then open [the local login page](http://127.0.0.1:18081/Volytica/UserLogin). Sign in as **developer** using the password you just chose. Stop with Ctrl+C in the launcher window before rebuilding. The password lasts only for this run.
+
+The launcher expects a Windows development PC, sqlcmd, Windows SQL administration rights for creating and removing a temporary login, a default local SQL instance listening on port 1433 with mixed authentication, and the isolated FirehouseManager_Dev schema described in [database.md](database.md). It expects JDK 8 and Tomcat under ../tmp/jdk1.8.0_514 and ../tmp/apache-tomcat-8.5.100 relative to the checkout. For other paths use PowerShell with explicit parameters.
+
+    powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\dev\local-login.ps1 -JavaHome C:\Tools\jdk8 -TomcatHome C:\Tools\tomcat8
+
+Append -SmokeTest for a generated password, login JSP, rejected password, session, role and logout checks, followed by automatic shutdown. The wrapper uses RemoteSigned for that process only. The local server binds only 127.0.0.1 and has no manager or shutdown port. This mode is for local development only. Keep it off proxies and tunnels.
+
+The launcher unpacks the normal WAR into a fresh ignored target directory, adds one provider from test classes and activates the local-login profile. This excludes the AD provider. A bcrypt hash goes to Tomcat. The regular WAR contains no local provider. Deploy only the regular WAR with the default AD configuration. The separate Compose environment still uses its directory placeholder.
+
+The process creates a temporary SQL login with a random password and grants login, user synchronization and Get procedure execution only. Stop normally to remove it. Forced termination may leave an fhm_tmp_ login behind. Have the local DBA verify that no launch is active before removing an orphaned sandbox user and matching login. Maven clean clears staged Tomcat directories.
+
+## Compose sandbox
 
 Requires Docker Desktop with a local Linux engine, Compose v2 with --wait, PowerShell and the built WAR. The legacy Tomcat 8.5 JDK 8 image targets the same minor line as Eclipse. Verify image availability and patch level before relying on it. SQL Server 2022 Developer is a local choice. Confirm database compatibility with the owner.
 

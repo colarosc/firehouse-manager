@@ -1,0 +1,10 @@
+<Server port="-1">
+  <Service name="Catalina">
+    <Connector address="127.0.0.1" port="18081" protocol="HTTP/1.1" />
+    <Engine name="Catalina" defaultHost="localhost">
+      <Host name="localhost" appBase="webapps" autoDeploy="false">
+        <Valve className="org.apache.catalina.valves.RemoteAddrValve" allow="127\.0\.0\.1" />
+      </Host>
+    </Engine>
+  </Service>
+</Server>

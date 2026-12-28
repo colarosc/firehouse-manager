@@ -79,3 +79,11 @@ The 75 distinct procedure names below come from Java and JRXML. Run git grep -in
 | usp_User_GetUserDetails | UserDAOImpl.java |
 | usp_User_GetUserPermissions | UserDAOImpl.java |
 | usp_User_SaveUser | UserDAOImpl.java |
+
+## Local developer fixture
+
+The separate Windows sandbox FirehouseManager_Dev needs the 43 local tables, keys and the application procedure set with its supporting functions and view. Keep imports and linked or cross-database dependencies out. Never point the launcher at a restored database. The schema itself is not distributed in this repository.
+
+The launcher runs dev/seed-local-login.sql on the local sandbox before starting. It inserts a synthetic department, station, user, defaults and four read roles for Activity, Staff, EMS and Fundraising. It leaves the password column empty and grants no administrator role. The regular success handler updates the synthetic user after authentication. No incidents or staff are seeded. Login coverage does not imply every screen has its required reference data or grants.
+
+For manual rollback on a disposable sandbox stop the launcher, review dev/undo-local-login.sql and run it only against FirehouseManager_Dev. It removes the seed rows. Starting again recreates them. Verify with the Windows smoke test in development.md.
