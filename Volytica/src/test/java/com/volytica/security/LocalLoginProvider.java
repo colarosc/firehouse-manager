@@ -27,13 +27,15 @@ import com.volytica.user.service.UserService;
 public final class LocalLoginProvider implements AuthenticationProvider {
     static final String URL = "jdbc:sqlserver://127.0.0.1:1433;databaseName=FirehouseManager_Dev;"
             + "encrypt=true;trustServerCertificate=true";
+    static final String POPULATED_URL = URL.replace("FirehouseManager_Dev;", "FirehouseManager_DevData;");
     private static final String NAME = "developer";
     private final UserService users;
     private final String hash;
 
     public LocalLoginProvider(UserService users, @Value("${FHM_LOCAL_HASH}") String hash,
             @Value("${FHM_DB_URL}") String database, @Value("${FHM_REPORT_DB_URL}") String reports) {
-        if (!URL.equals(database) || !URL.equals(reports) || !hash.matches("[$]2a[$]12[$][./A-Za-z0-9]{53}")) {
+        if ((!URL.equals(database) && !POPULATED_URL.equals(database)) || !database.equals(reports)
+                || !hash.matches("[$]2a[$]12[$][./A-Za-z0-9]{53}")) {
             throw new IllegalStateException("Local login requires the sandbox and a valid password hash");
         }
         this.users = users;

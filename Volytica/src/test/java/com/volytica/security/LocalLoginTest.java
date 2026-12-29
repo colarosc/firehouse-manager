@@ -39,6 +39,11 @@ public class LocalLoginTest {
         assertThrows(IllegalStateException.class, () -> new LocalLoginProvider(users, hash, URL, "other"));
         assertThrows(IllegalStateException.class, () -> new LocalLoginProvider(users, hash, "other", URL));
         assertThrows(IllegalStateException.class, () -> new LocalLoginProvider(users, "", URL, URL));
+        String populated = LocalLoginProvider.POPULATED_URL;
+        String original = URL.replace("FirehouseManager_Dev;", "FirehouseManager;");
+        assertThrows(IllegalStateException.class, () -> new LocalLoginProvider(users, hash, original, original));
+        assertThrows(IllegalStateException.class, () -> new LocalLoginProvider(users, hash, populated, URL));
+        assertNotNull(new LocalLoginProvider(users, hash, populated, populated));
         LocalLoginProvider provider = new LocalLoginProvider(users, hash, URL, URL);
         assertThrows(BadCredentialsException.class, () -> provider.authenticate(
                 new UsernamePasswordAuthenticationToken("developer", password + "x")));

@@ -37,6 +37,12 @@ The launcher unpacks the normal WAR into a fresh ignored target directory, adds 
 
 The process creates a temporary SQL login with a random password and grants login, user synchronization and Get procedure execution only. Stop normally to remove it. Forced termination may leave an fhm_tmp_ login behind. Have the local DBA verify that no launch is active before removing an orphaned sandbox user and matching login. Maven clean clears staged Tomcat directories.
 
+### Optional populated Windows copy
+
+Use **Start Local Login - Real Data.cmd** only on the authorized local development PC. It passes -Populated to the same launcher. The normal launcher still uses synthetic data. Run one at a time. Both use the same loopback port. Stop with Ctrl+C before switching. The populated mode requires an existing isolated FirehouseManager_DevData database on the local default SQL instance. The launcher does not copy or refresh records. The application and reports must both target the same allowlisted database. The original FirehouseManager database is rejected.
+
+The populated copy contains unmasked records. Keep the browser and SQL access private. Do not publish, tunnel, sync or commit the database or any exports. The legacy JSPs use external browser assets. Use synthetic mode for automated testing, screenshots, UI development and work that does not require real records. The local-only mode and its helper classes are excluded from the regular WAR.
+
 ## Compose sandbox
 
 Requires Docker Desktop with a local Linux engine, Compose v2 with --wait, PowerShell and the built WAR. The legacy Tomcat 8.5 JDK 8 image targets the same minor line as Eclipse. Verify image availability and patch level before relying on it. SQL Server 2022 Developer is a local choice. Confirm database compatibility with the owner.

@@ -87,3 +87,9 @@ The separate Windows sandbox FirehouseManager_Dev needs the 43 local tables, key
 The launcher runs dev/seed-local-login.sql on the local sandbox before starting. It inserts a synthetic department, station, user, defaults and four read roles for Activity, Staff, EMS and Fundraising. It leaves the password column empty and grants no administrator role. The regular success handler updates the synthetic user after authentication. No incidents or staff are seeded. Login coverage does not imply every screen has its required reference data or grants.
 
 For manual rollback on a disposable sandbox stop the launcher, review dev/undo-local-login.sql and run it only against FirehouseManager_Dev. It removes the seed rows. Starting again recreates them. Verify with the Windows smoke test in development.md.
+
+## Optional populated sandbox
+
+FirehouseManager_DevData is a separate development database with the local application schema and unmasked data, excluding external integration modules. Preserve the source and the synthetic sandbox. This repository contains no application records. The populated mode requires an isolated copy with no external dependencies, the same local procedure contracts and the existing four read roles. Do not run the synthetic seed against it.
+
+The populated launcher uses dev/seed-populated-login.sql. It adds a developer identity with defaults for StationID 1 and four station read permissions, without changing copied users. An identity conflict aborts setup. Stop the launcher and run dev/undo-populated-login.sql against the populated sandbox to remove just those fixtures. The normal login handler updates the developer identity on login. The read permissions are for local navigation, not a guarantee that all stored procedures are side-effect free.

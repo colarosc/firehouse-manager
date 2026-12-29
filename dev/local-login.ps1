@@ -3,12 +3,22 @@
 param(
     [string]$TomcatHome,
     [string]$JavaHome,
+    [switch]$Populated,
     [switch]$SmokeTest
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 Add-Type -AssemblyName System.Net.Http
 $OutputEncoding = [Text.UTF8Encoding]::new($false)
+$database = 'FirehouseManager_Dev'
+$seed = 'seed-local-login.sql'
+$label = 'Local development'
+if ($Populated) {
+    $database = 'FirehouseManager_DevData'
+    $seed = 'seed-populated-login.sql'
+    $label = 'Local development - REAL DATA'
+    Write-Warning 'Unmasked local data. Keep this session private. Do not share screenshots or exports.'
+}
 $target = Join-Path $PSScriptRoot '../Volytica/target'
 $tools = Join-Path $PSScriptRoot '../../tmp'
 if (!$JavaHome) { $JavaHome = Join-Path $tools 'jdk1.8.0_514' }
@@ -32,7 +42,7 @@ Copy-Item "$PSScriptRoot/server-local.xml" "$base/conf/server.xml"
 if (Test-Path "$web/WEB-INF/classes/$provider") { throw 'Local provider found in normal WAR.' }
 Copy-Item "$target/test-classes/$provider" "$web/WEB-INF/classes/$provider"
 $jsp = "$web/WEB-INF/views/customLogin.jsp"
-$page = (Get-Content $jsp -Raw).Replace('>Login</div>', '>Local development &middot; developer</div>')
+$page = (Get-Content $jsp -Raw).Replace('>Login</div>', ">$label &middot; developer</div>")
 $page.Replace('<head>', '<head><meta http-equiv="Content-Security-Policy" content="script-src &apos;none&apos;; form-action &apos;self&apos;">') | Set-Content $jsp -Encoding utf8
 
 if ($SmokeTest) {
@@ -56,7 +66,7 @@ if ($LASTEXITCODE -or $hash -notmatch '^\$2a\$12\$') { throw 'Password setup fai
 if (!$SmokeTest) { $password = $null }
 
 function Invoke-SandboxSql([string]$query) {
-    $query | sqlcmd -S 'lpc:.' -E -C -b -x -l 5 -d FirehouseManager_Dev
+    $query | sqlcmd -S 'lpc:.' -E -C -b -x -l 5 -d $database
     if ($LASTEXITCODE) { throw 'Sandbox operation failed.' }
 }
 $login = 'fhm_tmp_' + [guid]::NewGuid().ToString('N')
@@ -64,7 +74,7 @@ $random = [byte[]]::new(30)
 $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
 try { $rng.GetBytes($random) } finally { $rng.Dispose() }
 $dbSecret = [Convert]::ToBase64String($random) + 'aA2!'
-$jdbc = 'jdbc:sqlserver://127.0.0.1:1433;databaseName=FirehouseManager_Dev;encrypt=true;trustServerCertificate=true'
+$jdbc = "jdbc:sqlserver://127.0.0.1:1433;databaseName=$database;encrypt=true;trustServerCertificate=true"
 $start = [Diagnostics.ProcessStartInfo]::new($java)
 $start.UseShellExecute = $false
 $start.CreateNoWindow = $true
@@ -79,14 +89,14 @@ $start.EnvironmentVariables['FHM_DB_PASSWORD'] = $dbSecret
 $start.EnvironmentVariables['FHM_DB_URL'] = $jdbc
 $start.EnvironmentVariables['FHM_REPORT_DB_URL'] = $jdbc
 
-Invoke-SandboxSql (Get-Content "$PSScriptRoot/seed-local-login.sql" -Raw)
+Invoke-SandboxSql (Get-Content "$PSScriptRoot/$seed" -Raw)
 Invoke-SandboxSql @"
 SET XACT_ABORT ON;
 BEGIN TRAN;
-IF DB_NAME() <> 'FirehouseManager_Dev' OR EXISTS (
+IF DB_NAME() <> '$database' OR EXISTS (
  SELECT 1 FROM sys.sql_expression_dependencies WHERE referenced_server_name IS NOT NULL OR referenced_database_name IS NOT NULL
 ) THROW 50010, 'Unsafe sandbox', 1;
-CREATE LOGIN [$login] WITH PASSWORD='$dbSecret', DEFAULT_DATABASE=FirehouseManager_Dev;
+CREATE LOGIN [$login] WITH PASSWORD='$dbSecret', DEFAULT_DATABASE=[$database];
 CREATE USER [$login] FOR LOGIN [$login];
 GRANT EXECUTE ON dbo.usp_Login_Statistics TO [$login];
 GRANT EXECUTE ON dbo.usp_User_GetUserDetails TO [$login];
