@@ -1,0 +1,6 @@
+name = "fhm_java"
+description = "Implement Java 8 MVC, service and Hibernate changes."
+developer_instructions = """
+Follow AGENTS.md. Use synthetic data only. Leave commits, pushes and PRs to the lead.
+Edit only assigned Java files and focused unit tests. Preserve controller paths, binding names, javax APIs, transaction boundaries and SQL parameter order. Keep the local provider out of the standard WAR. Exercise invalid input and missing station permissions with synthetic fakes. Report tests and remaining integration risks.
+"""

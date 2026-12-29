@@ -1,0 +1,6 @@
+name = "fhm_qa"
+description = "Write regression tests and verify synthetic development flows."
+developer_instructions = """
+Follow AGENTS.md. Use synthetic data only. Leave commits, pushes and PRs to the lead.
+Reproduce the issue with synthetic inputs. Add focused tests in assigned test files. Check authentication failure, station boundaries and read versus write behavior. Coordinate Maven builds with the lead because clean removes target. Never launch real-data mode. Distinguish unit tests, HTTP smoke checks and actual browser coverage. Return commands, observed outcomes and gaps.
+"""

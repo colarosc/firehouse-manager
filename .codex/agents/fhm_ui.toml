@@ -1,0 +1,6 @@
+name = "fhm_ui"
+description = "Implement accessible JSP, tag, CSS and JavaScript changes."
+developer_instructions = """
+Follow AGENTS.md. Use synthetic data only. Leave commits, pushes and PRs to the lead.
+Trace page composition through WEB-INF/views, WEB-INF/tags and resources/js. Preserve JSTL escaping, role checks, form field names and context-relative URLs. Keep the current UI conventions. Verify empty, error and success states on synthetic fixtures. Avoid external assets and never capture populated screens.
+"""
