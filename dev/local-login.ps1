@@ -38,9 +38,18 @@ $page.Replace('<head>', '<head><meta http-equiv="Content-Security-Policy" conten
 if ($SmokeTest) {
     $password = [guid]::NewGuid().ToString('N')
 } else {
-    $inputSecret = Read-Host 'Choose a temporary password for developer (12+ characters)' -AsSecureString
-    $password = [Net.NetworkCredential]::new('', $inputSecret).Password
-    $inputSecret.Dispose()
+    while ($true) {
+        $inputSecret = Read-Host 'Choose a temporary password for developer (12+ characters, up to 72 UTF-8 bytes)' -AsSecureString
+        try { $password = [Net.NetworkCredential]::new('', $inputSecret).Password }
+        finally { $inputSecret.Dispose() }
+        if ($password.Length -lt 12 -or [string]::IsNullOrWhiteSpace($password)) {
+            Write-Warning 'Please enter at least 12 characters. Try a phrase of several words.'
+        } elseif ([Text.Encoding]::UTF8.GetByteCount($password) -gt 72) {
+            Write-Warning 'That password exceeds 72 UTF-8 bytes. Try a shorter phrase.'
+        } else {
+            break
+        }
+    }
 }
 $hash = $password | & $java -cp "$target/test-classes;$web/WEB-INF/lib/*;$web/WEB-INF/classes" com.volytica.security.LocalLoginProvider
 if ($LASTEXITCODE -or $hash -notmatch '^\$2a\$12\$') { throw 'Password setup failed.' }
@@ -94,8 +103,21 @@ try {
     $server = [Diagnostics.Process]::Start($start)
     Write-Host "Starting $origin/UserLogin as developer. Press Ctrl+C here to stop."
     if (!$SmokeTest) {
-        while (!$server.WaitForExit(1000)) {}
-        return
+        $probe = [Net.Http.HttpClientHandler]::new()
+        $probe.UseProxy = $false
+        $probe.AllowAutoRedirect = $false
+        $client = [Net.Http.HttpClient]::new($probe)
+        try {
+            while (!$server.WaitForExit(1000)) {
+                try { $html = $client.GetStringAsync("$origin/UserLogin").GetAwaiter().GetResult() }
+                catch { continue }
+                if ($html -match 'LOGIN_PAGE_IDENTIFIER') {
+                    Write-Host "Ready! Open $origin/UserLogin and sign in as developer. Keep this window open." -ForegroundColor Green
+                    while (!$server.WaitForExit(1000)) {}
+                }
+            }
+            throw 'Tomcat stopped. Check the startup messages above.'
+        } finally { $client.Dispose() }
     }
     $client = [Net.Http.HttpClientHandler]::new()
     $client.AllowAutoRedirect = $false
